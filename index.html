@@ -105,6 +105,8 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .fb .names{color:var(--ink)}
 .fb .cr{font-size:12px;opacity:.75}
 .next{background:var(--acc);color:#2a1a05;border:0;border-radius:12px;padding:12px 24px;font-weight:800;font-size:17px;min-height:48px}
+.sndNote{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(92vw,520px);background:var(--panel);color:inherit;border:1px solid var(--acc);border-radius:14px;padding:10px 16px;font-size:14px;line-height:1.4;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
+.sndNote.on{opacity:1;transform:translate(-50%,0)}
 .pop{position:absolute;right:14px;top:14px;background:var(--ok);color:#06331a;font-weight:800;border-radius:999px;padding:6px 14px;font-size:18px;animation:pop .5s ease-out}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 
@@ -611,7 +613,7 @@ function muurahainen(){let s=bg('moss');
  return s}
 
 /* ================= ÄÄNET (Web Audio -synteesi) ================= */
-let AC=null,CUR=null,NB=null;
+let AC=null,CUR={},NB=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}
 function noiseBuf(c){if(NB)return NB;NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
 function env(c,g,t,d,v){const a=Math.min(.012,d*.25);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,d-Math.min(.04,d*.3)));g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
@@ -631,9 +633,10 @@ function bus(c){if(BUS)return BUS;const inp=c.createGain(),lp=c.createBiquadFilt
  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/c.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-t*3.2)*(t<.012?t/.012:1)}}
  cv.buffer=ir;wet.gain.value=.22;dry.gain.value=.9;
  inp.connect(lp);lp.connect(dry).connect(comp);lp.connect(cv).connect(wet).connect(comp);comp.connect(c.destination);BUS=inp;return BUS}
-function playEv(ev,vol){const c=ac();if(!c)return 0;
- if(CUR){const o=CUR;o.gain.setTargetAtTime(0.0001,c.currentTime,.03);setTimeout(()=>o.disconnect(),300)}
- const out=c.createGain();out.gain.value=vol||.6;out.connect(bus(c));CUR=out;const t0=c.currentTime+.04;let end=0;
+/* ch erottaa kanavat: pelin efektit (fx) eivät katkaise lajin ääntä (sp) */
+function playEv(ev,vol,ch='fx'){const c=ac();if(!c)return 0;
+ if(CUR[ch]){const o=CUR[ch];o.gain.setTargetAtTime(0.0001,c.currentTime,.03);setTimeout(()=>o.disconnect(),300)}
+ const out=c.createGain();out.gain.value=vol||.6;out.connect(bus(c));CUR[ch]=out;const t0=c.currentTime+.04;let end=0;
  ev.forEach(e=>{(e.n?noise:tone)(c,out,t0+e.t,e);end=Math.max(end,e.t+e.d)});return end}
 const T=(t,d,f,f2,o)=>Object.assign({t,d,f,f2},o),N=(t,d,bp,o)=>Object.assign({n:1,t,d,bp},o);
 const rep=(n,step,fn)=>Array.from({length:n},(_,i)=>fn(i*step,i)).flat();
@@ -674,21 +677,34 @@ const SOUNDS={
  'Kekomuurahainen':()=>rep(26,.06,(t,i)=>N(t+(i*37%10)/400,.012,5000,{q:1,v:.3}))
 };
 const hasSound=sp=>!!(sp.sound||SOUNDS[sp.fi]);
-let AUD=null,AUDT=null,AUDG=null;
+/* varaääni, jos lajilla ei ole omaa synteettistä ääntä eikä äänite toimi */
+const GENERIC=()=>[T(0,.18,2400,3000,{v:.14,vib:20,vr:12}),T(.28,.22,3000,2300,{v:.14,vib:20,vr:12})];
+/* ilmoitus, kun oikean äänitteen sijaan soitetaan synteettinen ääni */
+function sndNote(key){let n=$('sndNote');if(!n){n=document.createElement('div');n.id='sndNote';n.className='sndNote';n.setAttribute('role','status');document.body.appendChild(n)}
+ n.textContent=tr(key);n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),6000)}
+let AUD=null,AUDT=null,AUDG=null,AUDW=null;
 const MAXS=12;
-function stopAud(){clearInterval(AUDT);if(AUD){const a=AUD,g=AUDG;AUD=null;AUDG=null;
+function stopAud(){clearInterval(AUDT);clearTimeout(AUDW);if(AUD){const a=AUD,g=AUDG;AUD=null;AUDG=null;
  if(g&&AC){g.gain.setTargetAtTime(0.0001,AC.currentTime,.08);setTimeout(()=>{a.pause();try{g.disconnect()}catch(e){}},400)}else a.pause()}}
+/* Aina kuuluu jokin ääni: oikea äänite, sen puuttuessa tai epäonnistuessa lajin
+   synteettinen ääni ja viimeisenä varana yleinen ääni. Synteettisestä äänestä kerrotaan käyttäjälle. */
 function playSpecies(sp,btn){
  stopAud();
  const mark=d=>{if(btn&&d){btn.classList.add('on');clearTimeout(btn._t);btn._t=setTimeout(()=>btn.classList.remove('on'),d*1000+150)}};
- const synth=()=>{if(SOUNDS[sp.fi])mark(playEv(SOUNDS[sp.fi]()))};
- if(!sp.sound)return synth();
- const a=new Audio(sp.sound),st=sp.st||0,c=ac();AUD=a;
- /* äänitteiden voimakkuus tasataan Web Audiolla; jos se ei onnistu, soitetaan suoraan */
- if(c){try{const g=c.createGain();g.gain.value=sp.gain||1;c.createMediaElementSource(a).connect(g).connect(c.destination);AUDG=g}catch(e){AUDG=null}}
+ const synth=key=>{mark(playEv((SOUNDS[sp.fi]||GENERIC)(),.6,'sp'));if(key)sndNote(key)};
+ if(!sp.sound)return synth('synthMissing');
+ const a=new Audio(sp.sound),st=sp.st||0,c=ac();AUD=a;let ok=false;
+ const fail=()=>{if(AUD!==a||ok)return;stopAud();synth('synthFailed')};
+ /* äänitteiden voimakkuus tasataan Web Audiolla. file://-sivulla Web Audio mykistäisi äänitteen, joten soitetaan suoraan. */
+ if(c&&location.protocol!=='file:'){try{const g=c.createGain();g.gain.value=sp.gain||1;c.createMediaElementSource(a).connect(g).connect(c.destination);AUDG=g}catch(e){AUDG=null}}
+ if(!AUDG)a.volume=Math.min(1,sp.gain||1);
  a.addEventListener('loadedmetadata',()=>{if(st)a.currentTime=st;mark(Math.min(MAXS,(a.duration||MAXS)-st))},{once:true});
- a.addEventListener('error',()=>{if(AUD===a){AUD=null;synth()}},{once:true});
- a.play().catch(()=>{});
+ a.addEventListener('playing',()=>{ok=true;clearTimeout(AUDW)},{once:true});
+ a.addEventListener('error',fail,{once:true});
+ a.play().catch(fail);
+ /* vahtiajastin: jos äänite ei ala soida eikä lataus etene 5 sekuntiin, soitetaan synteettinen ääni */
+ const watch=()=>{clearTimeout(AUDW);if(!ok)AUDW=setTimeout(fail,5000)};
+ a.addEventListener('progress',watch);watch();
  const g=AUDG,base=sp.gain||1;
  AUDT=setInterval(()=>{if(AUD!==a)return;const t=a.currentTime-st;
   if(t>MAXS-1.5){const k=Math.max(0,(MAXS-t)/1.5);if(g)g.gain.value=base*k;else a.volume=k}
@@ -830,7 +846,7 @@ const TR_SP={
 FI.forEach(s=>{const r=TR_SP[s.fi];if(r){s.sv=r[0][0].toUpperCase()+r[0].slice(1);s.fact_en=r[1];s.fact_sv=r[2]}});
 
 const I18N={
- fi:{tagline:'Tunnista laji kuvasta ja äänestä',pickCountry:'Minkä maan luontoa?',countrySub:'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.',all:'Kaikki maat',soon:'Tulossa',nSpecies:n=>`${n} lajia`,
+ fi:{tagline:'Tunnista laji kuvasta ja äänestä',pickCountry:'Valitse alue',countrySub:'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.',all:'Kaikki maat',soon:'Tulossa',nSpecies:n=>`${n} lajia`,
   version:'Versio',about:'Tietoja pelistä',stats:(a)=>`Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
   changes:'Muutokset',credits:'Äänten lähteet',creditsNote:'Oikeat äänitteet ovat Wikimedia Commonsista vapailla lisensseillä. Muiden lajien äänet on syntetisoitu selaimessa.',source:'lähde',
   browse:'Selaa lajeja',browseTitle:'Lajit',browseSub:'Opettele tuntomerkit ennen peliä.',sfxOn:'Äänet päällä',sfxOff:'Äänet pois',menu:'Valikko',
@@ -838,12 +854,12 @@ const I18N={
   q_latin:'Mikä eläin on kyseessä?',q_sound:'Kenen ääni tämä on?',latinLabel:'Tieteellinen nimi',
   round:'Kierros',points:'Pisteet',streak:'Putki',q:'Mikä laji kuvassa on?',listen:'Kuuntele',sndLabel:'Kuuntele lajin ääni',
   tryAgain:'Ei aivan. Yritä uudelleen!',oneLeft:'Vielä yksi vaihtoehto jäljellä.',ok1:'Oikein!',okStreak:n=>`Oikein! ${n} peräkkäin`,ok2:'Oikein toisella yrityksellä',ok3:'Oikein kolmannella yrityksellä',ok4:'Nyt löytyi!',
-  soundBy:'Ääni',next:'Seuraava',results:'Katso tulokset',gameOver:'Peli päättyi',firstTry:(c,t)=>`${c}/${t} oikein ensimmäisellä yrityksellä`,newBest:'Uusi ennätys!',
+  soundBy:'Ääni',synthMissing:'Tämän lajin oikea äänite puuttuu vielä, joten kuulet synteettisen äänen. Oikea ääni lisätään, kun mahdollista.',synthFailed:'Äänitettä ei voitu soittaa, joten kuulet synteettisen äänen.',next:'Seuraava',results:'Katso tulokset',gameOver:'Peli päättyi',firstTry:(c,t)=>`${c}/${t} oikein ensimmäisellä yrityksellä`,newBest:'Uusi ennätys!',
   msgs:['Täydellinen tulos! Olet todellinen luontotietäjä.','Hienoa! Tunnet luontoa hyvin.','Hyvä alku. Harjoittele vielä vähän.','Luonnossa riittää opittavaa. Kokeile uudelleen!'],
   review:'Kertaa nämä lajit',again:'Pelaa uudelleen',changeCountry:'Vaihda maata',best:s=>`Paras tulos: ${s} pistettä`,
   keys:'Näppäimet: 1–4 valitsee vastauksen, Enter siirtyy seuraavaan ja K soittaa äänen.',home:'Alkuun',
   cat_bird:'Linnut',cat_mammal:'Nisäkkäät',cat_plant:'Kasvit ja sienet',cat_insect:'Hyönteiset'},
- sv:{tagline:'Känn igen arten på bild och läte',pickCountry:'Vilket lands natur?',countrySub:'Titta på bilden, lyssna på lätet och välj rätt art.',all:'Alla länder',soon:'Kommer snart',nSpecies:n=>`${n} arter`,
+ sv:{tagline:'Känn igen arten på bild och läte',pickCountry:'Välj område',countrySub:'Titta på bilden, lyssna på lätet och välj rätt art.',all:'Alla länder',soon:'Kommer snart',nSpecies:n=>`${n} arter`,
   version:'Version',about:'Om spelet',stats:(a)=>`Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.p} växter och svampar och ${a.i} insekter. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
   changes:'Ändringar',credits:'Ljudkällor',creditsNote:'De riktiga inspelningarna kommer från Wikimedia Commons med fria licenser. Övriga läten är syntetiserade i webbläsaren.',source:'källa',
   browse:'Bläddra bland arterna',browseTitle:'Arter',browseSub:'Lär dig kännetecknen före spelet.',sfxOn:'Ljud på',sfxOff:'Ljud av',menu:'Meny',
@@ -851,12 +867,12 @@ const I18N={
   q_latin:'Vilket djur är det?',q_sound:'Vems läte är det här?',latinLabel:'Vetenskapligt namn',
   round:'Runda',points:'Poäng',streak:'Svit',q:'Vilken art är det på bilden?',listen:'Lyssna',sndLabel:'Lyssna på artens läte',
   tryAgain:'Inte riktigt. Försök igen!',oneLeft:'Ett alternativ kvar.',ok1:'Rätt!',okStreak:n=>`Rätt! ${n} i rad`,ok2:'Rätt på andra försöket',ok3:'Rätt på tredje försöket',ok4:'Där satt den!',
-  soundBy:'Ljud',next:'Nästa',results:'Se resultat',gameOver:'Spelet är slut',firstTry:(c,t)=>`${c}/${t} rätt på första försöket`,newBest:'Nytt rekord!',
+  soundBy:'Ljud',synthMissing:'En riktig inspelning av den här arten saknas ännu, så du hör ett syntetiskt läte. Det riktiga lätet läggs till så snart som möjligt.',synthFailed:'Inspelningen kunde inte spelas upp, så du hör ett syntetiskt läte.',next:'Nästa',results:'Se resultat',gameOver:'Spelet är slut',firstTry:(c,t)=>`${c}/${t} rätt på första försöket`,newBest:'Nytt rekord!',
   msgs:['Perfekt resultat! Du är en riktig naturkännare.','Snyggt! Du känner naturen väl.','En bra början. Öva lite till.','Naturen har mycket att lära ut. Försök igen!'],
   review:'Repetera de här arterna',again:'Spela igen',changeCountry:'Byt land',best:s=>`Bästa resultat: ${s} poäng`,
   keys:'Tangenter: 1–4 väljer svar, Enter går vidare och K spelar lätet.',home:'Till början',
   cat_bird:'Fåglar',cat_mammal:'Däggdjur',cat_plant:'Växter och svampar',cat_insect:'Insekter'},
- en:{tagline:'Identify species by picture and sound',pickCountry:'Which country\'s nature?',countrySub:'Look at the picture, listen to the sound and pick the right species.',all:'All countries',soon:'Coming soon',nSpecies:n=>`${n} species`,
+ en:{tagline:'Identify species by picture and sound',pickCountry:'Choose a region',countrySub:'Look at the picture, listen to the sound and pick the right species.',all:'All countries',soon:'Coming soon',nSpecies:n=>`${n} species`,
   version:'Version',about:'About the game',stats:(a)=>`The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.p} plants and fungi and ${a.i} insects. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
   changes:'Changes',credits:'Sound credits',creditsNote:'The real recordings come from Wikimedia Commons under free licences. Other sounds are synthesised in the browser.',source:'source',
   browse:'Browse species',browseTitle:'Species',browseSub:'Learn the field marks before you play.',sfxOn:'Sound on',sfxOff:'Sound off',menu:'Menu',
@@ -864,7 +880,7 @@ const I18N={
   q_latin:'Which animal is this?',q_sound:'Whose sound is this?',latinLabel:'Scientific name',
   round:'Round',points:'Points',streak:'Streak',q:'Which species is in the picture?',listen:'Listen',sndLabel:'Listen to the species\' sound',
   tryAgain:'Not quite. Try again!',oneLeft:'One option left.',ok1:'Correct!',okStreak:n=>`Correct! ${n} in a row`,ok2:'Correct on the second try',ok3:'Correct on the third try',ok4:'Got it!',
-  soundBy:'Sound',next:'Next',results:'See results',gameOver:'Game over',firstTry:(c,t)=>`${c}/${t} correct on the first try`,newBest:'New best!',
+  soundBy:'Sound',synthMissing:'A real recording of this species is still missing, so you hear a synthesised sound. The real sound will be added when possible.',synthFailed:'The recording could not be played, so you hear a synthesised sound.',next:'Next',results:'See results',gameOver:'Game over',firstTry:(c,t)=>`${c}/${t} correct on the first try`,newBest:'New best!',
   msgs:['Perfect score! You are a true naturalist.','Great! You know your nature well.','A good start. Practise a little more.','Nature has plenty to teach. Try again!'],
   review:'Review these species',again:'Play again',changeCountry:'Change country',best:s=>`Best score: ${s} points`,
   keys:'Keys: 1–4 choose an answer, Enter moves on and K plays the sound.',home:'To start',
