@@ -672,3 +672,27 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+====================================================================
+
+                 ADDITIONAL TERMS FOR LIBREWILD
+          (under section 7, paragraph b, of the GNU GPL v3)
+
+Copyright (C) 2026 JP Hakoluoto
+
+LibreWild is licensed under the GNU General Public License, version 3
+or (at your option) any later version, with the following additional
+term:
+
+  Attribution. If you convey a modified version of LibreWild, or any
+  work based on it, you must credit the original project and its
+  author by keeping this notice, in a place where users can see it:
+
+      Based on LibreWild by JP Hakoluoto
+
+  The notice must appear in the work's About, credits or similar
+  section, if the work has one, and in its README or other
+  accompanying documentation.
+
+Sound recordings in the sounds/ folder are not covered by this
+licence. Each keeps its own licence, listed in CREDITS.md.
