@@ -1,7 +1,5 @@
 # LibreWild
 
-**LibreWild – original project by JP Hakoluoto**
-
 LibreWild is a browser game for learning nature. Each round shows a picture of a species, and you pick the right one from four choices. A wrong answer can be retried. After a correct answer you hear the species' sound and read a short description of its field marks.
 
 *LibreWild on selainpeli, jossa tunnistetaan lintuja, nisäkkäitä, kasveja, sieniä ja hyönteisiä kuvasta ja äänestä.*
@@ -86,7 +84,7 @@ Copyright (C) 2026 JP Hakoluoto
 
 This program is free software. You can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or (at your option) any later version. See [LICENSE](LICENSE).
 
-**Additional term (GPLv3 section 7b):** modified versions must keep the attribution "LibreWild – original project by JP Hakoluoto". It must stay in the game's About section and in the README.
+**Additional term (GPLv3 section 7b):** modified versions and works based on LibreWild must credit the original project and its author with the notice "Based on LibreWild by JP Hakoluoto". The full term is at the end of [LICENSE](LICENSE).
 
 ### Third-party content
 
