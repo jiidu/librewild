@@ -233,8 +233,8 @@ const BIRDS = [
     },
     sound: {
       file: 'sounds/european-robin.mp3',
-      credit: 'Jochem verweij, CC BY-SA 4.0',
-      source: 'File:Erithacus rubecula - European Robin XC503644.mp3',
+      credit: 'Benoît Van Hecke, CC BY-SA 4.0',
+      source: 'File:Erithacus rubecula - European Robin XC527484.mp3',
     },
     draw: () => bird({
       back: '#8a7356',
