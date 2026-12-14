@@ -2,7 +2,7 @@
 
 LibreWild is a browser game for learning nature. Each round shows a picture of a species, and you pick the right one from four choices. A wrong answer can be retried. After a correct answer you hear the species' sound and read a short description of its field marks.
 
-*LibreWild on selainpeli, jossa tunnistetaan lintuja, nisäkkäitä, kasveja, sieniä ja hyönteisiä kuvasta ja äänestä.*
+**LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
 ## Why LibreWild
 
