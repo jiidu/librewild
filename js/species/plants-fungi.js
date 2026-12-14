@@ -1122,4 +1122,36 @@ const PLANTS_FUNGI = [
       source: 'File:Primula veris 230405.jpg',
     },
   },
+  {
+    id: 'moss-campion',
+    latin: 'Silene acaulis',
+    kind: 'flower',
+    name: { fi: 'Tunturikohokki', sv: 'Fjällglim', en: 'Moss campion' },
+    fact: {
+      fi: 'Tunturikasvi, joka kasvaa tiiviinä, sammalmaisena mättäänä. Mätästä peittävät pienet vaaleanpunaiset kukat.',
+      sv: 'En fjällväxt som bildar en tät, mossliknande tuva. Tuvan täcks av små rosa blommor.',
+      en: 'A mountain plant that grows as a dense, moss-like cushion covered with small pink flowers.',
+    },
+    photo: {
+      file: 'images/moss-campion.webp',
+      credit: 'Hermanhi, CC BY-SA 3.0',
+      source: 'File:Silene acaulis - Fjellsmelle.jpg',
+    },
+  },
+  {
+    id: 'mountain-avens',
+    latin: 'Dryas octopetala',
+    kind: 'flower',
+    name: { fi: 'Lapinvuokko', sv: 'Fjällsippa', en: 'Mountain avens' },
+    fact: {
+      fi: 'Tunturien valkoinen kukka, jossa on yleensä kahdeksan terälehteä. Lehdet ovat pienet ja nyhälaitaiset, alta valkoiset.',
+      sv: 'En vit fjällblomma som oftast har åtta kronblad. Bladen är små och naggade, vita undertill.',
+      en: 'A white mountain flower that usually has eight petals. Its leaves are small and scalloped, white underneath.',
+    },
+    photo: {
+      file: 'images/mountain-avens.webp',
+      credit: 'Jörg Hempel, CC BY-SA 3.0 de',
+      source: 'File:Dryas octopetala LC0327.jpg',
+    },
+  },
 ];

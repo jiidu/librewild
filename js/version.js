@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.10.0',
+    'Norja on nyt pelattavissa: 194 lajia, mukana mm. lunni, suula, myskihärkä, miekkavalas ja Norjan kansallislintu koskikara. 14 uutta lajia, yhteensä 205. Näistä Suomeen tulivat koskikara, kiiruna, riekko, maakotka, nieriä, tunturikohokki ja lapinvuokko, ja Ruotsiin samojen lisäksi pyöriäinen, kirjohylje ja makrilli. Pelin kielet ovat edelleen suomi, ruotsi ja englanti',
+    'Norge går nu att spela: 194 arter, bland annat lunnefågel, havssula, myskoxe, späckhuggare och Norges nationalfågel strömstare. 14 nya arter, totalt 205. Av dem finns strömstare, fjällripa, dalripa, kungsörn, röding, fjällglim och fjällsippa nu också i Finland, och i Sverige dessutom tumlare, knubbsäl och makrill. Spelets språk är fortfarande finska, svenska och engelska',
+    'Norway is now playable: 194 species, including the puffin, gannet, musk ox, orca and Norway\'s national bird, the dipper. 14 new species, 205 in all. The dipper, rock and willow ptarmigan, golden eagle, arctic char, moss campion and mountain avens are added to Finland too, and Sweden also gets the harbour porpoise, harbour seal and mackerel. The game is still in Finnish, Swedish and English',
+  ],
   [
     '1.9.0',
     'Ruotsi on nyt pelattavissa: 187 lajia, mukana mm. haarahaukka, kattohaikara, kuusipeura, pyökki ja tammihärkä. 71 uutta lajia, yhteensä 191, joista Suomessa 183: muun muassa hieskoivu, tervaleppä, haapa, tammi, kuukkeli, palokärki, metsäkauris, isoapollo, kyhmyjoutsen, haahka, villisika ja turska. Väärät vaihtoehdot ovat mahdollisuuksien mukaan samantyyppisiä lajeja (puita, perhosia, tiaisia, sieniä …), joten kysymykset ovat vaikeampia. Metsolla on oikea ääni ja ahmalla syntetisoitu ääni. Kuvat häivytetään näkyviin tummaa taustaa vasten, useita kuvia on rajattu paremmin, ja lohesta, taimenesta, särjestä, kuhasta, kampelasta ja ampiaisesta on nyt kuvat elävinä',

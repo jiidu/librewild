@@ -11,6 +11,9 @@
   // the site is reachable only through its own domains, not through workers.dev or preview URLs
   "workers_dev": false,
   "preview_urls": false,
+  // builds of other branches (dev and pull requests) run `wrangler preview`, which needs this block.
+  // It can stay empty: the site has no bindings or environment variables.
+  "previews": {},
   "routes": [
     { "pattern": "librewild.org", "custom_domain": true },
     { "pattern": "librewild.com", "custom_domain": true }

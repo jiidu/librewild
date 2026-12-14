@@ -183,4 +183,11 @@ const FINLAND = [
   'common-hazel',
   'european-ash',
   'cowslip',
+  'white-throated-dipper',
+  'rock-ptarmigan',
+  'willow-ptarmigan',
+  'golden-eagle',
+  'arctic-char',
+  'moss-campion',
+  'mountain-avens',
 ];

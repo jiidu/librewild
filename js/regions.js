@@ -1,5 +1,5 @@
 /* Countries and languages. Add new countries here. */
-/* Uses: speciesList (species/index.js); FINLAND (countries/finland.js); SWEDEN (countries/sweden.js); svg (draw.js) */
+/* Uses: speciesList (species/index.js); FINLAND (countries/finland.js); SWEDEN (countries/sweden.js); NORWAY (countries/norway.js); svg (draw.js) */
 
 const FLAGS = {
   fi: '<rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/>',
@@ -18,7 +18,7 @@ const GLOBE = '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" heig
 const REGIONS = [
   { id: 'fi', name: { fi: 'Suomi', sv: 'Finland', en: 'Finland' }, species: speciesList(FINLAND) },
   { id: 'se', name: { fi: 'Ruotsi', sv: 'Sverige', en: 'Sweden' }, species: speciesList(SWEDEN) },
-  { id: 'no', name: { fi: 'Norja', sv: 'Norge', en: 'Norway' }, soon: 1 },
+  { id: 'no', name: { fi: 'Norja', sv: 'Norge', en: 'Norway' }, species: speciesList(NORWAY) },
   { id: 'us', name: { fi: 'Yhdysvallat', sv: 'USA', en: 'United States' }, soon: 1 },
   { id: 'au', name: { fi: 'Australia', sv: 'Australien', en: 'Australia' }, soon: 1 }
 ];
