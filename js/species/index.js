@@ -7,6 +7,7 @@ const GROUPS = {
   fish: FISH,
   plant: PLANTS_FUNGI,
   insect: INSECTS,
+  dog: DOGS,
 };
 
 /* every species record gets its group from the file it is in */

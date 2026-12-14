@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -18,20 +18,29 @@ document.addEventListener('error', showPhoto, true);
 const ROUNDS = 10;
 document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
 const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
+const isDogs = id => id === 'dogs';
 let G = null;
 
-/* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only. */
+/* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only;
+   dog breeds are all one species, so they have no Latin question. */
 const MODES = ['pic', 'latin', 'sound'];
 const isAnimal = sp => sp.group !== 'plant';
 
 const MODE_POOL = {
   pic: () => true,
-  latin: isAnimal,
+  latin: sp => isAnimal(sp) && sp.group !== 'dog',
   sound: sp => isAnimal(sp) && hasSound(sp),
 };
 
 const modeOf = () => MODES.includes(st.mode) ? st.mode : 'pic';
-const poolFor = (rid, mode = modeOf()) => (rid === 'all' ? ALLSP : (REGIONS.find(r => r.id === rid) || REGIONS[0]).species).filter(MODE_POOL[mode]);
+const regionOf = rid => REGIONS.find(r => r.id === rid) || REGIONS[0];
+const poolFor = (rid, mode = modeOf()) => (rid === 'all' ? NATURE : regionOf(rid).species).filter(MODE_POOL[mode]);
+
+/* a game needs the answer and three wrong options; a mode with fewer species in the region cannot be played */
+const MIN_POOL = 4;
+
+/* the species count of a region, or the breed count for dog breeds */
+const countText = (rid, n) => rid !== 'all' && regionOf(rid).theme ? tr('nBreeds')(n) : tr('nSpecies')(n);
 
 const MODE_ICON = {
   pic: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -77,16 +86,17 @@ function renderCountry() {
   applyTexts();
   $('regSub').textContent = tr('tagline');
   const card = (id, ic, name, info, dis) => `<button class="country${id === 'all' ? ' all' : ''}" data-r="${id}" ${dis ? 'disabled' : ''}>${ic}<div><b>${esc(name)}</b><span>${esc(info)}</span></div></button>`;
-  $('countries').innerHTML = card('all', GLOBE, tr('all'), tr('nSpecies')(poolFor('all', 'pic').length)) + REGIONS.map(r => card(r.id, flag(r.id), r.name[st.lang], r.soon ? tr('soon') : tr('nSpecies')(poolFor(r.id, 'pic').length), r.soon)).join('');
+  $('countries').innerHTML = card('all', GLOBE, tr('all'), tr('nSpecies')(poolFor('all', 'pic').length)) + REGIONS.map(r => card(r.id, r.icon || flag(r.id), r.name[st.lang], r.soon ? tr('soon') : countText(r.id, poolFor(r.id, 'pic').length), r.soon)).join('');
   const n = k => ALLSP.filter(s => s.group === k).length;
   const a = {
-    tot: ALLSP.length,
+    tot: NATURE.length,
     b: n('bird'),
     m: n('mammal'),
     h: n('herp'),
     f: n('fish'),
     p: n('plant'),
     i: n('insect'),
+    d: n('dog'),
     s: ALLSP.filter(hasSound).length,
     r: ALLSP.filter(s => s.sound).length,
   };
@@ -104,14 +114,93 @@ function renderMode() {
   applyTexts();
   $('regSub').textContent = tr('tagline');
   $('modeSub').textContent = regName(st.region);
-  $('modes').innerHTML = MODES.map(m => `<button class="mode" data-mode="${m}" aria-pressed="${m === modeOf()}"><i aria-hidden="true">${MODE_ICON[m]}</i><b>${tr('mode_' + m)}</b><span>${tr('mode_' + m + '_d')}</span><em>${tr('nSpecies')(poolFor(st.region, m).length)}</em></button>`).join('');
+  $('modes').innerHTML = MODES.map(m => `<button class="mode" data-mode="${m}" aria-pressed="${m === modeOf()}"${poolFor(st.region, m).length < MIN_POOL ? ' disabled' : ''}><i aria-hidden="true">${MODE_ICON[m]}</i><b>${tr('mode_' + m)}</b><span>${tr('mode_' + m + '_d')}</span><em>${countText(st.region, poolFor(st.region, m).length)}</em></button>`).join('');
 }
+
+let currentView = null;
 
 function view(v) {
   ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
   $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
   window.scrollTo(0, 0);
+  currentView = v;
+  keepBackEntry();
 }
+
+/* Going back: the browser's back button, the phone's back gesture, a swipe to the right and Escape
+   all go to the previous view of the game instead of leaving the page.
+   The page keeps one extra history entry on top of its own while a view has somewhere to go back to.
+   Going back pops that entry; the popstate handler then shows the previous view, which pushes the
+   entry again if it can go back further. So the history does not grow however much one plays. */
+const PREVIOUS_VIEW = {
+  countryView: () => PRESET ? null : 'langView',
+  modeView: () => 'countryView',
+  gameView: () => 'modeView',
+  endView: () => 'modeView',
+  browseView: () => 'countryView',
+};
+
+function previousView() {
+  const previous = PREVIOUS_VIEW[currentView];
+  return previous ? previous() : null;
+}
+
+function keepBackEntry() {
+  const onTop = history.state && history.state.lvBack;
+  if (previousView() && !onTop)
+    history.pushState({ lvBack: true }, '');
+}
+
+function showPreviousView() {
+  const previous = previousView();
+  if (!previous)
+    return;
+  stopAud();
+  if (previous === 'langView')
+    renderLang();
+  else if (previous === 'countryView')
+    renderCountry();
+  else if (previous === 'modeView')
+    renderMode();
+  view(previous);
+}
+
+window.addEventListener('popstate', () => {
+  if (!(history.state && history.state.lvBack))
+    showPreviousView();
+});
+
+/* goes back through the history entry, so the browser and the game stay in step */
+function goBack() {
+  if (previousView() && history.state && history.state.lvBack)
+    history.back();
+  else
+    showPreviousView();
+}
+
+/* a quick horizontal swipe to the right goes back. Swipes that start at the very edge of the
+   screen are left to the phone, whose own back gesture starts there and goes through popstate. */
+const SWIPE = { edge: 30, minDistance: 70, maxTime: 600 };
+let swipeStart = null;
+
+document.addEventListener('touchstart', e => {
+  const touch = e.touches[0];
+  swipeStart = e.touches.length === 1 && touch.clientX > SWIPE.edge
+    ? { x: touch.clientX, y: touch.clientY, time: Date.now() }
+    : null;
+}, { passive: true });
+
+document.addEventListener('touchend', e => {
+  if (!swipeStart)
+    return;
+  const touch = e.changedTouches[0];
+  const dx = touch.clientX - swipeStart.x;
+  const dy = Math.abs(touch.clientY - swipeStart.y);
+  const quick = Date.now() - swipeStart.time < SWIPE.maxTime;
+  swipeStart = null;
+  if (quick && dx > SWIPE.minDistance && dy < dx / 2)
+    goBack();
+}, { passive: true });
 
 const bestKey = () => modeOf() === 'pic' ? `lv-best-${st.region}` : `lv-best-${modeOf()}-${st.region}`;
 
@@ -122,7 +211,7 @@ function startGame(rid) {
   const q = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
   G = { all: pool, q, i: 0, score: 0, streak: 0, correct: 0, missed: [], done: false, mode };
   $('regSub').textContent = `${regName(rid)} · ${tr('mode_' + mode)}`;
-  $('qTxt').textContent = tr(mode === 'pic' ? 'q' : 'q_' + mode);
+  $('qTxt').textContent = tr(isDogs(rid) ? 'q_dog' : mode === 'pic' ? 'q' : 'q_' + mode);
   $('stage').classList.toggle('cards', mode !== 'pic');
   view('gameView');
   round();
@@ -385,6 +474,11 @@ function arrowNav(e) {
 document.addEventListener('keydown', e => {
   if (arrowNav(e))
     return;
+  if (e.key === 'Escape' && previousView()) {
+    e.preventDefault();
+    goBack();
+    return;
+  }
   if ($('gameView').hidden)
     return;
   if (/^[1-4]$/.test(e.key))

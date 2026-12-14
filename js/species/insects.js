@@ -615,4 +615,162 @@ const INSECTS = [
       source: 'File:Hirschkäfer m - Flickr - Ralf Hüsges.jpg',
     },
   },
+  {
+    id: 'monarch',
+    latin: 'Danaus plexippus',
+    kind: 'butterfly',
+    name: { fi: 'Monarkkiperhonen', sv: 'Monark', en: 'Monarch' },
+    fact: {
+      fi: 'Oranssi perhonen, jolla on mustat suonet ja valkopilkulliset reunat. Muuttaa tuhansia kilometrejä Meksikoon talvehtimaan.',
+      sv: 'En orange fjäril med svarta ådror och vitprickiga kanter. Flyttar tusentals kilometer till Mexiko för att övervintra.',
+      en: 'An orange butterfly with black veins and white-spotted edges. It migrates thousands of kilometres to Mexico for the winter.',
+    },
+    photo: {
+      file: 'images/monarch.webp',
+      credit: 'Thomas Bresson, CC BY 2.0',
+      source: 'File:ComputerHotline - Danaus plexippus (by).jpg',
+    },
+  },
+  {
+    id: 'eastern-tiger-swallowtail',
+    latin: 'Papilio glaucus',
+    kind: 'butterfly',
+    name: { fi: 'Tiikeriritariperhonen', sv: 'Tigersvalstjärt', en: 'Eastern tiger swallowtail' },
+    fact: {
+      fi: 'Iso keltainen ritariperhonen, jonka siivissä on mustat tiikerijuovat ja takasiivissä pyrstöt.',
+      sv: 'En stor gul riddarfjäril med svarta tigerränder på vingarna och stjärtspröt på bakvingarna.',
+      en: 'A large yellow swallowtail with black tiger stripes on its wings and tails on the hindwings.',
+    },
+    photo: {
+      file: 'images/eastern-tiger-swallowtail.webp',
+      credit: 'HaarFager (en.wikipedia), CC BY-SA 3.0',
+      source: 'File:Pristine Eastern Tiger Swallowtail.jpg',
+    },
+  },
+  {
+    id: 'luna-moth',
+    latin: 'Actias luna',
+    kind: 'butterfly',
+    name: { fi: 'Kuukehrääjä', sv: 'Månspinnare', en: 'Luna moth' },
+    fact: {
+      fi: 'Iso vaaleanvihreä yöperhonen, jonka takasiivet päättyvät pitkiin pyrstöihin. Siivissä on silmätäplät.',
+      sv: 'En stor ljusgrön nattfjäril vars bakvingar slutar i långa spröt. Har ögonfläckar på vingarna.',
+      en: 'A large pale green moth whose hindwings end in long tails. It has eyespots on its wings.',
+    },
+    photo: {
+      file: 'images/luna-moth.webp',
+      credit: 'David notMD, CC BY-SA 4.0',
+      source: 'File:Actias luna-male.jpg',
+    },
+  },
+  {
+    id: 'common-eastern-firefly',
+    latin: 'Photinus pyralis',
+    kind: 'beetle',
+    name: { fi: 'Amerikantulikärpänen', sv: 'Amerikansk eldfluga', en: 'Common eastern firefly' },
+    fact: {
+      fi: 'Kovakuoriainen, jonka takaruumis välkkyy keltaista valoa kesäilloissa. Koiraat lentävät ja vilkuttavat naaraille.',
+      sv: 'En skalbagge vars bakkropp blinkar gult ljus på sommarkvällar. Hanarna flyger och blinkar till honorna.',
+      en: 'A beetle whose abdomen flashes yellow light on summer evenings. The males fly and flash to the females.',
+    },
+    photo: {
+      file: 'images/common-eastern-firefly.webp',
+      credit: 'art farmer, CC BY-SA 2.0',
+      source: 'File:Photinus pyralis Firefly 3.jpg',
+    },
+  },
+  {
+    id: 'american-bumblebee',
+    latin: 'Bombus pensylvanicus',
+    kind: 'bee',
+    name: { fi: 'Preeriakimalainen', sv: 'Amerikansk humla', en: 'American bumblebee' },
+    fact: {
+      fi: 'Keltamusta kimalainen, jolla on pitkä kieli. Pölyttää apiloita ja preerian kukkia.',
+      sv: 'En gulsvart humla med lång tunga. Pollinerar klöver och präriens blommor.',
+      en: 'A yellow-and-black bumblebee with a long tongue. It pollinates clover and prairie flowers.',
+    },
+    photo: {
+      file: 'images/american-bumblebee.webp',
+      credit: 'Louise Woodrich, CC BY 4.0',
+      source: 'File:Bombus pensylvanicus queen Virginia.jpg',
+    },
+  },
+  {
+    id: 'ulysses-butterfly',
+    latin: 'Papilio ulysses',
+    kind: 'butterfly',
+    name: { fi: 'Odysseusritariperhonen', sv: 'Ulyssesfjäril', en: 'Ulysses butterfly' },
+    fact: {
+      fi: 'Iso ritariperhonen, jonka siivet hohtavat kirkkaansinisinä mustien reunojen sisällä. Elää sademetsissä.',
+      sv: 'En stor riddarfjäril vars vingar lyser klarblå innanför svarta kanter. Lever i regnskogar.',
+      en: 'A large swallowtail whose wings shine bright blue inside black edges. It lives in rainforests.',
+    },
+    photo: {
+      file: 'images/ulysses-butterfly.webp',
+      credit: 'Willem van Aken, CSIRO, CC BY 3.0',
+      source: 'File:CSIRO ScienceImage 3831 Ulysses Butterfly.jpg',
+    },
+  },
+  {
+    id: 'christmas-beetle',
+    latin: 'Anoplognathus',
+    kind: 'beetle',
+    name: { fi: 'Joulukuoriainen', sv: 'Julskalbagge', en: 'Christmas beetle' },
+    fact: {
+      fi: 'Kiiltävä kullanruskea kovakuoriainen, jota näkee eniten joulun aikaan Australian kesällä.',
+      sv: 'En glänsande gyllenbrun skalbagge som syns mest kring jul, under den australiska sommaren.',
+      en: 'A shiny golden-brown beetle seen most around Christmas, in the Australian summer.',
+    },
+    photo: {
+      file: 'images/christmas-beetle.webp',
+      credit: 'Cyron Ray Macey, CC BY 2.0',
+      source: 'File:Christmas Beetle.jpg',
+    },
+  },
+  {
+    id: 'green-grocer-cicada',
+    latin: 'Cyclochila australasiae',
+    name: { fi: 'Vihreä laulukaskas', sv: 'Grön cikada', en: 'Green grocer cicada' },
+    fact: {
+      fi: 'Iso vihreä laulukaskas, jolla on läpinäkyvät siivet. Koiraiden sirinä on yksi maailman kovimmista hyönteisäänistä.',
+      sv: 'En stor grön cikada med genomskinliga vingar. Hanarnas sång är ett av världens högsta insektsljud.',
+      en: 'A large green cicada with clear wings. The males\' song is one of the loudest insect sounds in the world.',
+    },
+    photo: {
+      file: 'images/green-grocer-cicada.webp',
+      credit: 'Toby Hudson, CC BY-SA 3.0 au',
+      source: 'File:Cyclochila australasiae.jpg',
+    },
+  },
+  {
+    id: 'blue-banded-bee',
+    latin: 'Amegilla cingulata',
+    kind: 'bee',
+    name: { fi: 'Sinivyömehiläinen', sv: 'Blåbandat bi', en: 'Blue-banded bee' },
+    fact: {
+      fi: 'Mehiläinen, jonka takaruumiissa on kirkkaansiniset vyöt. Pölyttää ravistamalla siitepölyn kukista.',
+      sv: 'Ett bi med klarblå band på bakkroppen. Pollinerar genom att skaka loss pollen ur blommorna.',
+      en: 'A bee with bright blue bands on its abdomen. It pollinates by shaking the pollen out of flowers.',
+    },
+    photo: {
+      file: 'images/blue-banded-bee.webp',
+      credit: 'James Niland, CC BY 2.0',
+      source: 'File:Amegilla cingulata 4.jpg',
+    },
+  },
+  {
+    id: 'green-tree-ant',
+    latin: 'Oecophylla smaragdina',
+    name: { fi: 'Kutojamuurahainen', sv: 'Vävarmyra', en: 'Green tree ant' },
+    fact: {
+      fi: 'Muurahainen, jonka takaruumis on vihreä. Työläiset ompelevat lehtiä yhteen toukkien silkillä ja rakentavat pesiä puihin.',
+      sv: 'En myra med grön bakkropp. Arbetarna syr ihop blad med larvernas silke och bygger bon i träd.',
+      en: 'An ant with a green abdomen. Workers sew leaves together with silk from their larvae to build nests in trees.',
+    },
+    photo: {
+      file: 'images/green-tree-ant.webp',
+      credit: 'Lepidlizard, public domain',
+      source: 'File:Green Tree Ant two times life size.JPG',
+    },
+  },
 ];

@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.10.0';
+const VERSION = '1.11.0';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.11.0',
+    'Yhdysvallat ja Australia ovat nyt pelattavissa. Yhdysvalloissa on 116 lajia, mukana mm. valkopäämerikotka, punakardinaali, pesukarhu, biisoni, alligaattori, monarkkiperhonen ja punapuu. Australiassa on 66 lajia, mukana mm. kengurut, koala, vesinokkaeläin, naurukookaburra, emu ja kultaakaasia. Uusi alue Koirarodut: 48 rotua suomenpystykorvasta ja lapinkoirasta labradorinnoutajaan ja chihuahuaan. 10 uutta oikeaa ääntä, mm. naurukookaburra, amerikanjääkuikka ja sininärhi. Puhelimen paluuele, selaimen takaisin-painike, pyyhkäisy oikealle ja Esc vievät nyt edelliseen näkymään eivätkä poistu pelistä',
+    'USA och Australien går nu att spela. USA har 116 arter, bland annat vithövdad havsörn, röd kardinal, tvättbjörn, bisonoxe, alligator, monark och kustsequoia. Australien har 66 arter, bland annat känguruer, koala, näbbdjur, skrattande kookaburra, emu och guldakacia. Ny region Hundraser: 48 raser från finsk spets och finsk lapphund till labrador och chihuahua. 10 nya riktiga läten, bland annat skrattande kookaburra, svartnäbbad islom och blåskrika. Telefonens bakåtgest, webbläsarens bakåtknapp, svep åt höger och Esc går nu till föregående vy i stället för att lämna spelet',
+    'The United States and Australia are now playable. The United States has 116 species, including the bald eagle, northern cardinal, raccoon, bison, alligator, monarch and coast redwood. Australia has 66, including kangaroos, the koala, platypus, laughing kookaburra, emu and golden wattle. A new region, Dog breeds: 48 breeds, from the Finnish Spitz and Finnish Lapphund to the Labrador and Chihuahua. 10 new real recordings, including the laughing kookaburra, common loon and blue jay. The phone\'s back gesture, the browser\'s back button, a swipe to the right and Escape now go to the previous view instead of leaving the game',
+  ],
   [
     '1.10.0',
     'Norja on nyt pelattavissa: 194 lajia, mukana mm. lunni, suula, myskihärkä, miekkavalas ja Norjan kansallislintu koskikara. 14 uutta lajia, yhteensä 205. Näistä Suomeen tulivat koskikara, kiiruna, riekko, maakotka, nieriä, tunturikohokki ja lapinvuokko, ja Ruotsiin samojen lisäksi pyöriäinen, kirjohylje ja makrilli. Pelin kielet ovat edelleen suomi, ruotsi ja englanti',

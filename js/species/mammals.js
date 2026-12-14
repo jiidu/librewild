@@ -42,6 +42,7 @@ const MAMMALS = [
   {
     id: 'eurasian-lynx',
     latin: 'Lynx lynx',
+    kind: 'cat',
     name: { fi: 'Ilves', sv: 'Lodjur', en: 'Eurasian lynx' },
     fact: {
       fi: 'Täplikäs kissaeläin. Korvissa mustat tupsut ja lyhyessä hännässä musta pää.',
@@ -74,6 +75,7 @@ const MAMMALS = [
   {
     id: 'brown-bear',
     latin: 'Ursus arctos',
+    kind: 'bear',
     name: { fi: 'Karhu', sv: 'Brunbjörn', en: 'Brown bear' },
     fact: {
       fi: 'Suomen kansalliseläin. Iso ruskea eläin, jonka hartioilla on kyhmy ja jolla on pyöreät korvat.',
@@ -745,6 +747,399 @@ const MAMMALS = [
       file: 'images/harbour-seal.webp',
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Common seal (Phoca vitulina) 2.jpg',
+    },
+  },
+  {
+    id: 'american-black-bear',
+    latin: 'Ursus americanus',
+    kind: 'bear',
+    name: { fi: 'Mustakarhu', sv: 'Baribal', en: 'American black bear' },
+    fact: {
+      fi: 'Ruskeakarhua pienempi karhu, jolla ei ole hartiakyttyrää. Turkki on yleensä musta, mutta voi olla myös ruskea.',
+      sv: 'En björn som är mindre än brunbjörnen och saknar axelpuckel. Pälsen är oftast svart men kan också vara brun.',
+      en: 'A bear smaller than the brown bear, without a shoulder hump. Its coat is usually black but can be brown.',
+    },
+    photo: {
+      file: 'images/american-black-bear.webp',
+      credit: 'Brian Stansberry, CC BY 3.0',
+      source: 'File:Black-bear-clingmans-dome-tn1.jpg',
+    },
+  },
+  {
+    id: 'american-bison',
+    latin: 'Bison bison',
+    name: { fi: 'Biisoni', sv: 'Bisonoxe', en: 'American bison' },
+    fact: {
+      fi: 'Pohjois-Amerikan suurin maanisäkäs. Etuosa on massiivinen ja pitkäkarvainen, ja hartioilla on kyttyrä.',
+      sv: 'Nordamerikas största landdäggdjur. Framdelen är massiv och långhårig, med puckel över axlarna.',
+      en: 'The largest land mammal of North America. Its front is massive and shaggy, with a hump over the shoulders.',
+    },
+    photo: {
+      file: 'images/american-bison.webp',
+      credit: 'Jack Dykinga, public domain',
+      source: 'File:American bison k5680-1.jpg',
+    },
+  },
+  {
+    id: 'raccoon',
+    latin: 'Procyon lotor',
+    name: { fi: 'Pesukarhu', sv: 'Tvättbjörn', en: 'Raccoon' },
+    fact: {
+      fi: 'Harmaa yöeläin, jolla on musta naamio ja renkaallinen häntä. Taitavat etutassut kuin kädet.',
+      sv: 'Ett grått nattdjur med svart ansiktsmask och ringad svans. Framtassarna är skickliga som händer.',
+      en: 'A grey night animal with a black face mask and a ringed tail. Its front paws are as nimble as hands.',
+    },
+    photo: {
+      file: 'images/raccoon.webp',
+      credit: 'Rhododendrites, CC BY-SA 4.0',
+      source: 'File:Raccoon in Central Park (35264).jpg',
+    },
+  },
+  {
+    id: 'virginia-opossum',
+    latin: 'Didelphis virginiana',
+    kind: 'marsupial',
+    name: { fi: 'Virginianopossumi', sv: 'Nordamerikansk opossum', en: 'Virginia opossum' },
+    fact: {
+      fi: 'Pohjois-Amerikan ainoa pussieläin. Valkoinen kasvo, paljas häntä, ja uhattuna se voi teeskennellä kuollutta.',
+      sv: 'Nordamerikas enda pungdjur. Vitt ansikte, naken svans, och hotad kan den spela död.',
+      en: 'North America\'s only marsupial. White face, bare tail, and when threatened it may play dead.',
+    },
+    photo: {
+      file: 'images/virginia-opossum.webp',
+      credit: 'Cody Pope, CC BY-SA 2.5',
+      source: 'File:Opossum 2.jpg',
+    },
+  },
+  {
+    id: 'coyote',
+    latin: 'Canis latrans',
+    kind: 'canid',
+    name: { fi: 'Kojootti', sv: 'Prärievarg', en: 'Coyote' },
+    fact: {
+      fi: 'Sutta pienempi koiraeläin, jolla on kapea kuono ja tuuhea, alas roikkuva häntä. Ulvoo ja haukkuu öisin.',
+      sv: 'Ett hunddjur som är mindre än vargen, med smal nos och yvig, hängande svans. Ylar och skäller om natten.',
+      en: 'A canine smaller than the wolf, with a narrow snout and a bushy, drooping tail. It howls and yips at night.',
+    },
+    photo: {
+      file: 'images/coyote.webp',
+      credit: 'Yathin S Krishnappa, CC BY-SA 3.0',
+      source: 'File:2009-Coyote-Yosemite.jpg',
+    },
+  },
+  {
+    id: 'striped-skunk',
+    latin: 'Mephitis mephitis',
+    name: { fi: 'Juovahaisunäätä', sv: 'Strimmig skunk', en: 'Striped skunk' },
+    fact: {
+      fi: 'Musta eläin, jonka selässä on kaksi valkoista juovaa. Puolustautuu ruiskuttamalla pahanhajuista nestettä.',
+      sv: 'Ett svart djur med två vita ränder längs ryggen. Försvarar sig genom att spruta en illaluktande vätska.',
+      en: 'A black animal with two white stripes down its back. It defends itself by spraying a foul-smelling liquid.',
+    },
+    photo: {
+      file: 'images/striped-skunk.webp',
+      credit: 'Wallace Keck, public domain',
+      source: 'File:Skunk about to spray.jpg',
+    },
+  },
+  {
+    id: 'eastern-gray-squirrel',
+    latin: 'Sciurus carolinensis',
+    kind: 'rodent',
+    name: { fi: 'Harmaaorava', sv: 'Grå ekorre', en: 'Eastern gray squirrel' },
+    fact: {
+      fi: 'Harmaa orava, jolla on tuuhea häntä mutta ei korvatupsuja. Yleinen puistoissa ja pihoilla.',
+      sv: 'En grå ekorre med yvig svans men utan örontofsar. Vanlig i parker och trädgårdar.',
+      en: 'A grey squirrel with a bushy tail but no ear tufts. Common in parks and gardens.',
+    },
+    photo: {
+      file: 'images/eastern-gray-squirrel.webp',
+      credit: 'JeffreyGammon, CC BY-SA 4.0',
+      source: 'File:EasternGraySquirrel GAm.jpg',
+    },
+  },
+  {
+    id: 'american-beaver',
+    latin: 'Castor canadensis',
+    kind: 'rodent',
+    name: { fi: 'Kanadanmajava', sv: 'Kanadensisk bäver', en: 'American beaver' },
+    fact: {
+      fi: 'Majava, joka rakentaa patoja ja pesäkekoja. Lähes samannäköinen kuin euroopanmajava.',
+      sv: 'En bäver som bygger dammar och hyddor. Ser nästan likadan ut som den europeiska bävern.',
+      en: 'A beaver that builds dams and lodges. It looks almost the same as the Eurasian beaver.',
+    },
+    photo: {
+      file: 'images/american-beaver.webp',
+      credit: 'Steve (Washington, DC), CC BY-SA 2.0',
+      source: 'File:American Beaver.jpg',
+    },
+  },
+  {
+    id: 'bobcat',
+    latin: 'Lynx rufus',
+    kind: 'cat',
+    name: { fi: 'Punailves', sv: 'Rödlo', en: 'Bobcat' },
+    fact: {
+      fi: 'Ilvestä pienempi kissaeläin, jolla on lyhyt häntä ja täplikäs turkki. Korvatupsut ovat lyhyet.',
+      sv: 'Ett kattdjur som är mindre än lodjuret, med kort svans och fläckig päls. Örontofsarna är korta.',
+      en: 'A wild cat smaller than the lynx, with a short tail and a spotted coat. Its ear tufts are short.',
+    },
+    photo: {
+      file: 'images/bobcat.webp',
+      credit: 'Becker1999 (Paul and Cathy), CC BY 2.0',
+      source: 'File:Bobcat at Columbus Zoo Boo.jpg',
+    },
+  },
+  {
+    id: 'canada-lynx',
+    latin: 'Lynx canadensis',
+    kind: 'cat',
+    name: { fi: 'Kanadanilves', sv: 'Kanadensiskt lodjur', en: 'Canada lynx' },
+    fact: {
+      fi: 'Harmaa ilves, jolla on pitkät korvatupsut ja suuret, karvaiset tassut lumella kulkemiseen. Saalistaa lumikenkäjäniksiä.',
+      sv: 'Ett grått lodjur med långa örontofsar och stora, håriga tassar för att gå på snö. Jagar snöskohare.',
+      en: 'A grey lynx with long ear tufts and big, furry paws for walking on snow. It hunts snowshoe hares.',
+    },
+    photo: {
+      file: 'images/canada-lynx.webp',
+      credit: 'Michael Zahra, CC BY-SA 3.0',
+      source: 'File:Canada lynx by Michael Zahra (cropped).jpg',
+    },
+  },
+  {
+    id: 'pronghorn',
+    latin: 'Antilocapra americana',
+    name: { fi: 'Hanka-antilooppi', sv: 'Gaffelantilop', en: 'Pronghorn' },
+    fact: {
+      fi: 'Ruskeavalkoinen preerian sorkkaeläin, jonka sarvissa on haara. Pohjois-Amerikan nopein maaeläin.',
+      sv: 'Ett brunvitt klövdjur på prärien med en gren på hornen. Nordamerikas snabbaste landdjur.',
+      en: 'A brown-and-white hoofed animal of the prairie with a prong on its horns. The fastest land animal of North America.',
+    },
+    photo: {
+      file: 'images/pronghorn.webp',
+      credit: 'www.naturespicsonline.com, CC BY-SA 3.0',
+      source: 'File:Antilocapra americana.jpg',
+    },
+  },
+  {
+    id: 'cougar',
+    latin: 'Puma concolor',
+    kind: 'cat',
+    name: { fi: 'Puuma', sv: 'Puma', en: 'Cougar' },
+    fact: {
+      fi: 'Iso, yksivärisen kellanruskea kissaeläin, jolla on pitkä häntä. Elää vuoristoissa ja metsissä.',
+      sv: 'Ett stort, enfärgat gulbrunt kattdjur med lång svans. Lever i berg och skogar.',
+      en: 'A large, plain tawny wild cat with a long tail. It lives in mountains and forests.',
+    },
+    photo: {
+      file: 'images/cougar.webp',
+      credit: 'National Park Service, public domain',
+      source: 'File:Mountain Lion in Glacier National Park.jpg',
+    },
+  },
+  {
+    id: 'elk',
+    latin: 'Cervus canadensis',
+    kind: 'deer',
+    name: { fi: 'Wapiti', sv: 'Wapiti', en: 'Elk' },
+    fact: {
+      fi: 'Iso hirvieläin, jonka takapuoli on vaalea. Uroksella on suuret haarasarvet, ja syksyllä se kiljuu korkealla äänellä.',
+      sv: 'Ett stort hjortdjur med ljus bakdel. Hanen har stora grenade horn och skriker med hög röst på hösten.',
+      en: 'A large deer with a pale rump. The male has large branched antlers and bugles in a high voice in autumn.',
+    },
+    photo: {
+      file: 'images/elk.webp',
+      credit: 'Membeth, CC0',
+      source: 'File:Jasper.Wapiti-Hirsch.P1033401.jpg',
+    },
+  },
+  {
+    id: 'red-kangaroo',
+    latin: 'Osphranter rufus',
+    kind: 'kangaroo',
+    name: { fi: 'Punakenguru', sv: 'Röd jättekänguru', en: 'Red kangaroo' },
+    fact: {
+      fi: 'Maailman suurin pussieläin. Koiras on punaruskea, ja kuonossa on valkoinen ja musta juova. Elää sisämaan aavikoilla.',
+      sv: 'Världens största pungdjur. Hanen är rödbrun med en vit och svart rand på nosen. Lever i inlandets öknar.',
+      en: 'The largest marsupial in the world. The male is reddish brown with a white and black stripe on its muzzle. It lives in the inland deserts.',
+    },
+    photo: {
+      file: 'images/red-kangaroo.webp',
+      credit: 'Yinan Chen, public domain',
+      source: 'File:Gfp-red-kangaroo-side.jpg',
+    },
+  },
+  {
+    id: 'eastern-grey-kangaroo',
+    latin: 'Macropus giganteus',
+    kind: 'kangaroo',
+    name: { fi: 'Harmaajättikenguru', sv: 'Grå jättekänguru', en: 'Eastern grey kangaroo' },
+    fact: {
+      fi: 'Iso harmaa kenguru, joka elää itärannikon metsissä ja niityillä. Liikkuu loikkimalla takajaloillaan.',
+      sv: 'En stor grå känguru som lever i skogar och på gräsmarker längs östkusten. Rör sig genom att hoppa på bakbenen.',
+      en: 'A large grey kangaroo of the eastern forests and grasslands. It moves by hopping on its hind legs.',
+    },
+    photo: {
+      file: 'images/eastern-grey-kangaroo.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Macropus giganteus - Brunkerville.jpg',
+    },
+  },
+  {
+    id: 'koala',
+    latin: 'Phascolarctos cinereus',
+    kind: 'marsupial',
+    name: { fi: 'Koala', sv: 'Koala', en: 'Koala' },
+    fact: {
+      fi: 'Harmaa, karhumainen pussieläin, jolla on isot karvaiset korvat. Syö vain eukalyptuksen lehtiä ja nukkuu suurimman osan päivästä.',
+      sv: 'Ett grått, björnlikt pungdjur med stora håriga öron. Äter bara eukalyptusblad och sover större delen av dygnet.',
+      en: 'A grey, bear-like marsupial with big furry ears. It eats only eucalyptus leaves and sleeps most of the day.',
+    },
+    photo: {
+      file: 'images/koala.webp',
+      credit: 'Diliff, CC BY-SA 3.0',
+      source: 'File:Koala climbing tree.jpg',
+    },
+  },
+  {
+    id: 'common-wombat',
+    latin: 'Vombatus ursinus',
+    kind: 'marsupial',
+    name: { fi: 'Paljasnenävompatti', sv: 'Nakennosig vombat', en: 'Common wombat' },
+    fact: {
+      fi: 'Tanakka, lyhytjalkainen pussieläin, joka kaivaa pitkiä maakoloja. Pussi aukeaa taaksepäin.',
+      sv: 'Ett satt, kortbent pungdjur som gräver långa jordhålor. Pungen öppnas bakåt.',
+      en: 'A stocky, short-legged marsupial that digs long burrows. Its pouch opens backwards.',
+    },
+    photo: {
+      file: 'images/common-wombat.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Vombatus ursinus -Maria Island National Park.jpg',
+    },
+  },
+  {
+    id: 'platypus',
+    latin: 'Ornithorhynchus anatinus',
+    name: { fi: 'Vesinokkaeläin', sv: 'Näbbdjur', en: 'Platypus' },
+    fact: {
+      fi: 'Munia munivat nisäkäs, jolla on ankan nokka, majavan häntä ja räpyläjalat. Etsii ruokaa jokien pohjasta.',
+      sv: 'Ett äggläggande däggdjur med andnäbb, bäversvans och simfötter. Söker föda på flodbottnar.',
+      en: 'An egg-laying mammal with a duck\'s bill, a beaver\'s tail and webbed feet. It forages on river beds.',
+    },
+    photo: {
+      file: 'images/platypus.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Duck-billed platypus (Ornithorhynchus anatinus) Scottsdale.jpg',
+    },
+  },
+  {
+    id: 'short-beaked-echidna',
+    latin: 'Tachyglossus aculeatus',
+    name: { fi: 'Nokkasiili', sv: 'Kortnäbbad myrpiggsvin', en: 'Short-beaked echidna' },
+    fact: {
+      fi: 'Piikkien peittämä munia muniva nisäkäs, jolla on kapea kuono. Syö muurahaisia ja termiittejä pitkällä kielellään.',
+      sv: 'Ett taggigt äggläggande däggdjur med smal nos. Äter myror och termiter med sin långa tunga.',
+      en: 'A spiny, egg-laying mammal with a narrow snout. It eats ants and termites with its long tongue.',
+    },
+    photo: {
+      file: 'images/short-beaked-echidna.webp',
+      credit: 'JKMelville, CC BY-SA 3.0',
+      source: 'File:Echidna (Tachyglossus aculeatus setosus) 3.jpg',
+    },
+  },
+  {
+    id: 'tasmanian-devil',
+    latin: 'Sarcophilus harrisii',
+    kind: 'marsupial',
+    name: { fi: 'Pussipiru', sv: 'Tasmansk djävul', en: 'Tasmanian devil' },
+    fact: {
+      fi: 'Musta, koiran kokoinen petopussieläin, jolla on valkoinen rintaraita. Elää vain Tasmaniassa ja kirkuu syödessään.',
+      sv: 'Ett svart, hundstort rovpungdjur med vit bröstrand. Lever bara på Tasmanien och skriker när det äter.',
+      en: 'A black, dog-sized marsupial predator with a white chest band. It lives only in Tasmania and screeches as it feeds.',
+    },
+    photo: {
+      file: 'images/tasmanian-devil.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Sarcophilus harrisii taranna.jpg',
+    },
+  },
+  {
+    id: 'dingo',
+    latin: 'Canis familiaris dingo',
+    kind: 'canid',
+    name: { fi: 'Dingo', sv: 'Dingo', en: 'Dingo' },
+    fact: {
+      fi: 'Australian villikoira. Turkki on yleensä kellanruskea, ja jaloissa ja hännänpäässä on valkoista.',
+      sv: 'Australiens vildhund. Pälsen är oftast gulbrun med vitt på fötterna och svansspetsen.',
+      en: 'Australia\'s wild dog. Its coat is usually ginger, with white on the feet and tail tip.',
+    },
+    photo: {
+      file: 'images/dingo.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Dingo (Canis lupus dingo) Kakadu 2.jpg',
+    },
+  },
+  {
+    id: 'common-brushtail-possum',
+    latin: 'Trichosurus vulpecula',
+    kind: 'marsupial',
+    name: { fi: 'Kettukusu', sv: 'Rävkusu', en: 'Common brushtail possum' },
+    fact: {
+      fi: 'Harmaa yöaktiivinen pussieläin, jolla on tuuhea häntä ja isot korvat. Asuu usein myös kaupunkien ullakoilla.',
+      sv: 'Ett grått nattaktivt pungdjur med yvig svans och stora öron. Bor ofta också på vindar i städer.',
+      en: 'A grey night-active marsupial with a bushy tail and large ears. It often lives in city attics too.',
+    },
+    photo: {
+      file: 'images/common-brushtail-possum.webp',
+      credit: 'JJ Harrison, CC BY-SA 2.5',
+      source: 'File:Trichosurus vulpecula 1.jpg',
+    },
+  },
+  {
+    id: 'sugar-glider',
+    latin: 'Petaurus breviceps',
+    kind: 'marsupial',
+    name: { fi: 'Sokeriliitopussikas', sv: 'Sockerekorre', en: 'Sugar glider' },
+    fact: {
+      fi: 'Pieni harmaa pussieläin, jolla on musta selkäjuova ja liitopoimut kylkien välissä. Liitää puusta puuhun.',
+      sv: 'Ett litet grått pungdjur med svart ryggrand och flyghud mellan sidorna. Glider från träd till träd.',
+      en: 'A small grey marsupial with a black stripe down its back and gliding membranes along its sides. It glides from tree to tree.',
+    },
+    photo: {
+      file: 'images/sugar-glider.webp',
+      credit: 'Unknown author, CC0',
+      source: 'File:Petaurus breviceps (sugar glider).jpg',
+    },
+  },
+  {
+    id: 'quokka',
+    latin: 'Setonix brachyurus',
+    kind: 'kangaroo',
+    name: { fi: 'Kvokka', sv: 'Quokka', en: 'Quokka' },
+    fact: {
+      fi: 'Kissan kokoinen pieni kenguru, jonka suupielet näyttävät hymyilevän. Elää lähinnä Rottnestin saarella.',
+      sv: 'En kattstor liten känguru vars mungipor ser ut att le. Lever främst på ön Rottnest.',
+      en: 'A cat-sized small wallaby whose mouth seems to smile. It lives mostly on Rottnest Island.',
+    },
+    photo: {
+      file: 'images/quokka.webp',
+      credit: 'Christophe95, CC BY-SA 4.0',
+      source: 'File:Setonix brachyurus on Rottnest Island 1.jpg',
+    },
+  },
+  {
+    id: 'grey-headed-flying-fox',
+    latin: 'Pteropus poliocephalus',
+    name: { fi: 'Harmaapäälentäväkoira', sv: 'Gråhuvad flygande hund', en: 'Grey-headed flying fox' },
+    fact: {
+      fi: 'Iso hedelmälepakko, jolla on harmaa pää ja oranssi kaulus. Roikkuu päivisin puissa suurissa yhdyskunnissa.',
+      sv: 'En stor fruktfladdermus med grått huvud och orange krage. Hänger i träd i stora kolonier på dagen.',
+      en: 'A large fruit bat with a grey head and an orange collar. By day it hangs in trees in big colonies.',
+    },
+    photo: {
+      file: 'images/grey-headed-flying-fox.webp',
+      credit: 'Andrew Mercer, CC BY-SA 4.0',
+      source: 'File:Grey headed flying fox - Mating behaviour - AndrewMercer - DSC11277 - crop.jpg',
     },
   },
 ];

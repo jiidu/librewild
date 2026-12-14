@@ -859,7 +859,13 @@ header.top {
   font-weight: 700;
 }
 
-.mode:hover {
+/* a mode with too few species in the region (e.g. the Latin mode for dog breeds) */
+.mode:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.mode:hover:not(:disabled) {
   background: var(--panel);
 }
 
