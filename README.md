@@ -20,7 +20,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
-  - *By sound:* listen to a sound and pick the right animal (the animals that have a sound, 57 in all).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 44 in all).
   - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
 - **Five countries, 309 species:**
@@ -34,9 +34,8 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 57 species have a sound.
-  - 44 of them are real recordings from Wikimedia Commons.
-  - The rest are synthesised with the Web Audio API.
+  - 44 species have a real recording from Wikimedia Commons under a free licence.
+  - Only real recordings are used. More will be added over time.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Going back:** the browser's back button, the phone's back gesture, a swipe to the right and Escape all go back to the previous view, instead of leaving the game.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
@@ -80,7 +79,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 | `js/countries/` | One file per country: the ids of the species in that country |
 | `js/regions.js` | The list of countries and languages |
 | `js/i18n.js` | UI texts in Finnish, Swedish and English |
-| `js/audio.js` | Sound: synthesised sounds and playback of recordings |
+| `js/audio.js` | Sound: playback of the recordings |
 | `js/draw.js` | SVG drawings, used for species without a photo |
 | `js/state.js` | Small helpers, saved settings and the page language |
 | `js/version.js` | Version number and change log |
@@ -128,11 +127,10 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
    - Fill in `photo` with the file, the author and licence, and the Commons file.
    - List the photo in `CREDITS.md`.
    - A species without a photo needs a drawing (`draw`) instead.
-4. Optionally, add a recording:
+4. Optionally, add a recording (only species with a recording are in the sound mode):
    - Prepare it with `python tools/prepare_audio.py SOURCE sounds/<id>.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
    - Fill in `sound` with the file, credit and Commons file.
    - List the recording in `CREDITS.md`.
-5. Without a recording, you can add a synthesised sound to `SOUNDS` in `js/audio.js`, under the species id.
 
 ### Adding a country
 
