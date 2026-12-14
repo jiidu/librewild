@@ -1,8 +1,8 @@
 /* Birds. One record per species; the id is used by the regions and the synthesised sounds.
    A drawing (draw) is only a fallback for species without a photo. */
-import { bg, bird, owl, water } from '../draw.js';
+/* Uses: bg, bird, owl, water (draw.js) */
 
-export default [
+const BIRDS = [
   {
     id: 'great-tit',
     latin: 'Parus major',

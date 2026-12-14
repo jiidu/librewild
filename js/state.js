@@ -1,8 +1,8 @@
 /* Small helpers, saved settings and the language of the page. */
-export const $ = id => document.getElementById(id);
-export const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export const shuffle = a => {
+const shuffle = a => {
   a = a.slice();
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -11,7 +11,7 @@ export const shuffle = a => {
   return a;
 };
 
-export const store = {
+const store = {
   get(k, d) {
     try {
       const v = localStorage.getItem(k);
@@ -29,13 +29,14 @@ export const store = {
   }
 };
 
-export const st = Object.assign({ lang: 'fi', region: 'fi', mode: 'pic' }, store.get('lv-prefs2', {}));
+const st = Object.assign({ lang: 'fi', region: 'fi', mode: 'pic' }, store.get('lv-prefs2', {}));
 
 /* language pages (fi/, sv/, en/) set data-preset on <html>; the root page shows the language choice */
-export const PRESET = document.documentElement.dataset.preset;
+const PRESET = document.documentElement.dataset.preset;
 
 if (PRESET)
   st.lang = PRESET;
 
-/* open the page of a language; relative to <base>, so it works from the root and from a language page */
-export const langUrl = l => new URL(l + '/', document.baseURI).href;
+/* open the page of a language; relative to <base>, so it works from the root and from a language page.
+   A page opened from a file needs the file name, because file:// shows folders as listings. */
+const langUrl = l => new URL(l + '/' + (location.protocol === 'file:' ? 'index.html' : ''), document.baseURI).href;

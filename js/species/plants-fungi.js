@@ -1,8 +1,8 @@
 /* Plants and fungi. One record per species; the id is used by the regions and the synthesised sounds.
    A drawing (draw) is only a fallback for species without a photo. */
-import { bg, bilberry, chanterelle, dandelion, fireweed, flower, flyAgaric, harebell, heather, hepatica, leaf, lilyOfTheValley, lingonberry, oxeyeDaisy, rnd, scotsPine, silverBirch, spruceTree, stem, wildStrawberry, woodAnemone } from '../draw.js';
+/* Uses: bg, bilberry, chanterelle, dandelion, fireweed, flower, flyAgaric, harebell, heather, hepatica, leaf, lilyOfTheValley, lingonberry, oxeyeDaisy, rnd, scotsPine, silverBirch, spruceTree, stem, wildStrawberry, woodAnemone (draw.js) */
 
-export default [
+const PLANTS_FUNGI = [
   {
     id: 'lily-of-the-valley',
     latin: 'Convallaria majalis',

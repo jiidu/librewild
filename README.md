@@ -48,14 +48,12 @@ Want to help with code, translations, photos or recordings? See [CONTRIBUTING.md
 
 The game is a static site with no build step and no dependencies. To host it yourself, copy the files to any static web server.
 
-To run it locally, start a web server in the project folder:
+To play locally, open `index.html` in a browser. You can also start a web server in the project folder, which is closest to how the site runs online:
 
 ```sh
 python -m http.server 8000
 # open http://localhost:8000
 ```
-
-The code uses JavaScript modules, which browsers do not load from `file://` pages, so opening `index.html` directly does not work.
 
 The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and committed. After changing `index.html`, run `python tools/lang_pages.py` to update them. Changes in `js/` and `css/` need no regeneration.
 
@@ -65,7 +63,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 | --- | --- |
 | `index.html` | The page: HTML of all views. Also the language choice page at the site root |
 | `css/style.css` | All styles |
-| `js/game.js` | Entry module: views, game logic and events |
+| `js/game.js` | Views, game logic and events (loaded last) |
 | `js/species/` | Species data, one file per group (`birds.js`, `mammals.js` …) |
 | `js/countries/` | One file per country: the ids of the species in that country |
 | `js/regions.js` | The list of countries and languages |
@@ -89,7 +87,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 
 ### How the code fits together
 
-- `index.html` loads `css/style.css` and the module `js/game.js`. That module imports everything else.
+- `index.html` loads `css/style.css` and the files in `js/` as plain scripts, in a fixed order. The scripts share one scope, so each file can use what the files before it define. The comment at the top of each file lists what it uses from other files. Plain scripts (not ES modules) keep the game working when `index.html` is opened straight from a folder.
 - Each species is one record in `js/species/`. The record holds everything about the species:
   ```js
   {
@@ -123,8 +121,9 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 
 ### Adding a country
 
-1. Create `js/countries/<country>.js` with the ids of the country's species. Add records to `js/species/` for any species that are new.
-2. In `js/regions.js`, import the list and use it in the country's `REGIONS` entry (`species: speciesList(…)`), and remove `soon: 1`.
+1. Create `js/countries/<country>.js` with a constant that lists the ids of the country's species (like `FINLAND` in `finland.js`). Add records to `js/species/` for any species that are new.
+2. Load the new file in `index.html` before `js/regions.js`, then regenerate the language pages with `python tools/lang_pages.py`.
+3. In `js/regions.js`, use the list in the country's `REGIONS` entry (`species: speciesList(…)`), and remove `soon: 1`.
 
 ## Licence
 

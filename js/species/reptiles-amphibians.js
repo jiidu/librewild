@@ -1,7 +1,7 @@
 /* Reptiles and amphibians. One record per species; the id is used by the regions and the synthesised sounds.
    A drawing (draw) is only a fallback for species without a photo. */
 
-export default [
+const REPTILES_AMPHIBIANS = [
   {
     id: 'common-european-adder',
     latin: 'Vipera berus',

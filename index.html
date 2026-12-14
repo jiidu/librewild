@@ -97,6 +97,22 @@
  <section id="browseView" hidden><div class="screen" style="max-width:1100px;text-align:left;padding-top:24px"><h2 data-t="browseTitle"></h2><p class="sub" style="margin-left:0" data-t="browseSub"></p><div class="missed" id="browseGrid"></div></div></section>
 </div>
 
-<script type="module" src="js/game.js"></script>
+<!-- The scripts share one scope and run in this order: each file can use what the files above it define.
+     Plain scripts (not modules), so the game also works when index.html is opened straight from a folder. -->
+<script defer src="js/state.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/draw.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/species/birds.js"></script>
+<script defer src="js/species/mammals.js"></script>
+<script defer src="js/species/reptiles-amphibians.js"></script>
+<script defer src="js/species/fish.js"></script>
+<script defer src="js/species/plants-fungi.js"></script>
+<script defer src="js/species/insects.js"></script>
+<script defer src="js/species/index.js"></script>
+<script defer src="js/countries/finland.js"></script>
+<script defer src="js/regions.js"></script>
+<script defer src="js/version.js"></script>
+<script defer src="js/game.js"></script>
 </body>
 </html>

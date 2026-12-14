@@ -1,8 +1,8 @@
 /* Insects. One record per species; the id is used by the regions and the synthesised sounds.
    A drawing (draw) is only a fallback for species without a photo. */
-import { FW, HW, beetle, bg, brimstone, bumblebee, dots, dragonfly, fly, honeyBee, ladybird, peacockButterfly, redAdmiral, rim, roseChafer, smallTortoiseshell, swallowtail, uid, woodAnt } from '../draw.js';
+/* Uses: FW, HW, beetle, bg, brimstone, bumblebee, dots, dragonfly, fly, honeyBee, ladybird, peacockButterfly, redAdmiral, rim, roseChafer, smallTortoiseshell, swallowtail, uid, woodAnt (draw.js) */
 
-export default [
+const INSECTS = [
   {
     id: 'small-tortoiseshell',
     latin: 'Aglais urticae',

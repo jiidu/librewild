@@ -1,9 +1,9 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-export const VERSION = '1.7.1';
-export const VDATE = '14.12.2026';
+const VERSION = '1.7.1';
+const VDATE = '14.12.2026';
 
-export const CHANGES = [
+const CHANGES = [
   [
     '1.7.1',
     'Kaikki äänitteet ovat nyt yhtä voimakkaita ja noin 12 sekunnin mittaisia. Tietoja-osio kertoo pelin tarkoituksen. Koodi on jaettu selkeisiin tiedostoihin, mikä helpottaa uusien lajien ja maiden lisäämistä',
