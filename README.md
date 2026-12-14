@@ -16,27 +16,30 @@ You can also run it on your own server if you like. It is a single static page, 
 
 ## Features
 
-- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, over a hundred species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
+- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, five countries with over 300 species, dog breeds, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
-  - *By sound:* listen to a sound and pick the right animal (the animals that have a sound, 47 in all).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 44 in all).
+  - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
-- **Three countries, 205 species:**
+- **Five countries, 309 species:**
   - *Finland:* 190 species.
   - *Sweden:* 197 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
   - *Norway:* 194 species, including the puffin, gannet, musk ox, orca and the dipper, Norway's national bird.
-  - In all: 53 birds, 35 mammals, 9 reptiles and amphibians, 16 fish, 59 plants and fungi (12 of them fungi, 18 trees), and 33 insects (20 of them butterflies and moths).
+  - *United States:* 116 species, such as the bald eagle, cardinal, raccoon, bison, alligator, monarch and coast redwood. 64 of them are shared with the Nordic countries.
+  - *Australia:* 66 species, such as the kangaroo, koala, platypus, kookaburra, emu and golden wattle.
+  - In all: 83 birds, 60 mammals, 21 reptiles and amphibians, 26 fish, 76 plants and fungi (12 of them fungi, 26 trees), and 43 insects (24 of them butterflies and moths).
+- **Dog breeds:** a region of its own with 49 breeds, from the Finnish Spitz, Finnish Lapphund and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture only (every breed is *Canis familiaris*), and it is not part of "All countries". The species browser lists the breeds under their own heading.
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 47 species have a sound.
-  - 34 of them are real recordings from Wikimedia Commons.
-  - The rest are synthesised with the Web Audio API.
+  - 44 species have a real recording from Wikimedia Commons under a free licence.
+  - Only real recordings are used. More will be added over time.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
+- **Going back:** the browser's back button, the phone's back gesture, a swipe to the right and Escape all go back to the previous view, instead of leaving the game.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
 - **Species browser** for learning the field marks before you play.
-- **Room for more countries:** the USA and Australia are already listed as "coming soon".
 
 ## Updates and suggestions
 
@@ -76,7 +79,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 | `js/countries/` | One file per country: the ids of the species in that country |
 | `js/regions.js` | The list of countries and languages |
 | `js/i18n.js` | UI texts in Finnish, Swedish and English |
-| `js/audio.js` | Sound: synthesised sounds and playback of recordings |
+| `js/audio.js` | Sound: playback of the recordings |
 | `js/draw.js` | SVG drawings, used for species without a photo |
 | `js/state.js` | Small helpers, saved settings and the page language |
 | `js/version.js` | Version number and change log |
@@ -111,8 +114,8 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
     draw: () => bird({ … }),                // optional; used only without a photo
   }
   ```
-- A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`). A species can be listed in many countries, and its data is written once.
-- `js/countries/finland.js`, `sweden.js` and `norway.js` list the ids of each country's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
+- A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`, `dog`). A species can be listed in many countries, and its data is written once.
+- `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/regions.js` turns those ids into species records. The dog breeds (`js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the game with an error that names the id.
 - Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
 
 ### Adding a species
@@ -124,17 +127,16 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
    - Fill in `photo` with the file, the author and licence, and the Commons file.
    - List the photo in `CREDITS.md`.
    - A species without a photo needs a drawing (`draw`) instead.
-4. Optionally, add a recording:
+4. Optionally, add a recording (only species with a recording are in the sound mode):
    - Prepare it with `python tools/prepare_audio.py SOURCE sounds/<id>.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
    - Fill in `sound` with the file, credit and Commons file.
    - List the recording in `CREDITS.md`.
-5. Without a recording, you can add a synthesised sound to `SOUNDS` in `js/audio.js`, under the species id.
 
 ### Adding a country
 
 1. Create `js/countries/<country>.js` with a constant that lists the ids of the country's species (like `FINLAND` in `finland.js`). Add records to `js/species/` for any species that are new.
 2. Load the new file in `index.html` before `js/regions.js`, then regenerate the language pages with `python tools/lang_pages.py`.
-3. In `js/regions.js`, use the list in the country's `REGIONS` entry (`species: speciesList(…)`), and remove `soon: 1`.
+3. In `js/regions.js`, add the country to `REGIONS` with `species: speciesList(…)` and a flag in `FLAGS`. A country listed with `soon: 1` shows as "coming soon".
 
 ## Disclaimer
 

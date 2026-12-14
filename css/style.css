@@ -309,6 +309,21 @@ header.top {
   min-height: 40px;
 }
 
+/* the species browser button carries a small book icon */
+.linkish svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  vertical-align: -4px;
+}
+
+/* headings between the sections of the species browser span the whole grid */
+.browseHead {
+  grid-column: 1 / -1;
+  margin: 26px 0 0;
+  font-size: 24px;
+}
+
 .brandBtn {
   background: none;
   border: 0;
@@ -859,7 +874,13 @@ header.top {
   font-weight: 700;
 }
 
-.mode:hover {
+/* a mode with too few species in the region (e.g. the Latin mode for dog breeds) */
+.mode:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.mode:hover:not(:disabled) {
   background: var(--panel);
 }
 

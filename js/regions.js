@@ -1,5 +1,5 @@
-/* Countries and languages. Add new countries here. */
-/* Uses: speciesList (species/index.js); FINLAND (countries/finland.js); SWEDEN (countries/sweden.js); NORWAY (countries/norway.js); svg (draw.js) */
+/* Countries, other regions (dog breeds) and languages. Add new countries here. */
+/* Uses: speciesList (species/index.js); FINLAND (countries/finland.js); SWEDEN (countries/sweden.js); NORWAY (countries/norway.js); UNITED_STATES (countries/united-states.js); AUSTRALIA (countries/australia.js); DOGS (species/dogs.js); svg (draw.js) */
 
 const FLAGS = {
   fi: '<rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/>',
@@ -13,17 +13,25 @@ const FLAGS = {
 };
 
 const flag = id => `<svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[id] || ''}</svg>`;
+/* icon of the dog breeds region: a paw print */
+const PAW = '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#2b5a4a"/><g fill="#f4a63a"><ellipse cx="15" cy="13" rx="4.2" ry="3.6"/><ellipse cx="9.6" cy="8.6" rx="1.7" ry="2.2"/><ellipse cx="13" cy="5.6" rx="1.7" ry="2.3"/><ellipse cx="17" cy="5.6" rx="1.7" ry="2.3"/><ellipse cx="20.4" cy="8.6" rx="1.7" ry="2.2"/></g></svg>';
+
 const GLOBE = '<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#2b5a4a"/><g fill="none" stroke="#f4a63a" stroke-width="1.2"><circle cx="15" cy="10" r="7.5"/><ellipse cx="15" cy="10" rx="3.2" ry="7.5"/><path d="M7.5 10h15M8.7 6.2h12.6M8.7 13.8h12.6"/></g></svg>';
 
 const REGIONS = [
   { id: 'fi', name: { fi: 'Suomi', sv: 'Finland', en: 'Finland' }, species: speciesList(FINLAND) },
   { id: 'se', name: { fi: 'Ruotsi', sv: 'Sverige', en: 'Sweden' }, species: speciesList(SWEDEN) },
   { id: 'no', name: { fi: 'Norja', sv: 'Norge', en: 'Norway' }, species: speciesList(NORWAY) },
-  { id: 'us', name: { fi: 'Yhdysvallat', sv: 'USA', en: 'United States' }, soon: 1 },
-  { id: 'au', name: { fi: 'Australia', sv: 'Australien', en: 'Australia' }, soon: 1 }
+  { id: 'us', name: { fi: 'Yhdysvallat', sv: 'USA', en: 'United States' }, species: speciesList(UNITED_STATES) },
+  { id: 'au', name: { fi: 'Australia', sv: 'Australien', en: 'Australia' }, species: speciesList(AUSTRALIA) },
+  /* a theme region, not a country: it has its own icon and stays out of "All countries" */
+  { id: 'dogs', theme: 1, icon: PAW, name: { fi: 'Koirarodut', sv: 'Hundraser', en: 'Dog breeds' }, species: DOGS }
 ];
 
-const LIVE = REGIONS.filter(r => !r.soon), ALLSP = [...new Set(LIVE.flatMap(r => r.species))];
+const LIVE = REGIONS.filter(r => !r.soon);
+/* ALLSP: everything in the game (species browser, credits); NATURE: the wild species of every country, for "All countries" */
+const ALLSP = [...new Set(LIVE.flatMap(r => r.species))];
+const NATURE = [...new Set(LIVE.filter(r => !r.theme).flatMap(r => r.species))];
 
 const LANGS = [
   { id: 'fi', flag: 'fi', name: 'Suomi' }, { id: 'sv', flag: 'se', name: 'Svenska' }, { id: 'en', flag: 'gb', name: 'English' }

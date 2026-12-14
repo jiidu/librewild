@@ -164,7 +164,7 @@ const FISH = [
     photo: {
       file: 'images/european-flounder.webp',
       credit: 'Peter van der Sluijs, CC BY-SA 4.0',
-      source: 'File:Beter een bot in het handje dan tien in het water.jpg',
+      source: 'File:Flounder have sometimes different colors in his back.jpg',
     },
   },
   {
@@ -240,6 +240,156 @@ const FISH = [
       file: 'images/arctic-char.webp',
       credit: 'Xepheid, CC BY-SA 4.0',
       source: 'File:Salvelinus alpinus Lake Inari.jpg',
+    },
+  },
+  {
+    id: 'largemouth-bass',
+    latin: 'Micropterus salmoides',
+    name: { fi: 'Isobassi', sv: 'Öringabborre', en: 'Largemouth bass' },
+    fact: {
+      fi: 'Vihreä ahvenkala, jolla on tumma kylkijuova ja suuri suu, joka ulottuu silmän taakse. Suosittu urheilukala.',
+      sv: 'En grön abborrfisk med mörkt sidostreck och stor mun som når bakom ögat. Populär sportfisk.',
+      en: 'A green sunfish with a dark side stripe and a big mouth that reaches past the eye. A popular sport fish.',
+    },
+    photo: {
+      file: 'images/largemouth-bass.webp',
+      credit: 'USFWS Mountain Prairie, public domain',
+      source: 'File:Largemouth Bass (Micropterus salmoides) June 2023 (cropped).jpg',
+    },
+  },
+  {
+    id: 'rainbow-trout',
+    latin: 'Oncorhynchus mykiss',
+    name: { fi: 'Kirjolohi', sv: 'Regnbåge', en: 'Rainbow trout' },
+    fact: {
+      fi: 'Pilkullinen lohikala, jonka kyljessä kulkee punertava sateenkaarijuova.',
+      sv: 'En prickig laxfisk med ett rödaktigt regnbågsband längs sidan.',
+      en: 'A spotted salmon-like fish with a pinkish rainbow band along its side.',
+    },
+    photo: {
+      file: 'images/rainbow-trout.webp',
+      credit: 'Eric Engbretson, U.S. Fish and Wildlife Service, public domain',
+      source: 'File:Close up of rainbow trout fish underwater oncorhynchus mykiss.jpg',
+    },
+  },
+  {
+    id: 'channel-catfish',
+    latin: 'Ictalurus punctatus',
+    name: { fi: 'Täplämonni', sv: 'Kanalmal', en: 'Channel catfish' },
+    fact: {
+      fi: 'Harmaa monni, jolla on pitkät viikset ja haarautunut pyrstö. Nuorilla on tummia täpliä.',
+      sv: 'En grå mal med långa skäggtömmar och kluven stjärtfena. Unga fiskar har mörka prickar.',
+      en: 'A grey catfish with long barbels and a forked tail. Young fish have dark spots.',
+    },
+    photo: {
+      file: 'images/channel-catfish.webp',
+      credit: 'Engbretson, Eric / U.S. Fish and Wildlife Service, public domain',
+      source: 'File:Ictalurus punctatus 1.jpg',
+    },
+  },
+  {
+    id: 'bluegill',
+    latin: 'Lepomis macrochirus',
+    name: { fi: 'Sinikylki', sv: 'Blågälad solabborre', en: 'Bluegill' },
+    fact: {
+      fi: 'Pieni, korkea ja litteä kala, jonka kiduskannen kulmassa on musta laikku. Rinta on usein oranssi.',
+      sv: 'En liten, hög och platt fisk med en svart fläck i gällockets hörn. Bröstet är ofta orange.',
+      en: 'A small, deep, flat fish with a black spot at the corner of its gill cover. Its breast is often orange.',
+    },
+    photo: {
+      file: 'images/bluegill.webp',
+      credit: 'United States Fish and Wildlife Service, Public domain',
+      source: 'File:Bluegill.jpg',
+    },
+  },
+  {
+    id: 'chinook-salmon',
+    latin: 'Oncorhynchus tshawytscha',
+    name: { fi: 'Kuningaslohi', sv: 'Kungslax', en: 'Chinook salmon' },
+    fact: {
+      fi: 'Tyynenmeren lohista suurin. Selässä ja pyrstössä on mustia pilkkuja, ja ikenet ovat mustat.',
+      sv: 'Den största av Stillahavslaxarna. Har svarta prickar på ryggen och stjärten, och tandköttet är svart.',
+      en: 'The largest of the Pacific salmon. It has black spots on its back and tail, and black gums.',
+    },
+    photo: {
+      file: 'images/chinook-salmon.webp',
+      credit: 'USFWS Fish and Aquatic Conservation, public domain',
+      source: 'File:Chinook Salmon - 49588728982.jpg',
+    },
+  },
+  {
+    id: 'orange-clownfish',
+    latin: 'Amphiprion percula',
+    name: { fi: 'Vuokkokala', sv: 'Clownfisk', en: 'Orange clownfish' },
+    fact: {
+      fi: 'Pieni oranssi kala, jossa on kolme mustareunaista valkoista vyötä. Asuu merivuokon pistävien lonkeroiden suojassa.',
+      sv: 'En liten orange fisk med tre vita band med svarta kanter. Bor skyddad bland havsanemonens brännande tentakler.',
+      en: 'A small orange fish with three black-edged white bands. It lives sheltered among the stinging tentacles of a sea anemone.',
+    },
+    photo: {
+      file: 'images/orange-clownfish.webp',
+      credit: 'CrisisRose, CC BY-SA 3.0',
+      source: 'File:A. percula.jpg',
+    },
+  },
+  {
+    id: 'murray-cod',
+    latin: 'Maccullochella peelii',
+    name: { fi: 'Murrayjoenahven', sv: 'Murraytorsk', en: 'Murray cod' },
+    fact: {
+      fi: 'Australian suurin makean veden kala. Vihreänkirjava kylki ja iso suu. Voi elää yli 40-vuotiaaksi.',
+      sv: 'Australiens största sötvattensfisk. Grönspräcklig sida och stor mun. Kan bli över 40 år gammal.',
+      en: 'Australia\'s largest freshwater fish. It has mottled green sides and a big mouth, and can live for over 40 years.',
+    },
+    photo: {
+      file: 'images/murray-cod.webp',
+      credit: 'Lek Khauv, CC BY 4.0',
+      source: 'File:Murray Cod, Victoria, AU imported from iNaturalist photo 11430692.jpg',
+    },
+  },
+  {
+    id: 'barramundi',
+    latin: 'Lates calcarifer',
+    name: { fi: 'Barramundi', sv: 'Barramundi', en: 'Barramundi' },
+    fact: {
+      fi: 'Hopeinen ahvenmainen kala, jolla on terävä pää ja suuri suu. Elää jokisuistoissa ja on suosittu ruokakala.',
+      sv: 'En silvrig abborrliknande fisk med spetsigt huvud och stor mun. Lever i flodmynningar och är en populär matfisk.',
+      en: 'A silvery perch-like fish with a pointed head and a big mouth. It lives in estuaries and is a popular food fish.',
+    },
+    photo: {
+      file: 'images/barramundi.webp',
+      credit: 'Mitch Ames, CC BY-SA 4.0',
+      source: 'File:Lates calcarifer, 2014-09-19a.jpg',
+    },
+  },
+  {
+    id: 'weedy-seadragon',
+    latin: 'Phyllopteryx taeniolatus',
+    name: { fi: 'Levälohikäärme', sv: 'Sjödrake', en: 'Weedy seadragon' },
+    fact: {
+      fi: 'Merihevosen sukulainen, jonka kehossa on levää muistuttavia lehtimäisiä ulokkeita. Koiras kantaa munia hännässään.',
+      sv: 'En släkting till sjöhästen med lövlika utskott som liknar tång. Hanen bär äggen på stjärten.',
+      en: 'A relative of the seahorse with leaf-like flaps that look like seaweed. The male carries the eggs on its tail.',
+    },
+    photo: {
+      file: 'images/weedy-seadragon.webp',
+      credit: 'Richard Ling, CC BY-SA 3.0',
+      source: 'File:Phyllopteryx taeniolatus1.jpg',
+    },
+  },
+  {
+    id: 'great-white-shark',
+    latin: 'Carcharodon carcharias',
+    name: { fi: 'Valkohai', sv: 'Vithaj', en: 'Great white shark' },
+    fact: {
+      fi: 'Iso hai, jonka selkä on harmaa ja vatsa valkoinen. Suurin saalistava kala.',
+      sv: 'En stor haj med grå rygg och vit buk. Den största rovfisken.',
+      en: 'A large shark with a grey back and a white belly. The largest predatory fish.',
+    },
+    photo: {
+      file: 'images/great-white-shark.webp',
+      credit: 'Terry Goss, CC BY 2.5',
+      source: 'File:White shark.jpg',
     },
   },
 ];
