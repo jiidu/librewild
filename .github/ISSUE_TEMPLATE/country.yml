@@ -1,0 +1,29 @@
+name: Suggest a country or region
+description: Suggest a new country or region with its own species.
+title: "Country: "
+labels: ["country"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! You can write in English, Finnish or Swedish.
+  - type: input
+    id: country
+    attributes:
+      label: Country or region
+    validations:
+      required: true
+  - type: textarea
+    id: species
+    attributes:
+      label: Species to include
+      description: A list of familiar species for this region, with scientific names if you know them.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - "No, just a suggestion"
+        - "Yes, with species lists"
+        - "Yes, with translations"
+        - "Yes, with photos or recordings"

@@ -1,0 +1,256 @@
+/* Insects. One record per species; the id is used by the regions and the synthesised sounds.
+   A drawing (draw) is only a fallback for species without a photo. */
+/* Uses: FW, HW, beetle, bg, brimstone, bumblebee, dots, dragonfly, fly, honeyBee, ladybird, peacockButterfly, redAdmiral, rim, roseChafer, smallTortoiseshell, swallowtail, uid, woodAnt (draw.js) */
+
+const INSECTS = [
+  {
+    id: 'small-tortoiseshell',
+    latin: 'Aglais urticae',
+    name: { fi: 'Nokkosperhonen', sv: 'Nässelfjäril', en: 'Small tortoiseshell' },
+    fact: {
+      fi: 'Oranssi perhonen, jonka siipien etureunassa on mustia ja keltaisia laikkuja ja reunoilla sinisiä täpliä.',
+      sv: 'En orange fjäril med svarta och gula fläckar på vingarnas framkant och blå fläckar längs kanterna.',
+      en: 'An orange butterfly with black and yellow patches on the front edge of the wings and blue spots along the edges.',
+    },
+    photo: {
+      file: 'images/small-tortoiseshell.webp',
+      credit: 'Böhringer Friedrich, CC BY-SA 2.5',
+      source: 'File:Kleiner Fuchs, Aglais urticae.JPG',
+    },
+    draw: function smallTortoiseshell() {
+      const f = `<ellipse cx="214" cy="160" rx="32" ry="26" fill="#3a2a20"/><rect x="232" y="72" width="22" height="34" fill="#1f1a17" transform="rotate(-20 243 89)"/><rect x="270" y="58" width="20" height="30" fill="#1f1a17" transform="rotate(-20 280 73)"/><rect x="306" y="50" width="20" height="28" fill="#1f1a17" transform="rotate(-15 316 64)"/><circle cx="262" cy="80" r="9" fill="#f2d14a"/><circle cx="296" cy="66" r="8" fill="#f2d14a"/><circle cx="342" cy="66" r="6" fill="#fff"/><circle cx="252" cy="128" r="8" fill="#1f1a17"/><circle cx="282" cy="122" r="7" fill="#1f1a17"/>` + rim(FW, '#2b1d16', 16) + dots([[350, 96], [340, 120], [322, 140], [296, 155]], '#3d7fd6', 3.5);
+      const h = `<ellipse cx="228" cy="192" rx="42" ry="48" fill="#3a2a20"/>` + rim(HW, '#2b1d16', 18) + dots([[306, 212], [298, 236], [278, 252], [252, 256], [230, 248]], '#3d7fd6', 3.5);
+      return fly(['#e2591e', '#e2591e'], f, h);
+    },
+  },
+  {
+    id: 'common-brimstone',
+    latin: 'Gonepteryx rhamni',
+    name: { fi: 'Sitruunaperhonen', sv: 'Citronfjäril', en: 'Common brimstone' },
+    fact: {
+      fi: 'Koiras on sitruunankeltainen, ja jokaisessa siivessä on pieni oranssi täplä. Lentää ensimmäisenä keväällä.',
+      sv: 'Hanen är citrongul med en liten orange fläck på varje vinge. Den första fjärilen som flyger på våren.',
+      en: 'The male is lemon yellow with a small orange spot on each wing. The first butterfly to fly in spring.',
+    },
+    photo: {
+      file: 'images/common-brimstone.webp',
+      credit: 'Thomas Bresson, CC BY 2.0',
+      source: 'File:Gonepteryx rhamni - Citron-1.jpg',
+    },
+    draw: function brimstone() {
+      const v = `<path d="M206,150 L340,70 M206,155 L330,120 M210,158 L300,150" stroke="#d7c41e" stroke-width="1.5" fill="none"/>`;
+      return fly(['#f4e640', '#efe24a'], v + `<circle cx="282" cy="112" r="5" fill="#e88a1a"/>`, `<path d="M208,170 L300,220 M210,175 L260,250" stroke="#d7c41e" stroke-width="1.5"/><circle cx="262" cy="206" r="5" fill="#e88a1a"/>`);
+    },
+  },
+  {
+    id: 'european-peacock',
+    latin: 'Aglais io',
+    name: { fi: 'Neitoperhonen', sv: 'Påfågelöga', en: 'European peacock' },
+    fact: {
+      fi: 'Punaruskeat siivet, joissa on suuret silmätäplät.',
+      sv: 'Rödbruna vingar med stora ögonfläckar.',
+      en: 'Red-brown wings with large eyespots.',
+    },
+    photo: {
+      file: 'images/european-peacock.webp',
+      credit: 'Korall, CC BY-SA 3.0',
+      source: 'File:Inachis io Lill-Jansskogen.JPG',
+    },
+    draw: function peacockButterfly() {
+      const f = rim(FW, '#5a3a2e', 10) + `<ellipse cx="316" cy="86" rx="28" ry="24" fill="#f1d773"/><ellipse cx="316" cy="86" rx="20" ry="16" fill="#2a1a1a"/><circle cx="310" cy="82" r="5" fill="#7fb7ef"/><circle cx="324" cy="90" r="4" fill="#7fb7ef"/><circle cx="318" cy="76" r="3" fill="#fff"/><ellipse cx="290" cy="74" rx="8" ry="5" fill="#2a1a1a"/>`;
+      const h = rim(HW, '#5a3a2e', 14) + `<ellipse cx="270" cy="216" rx="28" ry="26" fill="#9aa0a6"/><ellipse cx="270" cy="216" rx="22" ry="20" fill="#1a1414"/>` + dots([[262, 210], [278, 220], [268, 226]], '#5fa0e8', 4);
+      return fly(['#a8261f', '#9c241f'], f, h);
+    },
+  },
+  {
+    id: 'red-admiral',
+    latin: 'Vanessa atalanta',
+    name: { fi: 'Amiraali', sv: 'Amiral', en: 'Red admiral' },
+    fact: {
+      fi: 'Musta perhonen, jonka siivissä on punainen vyö ja kärjissä valkoisia täpliä.',
+      sv: 'En svart fjäril med ett rött band och vita fläckar i vingspetsarna.',
+      en: 'A black butterfly with a red band and white spots at the wing tips.',
+    },
+    photo: {
+      file: 'images/red-admiral.webp',
+      credit: 'Toni Wöhrl, CC BY-SA 4.0',
+      source: 'File:Red Admiral near Lerik Hirkan National Park WDPA ID 313470.jpg',
+    },
+    draw: function redAdmiral() {
+      const f = `<path d="M244,86 Q276,118 302,154" stroke="#e03a22" stroke-width="20" fill="none"/>` + dots([[326, 70], [342, 88], [312, 92], [338, 108]], '#fff', 5);
+      const h = rim(HW, '#e03a22', 26) + dots([[292, 220], [278, 240], [258, 246]], '#1c1a1a', 3) + `<circle cx="236" cy="244" r="6" fill="#3d6fd6"/>`;
+      return fly(['#1d1b1b', '#1d1b1b'], f, h);
+    },
+  },
+  {
+    id: 'old-world-swallowtail',
+    latin: 'Papilio machaon',
+    name: { fi: 'Ritariperhonen', sv: 'Makaonfjäril', en: 'Old World swallowtail' },
+    fact: {
+      fi: 'Iso keltamusta perhonen. Takasiiven pyrstöjen vieressä on sininen vyö ja punainen silmätäplä.',
+      sv: 'En stor gul och svart fjäril. Ett blått band och en röd ögonfläck vid bakvingarnas spröt.',
+      en: 'A large yellow and black butterfly. A blue band and a red eyespot next to the tails of the hindwings.',
+    },
+    photo: {
+      file: 'images/old-world-swallowtail.webp',
+      credit: 'Jean-Pol GRANDMONT, CC BY 3.0',
+      source: 'File:Papilio Machaon JPG1a.jpg',
+    },
+    draw: function swallowtail() {
+      const f = `<ellipse cx="214" cy="152" rx="28" ry="20" fill="#2a2420"/><path d="M228,98 l14,26 M262,74 l12,30 M296,60 l8,26" stroke="#2a2420" stroke-width="10"/>` + rim(FW, '#2a2420', 22) + dots([[352, 74], [350, 100], [338, 124], [318, 142], [290, 154]], '#f2d34f', 4);
+      const h = `<path d="M210,170 L300,200 M210,180 L270,250" stroke="#2a2420" stroke-width="4"/>` + rim(HW, '#2a2420', 28) + dots([[300, 214], [290, 236], [268, 250]], '#4a7fd6', 5) + dots([[304, 202], [296, 226], [276, 246], [250, 256]], '#f2d34f', 3) + `<circle cx="226" cy="242" r="10" fill="#d8361f"/><circle cx="226" cy="242" r="4" fill="#3a5fb8"/>`;
+      return fly(['#f2d34f', '#f2d34f'], f, h, `<path d="M282,252 Q296,270 300,288 Q290,282 278,258Z" fill="#2a2420"/>`);
+    },
+  },
+  {
+    id: 'seven-spot-ladybird',
+    latin: 'Coccinella septempunctata',
+    name: { fi: 'Seitsenpistepirkko', sv: 'Sjuprickig nyckelpiga', en: 'Seven-spot ladybird' },
+    fact: {
+      fi: 'Punaisissa peitinsiivissä on seitsemän mustaa pistettä. Syö kirvoja.',
+      sv: 'Sju svarta prickar på röda täckvingar. Äter bladlöss.',
+      en: 'Seven black spots on red wing cases. Eats aphids.',
+    },
+    photo: {
+      file: 'images/seven-spot-ladybird.webp',
+      credit: 'Reytan (Wikimedia Commons), CC BY-SA 3.0',
+      source: 'File:BIEDRONA.JPG',
+    },
+    draw: function ladybird() {
+      return beetle({
+        pro: '#151515', proMarks: '<ellipse cx="166" cy="100" rx="9" ry="10" fill="#fff"/><ellipse cx="234" cy="100" rx="9" ry="10" fill="#fff"/>', col: '#d6231e', ely: 'M200,118 C120,112 112,170 130,210 C150,250 250,250 270,210 C288,170 280,112 200,118Z', headDots: 1, hl: 42,
+        marks: dots([[200, 124], [164, 150], [236, 150], [150, 196], [250, 196], [176, 228], [224, 228]], '#151515', 13)
+      });
+    },
+  },
+  {
+    id: 'rose-chafer',
+    latin: 'Cetonia aurata',
+    name: { fi: 'Kultasepänkiitäjäinen', sv: 'Guldbagge', en: 'Rose chafer' },
+    fact: {
+      fi: 'Metallinvihreä kovakuoriainen, jonka siivissä on pieniä valkoisia viiruja. Viihtyy kukissa.',
+      sv: 'En metallgrön skalbagge med små vita streck på vingarna. Trivs i blommor.',
+      en: 'A metallic-green beetle with small white streaks on the wings. Likes flowers.',
+    },
+    photo: {
+      file: 'images/rose-chafer.webp',
+      credit: 'Chrumps, CC BY-SA 3.0',
+      source: 'File:Cetonia-aurata.jpg',
+    },
+    draw: function roseChafer() {
+      const g = uid();
+      return beetle({
+        pro: '#1f8a46', proW: 40, col: `url(#${g})`, hl: 38, ely: 'M200,120 C140,118 136,150 140,200 C144,240 170,256 200,256 C230,256 256,240 260,200 C264,150 260,118 200,120Z',
+        marks: `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc46a"/><stop offset=".5" stop-color="#1f8a46"/><stop offset="1" stop-color="#0f5a3a"/></linearGradient></defs><rect x="0" y="0" width="400" height="300" fill="url(#${g})"/>` + [[170, 190], [232, 200], [180, 226], [222, 232], [162, 214], [240, 176]].map(([x, y]) => `<path d="M${x},${y} l8,-3 l2,6 l-7,2Z" fill="#f4f4f0"/>`).join('')
+      });
+    },
+  },
+  {
+    id: 'buff-tailed-bumblebee',
+    latin: 'Bombus terrestris',
+    name: { fi: 'Maakimalainen', sv: 'Mörk jordhumla', en: 'Buff-tailed bumblebee' },
+    fact: {
+      fi: 'Pörröinen ja pyöreä. Keltaiset vyöt ja vaalea takapää.',
+      sv: 'Lurvig och rund. Gula band och ljus bakdel.',
+      en: 'Furry and round. Yellow bands and a pale tail end.',
+    },
+    photo: {
+      file: 'images/buff-tailed-bumblebee.webp',
+      credit: 'Alvesgaspar, CC BY-SA 3.0',
+      source: 'File:Bumblebee October 2007-3a.jpg',
+    },
+    sound: {
+      file: 'sounds/buff-tailed-bumblebee.mp3',
+      credit: 'Oona Räisänen (Mysid), public domain',
+      source: 'File:Bombus buzz.ogg',
+    },
+    draw: function bumblebee() {
+      let s = bg('bloom');
+      s += `<ellipse cx="140" cy="140" rx="70" ry="28" fill="#dfe8ee" opacity=".7" transform="rotate(-25 140 140)" stroke="#9fb0bc"/><ellipse cx="260" cy="140" rx="70" ry="28" fill="#dfe8ee" opacity=".7" transform="rotate(25 260 140)" stroke="#9fb0bc"/>`;
+      s += `<g stroke="#111" stroke-width="5" stroke-linecap="round"><path d="M175,140 l-34,26 M225,140 l34,26 M178,172 l-40,30 M222,172 l40,30 M182,205 l-30,40 M218,205 l30,40"/></g>`;
+      s += `<ellipse cx="200" cy="200" rx="52" ry="66" fill="#141414" stroke="#141414" stroke-width="6" stroke-dasharray="2 3"/>`;
+      s += `<path d="M152,170 Q200,160 248,170 L250,192 Q200,182 150,192Z" fill="#f2c21a"/><path d="M160,236 Q200,250 240,236 Q236,262 200,266 Q164,262 160,236Z" fill="#f6f2e2"/><path d="M166,226 Q200,236 234,226 L238,238 Q200,250 162,238Z" fill="#e8b860"/>`;
+      s += `<circle cx="200" cy="124" r="36" fill="#141414" stroke="#141414" stroke-width="6" stroke-dasharray="2 3"/><path d="M166,112 Q200,96 234,112 L232,128 Q200,114 168,128Z" fill="#f2c21a"/>`;
+      s += `<ellipse cx="200" cy="82" rx="22" ry="17" fill="#141414"/><path d="M190,70 q-12,-24 -26,-30 M210,70 q12,-24 26,-30" stroke="#111" stroke-width="3" fill="none"/>`;
+      return s;
+    },
+  },
+  {
+    id: 'western-honey-bee',
+    latin: 'Apis mellifera',
+    name: { fi: 'Tarhamehiläinen', sv: 'Honungsbi', en: 'Western honey bee' },
+    fact: {
+      fi: 'Hoikka, kullanruskea ja tummaraitainen. Tekee hunajaa.',
+      sv: 'Smal, gyllenbrun med mörka ränder. Gör honung.',
+      en: 'Slender, golden brown with dark stripes. Makes honey.',
+    },
+    photo: {
+      file: 'images/western-honey-bee.webp',
+      credit: 'Ivar Leidus, CC BY-SA 4.0',
+      source: 'File:Apis mellifera - Cirsium arvense - Keila.jpg',
+    },
+    sound: {
+      file: 'sounds/western-honey-bee.mp3',
+      credit: 'Skinkie, CC0',
+      source: 'File:Honeybee-hive.ogg',
+    },
+    draw: function honeyBee() {
+      let s = bg('bloom');
+      s += `<g stroke="#5a6a74" stroke-width="1.2"><ellipse cx="146" cy="132" rx="66" ry="22" fill="#eef4f8" opacity=".75" transform="rotate(-28 146 132)"/><ellipse cx="254" cy="132" rx="66" ry="22" fill="#eef4f8" opacity=".75" transform="rotate(28 254 132)"/><ellipse cx="160" cy="160" rx="44" ry="15" fill="#eef4f8" opacity=".75" transform="rotate(-10 160 160)"/><ellipse cx="240" cy="160" rx="44" ry="15" fill="#eef4f8" opacity=".75" transform="rotate(10 240 160)"/></g>`;
+      s += `<g stroke="#2a1d12" stroke-width="4" stroke-linecap="round"><path d="M182,140 l-30,20 M218,140 l30,20 M184,160 l-36,30 M216,160 l36,30 M186,178 l-24,46 M214,178 l24,46"/></g>`;
+      s += `<ellipse cx="200" cy="212" rx="32" ry="56" fill="#c8862b"/>`;
+      [184, 204, 224, 244].forEach(y => s += `<path d="M170,${y} Q200,${y + 8} 230,${y}" stroke="#3a2715" stroke-width="9" fill="none"/>`);
+      s += `<ellipse cx="200" cy="146" rx="28" ry="26" fill="#8a6136" stroke="#b78a52" stroke-width="5" stroke-dasharray="2 3"/><ellipse cx="200" cy="108" rx="20" ry="16" fill="#3a2715"/><ellipse cx="186" cy="104" rx="6" ry="10" fill="#1a120a"/><ellipse cx="214" cy="104" rx="6" ry="10" fill="#1a120a"/><path d="M192,94 q-10,-20 -22,-26 M208,94 q10,-20 22,-26" stroke="#2a1d12" stroke-width="3" fill="none"/>`;
+      return s;
+    },
+  },
+  {
+    id: 'brown-hawker',
+    latin: 'Aeshna grandis',
+    name: { fi: 'Ukonkorento', sv: 'Brun mosaikslända', en: 'Brown hawker' },
+    fact: {
+      fi: 'Suuri sudenkorento, jolla on ruskea ruumis ja meripihkan sävyiset siivet.',
+      sv: 'En stor trollslända med brun kropp och bärnstensfärgade vingar.',
+      en: 'A large dragonfly with a brown body and amber-tinted wings.',
+    },
+    photo: {
+      file: 'images/brown-hawker.webp',
+      credit: 'G.-U. Tolkiehn, CC BY 2.5',
+      source: 'File:Aeshna grandis f 1812.jpg',
+    },
+    draw: function dragonfly() {
+      let s = bg('bloom');
+      const w = (x, y, rx, a) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="16" fill="#e2a94a" opacity=".45" stroke="#8a5a20" stroke-width="1.2" transform="rotate(${a} ${x} ${y})"/><path d="M${x - rx},${y} L${x + rx},${y}" stroke="#8a5a20" stroke-width="1" transform="rotate(${a} ${x} ${y})"/>`;
+      s += w(118, 96, 90, -6) + w(282, 96, 90, 6) + w(122, 132, 84, 8) + w(278, 132, 84, -8);
+      s += `<rect x="193" y="138" width="14" height="148" rx="7" fill="#7a4a24"/>`;
+      for (let y = 150; y < 280; y += 16)
+        s += `<circle cx="196" cy="${y}" r="2.5" fill="#7fc0e8"/><circle cx="204" cy="${y}" r="2.5" fill="#f2d14a"/>`;
+      s += `<ellipse cx="200" cy="112" rx="18" ry="30" fill="#7a4a24"/><path d="M190,96 l6,30 M210,96 l-6,30" stroke="#f2d14a" stroke-width="4"/>`;
+      s += `<circle cx="186" cy="74" r="16" fill="#5a86b0"/><circle cx="214" cy="74" r="16" fill="#5a86b0"/><circle cx="182" cy="70" r="4" fill="#fff" opacity=".6"/><circle cx="210" cy="70" r="4" fill="#fff" opacity=".6"/>`;
+      return s;
+    },
+  },
+  {
+    id: 'red-wood-ant',
+    latin: 'Formica rufa',
+    name: { fi: 'Kekomuurahainen', sv: 'Röd skogsmyra', en: 'Red wood ant' },
+    fact: {
+      fi: 'Punamusta muurahainen. Rakentaa metsään suuria havukekoja.',
+      sv: 'En röd och svart myra. Bygger stora stackar av barr i skogen.',
+      en: 'A red and black ant. Builds large mounds of needles in the forest.',
+    },
+    photo: {
+      file: 'images/red-wood-ant.webp',
+      credit: 'Richard Bartz, Munich Makro Freak, CC BY-SA 2.5',
+      source: 'File:A Formica rufa sideview.jpg',
+    },
+    draw: function woodAnt() {
+      let s = bg('moss');
+      s += `<g stroke="#2a1a12" stroke-width="4" fill="none" stroke-linecap="round"><path d="M160,160 l-20,40 l-14,30 M175,162 l4,44 l-6,28 M188,160 l26,38 l18,30 M164,150 l-30,-30 l-20,10 M180,150 l2,-30 M190,150 l28,-24"/><path d="M96,132 l-14,-34 l-26,-6 M106,128 l-2,-38 l-22,-14"/></g>`;
+      s += `<ellipse cx="108" cy="146" rx="28" ry="24" fill="#3a1e14"/><ellipse cx="104" cy="152" rx="20" ry="14" fill="#a8452a"/><circle cx="96" cy="140" r="5" fill="#111"/><path d="M82,158 l-12,4 M84,164 l-10,8" stroke="#2a1a12" stroke-width="3"/>`;
+      s += `<ellipse cx="172" cy="152" rx="34" ry="16" fill="#b04e2c"/><ellipse cx="180" cy="144" rx="14" ry="7" fill="#3a1e14"/><ellipse cx="214" cy="152" rx="8" ry="12" fill="#a8452a"/>`;
+      s += `<ellipse cx="266" cy="160" rx="54" ry="38" fill="#1d1715"/><ellipse cx="250" cy="146" rx="22" ry="9" fill="#fff" opacity=".18"/>`;
+      return s;
+    },
+  },
+];
