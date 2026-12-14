@@ -51,8 +51,8 @@ INTRO = {
         "tieteellisestä nimestä tai oikeasta äänitteestä.",
         "Peli opettaa luonnon monimuotoisuutta, auttaa tunnistamaan lajit luonnossa liikkuessa ja oppimaan "
         "arvostamaan luontoa. Se sopii koko perheelle ja kouluopetukseen.",
-        "Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. LibreWild on avointa lähdekoodia "
-        "(GPLv3), ja sen on tehnyt JP Hakoluoto.",
+        "Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. Pelin on tehnyt JP Hakoluoto, "
+        "ja se julkaistaan myöhemmin avoimena lähdekoodina (GPLv3).",
     ]),
     "sv": ("Ett gratis naturspel för hela familjen", [
         "LibreWild är ett gratis naturquiz som spelas direkt i webbläsaren på mobil, surfplatta eller dator. "
@@ -61,8 +61,8 @@ INTRO = {
         "inspelning.",
         "Spelet lär ut naturens mångfald, hjälper dig att känna igen arterna ute i naturen och att lära dig "
         "uppskatta naturen. Det passar hela familjen och skolan.",
-        "Helt gratis: inga annonser, ingen registrering och inga avgifter. LibreWild är öppen källkod (GPLv3) "
-        "och har gjorts av JP Hakoluoto.",
+        "Helt gratis: inga annonser, ingen registrering och inga avgifter. Spelet har gjorts av JP Hakoluoto "
+        "och kommer senare att publiceras som öppen källkod (GPLv3).",
     ]),
     "en": ("A free nature game for the whole family", [
         "LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. "
@@ -71,8 +71,8 @@ INTRO = {
         "recording.",
         "The game teaches the diversity of nature, helps you recognise species when you are out in nature, "
         "and helps you learn to value nature. It suits the whole family and schools.",
-        "Completely free: no ads, no sign-up and no fees. LibreWild is open source (GPLv3) and made by "
-        "JP Hakoluoto.",
+        "Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, "
+        "and it will later be released as open source (GPLv3).",
     ]),
 }
 INTRO["x"] = INTRO["en"]
@@ -122,7 +122,6 @@ def seo_block(key):
         "creator": AUTHOR,
         "copyrightHolder": AUTHOR,
         "copyrightYear": 2026,
-        "sameAs": "https://github.com/jiidu/librewild",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "image": SITE + "og.png",
     }
