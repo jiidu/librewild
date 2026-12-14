@@ -253,4 +253,109 @@ const INSECTS = [
       return s;
     },
   },
+  {
+    id: 'camberwell-beauty',
+    latin: 'Nymphalis antiopa',
+    name: { fi: 'Suruvaippa', sv: 'Sorgmantel', en: 'Camberwell beauty' },
+    fact: {
+      fi: 'Iso tummanruskea perhonen, jonka siipien reunassa on vaalea reunus ja sen sisäpuolella sinisiä täpliä.',
+      sv: 'En stor mörkbrun fjäril med ljus bård längs vingkanten och blå fläckar innanför den.',
+      en: 'A large dark brown butterfly with a pale border along the wing edges and blue spots inside it.',
+    },
+    photo: {
+      file: 'images/camberwell-beauty.webp',
+      credit: 'Pavel Kirillov from St.Petersburg, Russia, CC BY-SA 2.0',
+      source: 'File:The Mourning Cloak (23369139485).jpg',
+    },
+  },
+  {
+    id: 'orange-tip',
+    latin: 'Anthocharis cardamines',
+    name: { fi: 'Auroraperhonen', sv: 'Aurorafjäril', en: 'Orange tip' },
+    fact: {
+      fi: 'Valkoinen kevätperhonen. Koiraan etusiipien kärjet ovat kirkkaan oranssit, siipien alapinta vihreäkirjava.',
+      sv: 'En vit vårfjäril. Hanens framvingespetsar är klart orange, och vingarnas undersida är grönspräcklig.',
+      en: 'A white spring butterfly. The male\'s forewing tips are bright orange, and the underside of the wings is mottled green.',
+    },
+    photo: {
+      file: 'images/orange-tip.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Orange tip (Anthocharis cardamines) male Geiranger.jpg',
+    },
+  },
+  {
+    id: 'green-veined-white',
+    latin: 'Pieris napi',
+    name: { fi: 'Lanttuperhonen', sv: 'Rapsfjäril', en: 'Green-veined white' },
+    fact: {
+      fi: 'Valkoinen perhonen, jonka takasiipien alapinnalla suonet ovat vihertävän harmaat.',
+      sv: 'En vit fjäril vars bakvingar har grönaktigt grå ådror på undersidan.',
+      en: 'A white butterfly whose hindwings have greenish-grey veins on the underside.',
+    },
+    photo: {
+      file: 'images/green-veined-white.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 3.0',
+      source: 'File:Green-veined white butterfly (Pieris napi) topside.JPG',
+    },
+  },
+  {
+    id: 'common-blue',
+    latin: 'Polyommatus icarus',
+    name: { fi: 'Ketosinisiipi', sv: 'Puktörneblåvinge', en: 'Common blue' },
+    fact: {
+      fi: 'Pieni perhonen niityillä. Koiraan siivet ovat kirkkaan siniset, alapinnalla on mustia ja oransseja pilkkuja.',
+      sv: 'En liten fjäril på ängar. Hanens vingar är klarblå, och undersidan har svarta och orange prickar.',
+      en: 'A small butterfly of meadows. The male\'s wings are bright blue, and the underside has black and orange spots.',
+    },
+    photo: {
+      file: 'images/common-blue.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Common blue (Polyommatus icarus) male Turna.jpg',
+    },
+  },
+  {
+    id: 'elephant-hawk-moth',
+    latin: 'Deilephila elpenor',
+    name: { fi: 'Viiniköynnöskiitäjä', sv: 'Större snabelsvärmare', en: 'Elephant hawk-moth' },
+    fact: {
+      fi: 'Iltaisin lentävä yöperhonen, joka on oliivinvihreä ja kirkkaan vaaleanpunainen. Imee mettä lennosta.',
+      sv: 'En nattfjäril som flyger på kvällen, olivgrön och klarrosa. Suger nektar i flykten.',
+      en: 'A moth that flies at dusk, olive green and bright pink. It sips nectar while hovering.',
+    },
+    photo: {
+      file: 'images/elephant-hawk-moth.webp',
+      credit: 'Jean Pierre Hamon, CC BY-SA 3.0',
+      source: 'File:Deilephila elpenor 04.jpg',
+    },
+  },
+  {
+    id: 'common-wasp',
+    latin: 'Vespula vulgaris',
+    name: { fi: 'Ampiainen', sv: 'Vanlig geting', en: 'Common wasp' },
+    fact: {
+      fi: 'Keltamustaraidallinen pistiäinen, jolla on kapea "ampiaisvyötärö". Rakentaa pesänsä paperimaisesta massasta.',
+      sv: 'En gul- och svartrandig stekel med smal "getingmidja". Bygger sitt bo av pappersliknande massa.',
+      en: 'A yellow and black striped insect with a narrow "wasp waist". It builds its nest from a paper-like pulp.',
+    },
+    photo: {
+      file: 'images/common-wasp.webp',
+      credit: 'Magne Flåten, CC BY-SA 3.0',
+      source: 'File:Vespula vulgaris-m.jpg',
+    },
+  },
+  {
+    id: 'banded-demoiselle',
+    latin: 'Calopteryx splendens',
+    name: { fi: 'Immenkorento', sv: 'Blåbandad jungfruslända', en: 'Banded demoiselle' },
+    fact: {
+      fi: 'Hoikka sudenkorento virtaavien vesien varsilla. Koiras on metallinsininen, ja sen siivissä on tumma vyö.',
+      sv: 'En smal trollslända vid rinnande vatten. Hanen är metallblå och har ett mörkt band över vingarna.',
+      en: 'A slender damselfly of flowing waters. The male is metallic blue with a dark band across the wings.',
+    },
+    photo: {
+      file: 'images/banded-demoiselle.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Banded demoiselle damselfly (Calopteryx splendens) male 4.jpg',
+    },
+  },
 ];

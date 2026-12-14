@@ -32,4 +32,124 @@ const FISH = [
       source: 'File:Perche franche (Perca fluviatilis).jpg',
     },
   },
+  {
+    id: 'atlantic-salmon',
+    latin: 'Salmo salar',
+    name: { fi: 'Lohi', sv: 'Lax', en: 'Atlantic salmon' },
+    fact: {
+      fi: 'Hopeanhohtoinen kala, jolla on pieniä mustia täpliä. Kasvaa meressä ja nousee jokeen kutemaan.',
+      sv: 'En silverglänsande fisk med små svarta prickar. Växer upp i havet och vandrar upp i älvar för att leka.',
+      en: 'A silvery fish with small black spots. It grows up in the sea and swims up rivers to spawn.',
+    },
+    photo: {
+      file: 'images/atlantic-salmon.webp',
+      credit: 'Wolfgang Striewski, public domain',
+      source: 'File:Wst atlantischer lachs stoer 001.jpg',
+    },
+  },
+  {
+    id: 'common-roach',
+    latin: 'Rutilus rutilus',
+    name: { fi: 'Särki', sv: 'Mört', en: 'Common roach' },
+    fact: {
+      fi: 'Hopeinen kala, jolla on punaiset silmät ja punertavat evät. Yksi Suomen yleisimmistä kaloista.',
+      sv: 'En silvrig fisk med röda ögon och rödaktiga fenor. En av Finlands vanligaste fiskar.',
+      en: 'A silvery fish with red eyes and reddish fins. One of the most common fish in Finland.',
+    },
+    photo: {
+      file: 'images/common-roach.webp',
+      credit: 'Algirdas (lt.wikipedia), crop by George Chernilevsky, CC BY-SA 3.0',
+      source: 'File:Rutilus rutilus by Algirdas cropped.jpg',
+    },
+  },
+  {
+    id: 'burbot',
+    latin: 'Lota lota',
+    name: { fi: 'Made', sv: 'Lake', en: 'Burbot' },
+    fact: {
+      fi: 'Pitkä, limainen ja marmorikuvioinen kala, jolla on yksi viiksisäie leuan alla. Kutee keskellä talvea jään alla.',
+      sv: 'En lång, slemmig och marmorerad fisk med en skäggtråd under hakan. Leker mitt i vintern under isen.',
+      en: 'A long, slimy, marbled fish with a single barbel under its chin. It spawns in midwinter under the ice.',
+    },
+    photo: {
+      file: 'images/burbot.webp',
+      credit: 'HerrAdams (uploader), CC BY-SA 3.0',
+      source: 'File:Trüsche Walchensee.jpg',
+    },
+  },
+  {
+    id: 'zander',
+    latin: 'Sander lucioperca',
+    name: { fi: 'Kuha', sv: 'Gös', en: 'Zander' },
+    fact: {
+      fi: 'Pitkä harmaa petokala, jolla on tummat poikkijuovat ja kaksi selkäevää. Silmät heijastavat valoa hämärässä.',
+      sv: 'En lång grå rovfisk med mörka tvärband och två ryggfenor. Ögonen reflekterar ljus i skymningen.',
+      en: 'A long grey predatory fish with dark bars and two dorsal fins. Its eyes reflect light at dusk.',
+    },
+    photo: {
+      file: 'images/zander.webp',
+      credit: 'eLNuko, public domain',
+      source: 'File:Sander lucioperca 1.jpg',
+    },
+  },
+  {
+    id: 'common-bream',
+    latin: 'Abramis brama',
+    name: { fi: 'Lahna', sv: 'Braxen', en: 'Common bream' },
+    fact: {
+      fi: 'Korkea ja litteä kala. Nuori on hopeinen, vanha pronssinruskea. Etsii ruokaa pohjasta.',
+      sv: 'En hög och platt fisk. Den unga är silvrig, den gamla bronsbrun. Söker föda på botten.',
+      en: 'A deep-bodied, flat fish. Young ones are silvery, old ones bronze-brown. It feeds on the bottom.',
+    },
+    photo: {
+      file: 'images/common-bream.webp',
+      credit: 'Микова Наталия, public domain',
+      source: 'File:Carp bream1.jpg',
+    },
+  },
+  {
+    id: 'vendace',
+    latin: 'Coregonus albula',
+    name: { fi: 'Muikku', sv: 'Siklöja', en: 'Vendace' },
+    fact: {
+      fi: 'Pieni hopeinen parvikala, jonka alaleuka on pidempi kuin yläleuka. Selässä on pieni rasvaevä.',
+      sv: 'En liten silvrig stimfisk vars underkäke är längre än överkäken. På ryggen sitter en liten fettfena.',
+      en: 'A small silvery schooling fish whose lower jaw is longer than the upper. It has a small adipose fin on its back.',
+    },
+    photo: {
+      file: 'images/vendace.webp',
+      credit: 'Markus Kauppinen, CC BY-SA 4.0',
+      source: 'File:Coregonus albula.jpg',
+    },
+  },
+  {
+    id: 'brown-trout',
+    latin: 'Salmo trutta',
+    name: { fi: 'Taimen', sv: 'Öring', en: 'Brown trout' },
+    fact: {
+      fi: 'Lohen sukulainen, jonka kyljissä on mustia ja usein punaisia täpliä. Elää virroissa, järvissä ja meressä.',
+      sv: 'En släkting till laxen med svarta och ofta röda prickar på sidorna. Lever i strömmar, sjöar och havet.',
+      en: 'A relative of the salmon with black and often red spots on its sides. It lives in streams, lakes and the sea.',
+    },
+    photo: {
+      file: 'images/brown-trout.webp',
+      credit: 'USFWS Mountain Prairie, public domain',
+      source: 'File:Brown Trout (Salmo trutta) (53678765394).jpg',
+    },
+  },
+  {
+    id: 'ruffe',
+    latin: 'Gymnocephalus cernua',
+    name: { fi: 'Kiiski', sv: 'Gärs', en: 'Eurasian ruffe' },
+    fact: {
+      fi: 'Pieni, limainen ahvenen sukulainen, jolla on piikikäs selkäevä ja ruskeita pilkkuja. Ui pohjan lähellä.',
+      sv: 'En liten, slemmig släkting till abborren med taggig ryggfena och bruna prickar. Simmar nära botten.',
+      en: 'A small, slimy relative of the perch with a spiny dorsal fin and brown speckles. It swims near the bottom.',
+    },
+    photo: {
+      file: 'images/ruffe.webp',
+      credit: 'Tiit Hunt, CC BY-SA 3.0',
+      source: 'File:Gymnocephalus cernuus Pärnu River Estonia 2010-01-06.jpg',
+    },
+  },
 ];

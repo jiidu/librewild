@@ -16,18 +16,19 @@ You can also run it on your own server if you like. It is a single static page, 
 
 ## Features
 
-- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, dozens of species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
+- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, over a hundred species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
-  - *By picture:* identify the species from a photo (all 76 species).
-  - *In Latin:* see a scientific name and pick the right animal from four picture cards (60 animals).
+  - *By picture:* identify the species from a photo (all 120 species).
+  - *In Latin:* see a scientific name and pick the right animal from four picture cards (89 animals).
   - *By sound:* listen to a sound and pick the right animal (the 45 animals that have a sound).
   - Best scores are kept per mode and country.
-- **76 species of Finnish nature:** 28 birds, 15 mammals, 4 reptiles and amphibians, 2 fish, 16 plants and fungi, and 11 insects.
+- **120 species of Finnish nature:** 32 birds, 22 mammals, 7 reptiles and amphibians, 10 fish, 31 plants and fungi (8 of them fungi), and 18 insects (10 of them butterflies and moths).
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
   - 45 species have a sound.
   - 33 of them are real recordings from Wikimedia Commons.
   - The rest are synthesised with the Web Audio API.
+- **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
 - **Species browser** for learning the field marks before you play.
 - **Room for more countries:** Sweden, Norway, the USA and Australia are already listed as "coming soon".

@@ -17,7 +17,7 @@ const I18N = {
       'Täydellinen tulos! Olet todellinen luontotietäjä.', 'Hienoa! Tunnet luontoa hyvin.', 'Hyvä alku. Harjoittele vielä vähän.', 'Luonnossa riittää opittavaa. Kokeile uudelleen!'
     ],
     review: 'Kertaa nämä lajit', again: 'Pelaa uudelleen', changeCountry: 'Vaihda maata', best: s => `Paras tulos: ${s} pistettä`,
-    keys: 'Näppäimet: 1–4 valitsee vastauksen, Enter siirtyy seuraavaan ja K soittaa äänen.', home: 'Alkuun'
+    keys: 'Näppäimet: nuolinäppäimet liikkuvat vaihtoehdoissa, Enter valitsee, 1–4 valitsee vastauksen suoraan ja K soittaa äänen.', home: 'Alkuun'
   },
   sv: {
     tagline: 'Känn igen arten på bild och läte', pickCountry: 'Välj område', countrySub: 'Titta på bilden, lyssna på lätet och välj rätt art.', all: 'Alla länder', soon: 'Kommer snart', nSpecies: n => `${n} arter`,
@@ -34,7 +34,7 @@ const I18N = {
       'Perfekt resultat! Du är en riktig naturkännare.', 'Snyggt! Du känner naturen väl.', 'En bra början. Öva lite till.', 'Naturen har mycket att lära ut. Försök igen!'
     ],
     review: 'Repetera de här arterna', again: 'Spela igen', changeCountry: 'Byt land', best: s => `Bästa resultat: ${s} poäng`,
-    keys: 'Tangenter: 1–4 väljer svar, Enter går vidare och K spelar lätet.', home: 'Till början'
+    keys: 'Tangenter: piltangenterna flyttar mellan alternativen, Enter väljer, 1–4 väljer svar direkt och K spelar lätet.', home: 'Till början'
   },
   en: {
     tagline: 'Identify species by picture and sound', pickCountry: 'Choose a region', countrySub: 'Look at the picture, listen to the sound and pick the right species.', all: 'All countries', soon: 'Coming soon', nSpecies: n => `${n} species`,
@@ -51,7 +51,7 @@ const I18N = {
       'Perfect score! You are a true naturalist.', 'Great! You know your nature well.', 'A good start. Practise a little more.', 'Nature has plenty to teach. Try again!'
     ],
     review: 'Review these species', again: 'Play again', changeCountry: 'Change country', best: s => `Best score: ${s} points`,
-    keys: 'Keys: 1–4 choose an answer, Enter moves on and K plays the sound.', home: 'To start'
+    keys: 'Keys: the arrow keys move between the options, Enter selects, 1–4 choose an answer directly and K plays the sound.', home: 'To start'
   }
 };
 
