@@ -1,0 +1,12 @@
+# Files in the repository that are not part of the website (see wrangler.jsonc)
+.git
+.github
+.gitattributes
+.gitignore
+.assetsignore
+wrangler.jsonc
+tools
+README.md
+CONTRIBUTING.md
+CLAUDE.md
+.claude

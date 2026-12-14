@@ -55,6 +55,8 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
+The official site runs on Cloudflare Workers as static assets. `wrangler.jsonc` holds the configuration, and `.assetsignore` lists the files that are not published. Every merge into `main` is deployed automatically.
+
 The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and committed. After changing `index.html`, run `python tools/lang_pages.py` to update them. Changes in `js/` and `css/` need no regeneration.
 
 ## Project structure
@@ -73,6 +75,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 | `js/state.js` | Small helpers, saved settings and the page language |
 | `js/version.js` | Version number and change log |
 | `fi/`, `sv/`, `en/` | Language pages, generated from `index.html` with their own titles, descriptions and hreflang links |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare Workers configuration for the official site |
 | `tools/lang_pages.py` | Generates the language pages and the SEO tags |
 | `tools/prepare_audio.py` | Prepares a recording: cuts, normalises loudness, encodes MP3 |
 | `images/` | Species photos (WebP), named by species id |
