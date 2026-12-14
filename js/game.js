@@ -9,7 +9,7 @@ import { VERSION, VDATE, CHANGES } from './version.js';
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
 const ROUNDS = 10;
-document.body.insertAdjacentHTML('beforeend', `<div class="ver" aria-hidden="true">v${VERSION}</div>`);
+document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
 const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
 let G = null;
 
@@ -88,7 +88,7 @@ function renderCountry() {
   <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
   <p>${tr('purpose')}</p>
   <p>${tr('stats')(a)}</p>
-  <p class="small">LibreWild – original project by JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE})</p>
+  <p class="small">© 2026 JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE})</p>
   <details><summary>${tr('changes')}</summary><ul>${CHANGES.map(c => `<li><b>${c[0]}</b> ${esc(c[li])}</li>`).join('')}</ul></details>
   ${credits()}</details>`;
 }
