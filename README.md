@@ -127,7 +127,9 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 
 ## Disclaimer
 
-AI was used in developing this game. AI requires building data centres, and data centres should never be built in nature.
+LibreWild was made with the help of AI. AI runs in data centres, and new data centres should never be built in nature.
+
+Respect, protect and help nature in every way you can.
 
 ## Licence
 
