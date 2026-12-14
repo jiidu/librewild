@@ -1,0 +1,333 @@
+/* Views, game logic and events. This is the entry module loaded by index.html. */
+import { hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, sfx, setSFX } from './audio.js';
+import { svg } from './draw.js';
+import { tr, nm, sub1, factOf } from './i18n.js';
+import { flag, GLOBE, REGIONS, ALLSP, LANGS } from './regions.js';
+import { $, esc, shuffle, store, st, PRESET, langUrl } from './state.js';
+import { VERSION, VDATE, CHANGES } from './version.js';
+
+/* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
+const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
+const ROUNDS = 10;
+document.body.insertAdjacentHTML('beforeend', `<div class="ver" aria-hidden="true">v${VERSION}</div>`);
+const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
+let G = null;
+
+/* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only. */
+const MODES = ['pic', 'latin', 'sound'];
+const isAnimal = sp => sp.group !== 'plant';
+
+const MODE_POOL = {
+  pic: () => true,
+  latin: isAnimal,
+  sound: sp => isAnimal(sp) && hasSound(sp),
+};
+
+const modeOf = () => MODES.includes(st.mode) ? st.mode : 'pic';
+const poolFor = (rid, mode = modeOf()) => (rid === 'all' ? ALLSP : (REGIONS.find(r => r.id === rid) || REGIONS[0]).species).filter(MODE_POOL[mode]);
+
+const MODE_ICON = {
+  pic: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  latin: '<span class="laIc">Aa</span>',
+  sound: SPK,
+};
+
+function applyTexts() {
+  document.documentElement.lang = st.lang;
+  document.querySelectorAll('[data-t]').forEach(e => {
+    e.textContent = tr(e.dataset.t);
+  });
+  $('brandBtn').setAttribute('aria-label', tr('home'));
+  sfxLabel();
+}
+
+function sfxLabel() {
+  const b = $('sfxBtn'), t = tr(SFX ? 'sfxOn' : 'sfxOff');
+  b.setAttribute('aria-pressed', SFX);
+  b.setAttribute('aria-label', t);
+  b.title = t;
+  const ic = SFX ? SPK : SPK.replace(/<path class="w"[^>]*>/g, '').replace('</svg>', '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+  b.innerHTML = ic + `<span class="lbl">${t}</span>`;
+}
+
+function renderLang() {
+  $('langs').innerHTML = LANGS.map(l => `<button class="lang" data-lang="${l.id}" aria-pressed="${l.id === st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
+  $('regSub').textContent = 'A Free Nature Quiz Game';
+}
+
+function credits() {
+  /* one list per kind of media (sound, photo): species name, author and licence, link to the Commons page */
+  const list = (kind, title, note) => {
+    const c = ALLSP.filter(x => x[kind]);
+    if (!c.length)
+      return '';
+    return `<details><summary>${tr(title)} (${c.length})</summary><p>${tr(note)}</p><ul>${c.map(x => `<li><b>${esc(nm(x))}</b>: ${esc(x[kind].credit)} · <a href="https://commons.wikimedia.org/wiki/${encodeURI(x[kind].source.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tr('source')}</a></li>`).join('')}</ul></details>`;
+  };
+  return list('sound', 'credits', 'creditsNote') + list('photo', 'photoCredits', 'photoCreditsNote');
+}
+
+function renderCountry() {
+  applyTexts();
+  $('regSub').textContent = tr('tagline');
+  const card = (id, ic, name, info, dis) => `<button class="country${id === 'all' ? ' all' : ''}" data-r="${id}" ${dis ? 'disabled' : ''}>${ic}<div><b>${esc(name)}</b><span>${esc(info)}</span></div></button>`;
+  $('countries').innerHTML = card('all', GLOBE, tr('all'), tr('nSpecies')(poolFor('all', 'pic').length)) + REGIONS.map(r => card(r.id, flag(r.id), r.name[st.lang], r.soon ? tr('soon') : tr('nSpecies')(poolFor(r.id, 'pic').length), r.soon)).join('');
+  const n = k => ALLSP.filter(s => s.group === k).length;
+  const a = {
+    tot: ALLSP.length,
+    b: n('bird'),
+    m: n('mammal'),
+    h: n('herp'),
+    f: n('fish'),
+    p: n('plant'),
+    i: n('insect'),
+    s: ALLSP.filter(hasSound).length,
+    r: ALLSP.filter(s => s.sound).length,
+  };
+  const li = st.lang === 'sv' ? 2 : st.lang === 'en' ? 3 : 1;
+  $('foot').innerHTML = `<button class="linkish" id="browseBtn">${tr('browse')}</button>
+  <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
+  <p>${tr('purpose')}</p>
+  <p>${tr('stats')(a)}</p>
+  <p class="small">LibreWild – original project by JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE})</p>
+  <details><summary>${tr('changes')}</summary><ul>${CHANGES.map(c => `<li><b>${c[0]}</b> ${esc(c[li])}</li>`).join('')}</ul></details>
+  ${credits()}</details>`;
+}
+
+function renderMode() {
+  applyTexts();
+  $('regSub').textContent = tr('tagline');
+  $('modeSub').textContent = regName(st.region);
+  $('modes').innerHTML = MODES.map(m => `<button class="mode" data-mode="${m}" aria-pressed="${m === modeOf()}"><i aria-hidden="true">${MODE_ICON[m]}</i><b>${tr('mode_' + m)}</b><span>${tr('mode_' + m + '_d')}</span><em>${tr('nSpecies')(poolFor(st.region, m).length)}</em></button>`).join('');
+}
+
+function view(v) {
+  ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
+  $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
+  window.scrollTo(0, 0);
+}
+
+const bestKey = () => modeOf() === 'pic' ? `lv-best-${st.region}` : `lv-best-${modeOf()}-${st.region}`;
+
+function startGame(rid) {
+  st.region = rid;
+  store.set('lv-prefs2', st);
+  const pool = poolFor(rid), mode = modeOf();
+  const q = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
+  G = { all: pool, q, i: 0, score: 0, streak: 0, correct: 0, missed: [], done: false, mode };
+  $('regSub').textContent = `${regName(rid)} · ${tr('mode_' + mode)}`;
+  $('qTxt').textContent = tr(mode === 'pic' ? 'q' : 'q_' + mode);
+  $('stage').classList.toggle('cards', mode !== 'pic');
+  view('gameView');
+  round();
+}
+
+function options(sp) {
+  const same = shuffle(G.all.filter(s => s !== sp && s.group === sp.group)), rest = shuffle(G.all.filter(s => s !== sp && s.group !== sp.group));
+  return shuffle([sp].concat(same.concat(rest).slice(0, 3)));
+}
+
+function round() {
+  stopAud();
+  const sp = G.q[G.i];
+  G.done = false;
+  G.tries = 0;
+  G.opts = options(sp);
+  $('rTxt').textContent = `${G.i + 1}/${G.q.length}`;
+  $('sTxt').textContent = G.score;
+  $('kTxt').textContent = G.streak;
+  $('progI').style.width = (G.i / G.q.length * 100) + '%';
+  const clue = G.mode === 'latin' ? `<div class="pic clue" id="pic"><small>${tr('latinLabel')}</small><div class="laBig" lang="la">${esc(sp.latin)}</div></div>`
+    : G.mode === 'sound' ? `<div class="pic clue" id="pic">${sndBtn('q')}</div>`
+      : `<div class="pic" id="pic">${picOf(sp)}${hasSound(sp) ? sndBtn('q') : ''}</div>`;
+  /* in the Latin and sound modes the options are picture cards; in the Latin mode the options do not show the scientific name */
+  const opt = (o, k) => G.mode === 'pic'
+    ? `<button class="opt o${k + 1}" data-k="${k}"><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(sub1(o))}</span><span class="la">${esc(o.latin)}</span></button>`
+    : `<button class="opt card o${k + 1}" data-k="${k}"><span class="th">${picOf(o)}</span><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(G.mode === 'latin' ? sub1(o) : o.latin)}</span></button>`;
+  $('stage').innerHTML = clue + G.opts.map(opt).join('');
+  $('fb').hidden = true;
+  $('hint').textContent = '';
+  if (G.mode === 'sound' && SFX)
+    setTimeout(() => {
+      if (G && G.q[G.i] === sp && !G.done)
+        playSpecies(sp, document.querySelector('#pic .snd'));
+    }, 350);
+}
+
+function answer(k) {
+  if (!G || G.done)
+    return;
+  const btn = document.querySelector(`.opt[data-k="${k}"]`);
+  if (!btn || btn.disabled)
+    return;
+  const sp = G.q[G.i], ok = G.opts[k] === sp;
+  G.tries++;
+  if (!ok) {
+    btn.disabled = true;
+    btn.classList.add('bad');
+    if (G.tries === 1) {
+      G.streak = 0;
+      G.missed.push(sp);
+    }
+    sfx(false);
+    $('kTxt').textContent = G.streak;
+    $('hint').textContent = G.opts.length - G.tries > 1 ? tr('tryAgain') : tr('oneLeft');
+    return;
+  }
+  G.done = true;
+  $('hint').textContent = '';
+  document.querySelectorAll('.opt').forEach((b, j) => {
+    b.disabled = true;
+    if (G.opts[j] === sp)
+      b.classList.add('ok');
+    else if (!b.classList.contains('bad'))
+      b.classList.add('dim');
+  });
+  let gain;
+  if (G.tries === 1) {
+    G.streak++;
+    G.correct++;
+    gain = 100 + Math.min(G.streak - 1, 5) * 20;
+  }
+  else
+    gain = [0, 0, 50, 25, 0][G.tries] || 0;
+  if (G.mode !== 'pic') {
+    const p = $('pic');
+    p.classList.remove('clue');
+    p.innerHTML = picOf(sp) + (hasSound(sp) ? sndBtn('q') : '');
+  }
+  G.score += gain;
+  if (gain)
+    $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
+  sfx(true);
+  if (SFX && hasSound(sp))
+    setTimeout(() => {
+      if (G && G.q[G.i] === sp)
+        playSpecies(sp, document.querySelector('#pic .snd'));
+    }, 450);
+  $('sTxt').textContent = G.score;
+  $('kTxt').textContent = G.streak;
+  const last = G.i >= G.q.length - 1;
+  const head = G.tries === 1 ? (G.streak > 2 ? tr('okStreak')(G.streak) : tr('ok1')) : G.tries === 2 ? tr('ok2') : G.tries === 3 ? tr('ok3') : tr('ok4');
+  $('fb').innerHTML = `<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b> · ${esc(sub1(sp))} · <i>${esc(sp.latin)}</i></p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
+  $('fb').hidden = false;
+  $('nextBtn').focus({ preventScroll: true });
+  if (matchMedia('(max-width:560px)').matches)
+    setTimeout(() => $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  $('fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function next() {
+  if (!G || !G.done)
+    return;
+  G.i++;
+  if (G.i >= G.q.length)
+    end();
+  else {
+    round();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+const card = s => `<div class="mcard"><div class="th">${picOf(s, `${nm(s)} (${s.latin})`)}${hasSound(s) ? sndBtn(ALLSP.indexOf(s), 1) : ''}</div><div class="t"><b>${esc(nm(s))}</b><small>${esc(sub1(s))}</small><small><i>${esc(s.latin)}</i></small>`;
+
+function end() {
+  stopAud();
+  const tot = G.q.length, b = store.get(bestKey(), null), isBest = !b || G.score > b.score;
+  if (isBest)
+    store.set(bestKey(), { score: G.score, correct: G.correct, total: tot });
+  const pct = G.correct / tot, m = tr('msgs'), msg = pct === 1 ? m[0] : pct >= .7 ? m[1] : pct >= .4 ? m[2] : m[3];
+  $('endView').innerHTML = `<div class="end"><h2>${tr('gameOver')}</h2><div class="big">${G.score}</div><p>${tr('firstTry')(G.correct, tot)}${isBest ? ` · <b style="color:var(--acc)">${tr('newBest')}</b>` : (b ? ` · ${tr('best')(b.score)}` : '')}</p><p>${msg}</p>
+ <div class="btns"><button class="go" id="againBtn">${tr('again')}</button><button class="ghost" id="modeBtn">${tr('changeMode')}</button><button class="ghost" id="menuBtn">${tr('changeCountry')}</button></div>
+ ${G.missed.length ? `<h3 style="margin-top:34px;font-size:24px">${tr('review')}</h3><div class="missed">${G.missed.map(s => card(s) + '</div></div>').join('')}</div>` : ''}</div>`;
+  view('endView');
+}
+
+/* events */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button');
+  if (!t)
+    return;
+  if (t.dataset.s != null) {
+    const s = t.dataset.s === 'q' ? G.q[G.i] : ALLSP[+t.dataset.s];
+    if (s)
+      playSpecies(s, t);
+  }
+  else if (t.id === 'sfxBtn') {
+    setSFX(!SFX);
+    store.set('lv-sfx', SFX);
+    sfxLabel();
+    if (!SFX)
+      stopAud();
+  }
+  else if (t.dataset.mode) {
+    st.mode = t.dataset.mode;
+    store.set('lv-prefs2', st);
+    startGame(st.region);
+  }
+  else if (t.dataset.lang) {
+    st.lang = t.dataset.lang;
+    store.set('lv-prefs2', st);
+    if (t.dataset.lang !== PRESET) {
+      location.href = langUrl(t.dataset.lang);
+      return;
+    }
+    renderCountry();
+    view('countryView');
+  }
+  else if (t.dataset.r) {
+    st.region = t.dataset.r;
+    store.set('lv-prefs2', st);
+    renderMode();
+    view('modeView');
+  }
+  else if (t.id === 'modeBtn') {
+    stopAud();
+    renderMode();
+    view('modeView');
+  }
+  else if (t.id === 'brandBtn') {
+    stopAud();
+    renderLang();
+    view('langView');
+  }
+  else if (t.dataset.k != null)
+    answer(+t.dataset.k);
+  else if (t.id === 'againBtn')
+    startGame(st.region);
+  else if (t.id === 'nextBtn')
+    next();
+  else if (t.id === 'browseBtn') {
+    $('browseGrid').innerHTML = ALLSP.map(s => card(s) + `<small style="margin-top:6px">${esc(factOf(s))}</small></div></div>`).join('');
+    view('browseView');
+  }
+  else if (t.id === 'homeBtn' || t.id === 'menuBtn') {
+    stopAud();
+    renderCountry();
+    view('countryView');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if ($('gameView').hidden)
+    return;
+  if (/^[1-4]$/.test(e.key))
+    answer(+e.key - 1);
+  else if ((e.key === 'k' || e.key === 'K') && G && hasSound(G.q[G.i]))
+    playSpecies(G.q[G.i], document.querySelector('#pic .snd'));
+  else if (e.key === 'Enter' && G && G.done && document.activeElement.id !== 'nextBtn') {
+    e.preventDefault();
+    next();
+  }
+});
+
+setSFX(store.get('lv-sfx', true));
+applyTexts();
+
+if (PRESET) {
+  renderCountry();
+  view('countryView');
+}
+else {
+  renderLang();
+  view('langView');
+}
