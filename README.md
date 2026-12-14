@@ -76,6 +76,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 | `js/version.js` | Version number and change log |
 | `fi/`, `sv/`, `en/` | Language pages, generated from `index.html` with their own titles, descriptions and hreflang links |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare Workers configuration for the official site |
+| `_headers` | Security headers for the official site (Content-Security-Policy and others) |
 | `tools/lang_pages.py` | Generates the language pages and the SEO tags |
 | `tools/prepare_audio.py` | Prepares a recording: cuts, normalises loudness, encodes MP3 |
 | `images/` | Species photos (WebP), named by species id |
