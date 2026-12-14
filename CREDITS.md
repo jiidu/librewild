@@ -2,7 +2,7 @@
 
 ## Sounds
 
-The recordings in `sounds/` come from [Wikimedia Commons](https://commons.wikimedia.org/) and are distributed under their own licences, not under the GPL. Clips are shortened (about the first 16 seconds) and re-encoded as MP3; Commons-transcoded MP3 versions were used for Ogg originals.
+The recordings in `sounds/` come from [Wikimedia Commons](https://commons.wikimedia.org/) and are distributed under their own licences, not under the GPL. Each clip is cut to about 12 seconds (the clearest part of the recording), loudness-normalised (two-pass EBU R128, −20 LUFS), given short fades, and re-encoded as 96 kbps mono MP3. Commons-transcoded MP3 versions were used for Ogg and WAV originals.
 
 | Species | File | Author / source | Licence | Original |
 | --- | --- | --- | --- | --- |

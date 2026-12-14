@@ -1,0 +1,34 @@
+name: Suggest a species
+description: Suggest an animal, plant, fungus or other species to add to the game.
+title: "Species: "
+labels: ["species"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! You can write in English, Finnish or Swedish.
+  - type: input
+    id: name
+    attributes:
+      label: Species name
+      description: The common name and, if you know it, the scientific (Latin) name.
+      placeholder: "Common crane (Grus grus)"
+    validations:
+      required: true
+  - type: input
+    id: region
+    attributes:
+      label: Country or region
+      placeholder: Finland
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this species?
+      description: For example, it is common, easy to recognise, or has a well-known sound.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Photos or recordings (optional)
+      description: Links to freely licensed files, for example on Wikimedia Commons (CC BY, CC BY-SA, CC0 or public domain).

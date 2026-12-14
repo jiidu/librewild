@@ -17,6 +17,7 @@
 - **Species names:** `nm(sp)` gives the name in the current language, `sub1(sp)` gives the secondary name, and `factOf(sp)` gives the description.
 - **Recordings:**
   - Every recording in `sounds/` needs a line in `CREDITS.md` and a `credit` and `src` in `REC`.
+  - Prepare every new recording with `tools/prepare_audio.py`. It cuts about 12 s and normalises loudness, so `REC` has no start offset or gain.
   - Recordings must be under a free licence (CC BY, CC BY-SA, CC0 or public domain).
 - **Photos:**
   - Every photo in `images/` needs a line in the photos table of `CREDITS.md` and an entry in `PHOTO` (file, author and licence, Commons page).
