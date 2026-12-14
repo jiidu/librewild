@@ -420,4 +420,109 @@ const MAMMALS = [
       source: 'File:Beaver pho34.jpg',
     },
   },
+  {
+    id: 'raccoon-dog',
+    latin: 'Nyctereutes procyonoides',
+    name: { fi: 'Supikoira', sv: 'Mårdhund', en: 'Common raccoon dog' },
+    fact: {
+      fi: 'Kettua pienempi, harmaanruskea koiraeläin, jolla on musta naamari silmien ympärillä. Ainoa talviuneen vaipuva koiraeläin.',
+      sv: 'Ett gråbrunt hunddjur, mindre än räven, med en svart mask runt ögonen. Det enda hunddjuret som går i vinterdvala.',
+      en: 'A grey-brown member of the dog family, smaller than a fox, with a black mask around the eyes. The only dog that hibernates.',
+    },
+    photo: {
+      file: 'images/raccoon-dog.webp',
+      credit: 'Ryzhkov Sergey, CC BY-SA 4.0',
+      source: 'File:Єнотовидний собака (Nyctereutes procyonoides).jpg',
+    },
+  },
+  {
+    id: 'pine-marten',
+    latin: 'Martes martes',
+    name: { fi: 'Näätä', sv: 'Mård', en: 'European pine marten' },
+    fact: {
+      fi: 'Notkea, ruskea metsän petoeläin, jolla on keltainen kurkkulaikku ja tuuhea häntä. Kiipeää taitavasti puissa.',
+      sv: 'Ett smidigt brunt rovdjur i skogen, med gul strupfläck och yvig svans. Klättrar skickligt i träd.',
+      en: 'A lithe brown forest predator with a yellow throat patch and a bushy tail. A skilled tree climber.',
+    },
+    photo: {
+      file: 'images/pine-marten.webp',
+      credit: 'caroline legg, CC BY 2.0',
+      source: 'File:Pine Marten (48173751702).jpg',
+    },
+  },
+  {
+    id: 'stoat',
+    latin: 'Mustela erminea',
+    name: { fi: 'Kärppä', sv: 'Hermelin', en: 'Stoat' },
+    fact: {
+      fi: 'Pieni, pitkä ja solakka petoeläin. Kesällä ruskea ja vatsa valkoinen, talvella kokonaan valkoinen. Hännän pää on aina musta.',
+      sv: 'Ett litet, långt och smalt rovdjur. Brun med vit buk på sommaren, helt vit på vintern. Svansspetsen är alltid svart.',
+      en: 'A small, long and slender predator. Brown with a white belly in summer and all white in winter. The tail tip is always black.',
+    },
+    photo: {
+      file: 'images/stoat.webp',
+      credit: 'Marton Berntsen, crop by User:MPF, CC BY-SA 4.0',
+      source: 'File:Røyskatt (Mustela erminea erminea), Lista, Norway.jpg',
+    },
+  },
+  {
+    id: 'white-tailed-deer',
+    latin: 'Odocoileus virginianus',
+    name: { fi: 'Valkohäntäpeura', sv: 'Vitsvanshjort', en: 'White-tailed deer' },
+    fact: {
+      fi: 'Pohjois-Amerikasta tuotu hirvieläin. Pakeneva peura nostaa hännän pystyyn, ja sen valkoinen alapuoli näkyy kauas.',
+      sv: 'Ett hjortdjur som förts hit från Nordamerika. En hjort på flykt reser svansen, och den vita undersidan syns långt.',
+      en: 'A deer brought over from North America. When it runs away it raises its tail, and the white underside shows from afar.',
+    },
+    photo: {
+      file: 'images/white-tailed-deer.webp',
+      credit: 'USDA photo by Scott Bauer, public domain',
+      source: 'File:White-tailed deer.jpg',
+    },
+  },
+  {
+    id: 'european-hare',
+    latin: 'Lepus europaeus',
+    name: { fi: 'Rusakko', sv: 'Fälthare', en: 'European hare' },
+    fact: {
+      fi: 'Pelloilla ja pihoilla elävä jänis. Korvien kärjet ovat mustat, ja turkki pysyy ruskeana myös talvella.',
+      sv: 'En hare som lever på åkrar och gårdar. Öronspetsarna är svarta, och pälsen förblir brun även på vintern.',
+      en: 'A hare of fields and gardens. The ear tips are black, and its coat stays brown in winter too.',
+    },
+    photo: {
+      file: 'images/european-hare.webp',
+      credit: 'Nagusb, CC BY-SA 4.0',
+      source: 'File:European hare ( Lepus europaeus).jpg',
+    },
+  },
+  {
+    id: 'bank-vole',
+    latin: 'Clethrionomys glareolus',
+    name: { fi: 'Metsämyyrä', sv: 'Skogssork', en: 'Bank vole' },
+    fact: {
+      fi: 'Pieni jyrsijä, jolla on punaruskea selkä, pyöreä kuono ja lyhyt häntä. Yleinen metsissä ja pihoilla.',
+      sv: 'En liten gnagare med rödbrun rygg, rund nos och kort svans. Vanlig i skogar och trädgårdar.',
+      en: 'A small rodent with a reddish-brown back, a round snout and a short tail. Common in forests and gardens.',
+    },
+    photo: {
+      file: 'images/bank-vole.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Bank vole (Clethrionomys glareolus) Drenthe.jpg',
+    },
+  },
+  {
+    id: 'grey-seal',
+    latin: 'Halichoerus grypus',
+    name: { fi: 'Halli', sv: 'Gråsäl', en: 'Grey seal' },
+    fact: {
+      fi: 'Itämeren suurin hylje. Pitkä, suora "hevosenpää" ja täplikäs turkki. Lepää luodoilla ja jäällä.',
+      sv: 'Östersjöns största säl. Ett långt, rakt "hästhuvud" och fläckig päls. Vilar på skär och på isen.',
+      en: 'The largest seal in the Baltic Sea. A long, straight "horse head" and a spotted coat. It rests on skerries and on the ice.',
+    },
+    photo: {
+      file: 'images/grey-seal.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Focas grises (Halichoerus grypus), playa de Horsey, Norfolk, Inglaterra, 2022-11-20, DD 11.jpg',
+    },
+  },
 ];

@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.7.1';
+const VERSION = '1.8.0';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.8.0',
+    '44 uutta lajia, yhteensä 120: muun muassa herkkutatti, korvasieni, hilla, vanamo, supikoira, kärppä, halli, suruvaippa, auroraperhonen, merikotka, lohi, kuha ja muikku. Valikoissa ja vastausvaihtoehdoissa voi liikkua nuolinäppäimillä ja valita Enterillä',
+    '44 nya arter, totalt 120: bland annat karljohanssvamp, stenmurkla, hjortron, linnea, mårdhund, hermelin, gråsäl, sorgmantel, aurorafjäril, havsörn, lax, gös och siklöja. I menyerna och bland svarsalternativen kan du flytta med piltangenterna och välja med Enter',
+    '44 new species, 120 in all, including porcini, false morel, cloudberry, twinflower, raccoon dog, stoat, grey seal, Camberwell beauty, orange tip, white-tailed eagle, salmon, zander and vendace. Move through menus and answer options with the arrow keys, and choose with Enter',
+  ],
   [
     '1.7.1',
     'Oikean vastauksen jälkeen vaihtoehdot katoavat ja selitys näkyy kuvan alla, ja kuuluu vain lajin oma ääni. Kaikki äänitteet ovat nyt yhtä voimakkaita ja noin 12 sekunnin mittaisia. Tietoja-osio kertoo pelin tarkoituksen. Koodi on jaettu selkeisiin tiedostoihin, mikä helpottaa uusien lajien ja maiden lisäämistä',

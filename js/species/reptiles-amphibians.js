@@ -72,4 +72,49 @@ const REPTILES_AMPHIBIANS = [
       source: 'File:Common Toad (Bufo bufo) (W BUFO BUFO R3 C2).ogg',
     },
   },
+  {
+    id: 'smooth-newt',
+    latin: 'Lissotriton vulgaris',
+    name: { fi: 'Vesilisko', sv: 'Mindre vattensalamander', en: 'Smooth newt' },
+    fact: {
+      fi: 'Pieni sammakkoeläin, joka näyttää liskolta. Vatsa on oranssi ja mustatäpläinen. Koiraalla on keväällä aaltoileva harja.',
+      sv: 'Ett litet groddjur som ser ut som en ödla. Buken är orange med svarta prickar. Hanen har en vågig kam på våren.',
+      en: 'A small amphibian that looks like a lizard. The belly is orange with black spots. In spring the male has a wavy crest.',
+    },
+    photo: {
+      file: 'images/smooth-newt.webp',
+      credit: 'Kristian Peters, CC BY-SA 3.0',
+      source: 'File:Triturus vulgaris maennchen cropped.jpg',
+    },
+  },
+  {
+    id: 'slow-worm',
+    latin: 'Anguis fragilis',
+    name: { fi: 'Vaskitsa', sv: 'Kopparödla', en: 'Slow worm' },
+    fact: {
+      fi: 'Jalaton lisko, jota luullaan usein käärmeeksi. Kiiltävä ja vaskenruskea. Toisin kuin käärme, se voi räpyttää silmiään.',
+      sv: 'En benlös ödla som ofta tas för en orm. Blank och kopparbrun. Kan blinka, till skillnad från ormar.',
+      en: 'A legless lizard often mistaken for a snake. Shiny and copper-brown. Unlike a snake, it can blink.',
+    },
+    photo: {
+      file: 'images/slow-worm.webp',
+      credit: 'Svdmolen (uploader), CC BY-SA 3.0',
+      source: 'File:Anguidae.jpg',
+    },
+  },
+  {
+    id: 'grass-snake',
+    latin: 'Natrix natrix',
+    name: { fi: 'Rantakäärme', sv: 'Snok', en: 'Grass snake' },
+    fact: {
+      fi: 'Vaaraton käärme, jonka tunnistaa niskan keltaisista laikuista. Viihtyy rannoilla ja ui hyvin.',
+      sv: 'En ofarlig orm som känns igen på de gula fläckarna i nacken. Trivs vid stränder och simmar bra.',
+      en: 'A harmless snake known by the yellow patches on its neck. It likes shores and swims well.',
+    },
+    photo: {
+      file: 'images/grass-snake.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Grass snake (Natrix natrix) Pieniny.jpg',
+    },
+  },
 ];

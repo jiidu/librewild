@@ -452,4 +452,229 @@ const PLANTS_FUNGI = [
       return s;
     },
   },
+  {
+    id: 'marsh-marigold',
+    latin: 'Caltha palustris',
+    name: { fi: 'Rentukka', sv: 'Kabbleka', en: 'Marsh marigold' },
+    fact: {
+      fi: 'Kostean paikan kevätkukka, jolla on kiiltävät keltaiset kukat ja pyöreät, kiiltävät lehdet.',
+      sv: 'En vårblomma på fuktiga platser, med blanka gula blommor och runda, glänsande blad.',
+      en: 'A spring flower of wet places, with glossy yellow flowers and round, shiny leaves.',
+    },
+    photo: {
+      file: 'images/marsh-marigold.webp',
+      credit: 'Jasper33, public domain',
+      source: 'File:Caltha palustris plant.JPG',
+    },
+  },
+  {
+    id: 'cloudberry',
+    latin: 'Rubus chamaemorus',
+    name: { fi: 'Hilla', sv: 'Hjortron', en: 'Cloudberry' },
+    fact: {
+      fi: 'Suon marja. Valkoinen kukka, ja marja on kypsänä oranssi ja pehmeä. Tunnetaan myös nimellä lakka.',
+      sv: 'Ett bär som växer på myren. Vit blomma, och bäret är orange och mjukt när det är moget.',
+      en: 'A bog berry. It has a white flower, and the berry turns orange and soft when ripe.',
+    },
+    photo: {
+      file: 'images/cloudberry.webp',
+      credit: 'Moravice, CC BY-SA 4.0',
+      source: 'File:Rubus chamaemorus, from Tromsø, August 2020.jpeg',
+    },
+  },
+  {
+    id: 'rowan',
+    latin: 'Sorbus aucuparia',
+    name: { fi: 'Pihlaja', sv: 'Rönn', en: 'Rowan' },
+    fact: {
+      fi: 'Puu, jolla on parilehdykkäiset lehdet ja syksyllä kirkkaanpunaiset marjatertut. Marjat ovat lintujen talviruokaa.',
+      sv: 'Ett träd med parbladiga, fjäderlika blad och klarröda bärklasar på hösten. Bären är vinterföda för fåglar.',
+      en: 'A tree with feathery, divided leaves and bright red clusters of berries in autumn. The berries feed birds in winter.',
+    },
+    photo: {
+      file: 'images/rowan.webp',
+      credit: 'Eeno11, CC BY-SA 3.0',
+      source: 'File:Rowan tree 20081002b.jpg',
+    },
+  },
+  {
+    id: 'common-juniper',
+    latin: 'Juniperus communis',
+    name: { fi: 'Kataja', sv: 'En', en: 'Common juniper' },
+    fact: {
+      fi: 'Pistävä havupensas, jonka marjat ovat ensin vihreitä ja kypsyvät sinimustiksi kahdessa vuodessa.',
+      sv: 'En stickig barrbuske vars bär först är gröna och mognar till blåsvarta på två år.',
+      en: 'A prickly evergreen shrub whose berries start green and ripen to blue-black over two years.',
+    },
+    photo: {
+      file: 'images/common-juniper.webp',
+      credit: 'Rasbak at Dutch Wikipedia, CC BY-SA 3.0',
+      source: 'File:Jeneverbes.jpg',
+    },
+  },
+  {
+    id: 'bird-cherry',
+    latin: 'Prunus padus',
+    name: { fi: 'Tuomi', sv: 'Hägg', en: 'Bird cherry' },
+    fact: {
+      fi: 'Puu, joka kukkii alkukesällä valkoisin, voimakkaasti tuoksuvin kukkaterttuin. Marjat ovat mustia.',
+      sv: 'Ett träd som blommar i försommaren med vita, starkt doftande blomklasar. Bären är svarta.',
+      en: 'A tree that blooms in early summer with white, strongly scented flower clusters. Its berries are black.',
+    },
+    photo: {
+      file: 'images/bird-cherry.webp',
+      credit: 'Rasbak, CC BY-SA 3.0',
+      source: 'File:Vogelkers bloesem.jpg',
+    },
+  },
+  {
+    id: 'red-clover',
+    latin: 'Trifolium pratense',
+    name: { fi: 'Puna-apila', sv: 'Rödklöver', en: 'Red clover' },
+    fact: {
+      fi: 'Niittykasvi, jolla on pallomainen punavioletti kukinto ja kolmisormiset lehdet. Kimalaisten suosikki.',
+      sv: 'En ängsväxt med klotformig rödviolett blomställning och tredelade blad. Humlornas favorit.',
+      en: 'A meadow plant with a round, reddish-purple flower head and three-part leaves. A favourite of bumblebees.',
+    },
+    photo: {
+      file: 'images/red-clover.webp',
+      credit: 'Ivar Leidus, CC BY-SA 4.0',
+      source: 'File:Trifolium pratense - Keila2.jpg',
+    },
+  },
+  {
+    id: 'hares-tail-cottongrass',
+    latin: 'Eriophorum vaginatum',
+    name: { fi: 'Tupasvilla', sv: 'Tuvull', en: 'Hare\'s-tail cottongrass' },
+    fact: {
+      fi: 'Suon tupaskasvi. Keväällä sen varren päässä on yksi valkoinen, pumpulimainen villatupsu.',
+      sv: 'En tuvbildande myrväxt. På våren har stjälken en enda vit, bomullslik tofs i toppen.',
+      en: 'A tussock plant of bogs. In spring each stem carries a single white, cotton-like tuft.',
+    },
+    photo: {
+      file: 'images/hares-tail-cottongrass.webp',
+      credit: 'Elke Freese, CC BY-SA 3.0',
+      source: 'File:Wollgras Eriophorum vaginatum.jpg',
+    },
+  },
+  {
+    id: 'wood-cranesbill',
+    latin: 'Geranium sylvaticum',
+    name: { fi: 'Metsäkurjenpolvi', sv: 'Midsommarblomster', en: 'Wood cranesbill' },
+    fact: {
+      fi: 'Alkukesän sinivioletti kukka metsissä ja tienvarsilla. Lehdet ovat syvään liuskoittuneet.',
+      sv: 'En blåviolett försommarblomma i skogar och vid vägkanter. Bladen är djupt flikiga.',
+      en: 'A blue-violet early summer flower of woods and roadsides. The leaves are deeply lobed.',
+    },
+    photo: {
+      file: 'images/wood-cranesbill.webp',
+      credit: 'Philipp Weigell, CC BY 3.0',
+      source: 'File:Geranium sylvaticum (1).JPG',
+    },
+  },
+  {
+    id: 'twinflower',
+    latin: 'Linnaea borealis',
+    name: { fi: 'Vanamo', sv: 'Linnea', en: 'Twinflower' },
+    fact: {
+      fi: 'Pieni varpu, jonka varressa riippuu kaksi vaaleanpunaista, tuoksuvaa kelloa. Kasvaa sammalikossa.',
+      sv: 'En liten ört där två ljusrosa, doftande klockor hänger från stjälken. Växer i mossan.',
+      en: 'A small creeping plant with two pale pink, scented bells hanging from each stem. It grows in moss.',
+    },
+    photo: {
+      file: 'images/twinflower.webp',
+      credit: 'Statskog SF, CC BY-SA 2.0',
+      source: 'File:Linnaea borealis, Altevatn, Bardu, Troms, Norway 1.jpg',
+    },
+  },
+  {
+    id: 'porcini',
+    latin: 'Boletus edulis',
+    name: { fi: 'Herkkutatti', sv: 'Karljohanssvamp', en: 'Porcini' },
+    fact: {
+      fi: 'Arvostettu ruokasieni. Ruskea lakki, paksu vaalea jalka ja lakin alla pillit, ei heltoja.',
+      sv: 'En uppskattad matsvamp. Brun hatt, tjock ljus fot och rör under hatten, inte skivor.',
+      en: 'A prized edible mushroom. A brown cap, a thick pale stem and tubes, not gills, under the cap.',
+    },
+    photo: {
+      file: 'images/porcini.webp',
+      credit: 'ReddishClover, CC BY-SA 4.0',
+      source: 'File:Boletus edulis IT.jpg',
+    },
+  },
+  {
+    id: 'funnel-chanterelle',
+    latin: 'Craterellus tubaeformis',
+    name: { fi: 'Suppilovahvero', sv: 'Trattkantarell', en: 'Funnel chanterelle' },
+    fact: {
+      fi: 'Syksyn ruokasieni. Lakki on ruskea ja suppilomainen, jalka keltainen ja ontto.',
+      sv: 'En matsvamp på hösten. Hatten är brun och trattformad, foten gul och ihålig.',
+      en: 'An autumn edible mushroom. The cap is brown and funnel-shaped, and the stem is yellow and hollow.',
+    },
+    photo: {
+      file: 'images/funnel-chanterelle.webp',
+      credit: 'Miika Silfverberg from Vantaa, Finland, CC BY-SA 2.0',
+      source: 'File:Craterellus tubaeformis 1345904803 69350246bb o.jpg',
+    },
+  },
+  {
+    id: 'false-morel',
+    latin: 'Gyromitra esculenta',
+    name: { fi: 'Korvasieni', sv: 'Stenmurkla', en: 'False morel' },
+    fact: {
+      fi: 'Kevään sieni, jonka ruskea lakki on aivomaisen poimuinen. Raakana erittäin myrkyllinen.',
+      sv: 'En vårsvamp med brun, hjärnliknande veckad hatt. Mycket giftig i rått tillstånd.',
+      en: 'A spring mushroom with a brown, brain-like wrinkled cap. Highly poisonous when raw.',
+    },
+    photo: {
+      file: 'images/false-morel.webp',
+      credit: 'Toffel (uploader), CC BY-SA 3.0',
+      source: 'File:Frühjahrslorchel.JPG',
+    },
+  },
+  {
+    id: 'orange-birch-bolete',
+    latin: 'Leccinum versipelle',
+    name: { fi: 'Koivunpunikkitatti', sv: 'Tegelsopp', en: 'Orange birch bolete' },
+    fact: {
+      fi: 'Kasvaa koivujen alla. Lakki on oranssi, ja vaalealla jalalla on mustia suomuja.',
+      sv: 'Växer under björkar. Hatten är orange, och den ljusa foten har svarta fjäll.',
+      en: 'It grows under birches. The cap is orange, and the pale stem is covered in black scales.',
+    },
+    photo: {
+      file: 'images/orange-birch-bolete.webp',
+      credit: 'Jörg Hempel, CC BY-SA 3.0 de',
+      source: 'File:Leccinum versipelle LC0366.jpg',
+    },
+  },
+  {
+    id: 'tinder-fungus',
+    latin: 'Fomes fomentarius',
+    name: { fi: 'Taulakääpä', sv: 'Fnöskticka', en: 'Tinder fungus' },
+    fact: {
+      fi: 'Kavionmuotoinen, harmaa kääpä koivun rungolla. Sitä käytettiin ennen tulentekoon.',
+      sv: 'En hovformad, grå ticka på björkstammar. Den användes förr för att göra upp eld.',
+      en: 'A grey, hoof-shaped bracket fungus on birch trunks. It was once used to start fires.',
+    },
+    photo: {
+      file: 'images/tinder-fungus.webp',
+      credit: 'George Chernilevsky, public domain',
+      source: 'File:Fomes fomentarius 2010 G2.jpg',
+    },
+  },
+  {
+    id: 'destroying-angel',
+    latin: 'Amanita virosa',
+    name: { fi: 'Valkokärpässieni', sv: 'Vit flugsvamp', en: 'Destroying angel' },
+    fact: {
+      fi: 'Kokonaan valkoinen sieni, jonka jalassa on rengas ja tyvessä tuppi. Tappavan myrkyllinen.',
+      sv: 'En helt vit svamp med ring på foten och strumpa vid basen. Dödligt giftig.',
+      en: 'An all-white mushroom with a ring on the stem and a sac at the base. Deadly poisonous.',
+    },
+    photo: {
+      file: 'images/destroying-angel.webp',
+      credit: 'Ben DeRoy, public domain',
+      source: 'File:Destroying Angel 02.jpg',
+    },
+  },
 ];

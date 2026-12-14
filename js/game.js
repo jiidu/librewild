@@ -304,7 +304,72 @@ document.addEventListener('click', e => {
   }
 });
 
+/* arrow keys move between the buttons of the current view (languages, regions, game modes, answers, end buttons);
+   Enter then presses the focused button like a click */
+const NAV_ITEMS = {
+  langView: '.lang',
+  countryView: '.country, #browseBtn',
+  modeView: '.mode',
+  gameView: '.opt, #nextBtn',
+  endView: '.btns button',
+};
+
+const ARROWS = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+};
+
+const centre = el => {
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+};
+
+/* the nearest button in the arrow's direction; movement off the main axis counts double */
+function nearestInDirection(from, items, [dx, dy]) {
+  const a = centre(from);
+  let best = null;
+  let bestScore = Infinity;
+  for (const el of items) {
+    if (el === from)
+      continue;
+    const b = centre(el);
+    const along = (b.x - a.x) * dx + (b.y - a.y) * dy;
+    const across = Math.abs((b.x - a.x) * dy + (b.y - a.y) * dx);
+    if (along <= 1)
+      continue;
+    const score = along + across * 2;
+    if (score < bestScore) {
+      bestScore = score;
+      best = el;
+    }
+  }
+  return best;
+}
+
+function arrowNav(e) {
+  const dir = ARROWS[e.key];
+  if (!dir || e.altKey || e.ctrlKey || e.metaKey)
+    return false;
+  const current = Object.keys(NAV_ITEMS).find(id => !$(id).hidden);
+  if (!current)
+    return false;
+  const items = [...$(current).querySelectorAll(NAV_ITEMS[current])].filter(el => !el.disabled && el.offsetParent !== null);
+  if (!items.length)
+    return false;
+  const focused = items.includes(document.activeElement) ? document.activeElement : null;
+  /* nothing focused yet: start from the selected button, or the first one */
+  const target = focused ? nearestInDirection(focused, items, dir) : (items.find(el => el.getAttribute('aria-pressed') === 'true') || items[0]);
+  e.preventDefault();
+  if (target)
+    target.focus();
+  return true;
+}
+
 document.addEventListener('keydown', e => {
+  if (arrowNav(e))
+    return;
   if ($('gameView').hidden)
     return;
   if (/^[1-4]$/.test(e.key))

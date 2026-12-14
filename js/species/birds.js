@@ -803,4 +803,64 @@ const BIRDS = [
       source: 'File:Common Gull (Fiskemåke) (Larus canus) - Tromsø, Norway 2023-07-07 (08).mp3',
     },
   },
+  {
+    id: 'white-tailed-eagle',
+    latin: 'Haliaeetus albicilla',
+    name: { fi: 'Merikotka', sv: 'Havsörn', en: 'White-tailed eagle' },
+    fact: {
+      fi: 'Suomen suurin petolintu. Aikuisella on valkoinen pyrstö ja iso keltainen nokka. Siivet ovat leveät kuin ovi.',
+      sv: 'Finlands största rovfågel. Den vuxna har vit stjärt och en stor gul näbb. Vingarna är breda som en dörr.',
+      en: 'Finland\'s largest bird of prey. Adults have a white tail and a big yellow bill. The wings are as broad as a door.',
+    },
+    photo: {
+      file: 'images/white-tailed-eagle.webp',
+      credit: 'Bengt Nyman from Vaxholm, Sweden, CC BY-SA 2.0',
+      source: 'File:NZ7 5265 (52812350718).jpg',
+    },
+  },
+  {
+    id: 'bohemian-waxwing',
+    latin: 'Bombycilla garrulus',
+    name: { fi: 'Tilhi', sv: 'Sidensvans', en: 'Bohemian waxwing' },
+    fact: {
+      fi: 'Harmaanruskea lintu, jolla on töyhtö, musta silmäjuova ja keltainen pyrstön kärki. Syö talvella pihlajanmarjoja parvina.',
+      sv: 'En gråbrun fågel med tofs, svart ögonstreck och gul stjärtspets. Äter rönnbär i flockar på vintern.',
+      en: 'A grey-brown bird with a crest, a black eye stripe and a yellow tail tip. Eats rowan berries in flocks in winter.',
+    },
+    photo: {
+      file: 'images/bohemian-waxwing.webp',
+      credit: 'Tatiana Bulyonkova from Novosibirsk, Russia, CC BY-SA 2.0',
+      source: 'File:Bombycilla garrulus, Novosibirsk 1.jpg',
+    },
+  },
+  {
+    id: 'house-sparrow',
+    latin: 'Passer domesticus',
+    name: { fi: 'Varpunen', sv: 'Gråsparv', en: 'House sparrow' },
+    fact: {
+      fi: 'Pieni ruskea lintu, joka elää ihmisten lähellä. Koiraalla on harmaa päälaki ja musta kurkku.',
+      sv: 'En liten brun fågel som lever nära människor. Hanen har grå hjässa och svart strupe.',
+      en: 'A small brown bird that lives close to people. The male has a grey crown and a black throat.',
+    },
+    photo: {
+      file: 'images/house-sparrow.webp',
+      credit: 'Rhododendrites, CC BY-SA 4.0',
+      source: 'File:House sparrow male in Prospect Park (53532).jpg',
+    },
+  },
+  {
+    id: 'northern-lapwing',
+    latin: 'Vanellus vanellus',
+    name: { fi: 'Töyhtöhyyppä', sv: 'Tofsvipa', en: 'Northern lapwing' },
+    fact: {
+      fi: 'Pellon ja rantaniityn lintu, jolla on pitkä musta töyhtö ja vihreänhohtoinen selkä. Huutaa "pii-vit".',
+      sv: 'En fågel på åkrar och strandängar, med en lång svart tofs och grönskimrande rygg. Ropar "pi-vitt".',
+      en: 'A bird of fields and shore meadows, with a long black crest and a green-glossed back. It calls "pee-wit".',
+    },
+    photo: {
+      file: 'images/northern-lapwing.webp',
+      credit: 'Andreas Trepte, CC BY-SA 2.5',
+      source: 'File:Northern-Lapwing-Vanellus-vanellus.jpg',
+    },
+  },
 ];
