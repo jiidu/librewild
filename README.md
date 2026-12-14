@@ -1,12 +1,12 @@
 # LibreWild
 
-LibreWild is a browser game for learning nature.
+LibreWild is a browser game for learning nature. It helps you recognise the species you meet when you are out in nature.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
 ## Purpose of the project
 
-The purpose of the project is to teach people about nature and its diversity, and to help them learn to value the beauty of the natural world around them. Knowing the names, looks and sounds of the species you meet outdoors is the first step towards caring for them.
+The purpose of the project is to teach people about nature and its diversity, and to help them learn to value the beauty of the natural world around them. It also helps you identify species while you are moving in nature: on a walk in the forest, by a lake or in your own garden, you will recognise the birds you hear and the plants and animals you see. Knowing the names, looks and sounds of the species you meet outdoors is the first step towards caring for them.
 
 ## Play it
 
@@ -23,7 +23,7 @@ You can also run it on your own server if you like. It is a single static page, 
   - *By sound:* listen to a sound and pick the right animal (the 45 animals that have a sound).
   - Best scores are kept per mode and country.
 - **76 species of Finnish nature:** 28 birds, 15 mammals, 4 reptiles and amphibians, 2 fish, 16 plants and fungi, and 11 insects.
-- **Photos:** every species has a real photo from Wikimedia Commons under a free licence. The game also contains hand-coded SVG drawings of every species.
+- **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
   - 45 species have a sound.
   - 33 of them are real recordings from Wikimedia Commons.
@@ -46,54 +46,86 @@ Want to help with code, translations, photos or recordings? See [CONTRIBUTING.md
 
 ## Running it
 
-The game is a single static page with no build step. To host it yourself, copy the files to any static web server.
+The game is a static site with no build step and no dependencies. To host it yourself, copy the files to any static web server.
 
-The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and committed. After changing `index.html`, run `python tools/lang_pages.py` to update them.
+To run it locally, start a web server in the project folder:
 
 ```sh
 python -m http.server 8000
 # open http://localhost:8000
 ```
 
-You can also open `index.html` directly in a browser. Some browsers block audio files on `file://` pages, so a local server is the safer choice.
+The code uses JavaScript modules, which browsers do not load from `file://` pages, so opening `index.html` directly does not work.
+
+The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and committed. After changing `index.html`, run `python tools/lang_pages.py` to update them. Changes in `js/` and `css/` need no regeneration.
 
 ## Project structure
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole game: styles, SVG drawing generators, species data, translations, sound engine and game logic. Also the language choice page at the site root |
+| `index.html` | The page: HTML of all views. Also the language choice page at the site root |
+| `css/style.css` | All styles |
+| `js/game.js` | Entry module: views, game logic and events |
+| `js/species/` | Species data, one file per group (`birds.js`, `mammals.js` …) |
+| `js/countries/` | One file per country: the ids of the species in that country |
+| `js/regions.js` | The list of countries and languages |
+| `js/i18n.js` | UI texts in Finnish, Swedish and English |
+| `js/audio.js` | Sound: synthesised sounds and playback of recordings |
+| `js/draw.js` | SVG drawings, used for species without a photo |
+| `js/state.js` | Small helpers, saved settings and the page language |
+| `js/version.js` | Version number and change log |
 | `fi/`, `sv/`, `en/` | Language pages, generated from `index.html` with their own titles, descriptions and hreflang links |
 | `tools/lang_pages.py` | Generates the language pages and the SEO tags |
 | `tools/prepare_audio.py` | Prepares a recording: cuts, normalises loudness, encodes MP3 |
+| `images/` | Species photos (WebP), named by species id |
+| `sounds/` | Sound recordings (MP3), named by species id |
 | `fonts/` | Self-hosted fonts (Baloo 2, Nunito) and their licences |
 | `og.png` | The image shown when a link to the game is shared |
 | `robots.txt`, `sitemap.xml` | For search engines |
 | `favicon.svg` | The LibreWild logo (a leaf-shaped bird), also used as the favicon |
-| `sounds/` | Real sound recordings (MP3), one per species |
-| `images/` | Species photos (WebP), one per species |
 | `CREDITS.md` | Author and licence of every photo and sound recording |
 | `LICENSE` | GNU General Public License v3 |
 | `CONTRIBUTING.md` | How to suggest changes and contribute |
 | `CLAUDE.md` | Notes for working on the project with Claude Code |
 
+### How the code fits together
+
+- `index.html` loads `css/style.css` and the module `js/game.js`. That module imports everything else.
+- Each species is one record in `js/species/`. The record holds everything about the species:
+  ```js
+  {
+    id: 'great-tit',                        // stable id; also the photo and sound file name
+    latin: 'Parus major',
+    name: { fi: 'Talitiainen', sv: 'Talgoxe', en: 'Great tit' },
+    fact: { fi: '…', sv: '…', en: '…' },    // field marks, shown after the answer
+    photo: { file: 'images/great-tit.webp', credit: 'Author, CC BY 2.0', source: 'File:… (Wikimedia Commons)' },
+    sound: { file: 'sounds/great-tit.mp3', credit: 'Author, CC BY-SA 3.0', source: 'File:…' },  // optional
+    draw: () => bird({ … }),                // optional; used only without a photo
+  }
+  ```
+- A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`). A species can be listed in many countries, and its data is written once.
+- `js/countries/finland.js` lists the ids of Finland's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
+- Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
+
 ### Adding a species
 
-1. Add an entry to the `FI` array in `index.html`. It needs `cat` (`bird`, `mammal`, `herp`, `fish`, `plant` or `insect`), `fi`, `en`, `la` and `fact`.
-2. Add the Swedish name and the English and Swedish descriptions to `TR_SP`.
+1. Add a record to the right file in `js/species/`, with an `id` in English (lowercase, with hyphens), `latin`, and `name` and `fact` in fi, sv and en.
+2. Add the id to each country's list in `js/countries/`.
 3. Add a photo:
-   - Put it in `images/` as WebP, about 800 px wide.
-   - Add a line to `PHOTO` with the file, author and licence, and the Commons file.
+   - Save it as `images/<id>.webp`, about 800 px wide.
+   - Fill in `photo` with the file, the author and licence, and the Commons file.
    - List the photo in `CREDITS.md`.
    - A species without a photo needs a drawing (`draw`) instead.
 4. Optionally, add a recording:
-   - Prepare it with `python tools/prepare_audio.py SOURCE sounds/NAME.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
-   - Add a line to `REC` with the file, credit and Commons file.
+   - Prepare it with `python tools/prepare_audio.py SOURCE sounds/<id>.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
+   - Fill in `sound` with the file, credit and Commons file.
    - List the recording in `CREDITS.md`.
-5. Without a recording, you can add a synthesised sound to `SOUNDS`.
+5. Without a recording, you can add a synthesised sound to `SOUNDS` in `js/audio.js`, under the species id.
 
 ### Adding a country
 
-Add a species array and a `REGIONS` entry with the country's names in all three languages, and remove `soon:1`.
+1. Create `js/countries/<country>.js` with the ids of the country's species. Add records to `js/species/` for any species that are new.
+2. In `js/regions.js`, import the list and use it in the country's `REGIONS` entry (`species: speciesList(…)`), and remove `soon: 1`.
 
 ## Licence
 

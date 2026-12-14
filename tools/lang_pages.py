@@ -22,26 +22,26 @@ META = {
     "x": {
         "lang": "en",
         "title": "LibreWild – A Free Nature Quiz Game",
-        "desc": "A free nature quiz for the whole family and for schools. Identify birds, mammals, reptiles, fish, "
-                "plants and insects by photo, scientific name and sound. In Finnish, Swedish and English. No ads.",
+        "desc": "A free nature quiz for the whole family and for schools. Learn to recognise the birds, mammals, "
+                "plants and insects you meet in nature, by photo, scientific name and sound. No ads.",
     },
     "fi": {
         "lang": "fi",
         "title": "LibreWild – ilmainen luontovisa: tunnista linnut, eläimet ja kasvit",
-        "desc": "Ilmainen luontopeli koko perheelle ja kouluille. Tunnista Suomen lintuja, nisäkkäitä, matelijoita, "
-                "kaloja, kasveja ja hyönteisiä kuvasta, tieteellisestä nimestä ja äänestä. Ei mainoksia.",
+        "desc": "Ilmainen luontopeli koko perheelle ja kouluille. Opi tunnistamaan luonnossa liikkuessa kohtaamasi "
+                "linnut, nisäkkäät, kasvit ja hyönteiset kuvasta, tieteellisestä nimestä ja äänestä. Ei mainoksia.",
     },
     "sv": {
         "lang": "sv",
         "title": "LibreWild – gratis naturquiz: känn igen fåglar, djur och växter",
-        "desc": "Ett gratis naturspel för hela familjen och skolan. Känn igen fåglar, däggdjur, kräldjur, fiskar, "
-                "växter och insekter på bild, vetenskapligt namn och läte. Inga annonser.",
+        "desc": "Ett gratis naturspel för hela familjen och skolan. Lär dig känna igen fåglarna, däggdjuren, växterna "
+                "och insekterna du möter ute i naturen, på bild, vetenskapligt namn och läte. Inga annonser.",
     },
     "en": {
         "lang": "en",
         "title": "LibreWild – a free nature quiz: identify birds, animals and plants",
-        "desc": "A free nature game for families and schools. Identify Finnish birds, mammals, reptiles, fish, "
-                "plants and insects by photo, scientific name and sound. No ads.",
+        "desc": "A free nature game for families and schools. Learn to recognise the birds, mammals, plants and "
+                "insects you meet in Finnish nature, by photo, scientific name and sound. No ads.",
     },
 }
 OG_LOCALE = {"fi": "fi_FI", "sv": "sv_FI", "en": "en_GB"}
@@ -71,6 +71,7 @@ def seo_block(key):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "learningResourceType": "Game",
         "educationalUse": "Species identification",
+        "teaches": ["Recognising species in nature", "Biodiversity"],
         "audience": {"@type": "Audience", "audienceType": "Families, schools"},
         "author": {"@type": "Person", "name": "JP Hakoluoto"},
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
