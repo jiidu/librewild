@@ -1,7 +1,10 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, sfx, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, latinFirst, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
+/* the secondary name and the Latin name, in the order of the current language (see latinFirst) */
+const subNames = (sp, sub, latin) => latinFirst() ? latin(sp.latin) + sub(sub1(sp)) : sub(sub1(sp)) + latin(sp.latin);
+
 const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
 const ROUNDS = 10;
 document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
@@ -136,8 +139,9 @@ function round() {
       : `<div class="pic" id="pic">${picOf(sp)}${hasSound(sp) ? sndBtn('q') : ''}</div>`;
   /* in the Latin and sound modes the options are picture cards; in the Latin mode the options do not show the scientific name */
   const opt = (o, k) => G.mode === 'pic'
-    ? `<button class="opt o${k + 1}" data-k="${k}"><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(sub1(o))}</span><span class="la">${esc(o.latin)}</span></button>`
+    ? `<button class="opt o${k + 1}" data-k="${k}"><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span>${subNames(o, t => `<span class="en">${esc(t)}</span>`, t => `<span class="la">${esc(t)}</span>`)}</button>`
     : `<button class="opt card o${k + 1}" data-k="${k}"><span class="th">${picOf(o)}</span><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(G.mode === 'latin' ? sub1(o) : o.latin)}</span></button>`;
+  $('stage').classList.remove('answered');
   $('stage').innerHTML = clue + G.opts.map(opt).join('');
   $('fb').hidden = true;
   $('hint').textContent = '';
@@ -163,20 +167,18 @@ function answer(k) {
       G.streak = 0;
       G.missed.push(sp);
     }
-    sfx(false);
+    wrongSound();
     $('kTxt').textContent = G.streak;
     $('hint').textContent = G.opts.length - G.tries > 1 ? tr('tryAgain') : tr('oneLeft');
     return;
   }
   G.done = true;
   $('hint').textContent = '';
-  document.querySelectorAll('.opt').forEach((b, j) => {
+  document.querySelectorAll('.opt').forEach(b => {
     b.disabled = true;
-    if (G.opts[j] === sp)
-      b.classList.add('ok');
-    else if (!b.classList.contains('bad'))
-      b.classList.add('dim');
   });
+  /* the options disappear: the picture stays alone, with the explanation under it */
+  $('stage').classList.add('answered');
   let gain;
   if (G.tries === 1) {
     G.streak++;
@@ -193,17 +195,17 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  sfx(true);
+  /* a correct answer plays the species' own sound, no separate signal */
   if (SFX && hasSound(sp))
     setTimeout(() => {
       if (G && G.q[G.i] === sp)
         playSpecies(sp, document.querySelector('#pic .snd'));
-    }, 450);
+    }, 150);
   $('sTxt').textContent = G.score;
   $('kTxt').textContent = G.streak;
   const last = G.i >= G.q.length - 1;
   const head = G.tries === 1 ? (G.streak > 2 ? tr('okStreak')(G.streak) : tr('ok1')) : G.tries === 2 ? tr('ok2') : G.tries === 3 ? tr('ok3') : tr('ok4');
-  $('fb').innerHTML = `<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b> · ${esc(sub1(sp))} · <i>${esc(sp.latin)}</i></p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
+  $('fb').innerHTML = `<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
   $('fb').hidden = false;
   $('nextBtn').focus({ preventScroll: true });
   if (matchMedia('(max-width:560px)').matches)
@@ -223,7 +225,7 @@ function next() {
   }
 }
 
-const card = s => `<div class="mcard"><div class="th">${picOf(s, `${nm(s)} (${s.latin})`)}${hasSound(s) ? sndBtn(ALLSP.indexOf(s), 1) : ''}</div><div class="t"><b>${esc(nm(s))}</b><small>${esc(sub1(s))}</small><small><i>${esc(s.latin)}</i></small>`;
+const card = s => `<div class="mcard"><div class="th">${picOf(s, `${nm(s)} (${s.latin})`)}${hasSound(s) ? sndBtn(ALLSP.indexOf(s), 1) : ''}</div><div class="t"><b>${esc(nm(s))}</b>${subNames(s, t => `<small>${esc(t)}</small>`, t => `<small><i>${esc(t)}</i></small>`)}`;
 
 function end() {
   stopAud();

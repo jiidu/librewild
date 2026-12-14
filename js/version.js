@@ -6,9 +6,9 @@ const VDATE = '14.12.2026';
 const CHANGES = [
   [
     '1.7.1',
-    'Kaikki äänitteet ovat nyt yhtä voimakkaita ja noin 12 sekunnin mittaisia. Tietoja-osio kertoo pelin tarkoituksen. Koodi on jaettu selkeisiin tiedostoihin, mikä helpottaa uusien lajien ja maiden lisäämistä',
-    'Alla inspelningar är nu lika starka och cirka 12 sekunder långa. Avsnittet Om spelet berättar vad spelet är till för. Koden är uppdelad i tydliga filer, vilket gör det lättare att lägga till arter och länder',
-    'All recordings now play at the same volume and are about 12 seconds long. The About section explains what the game is for. The code is split into clear files, which makes it easier to add species and countries',
+    'Oikean vastauksen jälkeen vaihtoehdot katoavat ja selitys näkyy kuvan alla, ja kuuluu vain lajin oma ääni. Kaikki äänitteet ovat nyt yhtä voimakkaita ja noin 12 sekunnin mittaisia. Tietoja-osio kertoo pelin tarkoituksen. Koodi on jaettu selkeisiin tiedostoihin, mikä helpottaa uusien lajien ja maiden lisäämistä',
+    'Efter ett rätt svar försvinner alternativen och förklaringen visas under bilden, och bara artens eget läte hörs. Alla inspelningar är nu lika starka och cirka 12 sekunder långa. Avsnittet Om spelet berättar vad spelet är till för. Koden är uppdelad i tydliga filer, vilket gör det lättare att lägga till arter och länder',
+    'After a correct answer the options disappear, the explanation appears under the picture, and only the species\' own sound plays. All recordings now play at the same volume and are about 12 seconds long. The About section explains what the game is for. The code is split into clear files, which makes it easier to add species and countries',
   ],
   [
     '1.7.0',

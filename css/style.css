@@ -1139,3 +1139,36 @@ header.top {
     transition: none!important;
   }
 }
+
+/* after a correct answer: the options are hidden, the picture is shown alone and the explanation comes under it.
+   The id selector wins over the layout rules of the game modes and screen sizes above. */
+#stage.answered {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "pic";
+}
+
+#stage.answered .opt {
+  display: none;
+}
+
+#stage.answered .pic {
+  width: min(100%,640px);
+  height: auto;
+  aspect-ratio: 4/3;
+  justify-self: center;
+}
+
+#stage.answered + .hint {
+  display: none;
+}
+
+#fb {
+  max-width: 640px;
+}
+
+@media(max-width:560px) {
+  #fb {
+    position: static;
+    box-shadow: none;
+  }
+}
