@@ -355,8 +355,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/common-wasp.webp',
-      credit: 'Magne Flåten, CC BY-SA 3.0',
-      source: 'File:Vespula vulgaris-m.jpg',
+      credit: 'Frank Vassen from Brussels, Belgium, CC BY 2.0',
+      source: 'File:Guêpe commune (Vespula vulgaris) ♀, Parc de Woluwe, Bruxelles (52272964040).jpg',
     },
   },
   {

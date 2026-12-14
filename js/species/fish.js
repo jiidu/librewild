@@ -43,8 +43,8 @@ const FISH = [
     },
     photo: {
       file: 'images/atlantic-salmon.webp',
-      credit: 'Wolfgang Striewski, public domain',
-      source: 'File:Wst atlantischer lachs stoer 001.jpg',
+      credit: 'William W. Hartley (USFWS), public domain',
+      source: 'File:Atlantischer Lachs.jpg',
     },
   },
   {
@@ -58,8 +58,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-roach.webp',
-      credit: 'Algirdas (lt.wikipedia), crop by George Chernilevsky, CC BY-SA 3.0',
-      source: 'File:Rutilus rutilus by Algirdas cropped.jpg',
+      credit: 'Ullrich Mühlhoff, CC BY-SA 3.0',
+      source: 'File:Blausteinsee Tierwelt 03.jpg',
     },
   },
   {
@@ -88,8 +88,8 @@ const FISH = [
     },
     photo: {
       file: 'images/zander.webp',
-      credit: 'eLNuko, public domain',
-      source: 'File:Sander lucioperca 1.jpg',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Hal - Sander lucioperca - 1.jpg',
     },
   },
   {
@@ -134,7 +134,7 @@ const FISH = [
     photo: {
       file: 'images/brown-trout.webp',
       credit: 'USFWS Mountain Prairie, public domain',
-      source: 'File:Brown Trout (Salmo trutta) (53678765394).jpg',
+      source: 'File:Brown Trout (51238488071).jpg',
     },
   },
   {
@@ -163,8 +163,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-flounder.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Platichthys flesus 1.jpg',
+      credit: 'Peter van der Sluijs, CC BY-SA 4.0',
+      source: 'File:Beter een bot in het handje dan tien in het water.jpg',
     },
   },
   {
