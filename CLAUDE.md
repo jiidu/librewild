@@ -21,6 +21,7 @@
   - Prepare every new recording with `tools/prepare_audio.py`. It cuts about 12 s and normalises loudness.
   - Recordings must be under a free licence (CC BY, CC BY-SA, CC0 or public domain).
   - Do not measure volumes or play through every recording unless the user asks.
+  - Browser tests: start headless Chrome with `--mute-audio`, otherwise the sounds play through the user's speakers.
 - **Photos:**
   - Name the file `images/<species id>.webp`. Every photo needs a line in the photos table of `CREDITS.md` and a `photo` entry (file, author and licence, Commons file) in the species record.
   - The same free licences apply as for recordings.
