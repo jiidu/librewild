@@ -164,7 +164,7 @@ const FISH = [
     photo: {
       file: 'images/european-flounder.webp',
       credit: 'Peter van der Sluijs, CC BY-SA 4.0',
-      source: 'File:Beter een bot in het handje dan tien in het water.jpg',
+      source: 'File:Flounder have sometimes different colors in his back.jpg',
     },
   },
   {
@@ -298,8 +298,8 @@ const FISH = [
     },
     photo: {
       file: 'images/bluegill.webp',
-      credit: 'Paleo1954, CC BY-SA 4.0',
-      source: 'File:Bluegill (cropped).jpg',
+      credit: 'United States Fish and Wildlife Service, Public domain',
+      source: 'File:Bluegill.jpg',
     },
   },
   {
