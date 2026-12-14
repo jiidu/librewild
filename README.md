@@ -6,7 +6,7 @@ LibreWild is a free browser game for learning nature. It helps you recognise the
 
 ## Purpose of the project
 
-LibreWild wants to teach people to recognise animals and other species while they are out in nature, and to value nature and its diversity.
+LibreWild wants to teach people about the diversity of nature, and to help them recognise animals and other species while they are out in nature.
 
 ## Play it
 

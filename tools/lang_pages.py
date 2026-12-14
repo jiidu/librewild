@@ -42,38 +42,38 @@ META = {
 }
 
 # Static intro under the game, in the page's own language: crawlers read it without running the scripts,
-# and game.js shows it on the start screens only. The author is named in the text, not in a heading.
+# and game.js shows it only in the first view of a visit. It has no heading; the author is named in the text.
 INTRO = {
-    "fi": ("Ilmainen luontopeli koko perheelle", [
+    "fi": [
         "LibreWild on ilmainen luontovisa, jota pelataan suoraan selaimessa puhelimella, tabletilla tai "
         "tietokoneella. Tunnista yli 300 lintua, nisäkästä, kalaa, perhosta ja muuta hyönteistä, matelijaa, "
         "kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta sekä 49 koirarotua: valokuvasta, "
         "tieteellisestä nimestä tai oikeasta äänitteestä.",
-        "Peli opettaa luonnon monimuotoisuutta, auttaa tunnistamaan lajit luonnossa liikkuessa ja oppimaan "
-        "arvostamaan luontoa. Se sopii koko perheelle ja kouluopetukseen.",
+        "Peli opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajit luonnossa liikkuessa. "
+        "Se sopii koko perheelle ja kouluopetukseen.",
         "Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. Pelin on tehnyt JP Hakoluoto, "
         "ja se julkaistaan myöhemmin avoimena lähdekoodina (GPLv3).",
-    ]),
-    "sv": ("Ett gratis naturspel för hela familjen", [
+    ],
+    "sv": [
         "LibreWild är ett gratis naturquiz som spelas direkt i webbläsaren på mobil, surfplatta eller dator. "
         "Känn igen över 300 fåglar, däggdjur, fiskar, fjärilar och andra insekter, kräldjur, växter och svampar från Finland, "
         "Sverige, Norge, USA och Australien, och 49 hundraser: på foto, vetenskapligt namn eller en riktig "
         "inspelning.",
-        "Spelet lär ut naturens mångfald, hjälper dig att känna igen arterna ute i naturen och att lära dig "
-        "uppskatta naturen. Det passar hela familjen och skolan.",
+        "Spelet lär ut naturens mångfald och hjälper dig att känna igen arterna ute i naturen. "
+        "Det passar hela familjen och skolan.",
         "Helt gratis: inga annonser, ingen registrering och inga avgifter. Spelet har gjorts av JP Hakoluoto "
         "och kommer senare att publiceras som öppen källkod (GPLv3).",
-    ]),
-    "en": ("A free nature game for the whole family", [
+    ],
+    "en": [
         "LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. "
         "Identify over 300 birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi from Finland, Sweden, "
         "Norway, the United States and Australia, and 49 dog breeds: by photo, scientific name or a real "
         "recording.",
-        "The game teaches the diversity of nature, helps you recognise species when you are out in nature, "
-        "and helps you learn to value nature. It suits the whole family and schools.",
+        "The game teaches the diversity of nature and helps you recognise species when you are out in nature. "
+        "It suits the whole family and schools.",
         "Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, "
         "and it will later be released as open source (GPLv3).",
-    ]),
+    ],
 }
 INTRO["x"] = INTRO["en"]
 KEYWORDS = {
@@ -111,7 +111,7 @@ def seo_block(key):
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
         "learningResourceType": "Game",
         "educationalUse": "Species identification",
-        "teaches": ["Recognising species in nature", "Biodiversity", "Valuing nature"],
+        "teaches": ["Recognising species in nature", "Biodiversity"],
         "audience": {"@type": "Audience", "audienceType": "Families, schools"},
         "isFamilyFriendly": True,
         "keywords": KEYWORDS[key],
@@ -150,9 +150,9 @@ def seo_block(key):
 
 
 def intro_block(key):
-    head, paras = INTRO[key]
+    paras = INTRO[key]
     e = html.escape
-    return f"{ISTART}\n <h2>{e(head)}</h2>\n" + "".join(f" <p>{e(p)}</p>\n" for p in paras) + f" {IEND}"
+    return f"{ISTART}\n" + "".join(f" <p>{e(p)}</p>\n" for p in paras) + f" {IEND}"
 
 
 def page(src, key):

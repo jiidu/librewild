@@ -130,11 +130,34 @@ function renderMode() {
 
 let currentView = null;
 
+let firstView = null;
+const introSeenBefore = (() => {
+  try {
+    return sessionStorage.getItem('lvIntroSeen') === '1';
+  }
+  catch (e) {
+    return false;
+  }
+})();
+
+function rememberIntroSeen() {
+  try {
+    sessionStorage.setItem('lvIntroSeen', '1');
+  }
+  catch (e) {
+    /* storage can be blocked; then the intro may show once more */
+  }
+}
+
 function view(v) {
   ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
   $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
-  /* the static intro (written by tools/lang_pages.py) shows on the start screens only */
-  $('intro').hidden = !['langView', 'countryView'].includes(v);
+  /* The static intro (written by tools/lang_pages.py) shows only in the first view of a visit.
+     Choosing a language loads the language page, so the session remembers that the intro was seen. */
+  firstView = firstView || v;
+  if (v !== firstView)
+    rememberIntroSeen();
+  $('intro').hidden = v !== firstView || introSeenBefore;
   window.scrollTo(0, 0);
   currentView = v;
   keepBackEntry();
@@ -381,6 +404,7 @@ document.addEventListener('click', e => {
     st.lang = t.dataset.lang;
     store.set('lv-prefs2', st);
     if (t.dataset.lang !== PRESET) {
+      rememberIntroSeen();
       location.href = langUrl(t.dataset.lang);
       return;
     }
