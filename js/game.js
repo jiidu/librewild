@@ -1,9 +1,9 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, latinFirst, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
-/* the secondary name and the Latin name, in the order of the current language (see latinFirst) */
-const subNames = (sp, sub, latin) => latinFirst() ? latin(sp.latin) + sub(sub1(sp)) : sub(sub1(sp)) + latin(sp.latin);
+/* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
+const subNames = (sp, sub, latin) => latin(sp.latin) + sub(sub1(sp));
 
 const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
 const ROUNDS = 10;

@@ -63,8 +63,4 @@ const tr = k => {
 /* species name in the current language, and the secondary name: English when playing in Finnish, otherwise Finnish */
 const nm = sp => sp.name[st.lang] || sp.name.en;
 const sub1 = sp => st.lang === 'fi' ? sp.name.en : sp.name.fi;
-
-/* order of the names under the main name: in Finnish the English name comes before the Latin name;
-   in Swedish and English the Latin name comes first and the Finnish name last */
-const latinFirst = () => st.lang !== 'fi';
 const factOf = sp => sp.fact[st.lang] || sp.fact.en;
