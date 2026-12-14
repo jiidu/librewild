@@ -10,6 +10,7 @@
   5. Countries (`REGIONS`), then views and game logic.
 - **Views:** `langView`, `countryView`, `modeView`, `gameView`, `endView` and `browseView`. `view(id)` switches between them.
 - **Game modes:** `MODES` (`pic`, `latin`, `sound`). `MODE_POOL` decides which species each mode uses, and `poolFor(region, mode)` gives the pool.
+- **Code comments:** write them in English.
 - **UI text:** every UI string goes through `tr(key)`. Add each new key to all three languages (fi, sv, en).
 - **Species names:** `nm(sp)` gives the name in the current language, `sub1(sp)` gives the secondary name, and `factOf(sp)` gives the description.
 - **Recordings:**

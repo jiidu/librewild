@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  LibreWild – tunnista luonto kuvasta ja äänestä
+  LibreWild – identify nature by picture and sound
   Copyright (C) 2026 JP Hakoluoto
 
   This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,8 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .ghost:hover{background:var(--bg2)}
 [hidden]{display:none!important}
 
-/* aloitusnäkymät */
+/* start screens */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .screen{max-width:780px;margin:0 auto;text-align:center;padding:clamp(32px,9vh,90px) 0 24px}
 .screen h2{font-size:clamp(32px,4.6vw,44px);font-weight:800}
 .screen .sub{color:var(--mute);font-size:17px;margin:10px auto 0;max-width:46ch}
@@ -136,7 +137,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .mcard small{color:#4d6358;display:block;line-height:1.25}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .note{color:var(--mute);font-size:13px;margin-top:28px;text-align:center}
-/* pelimuodot */
+/* game modes */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
 .mode{border:2px solid var(--line);background:var(--bg2);border-radius:16px;padding:20px 14px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .mode i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--acc);color:#2a1a05;margin-bottom:8px}
@@ -167,7 +168,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
  .opt .fi{font-size:17px}
  .stage.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic pic" "o1 o2" "o3 o4"}
 }
-/* puhelin pystyssä: tiivis yläpalkki, vaihtoehdot kahdessa sarakkeessa ja palaute näkyvissä alareunassa */
+/* phone in portrait: compact header, options in two columns, feedback pinned to the bottom */
 @media(max-width:560px){
  .wrap{padding:10px 12px 28px}
  header.top{flex-wrap:nowrap;gap:8px;padding-bottom:8px}
@@ -213,8 +214,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 
  <section id="langView">
   <div class="screen">
-   <h2>Valitse kieli</h2>
-   <p class="sub">Välj språk · Choose language</p>
+   <h2 class="sr">Valitse kieli · Välj språk · Choose language</h2>
    <div class="langs" id="langs"></div>
   </div>
  </section>
@@ -256,7 +256,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 
 <script>
 {
-/* ================= SVG-apurit ================= */
+/* ================= SVG HELPERS ================= */
 let UID=0;const uid=()=>'k'+(++UID);
 const svg=(inner,label)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label||'Lajikuva'}">${inner}</svg>`;
 const rnd=(seed)=>{let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280}};
@@ -280,7 +280,7 @@ function bg(t){
  return s;
 }
 
-/* ================= LINTU ================= */
+/* ================= BIRD ================= */
 function bird(p){
  const o=Object.assign({back:'#7a7a6a',belly:'#e8e4d8',beak:'#3a3a3a',beakT:'cone',legs:'#7b6a5a',eye:'#111',tailL:1,size:1,pose:'perch',bg:'sky'},p);
  const breast=o.breast||o.belly,head=o.head||o.back,wing=o.wing||o.back,tail=o.tail||wing,L=o.tailL;
@@ -345,7 +345,7 @@ function owl(){
  return s;
 }
 
-/* ================= VESILINTU ================= */
+/* ================= WATERBIRD ================= */
 function water(p){
  const o=Object.assign({body:'#ccc',back:null,breast:null,neck:null,head:'#555',beak:'#333',neckT:'short',eye:'#111',tail:'#333'},p);
  const cb=uid();let s=bg('water');
@@ -376,7 +376,7 @@ function water(p){
  return s;
 }
 
-/* ================= NISÄKÄS ================= */
+/* ================= MAMMAL ================= */
 function quad(p){
  const o=Object.assign({body:'#8a6',legLen:60,rx:90,ry:38,hr:26,ear:'point',snout:'mid',tail:'bushy',scale:1,bg:'forest',drop:0},p);
  const G=262,cy=G-o.legLen-o.ry*.55,cx=225,legC=o.legC||o.body,lw=Math.max(11,o.ry*.33),head=o.head||o.body;
@@ -452,7 +452,7 @@ function seal(){
  return s;
 }
 
-/* ================= KASVIT ================= */
+/* ================= PLANTS ================= */
 const leaf=(x,y,l,w,a,c,rib)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0,0 Q${l*.45},${-w} ${l},0 Q${l*.45},${w} 0,0Z" fill="${c}"/>${rib!==false?`<path d="M2,0 L${l*.92},0" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>`:''}</g>`;
 const stem=(d,c,w)=>`<path d="${d}" stroke="${c||'#4f7f3a'}" stroke-width="${w||4}" fill="none" stroke-linecap="round"/>`;
 function flower(x,y,n,pr,pw,col,ctr,cr,rot){let s='';for(let i=0;i<n;i++){const a=360/n*i+(rot||0);s+=`<ellipse cx="${x}" cy="${y-pr}" rx="${pw}" ry="${pr}" fill="${col}" transform="rotate(${a} ${x} ${y})" stroke="rgba(0,0,0,.08)"/>`}return s+`<circle cx="${x}" cy="${y}" r="${cr}" fill="${ctr}"/>`}
@@ -565,7 +565,7 @@ function kantarelli(){let s=bg('moss');
  s+=c(140,170,1)+c(250,150,1.2)+c(320,200,.7);
  return s}
 
-/* ================= HYÖNTEISET ================= */
+/* ================= INSECTS ================= */
 const FW='M204,142 C230,90 300,48 352,58 C366,90 352,128 320,150 C285,165 240,168 206,160 Z',HW='M206,160 C250,160 300,170 310,205 C312,240 280,262 245,255 C222,248 210,215 206,175 Z';
 function fly(base,fore,hind,extra,bgT){
  const cf=uid(),chh=uid();
@@ -639,7 +639,7 @@ function muurahainen(){let s=bg('moss');
  s+=`<ellipse cx="266" cy="160" rx="54" ry="38" fill="#1d1715"/><ellipse cx="250" cy="146" rx="22" ry="9" fill="#fff" opacity=".18"/>`;
  return s}
 
-/* ================= ÄÄNET (Web Audio -synteesi) ================= */
+/* ================= SOUNDS (Web Audio synthesis) ================= */
 let AC=null,CUR={},NB=null;
 function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C()}if(AC.state==='suspended')AC.resume();return AC}
 function noiseBuf(c){if(NB)return NB;NB=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
@@ -652,7 +652,7 @@ function tone(c,out,t,e){const o=c.createOscillator(),g=c.createGain();o.type=e.
  n.connect(g).connect(out);env(c,g,t,e.d,e.v||.25);o.start(t);o.stop(t+e.d+.02)}
 function noise(c,out,t,e){const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseBuf(c);f.type=e.lp?'lowpass':'bandpass';f.frequency.value=e.bp;f.Q.value=e.q||1;
  s.connect(f).connect(g).connect(out);env(c,g,t,e.d,e.v||.3);s.start(t,Math.random());s.stop(t+e.d+.02)}
-/* luonnollisempi sävy: pehmeä alipäästö, kevyt kompressori ja metsämäinen kaiku */
+/* a more natural tone: soft low-pass, light compression and a forest-like reverb */
 let BUS=null;
 function bus(c){if(BUS)return BUS;const inp=c.createGain(),lp=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),cv=c.createConvolver(),wet=c.createGain(),dry=c.createGain();
  lp.type='lowpass';lp.frequency.value=9500;lp.Q.value=.5;
@@ -660,7 +660,7 @@ function bus(c){if(BUS)return BUS;const inp=c.createGain(),lp=c.createBiquadFilt
  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){const t=i/c.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-t*3.2)*(t<.012?t/.012:1)}}
  cv.buffer=ir;wet.gain.value=.22;dry.gain.value=.9;
  inp.connect(lp);lp.connect(dry).connect(comp);lp.connect(cv).connect(wet).connect(comp);comp.connect(c.destination);BUS=inp;return BUS}
-/* ch erottaa kanavat: pelin efektit (fx) eivät katkaise lajin ääntä (sp) */
+/* ch separates channels: game effects (fx) do not cut off the species sound (sp) */
 function playEv(ev,vol,ch='fx'){const c=ac();if(!c)return 0;
  if(CUR[ch]){const o=CUR[ch];o.gain.setTargetAtTime(0.0001,c.currentTime,.03);setTimeout(()=>o.disconnect(),300)}
  const out=c.createGain();out.gain.value=vol||.6;out.connect(bus(c));CUR[ch]=out;const t0=c.currentTime+.04;let end=0;
@@ -704,17 +704,17 @@ const SOUNDS={
  'Kekomuurahainen':()=>rep(26,.06,(t,i)=>N(t+(i*37%10)/400,.012,5000,{q:1,v:.3}))
 };
 const hasSound=sp=>!!(sp.sound||SOUNDS[sp.fi]);
-/* varaääni, jos lajilla ei ole omaa synteettistä ääntä eikä äänite toimi */
+/* fallback sound when a species has no synthesised sound of its own and the recording fails */
 const GENERIC=()=>[T(0,.18,2400,3000,{v:.14,vib:20,vr:12}),T(.28,.22,3000,2300,{v:.14,vib:20,vr:12})];
-/* ilmoitus, kun oikean äänitteen sijaan soitetaan synteettinen ääni */
+/* notice shown when a synthesised sound plays instead of a real recording */
 function sndNote(key){let n=$('sndNote');if(!n){n=document.createElement('div');n.id='sndNote';n.className='sndNote';n.setAttribute('role','status');document.body.appendChild(n)}
  n.textContent=tr(key);n.classList.add('on');clearTimeout(n._t);n._t=setTimeout(()=>n.classList.remove('on'),6000)}
 let AUD=null,AUDT=null,AUDG=null,AUDW=null;
 const MAXS=12;
 function stopAud(){clearInterval(AUDT);clearTimeout(AUDW);if(AUD){const a=AUD,g=AUDG;AUD=null;AUDG=null;
  if(g&&AC){g.gain.setTargetAtTime(0.0001,AC.currentTime,.08);setTimeout(()=>{a.pause();try{g.disconnect()}catch(e){}},400)}else a.pause()}}
-/* Aina kuuluu jokin ääni: oikea äänite, sen puuttuessa tai epäonnistuessa lajin
-   synteettinen ääni ja viimeisenä varana yleinen ääni. Synteettisestä äänestä kerrotaan käyttäjälle. */
+/* Some sound always plays: the real recording; if it is missing or fails, the species'
+   synthesised sound; and as a last resort a generic sound. The user is told when a sound is synthesised. */
 function playSpecies(sp,btn){
  stopAud();
  const mark=d=>{if(btn&&d){btn.classList.add('on');clearTimeout(btn._t);btn._t=setTimeout(()=>btn.classList.remove('on'),d*1000+150)}};
@@ -722,14 +722,14 @@ function playSpecies(sp,btn){
  if(!sp.sound)return synth('synthMissing');
  const a=new Audio(sp.sound),st=sp.st||0,c=ac();AUD=a;let ok=false;
  const fail=()=>{if(AUD!==a||ok)return;stopAud();synth('synthFailed')};
- /* äänitteiden voimakkuus tasataan Web Audiolla. file://-sivulla Web Audio mykistäisi äänitteen, joten soitetaan suoraan. */
+ /* recording volume is levelled with Web Audio. On file:// pages Web Audio would mute the recording, so it plays directly. */
  if(c&&location.protocol!=='file:'){try{const g=c.createGain();g.gain.value=sp.gain||1;c.createMediaElementSource(a).connect(g).connect(c.destination);AUDG=g}catch(e){AUDG=null}}
  if(!AUDG)a.volume=Math.min(1,sp.gain||1);
  a.addEventListener('loadedmetadata',()=>{if(st)a.currentTime=st;mark(Math.min(MAXS,(a.duration||MAXS)-st))},{once:true});
  a.addEventListener('playing',()=>{ok=true;clearTimeout(AUDW)},{once:true});
  a.addEventListener('error',fail,{once:true});
  a.play().catch(fail);
- /* vahtiajastin: jos äänite ei ala soida eikä lataus etene 5 sekuntiin, soitetaan synteettinen ääni */
+ /* watchdog: if the recording neither starts nor makes download progress within 5 seconds, play the synthesised sound */
  const watch=()=>{clearTimeout(AUDW);if(!ok)AUDW=setTimeout(fail,5000)};
  a.addEventListener('progress',watch);watch();
  const g=AUDG,base=sp.gain||1;
@@ -804,17 +804,37 @@ const FI=[
  {cat:'insect',fi:'Maakimalainen',en:'Buff-tailed bumblebee',la:'Bombus terrestris',fact:'Pörröinen ja pyöreä. Keltaiset vyöt ja vaalea takapää.',draw:bumble},
  {cat:'insect',fi:'Tarhamehiläinen',en:'Western honey bee',la:'Apis mellifera',fact:'Hoikka, kullanruskea ja tummaraitainen. Tekee hunajaa.',draw:honeybee},
  {cat:'insect',fi:'Ukonkorento',en:'Brown hawker',la:'Aeshna grandis',fact:'Suuri sudenkorento, jolla on ruskea ruumis ja meripihkan sävyiset siivet.',draw:korento},
- {cat:'insect',fi:'Kekomuurahainen',en:'Red wood ant',la:'Formica rufa',fact:'Punamusta muurahainen. Rakentaa metsään suuria havukekoja.',draw:muurahainen}
+ {cat:'insect',fi:'Kekomuurahainen',en:'Red wood ant',la:'Formica rufa',fact:'Punamusta muurahainen. Rakentaa metsään suuria havukekoja.',draw:muurahainen},
+ {cat:'bird',fi:'Kurki',en:'Common crane',la:'Grus grus',fact:'Pitkäjalkainen harmaa lintu, jolla on musta-valkoinen kaula ja punainen päälaki. Toitottaa kovaa ja kauas kuuluvasti.'},
+ {cat:'bird',fi:'Käki',en:'Common cuckoo',la:'Cuculus canorus',fact:'Harmaa, haukkaa muistuttava lintu, jonka vatsassa on poikkiviiruja. Koiras kukkuu "kuk-kuu". Munii muiden lintujen pesiin.'},
+ {cat:'bird',fi:'Korppi',en:'Common raven',la:'Corvus corax',fact:'Suurin varislintu ja kokonaan musta. Paksu nokka ja kiilamainen pyrstö. Ääni on syvä ja korahteleva.'},
+ {cat:'bird',fi:'Västäräkki',en:'White wagtail',la:'Motacilla alba',fact:'Musta, valkoinen ja harmaa lintu, joka heiluttaa pitkää pyrstöään. Palaa keväällä ensimmäisten muuttolintujen joukossa.'},
+ {cat:'bird',fi:'Haarapääsky',en:'Barn swallow',la:'Hirundo rustica',fact:'Sinimusta selkä, punaruskea kurkku ja pitkät pyrstösiimat. Pesii navetoissa ja latojen sisällä.'},
+ {cat:'bird',fi:'Satakieli',en:'Thrush nightingale',la:'Luscinia luscinia',fact:'Huomaamaton ruskea lintu, joka laulaa kovaa ja monipuolisesti kesäöinä lehdoissa ja rantapensaikoissa.'},
+ {cat:'bird',fi:'Metso',en:'Western capercaillie',la:'Tetrao urogallus',fact:'Suurin kanalintu. Koiras on tumma, ja sillä on punainen kulma ja vaalea nokka. Naaras on kirjavan ruskea.'},
+ {cat:'bird',fi:'Teeri',en:'Black grouse',la:'Lyrurus tetrix',fact:'Koiras on sinimusta, ja sen pyrstö on lyyran muotoinen ja alta valkoinen. Keväällä koiraat kuhertavat soitimella.'},
+ {cat:'bird',fi:'Viirupöllö',en:'Ural owl',la:'Strix uralensis',fact:'Iso, harmaanvaalea pöllö, jolla on pyöreä pää ilman korvatupsuja ja pienet tummat silmät. Puolustaa pesäänsä rohkeasti.'},
+ {cat:'bird',fi:'Kalalokki',en:'Common gull',la:'Larus canus',fact:'Valkoinen lokki, jolla on harmaa selkä sekä keltavihreä nokka ja jalat. Pienempi kuin harmaalokki.'},
+ {cat:'mammal',fi:'Liito-orava',en:'Siberian flying squirrel',la:'Pteromys volans',fact:'Pieni harmaa orava, jolla on suuret mustat silmät. Liitää puusta toiseen kylkien liitopoimujen avulla.'},
+ {cat:'mammal',fi:'Ahma',en:'Wolverine',la:'Gulo gulo',fact:'Tanakka, tummanruskea näätäeläin, jonka kyljissä on vaalea juova. Elää erämaissa Itä- ja Pohjois-Suomessa.'},
+ {cat:'mammal',fi:'Saukko',en:'Eurasian otter',la:'Lutra lutra',fact:'Ruskea, sulavalinjainen näätäeläin, jolla on paksu häntä. Ui ja sukeltaa taitavasti ja syö kalaa.'},
+ {cat:'mammal',fi:'Majava',en:'Eurasian beaver',la:'Castor fiber',fact:'Suuri jyrsijä, jolla on leveä ja litteä häntä. Kaataa puita hampaillaan ja rakentaa patoja.'},
+ {cat:'herp',fi:'Kyy',en:'Common European adder',la:'Vipera berus',fact:'Suomen ainoa myrkkykäärme. Selässä on tumma siksak-kuvio. Väri vaihtelee harmaasta ruskeaan ja mustaan.'},
+ {cat:'herp',fi:'Sisilisko',en:'Viviparous lizard',la:'Zootoca vivipara',fact:'Pieni ruskea lisko, joka lämmittelee auringossa kivillä ja kannoilla. Synnyttää eläviä poikasia.'},
+ {cat:'herp',fi:'Ruskosammakko',en:'Common frog',la:'Rana temporaria',fact:'Ruskea sammakko, jolla on tumma laikku silmän takana. Kutee aikaisin keväällä, ja koiraat kurnuttavat matalasti.'},
+ {cat:'herp',fi:'Rupikonna',en:'Common toad',la:'Bufo bufo',fact:'Tanakka, nystyräinen ja ruskea. Kävelee kömpelösti hyppimisen sijaan ja liikkuu etenkin iltaisin.'},
+ {cat:'fish',fi:'Hauki',en:'Northern pike',la:'Esox lucius',fact:'Pitkä, vihertävä petokala, jolla on vaaleita täpliä ja leveä, hampainen suu. Väijyy saalista kaislikossa.'},
+ {cat:'fish',fi:'Ahven',en:'European perch',la:'Perca fluviatilis',fact:'Vihertävä kala, jolla on tummat poikkijuovat ja punaiset vatsa- ja peräevät. Selkäevässä on piikkejä. Suomen kansalliskala.'}
 ];
 
-/* Oikeat äänitteet (Wikimedia Commons, vapaat lisenssit). Puuttuvilla lajeilla käytetään syntetisoitua ääntä. */
-/*REC*/const REC={"Talitiainen": ["sounds/great-tit.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Parus major song.ogg", 0.3, 0.69], "Sinitiainen": ["sounds/blue-tit.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Cyanistes caeruleus.ogg", 0.55, 1.19], "Viherpeippo": ["sounds/greenfinch.mp3", "Hugo.arg, CC0", "File:Carduelis chloris song.ogg", 0, 1.21], "Keltasirkku": ["sounds/yellowhammer.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Emberiza citrinella.ogg", 1.6, 1.95], "Mustarastas": ["sounds/blackbird.mp3", "Oona Räisänen (Mysid), public domain", "File:Turdus merula 2.ogg", 1.25, 0.87], "Harakka": ["sounds/magpie.mp3", "Oona Räisänen (Mysid), public domain", "File:Pica pica.ogg", 0.6, 0.82], "Varis": ["sounds/hooded-crow.mp3", "Oona Räisänen (Mysid), public domain", "File:Corvus cornix.ogg", 0.65, 0.78], "Käpytikka": ["sounds/great-spotted-woodpecker.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Dendrocopos major.ogg", 0, 1.48], "Punatulkku": ["sounds/bullfinch.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Pyrrhula pyrrhula - Eurasian Bullfinch XC539302.mp3", 0, 7.35], "Peippo": ["sounds/chaffinch.mp3", "Alexander Kurthy, CC BY-SA 4.0", "File:Fringilla coelebs - Common Chaffinch XC108344.mp3", 0, 7.58], "Punarinta": ["sounds/robin.mp3", "Jochem verweij, CC BY-SA 4.0", "File:Erithacus rubecula - European Robin XC503644.mp3", 0, 1.66], "Räkättirastas": ["sounds/fieldfare.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Turdus pilaris - Fieldfare XC531160.mp3", 0.7, 5.0], "Närhi": ["sounds/jay.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Garrulus glandarius - Eurasian Jay XC541675.mp3", 0.45, 5.81], "Laulujoutsen": ["sounds/whooper-swan.mp3", "Pascal Christe, CC BY-SA 4.0", "File:Cygnus cygnus - Whooper Swan XC510800.mp3", 0.7, 6.94], "Karhu": ["sounds/brown-bear.mp3", "NPS & MSU Acoustic Atlas (Yellowstone), public domain", "File:Yellowstone sound library - Grizzly Bears Roar - 001.mp3", 0.8, 2.55], "Kettu": ["sounds/red-fox.mp3", "Jugrü, CC BY-SA 3.0", "File:Bellender Fuchs.ogg", 0.35, 4.81], "Susi": ["sounds/grey-wolf.mp3", "U.S. Fish and Wildlife Service, public domain", "File:Wolf howls.ogg", 0, 3.62], "Mäyrä": ["sounds/badger.mp3", "Aubrey John Williams / The British Library, CC BY-SA 4.0", "File:European Badger (Meles meles) (W1CDR0001490 BD4).ogg", 3.6, 1.67], "Maakimalainen": ["sounds/buff-tailed-bumblebee.mp3", "Oona Räisänen (Mysid), public domain", "File:Bombus buzz.ogg", 1.1, 1.3], "Tarhamehiläinen": ["sounds/honey-bee.mp3", "Skinkie, CC0", "File:Honeybee-hive.ogg", 0, 0.97], "Siili": ["sounds/hedgehog.mp3", "Richard Huber, CC BY-SA 4.0", "File:Braunigel Drohgeräusche.ogg", 0, 3.05], "Huuhkaja": ["sounds/eagle-owl.mp3", "Mirko Tomasi, CC BY-SA 4.0", "File:Bubo bubo - Eurasian Eagle-Owl XC461330.mp3", 2.55, 4.31]};
+/* Real recordings (Wikimedia Commons, free licences): [file, credit, Commons file, start offset s, gain]. Species without one use a synthesised sound. */
+/*REC*/const REC={"Talitiainen": ["sounds/great-tit.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Parus major song.ogg", 0.3, 0.69], "Sinitiainen": ["sounds/blue-tit.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Cyanistes caeruleus.ogg", 0.55, 1.19], "Viherpeippo": ["sounds/greenfinch.mp3", "Hugo.arg, CC0", "File:Carduelis chloris song.ogg", 0, 1.21], "Keltasirkku": ["sounds/yellowhammer.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Emberiza citrinella.ogg", 1.6, 1.95], "Mustarastas": ["sounds/blackbird.mp3", "Oona Räisänen (Mysid), public domain", "File:Turdus merula 2.ogg", 1.25, 0.87], "Harakka": ["sounds/magpie.mp3", "Oona Räisänen (Mysid), public domain", "File:Pica pica.ogg", 0.6, 0.82], "Varis": ["sounds/hooded-crow.mp3", "Oona Räisänen (Mysid), public domain", "File:Corvus cornix.ogg", 0.65, 0.78], "Käpytikka": ["sounds/great-spotted-woodpecker.mp3", "Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0", "File:Dendrocopos major.ogg", 0, 1.48], "Punatulkku": ["sounds/bullfinch.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Pyrrhula pyrrhula - Eurasian Bullfinch XC539302.mp3", 0, 7.35], "Peippo": ["sounds/chaffinch.mp3", "Alexander Kurthy, CC BY-SA 4.0", "File:Fringilla coelebs - Common Chaffinch XC108344.mp3", 0, 7.58], "Punarinta": ["sounds/robin.mp3", "Jochem verweij, CC BY-SA 4.0", "File:Erithacus rubecula - European Robin XC503644.mp3", 0, 1.66], "Räkättirastas": ["sounds/fieldfare.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Turdus pilaris - Fieldfare XC531160.mp3", 0.7, 5.0], "Närhi": ["sounds/jay.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Garrulus glandarius - Eurasian Jay XC541675.mp3", 0.45, 5.81], "Laulujoutsen": ["sounds/whooper-swan.mp3", "Pascal Christe, CC BY-SA 4.0", "File:Cygnus cygnus - Whooper Swan XC510800.mp3", 0.7, 6.94], "Karhu": ["sounds/brown-bear.mp3", "NPS & MSU Acoustic Atlas (Yellowstone), public domain", "File:Yellowstone sound library - Grizzly Bears Roar - 001.mp3", 0.8, 2.55], "Kettu": ["sounds/red-fox.mp3", "Jugrü, CC BY-SA 3.0", "File:Bellender Fuchs.ogg", 0.35, 4.81], "Susi": ["sounds/grey-wolf.mp3", "U.S. Fish and Wildlife Service, public domain", "File:Wolf howls.ogg", 0, 3.62], "Mäyrä": ["sounds/badger.mp3", "Aubrey John Williams / The British Library, CC BY-SA 4.0", "File:European Badger (Meles meles) (W1CDR0001490 BD4).ogg", 3.6, 1.67], "Maakimalainen": ["sounds/buff-tailed-bumblebee.mp3", "Oona Räisänen (Mysid), public domain", "File:Bombus buzz.ogg", 1.1, 1.3], "Tarhamehiläinen": ["sounds/honey-bee.mp3", "Skinkie, CC0", "File:Honeybee-hive.ogg", 0, 0.97], "Siili": ["sounds/hedgehog.mp3", "Richard Huber, CC BY-SA 4.0", "File:Braunigel Drohgeräusche.ogg", 0, 3.05], "Huuhkaja": ["sounds/eagle-owl.mp3", "Mirko Tomasi, CC BY-SA 4.0", "File:Bubo bubo - Eurasian Eagle-Owl XC461330.mp3", 2.55, 4.31], "Kurki": ["sounds/common-crane.mp3", "Pálos Lőrinc, CC BY-SA 4.0", "File:Grus grus - Common Crane XC594758.mp3", 0, 1], "Käki": ["sounds/common-cuckoo.mp3", "Benoît Van Hecke, CC BY-SA 4.0", "File:Cuculus canorus - Common Cuckoo XC542432.mp3", 0, 1], "Korppi": ["sounds/common-raven.mp3", "Jonathon Jongsma, CC BY-SA 3.0", "File:Corvus corax - Northern Raven - XC110257, noisefiltered-cropped.oga", 0, 1], "Västäräkki": ["sounds/white-wagtail.mp3", "Pascal Christe, CC BY-SA 4.0", "File:Motacilla alba - White Wagtail XC466458.mp3", 0, 1], "Haarapääsky": ["sounds/barn-swallow.mp3", "Jonathon Jongsma, CC BY-SA 3.0", "File:Hirundo rustica - Barn Swallow XC83449.mp3", 0, 1], "Satakieli": ["sounds/thrush-nightingale.mp3", "Oona Räisänen (Mysid), Public domain", "File:Luscinia luscinia.ogg", 0, 1], "Teeri": ["sounds/black-grouse.mp3", "Lawrence Shove / The British Library, CC BY-SA 4.0", "File:Black Grouse (Tetrao tetrix) (W1CDR0001396 BD3).ogg", 0, 1], "Viirupöllö": ["sounds/ural-owl.mp3", "Alexander Kürthy, CC BY-SA 4.0", "File:Strix uralensis - Ural Owl XC314566.mp3", 0, 1], "Kalalokki": ["sounds/common-gull.mp3", "Ryan Hodnett, CC BY-SA 4.0", "File:Common Gull (Fiskemåke) (Larus canus) - Tromsø, Norway 2023-07-07 (08).mp3", 0, 1], "Ruskosammakko": ["sounds/common-frog.mp3", "Gilles San Martin, CC BY-SA 3.0", "File:Rana temporaria 120329-015849.ogg", 0, 1], "Rupikonna": ["sounds/common-toad.mp3", "Eric Nobles / The British Library, CC BY 4.0", "File:Common Toad (Bufo bufo) (W BUFO BUFO R3 C2).ogg", 0, 1]};
 FI.forEach(s=>{const r=REC[s.fi];if(r){s.sound=r[0];s.credit=r[1];s.src=r[2];s.st=r[3];s.gain=r[4]}});/*/REC*/
-/* valokuvat: Wikimedia Commonsista vapailla lisensseillä, tekijät CREDITS.md:ssä. [tiedosto, tekijä ja lisenssi, Commons-sivu] */
-/*PHOTO*/const PHOTO={"Talitiainen": ["images/great-tit.webp", "Frank Vassen from Brussels, Belgium, CC BY 2.0", "File:Great tit (Parus major), Parc de Woluwé, Brussels (13042792905).jpg"], "Sinitiainen": ["images/eurasian-blue-tit.webp", "Sławek Staszczuk, CC BY-SA 3.0", "File:Parus caeruleus1.jpg"], "Punatulkku": ["images/eurasian-bullfinch.webp", "Francis Franklin, CC BY-SA 3.0", "File:Bullfinch male.jpg"], "Peippo": ["images/common-chaffinch.webp", "MichaelMaggs, edited by Arad, CC BY-SA 2.5", "File:Fringilla coelebs chaffinch male edit2.jpg"], "Viherpeippo": ["images/european-greenfinch.webp", "Estormiz, CC0", "File:Carduelis chloris Oulu 20120507.JPG"], "Keltasirkku": ["images/yellowhammer.webp", "Ómar Runólfsson, CC BY 2.0", "File:Emberiza citrinella -Midtjylland, Denmark -male-8.jpg"], "Punarinta": ["images/european-robin.webp", "Francis C. Franklin, CC BY-SA 3.0", "File:Erithacus rubecula with cocked head.jpg"], "Mustarastas": ["images/common-blackbird.webp", "Hobbyfotowiki, CC0", "File:Amselmännchen der Unterart T. m. azorensis auf Terceira.jpg"], "Räkättirastas": ["images/fieldfare.webp", "Frankie Fouganthin, CC BY-SA 4.0", "File:Björktrast (Turdus pilaris)-4.jpg"], "Harakka": ["images/eurasian-magpie.webp", "Alexis Lours, CC BY 4.0", "File:Eurasian magpie 2024 03 03 02.jpg"], "Varis": ["images/hooded-crow.webp", "Donald Hobern from Copenhagen, Denmark, CC BY 2.0", "File:Corvus cornix (33515567265).jpg"], "Närhi": ["images/eurasian-jay.webp", "Luc Viatour, CC BY-SA 3.0", "File:Garrulus glandarius 1 Luc Viatour.jpg"], "Käpytikka": ["images/great-spotted-woodpecker.webp", "Плешков Алексей, CC BY-SA 3.0", "File:Дятел большой пёстрый KR 01.jpg"], "Laulujoutsen": ["images/whooper-swan.webp", "Pascal Aleixandre, CC BY-SA 3.0", "File:Cygnus cygnus 070416 IOL.jpg"], "Sinisorsa": ["images/mallard.webp", "Rolf Dietrich Brecher from Germany, CC BY 2.0", "File:Anas platyrhynchos (mixed pair) (32428014687).jpg"], "Telkkä": ["images/common-goldeneye.webp", "Calibas, CC BY-SA 3.0", "File:Common Goldeneye.jpg"], "Kuikka": ["images/black-throated-loon.webp", "Robert Bergman, Public domain", "File:Gavia arctica1.jpg"], "Huuhkaja": ["images/eurasian-eagle-owl.webp", "Alvesgaspar, CC BY-SA 4.0", "File:Bubo September 2014-5a.jpg"], "Kettu": ["images/red-fox.webp", "ClaudiaTen, CC BY-SA 4.0", "File:Portrait of a red fox in Rautas fjällurskog (4×3).jpg"], "Ilves": ["images/eurasian-lynx.webp", "Martin Mecnarowski, CC BY-SA 3.0", "File:Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg"], "Karhu": ["images/brown-bear.webp", "Robert F. Tobler, CC BY-SA 4.0", "File:Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg"], "Hirvi": ["images/moose.webp", "Ryan Hagerty, Public domain", "File:A male moose takes a rest in a field during a light rainshower.jpg"], "Poro": ["images/reindeer.webp", "Alexandre Buisse (Nattfodd), CC BY-SA 3.0", "File:20070818-0001-strolling reindeer.jpg"], "Orava": ["images/red-squirrel.webp", "Peter Trimming, CC BY 2.0", "File:Squirrel posing.jpg"], "Metsäjänis": ["images/mountain-hare.webp", "Правительство Волгоградской области, CC BY-SA 3.0", "File:Lepus timidus in Volgograd Oblast.jpg"], "Siili": ["images/european-hedgehog.webp", "Michael Gäbler, CC BY-SA 3.0", "File:Erinaceus europaeus (Linnaeus, 1758).jpg"], "Susi": ["images/grey-wolf.webp", "Mas3cf, CC BY-SA 4.0", "File:Eurasian wolf 2.jpg"], "Mäyrä": ["images/european-badger.webp", "Charles J. Sharp, CC BY-SA 4.0", "File:European badger (Meles meles taxus) Drenthe.jpg"], "Saimaannorppa": ["images/saimaa-ringed-seal.webp", "Linda Lötjönen, CC BY 4.0", "File:Pusa hispida saimensis 304551354.jpg"], "Kielo": ["images/lily-of-the-valley.webp", "Ivar Leidus, CC BY-SA 4.0", "File:Convallaria majalis inflorescence - Keila.jpg"], "Sinivuokko": ["images/liverleaf.webp", "Archenzo (Wikimedia Commons), CC BY-SA 3.0", "File:Hepatica nobilis plant.JPG"], "Valkovuokko": ["images/wood-anemone.webp", "W. Bulach, CC BY-SA 4.0", "File:.00 2814 Blüte des Buschwindröschen (Anemone nemorosa).jpg"], "Voikukka": ["images/dandelion.webp", "Maksim (Wikimedia Commons), CC BY-SA 3.0", "File:Maskros 2.jpg"], "Päivänkakkara": ["images/oxeye-daisy.webp", "Victor M. Vicente Selvas, Public domain", "File:Leucanthemum vulgare15.06.07.JPG"], "Kissankello": ["images/harebell.webp", "Tigerente (Wikimedia Commons), CC BY-SA 3.0", "File:Campanula rotondifolia.jpg"], "Kanerva": ["images/heather.webp", "Aqwis, CC BY-SA 3.0", "File:CallunaVulgaris.jpg"], "Mustikka": ["images/bilberry.webp", "Татьяна Прозорова, CC0", "File:Vaccinium myrtillus 30999834.jpg"], "Puolukka": ["images/lingonberry.webp", "Jonas Bergsten, Public domain", "File:Vaccinium vitis-idaea 20060824 003.jpg"], "Metsämansikka": ["images/wild-strawberry.webp", "Jörg Hempel, CC BY-SA 3.0 de", "File:Fragaria vesca LC0389.jpg"], "Maitohorsma": ["images/fireweed.webp", "Marius Vassnes, CC BY-SA 4.0", "File:C⁠hamaenerion angustifolium.jpg"], "Rauduskoivu": ["images/silver-birch.webp", "Percita (Flickr), CC BY-SA 2.0", "File:Betula pendula Finland.jpg"], "Kuusi": ["images/norway-spruce.webp", "Ivar Leidus, CC BY-SA 3.0 ee", "File:Kuusk Keila-Paldiski rdt ääres.jpg"], "Mänty": ["images/scots-pine.webp", "Bruce (Flickr), CC BY-SA 2.0", "File:Pinus sylvestris Glenmuick.jpg"], "Kärpässieni": ["images/fly-agaric.webp", "Onderwijsgek, CC BY-SA 3.0 nl", "File:Amanita muscaria 3 vliegenzwammen op rij.jpg"], "Kantarelli": ["images/chanterelle.webp", "Strobilomyces (Wikimedia Commons), CC BY-SA 3.0", "File:Chanterelle Cantharellus cibarius.jpg"], "Nokkosperhonen": ["images/small-tortoiseshell.webp", "Böhringer Friedrich, CC BY-SA 2.5", "File:Kleiner Fuchs, Aglais urticae.JPG"], "Sitruunaperhonen": ["images/common-brimstone.webp", "Thomas Bresson, CC BY 2.0", "File:Gonepteryx rhamni - Citron-1.jpg"], "Neitoperhonen": ["images/european-peacock.webp", "Korall, CC BY-SA 3.0", "File:Inachis io Lill-Jansskogen.JPG"], "Amiraali": ["images/red-admiral.webp", "Toni Wöhrl, CC BY-SA 4.0", "File:Red Admiral near Lerik Hirkan National Park WDPA ID 313470.jpg"], "Ritariperhonen": ["images/old-world-swallowtail.webp", "Jean-Pol GRANDMONT, CC BY 3.0", "File:Papilio Machaon JPG1a.jpg"], "Seitsenpistepirkko": ["images/seven-spot-ladybird.webp", "Reytan (Wikimedia Commons), CC BY-SA 3.0", "File:BIEDRONA.JPG"], "Kultasepänkiitäjäinen": ["images/rose-chafer.webp", "Chrumps, CC BY-SA 3.0", "File:Cetonia-aurata.jpg"], "Maakimalainen": ["images/buff-tailed-bumblebee.webp", "Alvesgaspar, CC BY-SA 3.0", "File:Bumblebee October 2007-3a.jpg"], "Tarhamehiläinen": ["images/western-honey-bee.webp", "Ivar Leidus, CC BY-SA 4.0", "File:Apis mellifera - Cirsium arvense - Keila.jpg"], "Ukonkorento": ["images/brown-hawker.webp", "G.-U. Tolkiehn, CC BY 2.5", "File:Aeshna grandis f 1812.jpg"], "Kekomuurahainen": ["images/red-wood-ant.webp", "Richard Bartz, Munich Makro Freak, CC BY-SA 2.5", "File:A Formica rufa sideview.jpg"]};
+/* Photos from Wikimedia Commons under free licences, credited in CREDITS.md: [file, author and licence, Commons file]. A photo replaces the drawing. */
+/*PHOTO*/const PHOTO={"Talitiainen": ["images/great-tit.webp", "Frank Vassen from Brussels, Belgium, CC BY 2.0", "File:Great tit (Parus major), Parc de Woluwé, Brussels (13042792905).jpg"], "Sinitiainen": ["images/eurasian-blue-tit.webp", "Sławek Staszczuk, CC BY-SA 3.0", "File:Parus caeruleus1.jpg"], "Punatulkku": ["images/eurasian-bullfinch.webp", "Francis Franklin, CC BY-SA 3.0", "File:Bullfinch male.jpg"], "Peippo": ["images/common-chaffinch.webp", "MichaelMaggs, edited by Arad, CC BY-SA 2.5", "File:Fringilla coelebs chaffinch male edit2.jpg"], "Viherpeippo": ["images/european-greenfinch.webp", "Estormiz, CC0", "File:Carduelis chloris Oulu 20120507.JPG"], "Keltasirkku": ["images/yellowhammer.webp", "Ómar Runólfsson, CC BY 2.0", "File:Emberiza citrinella -Midtjylland, Denmark -male-8.jpg"], "Punarinta": ["images/european-robin.webp", "Francis C. Franklin, CC BY-SA 3.0", "File:Erithacus rubecula with cocked head.jpg"], "Mustarastas": ["images/common-blackbird.webp", "Hobbyfotowiki, CC0", "File:Amselmännchen der Unterart T. m. azorensis auf Terceira.jpg"], "Räkättirastas": ["images/fieldfare.webp", "Frankie Fouganthin, CC BY-SA 4.0", "File:Björktrast (Turdus pilaris)-4.jpg"], "Harakka": ["images/eurasian-magpie.webp", "Alexis Lours, CC BY 4.0", "File:Eurasian magpie 2024 03 03 02.jpg"], "Varis": ["images/hooded-crow.webp", "Donald Hobern from Copenhagen, Denmark, CC BY 2.0", "File:Corvus cornix (33515567265).jpg"], "Närhi": ["images/eurasian-jay.webp", "Luc Viatour, CC BY-SA 3.0", "File:Garrulus glandarius 1 Luc Viatour.jpg"], "Käpytikka": ["images/great-spotted-woodpecker.webp", "Плешков Алексей, CC BY-SA 3.0", "File:Дятел большой пёстрый KR 01.jpg"], "Laulujoutsen": ["images/whooper-swan.webp", "Pascal Aleixandre, CC BY-SA 3.0", "File:Cygnus cygnus 070416 IOL.jpg"], "Sinisorsa": ["images/mallard.webp", "Rolf Dietrich Brecher from Germany, CC BY 2.0", "File:Anas platyrhynchos (mixed pair) (32428014687).jpg"], "Telkkä": ["images/common-goldeneye.webp", "Calibas, CC BY-SA 3.0", "File:Common Goldeneye.jpg"], "Kuikka": ["images/black-throated-loon.webp", "Robert Bergman, Public domain", "File:Gavia arctica1.jpg"], "Huuhkaja": ["images/eurasian-eagle-owl.webp", "Alvesgaspar, CC BY-SA 4.0", "File:Bubo September 2014-5a.jpg"], "Kettu": ["images/red-fox.webp", "ClaudiaTen, CC BY-SA 4.0", "File:Portrait of a red fox in Rautas fjällurskog (4×3).jpg"], "Ilves": ["images/eurasian-lynx.webp", "Martin Mecnarowski, CC BY-SA 3.0", "File:Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg"], "Karhu": ["images/brown-bear.webp", "Robert F. Tobler, CC BY-SA 4.0", "File:Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg"], "Hirvi": ["images/moose.webp", "Ryan Hagerty, Public domain", "File:A male moose takes a rest in a field during a light rainshower.jpg"], "Poro": ["images/reindeer.webp", "Alexandre Buisse (Nattfodd), CC BY-SA 3.0", "File:20070818-0001-strolling reindeer.jpg"], "Orava": ["images/red-squirrel.webp", "Peter Trimming, CC BY 2.0", "File:Squirrel posing.jpg"], "Metsäjänis": ["images/mountain-hare.webp", "Правительство Волгоградской области, CC BY-SA 3.0", "File:Lepus timidus in Volgograd Oblast.jpg"], "Siili": ["images/european-hedgehog.webp", "Michael Gäbler, CC BY-SA 3.0", "File:Erinaceus europaeus (Linnaeus, 1758).jpg"], "Susi": ["images/grey-wolf.webp", "Mas3cf, CC BY-SA 4.0", "File:Eurasian wolf 2.jpg"], "Mäyrä": ["images/european-badger.webp", "Charles J. Sharp, CC BY-SA 4.0", "File:European badger (Meles meles taxus) Drenthe.jpg"], "Saimaannorppa": ["images/saimaa-ringed-seal.webp", "Linda Lötjönen, CC BY 4.0", "File:Pusa hispida saimensis 304551354.jpg"], "Kielo": ["images/lily-of-the-valley.webp", "Ivar Leidus, CC BY-SA 4.0", "File:Convallaria majalis inflorescence - Keila.jpg"], "Sinivuokko": ["images/liverleaf.webp", "Archenzo (Wikimedia Commons), CC BY-SA 3.0", "File:Hepatica nobilis plant.JPG"], "Valkovuokko": ["images/wood-anemone.webp", "W. Bulach, CC BY-SA 4.0", "File:.00 2814 Blüte des Buschwindröschen (Anemone nemorosa).jpg"], "Voikukka": ["images/dandelion.webp", "Maksim (Wikimedia Commons), CC BY-SA 3.0", "File:Maskros 2.jpg"], "Päivänkakkara": ["images/oxeye-daisy.webp", "Victor M. Vicente Selvas, Public domain", "File:Leucanthemum vulgare15.06.07.JPG"], "Kissankello": ["images/harebell.webp", "Tigerente (Wikimedia Commons), CC BY-SA 3.0", "File:Campanula rotondifolia.jpg"], "Kanerva": ["images/heather.webp", "Aqwis, CC BY-SA 3.0", "File:CallunaVulgaris.jpg"], "Mustikka": ["images/bilberry.webp", "Татьяна Прозорова, CC0", "File:Vaccinium myrtillus 30999834.jpg"], "Puolukka": ["images/lingonberry.webp", "Jonas Bergsten, Public domain", "File:Vaccinium vitis-idaea 20060824 003.jpg"], "Metsämansikka": ["images/wild-strawberry.webp", "Jörg Hempel, CC BY-SA 3.0 de", "File:Fragaria vesca LC0389.jpg"], "Maitohorsma": ["images/fireweed.webp", "Marius Vassnes, CC BY-SA 4.0", "File:C⁠hamaenerion angustifolium.jpg"], "Rauduskoivu": ["images/silver-birch.webp", "Percita (Flickr), CC BY-SA 2.0", "File:Betula pendula Finland.jpg"], "Kuusi": ["images/norway-spruce.webp", "Ivar Leidus, CC BY-SA 3.0 ee", "File:Kuusk Keila-Paldiski rdt ääres.jpg"], "Mänty": ["images/scots-pine.webp", "Bruce (Flickr), CC BY-SA 2.0", "File:Pinus sylvestris Glenmuick.jpg"], "Kärpässieni": ["images/fly-agaric.webp", "Onderwijsgek, CC BY-SA 3.0 nl", "File:Amanita muscaria 3 vliegenzwammen op rij.jpg"], "Kantarelli": ["images/chanterelle.webp", "Strobilomyces (Wikimedia Commons), CC BY-SA 3.0", "File:Chanterelle Cantharellus cibarius.jpg"], "Nokkosperhonen": ["images/small-tortoiseshell.webp", "Böhringer Friedrich, CC BY-SA 2.5", "File:Kleiner Fuchs, Aglais urticae.JPG"], "Sitruunaperhonen": ["images/common-brimstone.webp", "Thomas Bresson, CC BY 2.0", "File:Gonepteryx rhamni - Citron-1.jpg"], "Neitoperhonen": ["images/european-peacock.webp", "Korall, CC BY-SA 3.0", "File:Inachis io Lill-Jansskogen.JPG"], "Amiraali": ["images/red-admiral.webp", "Toni Wöhrl, CC BY-SA 4.0", "File:Red Admiral near Lerik Hirkan National Park WDPA ID 313470.jpg"], "Ritariperhonen": ["images/old-world-swallowtail.webp", "Jean-Pol GRANDMONT, CC BY 3.0", "File:Papilio Machaon JPG1a.jpg"], "Seitsenpistepirkko": ["images/seven-spot-ladybird.webp", "Reytan (Wikimedia Commons), CC BY-SA 3.0", "File:BIEDRONA.JPG"], "Kultasepänkiitäjäinen": ["images/rose-chafer.webp", "Chrumps, CC BY-SA 3.0", "File:Cetonia-aurata.jpg"], "Maakimalainen": ["images/buff-tailed-bumblebee.webp", "Alvesgaspar, CC BY-SA 3.0", "File:Bumblebee October 2007-3a.jpg"], "Tarhamehiläinen": ["images/western-honey-bee.webp", "Ivar Leidus, CC BY-SA 4.0", "File:Apis mellifera - Cirsium arvense - Keila.jpg"], "Ukonkorento": ["images/brown-hawker.webp", "G.-U. Tolkiehn, CC BY 2.5", "File:Aeshna grandis f 1812.jpg"], "Kekomuurahainen": ["images/red-wood-ant.webp", "Richard Bartz, Munich Makro Freak, CC BY-SA 2.5", "File:A Formica rufa sideview.jpg"], "Kurki": ["images/common-crane.webp", "Andreas Eichler, CC BY-SA 4.0", "File:2017.07.04.-01-Wendisch Rietz--Kranich.jpg"], "Käki": ["images/common-cuckoo.webp", "GabrielBuissart, CC BY-SA 3.0", "File:Cuculus canorus2.jpg"], "Korppi": ["images/common-raven.webp", "Accipiter (R. Altenkamp), CC BY-SA 3.0", "File:Corvus corax ad berlin 090516.jpg"], "Västäräkki": ["images/white-wagtail.webp", "Jac. Janssen, CC BY 2.0", "File:20180415 015 Winterswijk Witte kwikstaart (40785272624).jpg"], "Haarapääsky": ["images/barn-swallow.webp", "Charles J. Sharp, CC BY-SA 4.0", "File:Barn swallow (Hirundo rustica rustica).jpg"], "Satakieli": ["images/thrush-nightingale.webp", "cheloVechek, CC BY-SA 4.0", "File:Nightingale of ancient Uglich.JPG"], "Metso": ["images/western-capercaillie.webp", "Simon Bailey, CC BY 2.0", "File:Tetrao urogallus, Glenfeshie, Scotland 1.jpg"], "Teeri": ["images/black-grouse.webp", "Vnp at de.wikipedia, CC BY-SA 3.0", "File:Birkhahn.jpg"], "Viirupöllö": ["images/ural-owl.webp", "Tatiana Bulyonkova, CC BY-SA 2.0", "File:2012-11-01 Ural Owl, Novosibirsk Oblast, Russia.jpg"], "Kalalokki": ["images/common-gull.webp", "Andreas Trepte, CC BY-SA 2.5", "File:Larus canus Common Gull in Norway.jpg"], "Liito-orava": ["images/siberian-flying-squirrel.webp", "T-konno, CC BY-SA 4.0", "File:Pteromys volans orii.jpg"], "Ahma": ["images/wolverine.webp", "Zefram, CC BY 2.5", "File:Gulo gulo 2.jpg"], "Saukko": ["images/eurasian-otter.webp", "Matthias Kabel, CC BY-SA 3.0", "File:Lutra lutra Zoo Salzburg 20140330 03.jpg"], "Majava": ["images/eurasian-beaver.webp", "Per Harald Olsen, CC BY-SA 3.0", "File:Beaver pho34.jpg"], "Kyy": ["images/common-european-adder.webp", "Benny Trapp, CC BY 3.0", "File:Benny Trapp Vipera berus.jpg"], "Sisilisko": ["images/viviparous-lizard.webp", "Marek Szczepanek, CC BY-SA 3.0", "File:Lacerta vivipara 1 (Marek Szczepanek).jpg"], "Ruskosammakko": ["images/common-frog.webp", "Richard Bartz, CC BY-SA 2.5", "File:European Common Frog Rana temporaria.jpg"], "Rupikonna": ["images/common-toad.webp", "Taka, CC BY-SA 3.0", "File:Bufo bufo 2 (2005 07 11).jpg"], "Hauki": ["images/northern-pike.webp", "Georg Mittenecker, CC BY-SA 2.5", "File:Esox Lucius.JPG"], "Ahven": ["images/european-perch.webp", "Clément Bardot, CC BY-SA 4.0", "File:Perche franche (Perca fluviatilis).jpg"]};
 FI.forEach(s=>{const p=PHOTO[s.fi];if(p){s.photo=p[0];s.pcredit=p[1];s.psrc=p[2]}});/*/PHOTO*/
 
-/* Käännökset: ruotsalaiset nimet sekä kuvaukset englanniksi ja ruotsiksi */
+/* Translations: [Swedish name, English description, Swedish description] */
 const TR_SP={
 'Talitiainen':['talgoxe','Black head, white cheeks and a black "tie" down the yellow belly. The male\'s tie widens on the belly.','Svart huvud, vita kinder och en svart "slips" på den gula buken. Hanens slips breddas på buken.'],
 'Sinitiainen':['blåmes','Blue crown, white face and a dark eye stripe. Smaller than the great tit.','Blå hjässa, vitt ansikte och ett mörkt ögonstreck. Mindre än talgoxen.'],
@@ -871,13 +891,33 @@ const TR_SP={
 'Maakimalainen':['mörk jordhumla','Furry and round. Yellow bands and a pale tail end.','Lurvig och rund. Gula band och ljus bakdel.'],
 'Tarhamehiläinen':['honungsbi','Slender, golden brown with dark stripes. Makes honey.','Smal, gyllenbrun med mörka ränder. Gör honung.'],
 'Ukonkorento':['brun mosaikslända','A large dragonfly with a brown body and amber-tinted wings.','En stor trollslända med brun kropp och bärnstensfärgade vingar.'],
-'Kekomuurahainen':['röd skogsmyra','A red and black ant. Builds large mounds of needles in the forest.','En röd och svart myra. Bygger stora stackar av barr i skogen.']
+'Kekomuurahainen':['röd skogsmyra','A red and black ant. Builds large mounds of needles in the forest.','En röd och svart myra. Bygger stora stackar av barr i skogen.'],
+'Kurki':['trana','A tall grey bird with a black-and-white neck and a red crown. Its loud trumpeting call carries far.','En lång grå fågel med svartvit hals och röd hjässa. Det höga, trumpetande lätet hörs långt.'],
+'Käki':['gök','A grey, hawk-like bird with a barred belly. The male calls "cuck-oo". It lays its eggs in other birds\' nests.','En grå, hökliknande fågel med tvärbandad buk. Hanen ropar "ko-ko". Lägger sina ägg i andra fåglars bon.'],
+'Korppi':['korp','The largest crow, all black. Heavy bill and a wedge-shaped tail. Its call is a deep, croaking "kronk".','Den största kråkfågeln, helt svart. Kraftig näbb och kilformad stjärt. Lätet är ett djupt, kraxande "korp".'],
+'Västäräkki':['sädesärla','A black, white and grey bird that wags its long tail. One of the first migrants to return in spring.','En svart, vit och grå fågel som vippar med sin långa stjärt. En av de första flyttfåglarna på våren.'],
+'Haarapääsky':['ladusvala','Glossy blue-black back, a red-brown throat and long tail streamers. Nests inside barns and sheds.','Blåsvart rygg, rödbrun strupe och långa stjärtspröt. Häckar inne i ladugårdar och lador.'],
+'Satakieli':['näktergal','A plain brown bird that sings loudly and richly through summer nights in groves and lakeside thickets.','En anspråkslös brun fågel som sjunger kraftigt och omväxlande under sommarnätter i lundar och strandsnår.'],
+'Metso':['tjäder','The largest grouse. The male is dark, with a red patch above the eye and a pale bill. The female is mottled brown.','Den största hönsfågeln. Tuppen är mörk med rött ögonbryn och ljus näbb. Hönan är brunspräcklig.'],
+'Teeri':['orre','The male is blue-black, with a lyre-shaped tail that is white underneath. In spring the males gather to display and bubble.','Tuppen är blåsvart med lyrformad stjärt som är vit undertill. På våren spelar tupparna tillsammans.'],
+'Viirupöllö':['slaguggla','A large, pale grey owl with a round head without ear tufts and small dark eyes. It defends its nest boldly.','En stor, ljusgrå uggla med runt huvud utan örontofsar och små mörka ögon. Försvarar sitt bo modigt.'],
+'Kalalokki':['fiskmås','A white gull with a grey back and a yellow-green bill and legs. Smaller than the herring gull.','En vit mås med grå rygg och gulgröna ben och gulgrön näbb. Mindre än gråtruten.'],
+'Liito-orava':['flygekorre','A small grey squirrel with big black eyes. It glides from tree to tree on skin flaps along its sides.','En liten grå ekorre med stora svarta ögon. Den glidflyger mellan träden med hjälp av flyghud längs sidorna.'],
+'Ahma':['järv','A stocky, dark brown member of the weasel family with a pale band along its sides. Lives in the wilderness of eastern and northern Finland.','Ett kraftigt, mörkbrunt mårddjur med ett ljust band längs sidorna. Lever i ödemarker i östra och norra Finland.'],
+'Saukko':['utter','A brown, streamlined member of the weasel family with a thick tail. A skilful swimmer and diver that eats fish.','Ett brunt, strömlinjeformat mårddjur med tjock svans. Simmar och dyker skickligt och äter fisk.'],
+'Majava':['bäver','A large rodent with a broad, flat tail. It fells trees with its teeth and builds dams.','En stor gnagare med bred, platt svans. Fäller träd med tänderna och bygger dammar.'],
+'Kyy':['huggorm','Finland\'s only venomous snake. It has a dark zigzag pattern along its back. Its colour ranges from grey to brown or black.','Finlands enda giftorm. Har ett mörkt sicksackmönster längs ryggen. Färgen varierar från grå till brun och svart.'],
+'Sisilisko':['skogsödla','A small brown lizard that basks in the sun on rocks and stumps. It gives birth to live young.','En liten brun ödla som solar sig på stenar och stubbar. Föder levande ungar.'],
+'Ruskosammakko':['vanlig groda','A brown frog with a dark patch behind the eye. It spawns early in spring, when the males give low, purring croaks.','En brun groda med en mörk fläck bakom ögat. Leker tidigt på våren, då hanarna kurrar dovt.'],
+'Rupikonna':['vanlig padda','Stocky, warty and brown. It walks clumsily rather than hops, and is most active in the evening.','Kraftig, vårtig och brun. Går klumpigt i stället för att hoppa och är mest aktiv på kvällen.'],
+'Hauki':['gädda','A long, greenish predatory fish with pale spots and a wide, toothy mouth. It lies in wait for prey among the reeds.','En lång, grönaktig rovfisk med ljusa fläckar och en bred, tandad mun. Ligger på lur efter byten i vassen.'],
+'Ahven':['abborre','A greenish fish with dark vertical bars and red lower fins. Its dorsal fin is spiny. The national fish of Finland.','En grönaktig fisk med mörka tvärband och röda buk- och analfenor. Ryggfenan har taggar. Finlands nationalfisk.']
 };
 FI.forEach(s=>{const r=TR_SP[s.fi];if(r){s.sv=r[0][0].toUpperCase()+r[0].slice(1);s.fact_en=r[1];s.fact_sv=r[2]}});
 
 const I18N={
  fi:{tagline:'Tunnista laji kuvasta ja äänestä',pickCountry:'Valitse alue',countrySub:'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.',all:'Kaikki maat',soon:'Tulossa',nSpecies:n=>`${n} lajia`,
-  version:'Versio',about:'Tietoja pelistä',stats:(a)=>`Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
+  version:'Versio',about:'Tietoja pelistä',stats:(a)=>`Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.h} matelijaa ja sammakkoeläintä, ${a.f} kalaa, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
   changes:'Muutokset',credits:'Äänten lähteet',creditsNote:'Oikeat äänitteet ovat Wikimedia Commonsista vapailla lisensseillä. Muiden lajien äänet on syntetisoitu selaimessa.',source:'lähde',
   browse:'Selaa lajeja',browseTitle:'Lajit',browseSub:'Opettele tuntomerkit ennen peliä.',sfxOn:'Äänet päällä',sfxOff:'Äänet pois',menu:'Valikko',
   pickMode:'Valitse pelimuoto',changeMode:'Vaihda pelimuotoa',mode_pic:'Kuvasta',mode_pic_d:'Tunnista laji piirroksesta',mode_latin:'Latinaksi',mode_latin_d:'Valitse eläin tieteellisen nimen perusteella',mode_sound:'Äänestä',mode_sound_d:'Kuuntele ja tunnista eläin',
@@ -888,9 +928,9 @@ const I18N={
   msgs:['Täydellinen tulos! Olet todellinen luontotietäjä.','Hienoa! Tunnet luontoa hyvin.','Hyvä alku. Harjoittele vielä vähän.','Luonnossa riittää opittavaa. Kokeile uudelleen!'],
   review:'Kertaa nämä lajit',again:'Pelaa uudelleen',changeCountry:'Vaihda maata',best:s=>`Paras tulos: ${s} pistettä`,
   keys:'Näppäimet: 1–4 valitsee vastauksen, Enter siirtyy seuraavaan ja K soittaa äänen.',home:'Alkuun',
-  cat_bird:'Linnut',cat_mammal:'Nisäkkäät',cat_plant:'Kasvit ja sienet',cat_insect:'Hyönteiset'},
+  cat_bird:'Linnut',cat_mammal:'Nisäkkäät',cat_plant:'Kasvit ja sienet',cat_insect:'Hyönteiset',cat_herp:'Matelijat ja sammakkoeläimet',cat_fish:'Kalat'},
  sv:{tagline:'Känn igen arten på bild och läte',pickCountry:'Välj område',countrySub:'Titta på bilden, lyssna på lätet och välj rätt art.',all:'Alla länder',soon:'Kommer snart',nSpecies:n=>`${n} arter`,
-  version:'Version',about:'Om spelet',stats:(a)=>`Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.p} växter och svampar och ${a.i} insekter. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
+  version:'Version',about:'Om spelet',stats:(a)=>`Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.h} kräldjur och groddjur, ${a.f} fiskar, ${a.p} växter och svampar och ${a.i} insekter. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
   changes:'Ändringar',credits:'Ljudkällor',creditsNote:'De riktiga inspelningarna kommer från Wikimedia Commons med fria licenser. Övriga läten är syntetiserade i webbläsaren.',source:'källa',
   browse:'Bläddra bland arterna',browseTitle:'Arter',browseSub:'Lär dig kännetecknen före spelet.',sfxOn:'Ljud på',sfxOff:'Ljud av',menu:'Meny',
   pickMode:'Välj spelläge',changeMode:'Byt spelläge',mode_pic:'Från bild',mode_pic_d:'Känn igen arten på teckningen',mode_latin:'På latin',mode_latin_d:'Välj djuret utifrån det vetenskapliga namnet',mode_sound:'Från läte',mode_sound_d:'Lyssna och känn igen djuret',
@@ -901,9 +941,9 @@ const I18N={
   msgs:['Perfekt resultat! Du är en riktig naturkännare.','Snyggt! Du känner naturen väl.','En bra början. Öva lite till.','Naturen har mycket att lära ut. Försök igen!'],
   review:'Repetera de här arterna',again:'Spela igen',changeCountry:'Byt land',best:s=>`Bästa resultat: ${s} poäng`,
   keys:'Tangenter: 1–4 väljer svar, Enter går vidare och K spelar lätet.',home:'Till början',
-  cat_bird:'Fåglar',cat_mammal:'Däggdjur',cat_plant:'Växter och svampar',cat_insect:'Insekter'},
+  cat_bird:'Fåglar',cat_mammal:'Däggdjur',cat_plant:'Växter och svampar',cat_insect:'Insekter',cat_herp:'Kräldjur och groddjur',cat_fish:'Fiskar'},
  en:{tagline:'Identify species by picture and sound',pickCountry:'Choose a region',countrySub:'Look at the picture, listen to the sound and pick the right species.',all:'All countries',soon:'Coming soon',nSpecies:n=>`${n} species`,
-  version:'Version',about:'About the game',stats:(a)=>`The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.p} plants and fungi and ${a.i} insects. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
+  version:'Version',about:'About the game',stats:(a)=>`The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.h} reptiles and amphibians, ${a.f} fish, ${a.p} plants and fungi and ${a.i} insects. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
   changes:'Changes',credits:'Sound credits',creditsNote:'The real recordings come from Wikimedia Commons under free licences. Other sounds are synthesised in the browser.',source:'source',
   browse:'Browse species',browseTitle:'Species',browseSub:'Learn the field marks before you play.',sfxOn:'Sound on',sfxOff:'Sound off',menu:'Menu',
   pickMode:'Choose a game mode',changeMode:'Change game mode',mode_pic:'By picture',mode_pic_d:'Identify the species from a drawing',mode_latin:'In Latin',mode_latin_d:'Pick the animal from its scientific name',mode_sound:'By sound',mode_sound_d:'Listen and identify the animal',
@@ -914,10 +954,10 @@ const I18N={
   msgs:['Perfect score! You are a true naturalist.','Great! You know your nature well.','A good start. Practise a little more.','Nature has plenty to teach. Try again!'],
   review:'Review these species',again:'Play again',changeCountry:'Change country',best:s=>`Best score: ${s} points`,
   keys:'Keys: 1–4 choose an answer, Enter moves on and K plays the sound.',home:'To start',
-  cat_bird:'Birds',cat_mammal:'Mammals',cat_plant:'Plants & fungi',cat_insect:'Insects'}
+  cat_bird:'Birds',cat_mammal:'Mammals',cat_plant:'Plants & fungi',cat_insect:'Insects',cat_herp:'Reptiles & amphibians',cat_fish:'Fish'}
 };
 
-/* Alueet: lisää tähän uusia maita. Lajiin voi lisätä kentän photo:'images/species.jpg' (valokuva piirroksen tilalle) ja sound:'sounds/species.mp3' (oikea nauhoite synteesin tilalle). */
+/* Regions: add new countries here. A species needs a drawing (draw) only if it has no photo in PHOTO. */
 const FLAGS={
  fi:'<rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/>',
  se:'<rect width="30" height="20" fill="#006aa7"/><rect x="8" width="4" height="20" fill="#fecc00"/><rect y="8" width="30" height="4" fill="#fecc00"/>',
@@ -937,8 +977,9 @@ const REGIONS=[
 ];
 const LIVE=REGIONS.filter(r=>!r.soon),ALLSP=[...new Set(LIVE.flatMap(r=>r.species))];
 const LANGS=[{id:'fi',flag:'fi',name:'Suomi'},{id:'sv',flag:'se',name:'Svenska'},{id:'en',flag:'gb',name:'English'}];
-const VERSION='1.6.0',VDATE='14.12.2026';
+const VERSION='1.7.0',VDATE='14.12.2026';
 const CHANGES=[
+ ['1.7.0','20 uutta lajia: muun muassa kurki, käki, korppi, liito-orava, ahma, kyy ja hauki. Uudet ryhmät: matelijat ja sammakkoeläimet sekä kalat. 11 uutta oikeaa äänitettä. Selkeämpi aloitusnäkymä','20 nya arter, bland annat trana, gök, korp, flygekorre, järv, huggorm och gädda. Nya grupper: kräldjur och groddjur samt fiskar. 11 nya riktiga inspelningar. Tydligare startvy','20 new species, including the common crane, cuckoo, raven, flying squirrel, wolverine, adder and pike. New groups: reptiles and amphibians, and fish. 11 new real recordings. A cleaner start screen'],
  ['1.6.0','Oikeat valokuvat kaikista lajeista, äänet toimivat aina (synteettinen ääni, jos äänite puuttuu), parempi käyttö puhelimella, versionumero näkyvissä','Riktiga foton av alla arter, ljudet fungerar alltid (syntetiskt läte om inspelningen saknas), bättre på mobilen, versionsnummer synligt','Real photos of every species, sound always works (synthesised if a recording is missing), better on phones, version number shown'],
  ['1.5.0','Uusi nimi LibreWild (ennen Luontovisa). Kaksi uutta pelimuotoa: tunnista eläin latinankielisestä nimestä tai äänestä. Pelimuoto valitaan maan jälkeen omassa näkymässään','Nytt namn LibreWild (tidigare Luontovisa). Två nya spellägen: känn igen djuret på det latinska namnet eller på lätet. Spelläget väljs efter landet i en egen vy','New name LibreWild (formerly Luontovisa). Two new game modes: identify the animal from its Latin name or from its sound. The game mode is chosen on its own screen after the country'],
  ['1.4.0','Rauhallinen aloitus: kieli lipusta (suomi, ruotsi, englanti), sitten maa tai kaikki maat, ja peli alkaa','Lugn start: välj språk med flagga (finska, svenska, engelska), sedan land eller alla länder, och spelet börjar','Calm start: pick a language by flag (Finnish, Swedish, English), then a country or all countries, and the game begins'],
@@ -949,12 +990,12 @@ const CHANGES=[
 const ROUNDS=10;
 document.body.insertAdjacentHTML('beforeend',`<div class="ver" aria-hidden="true">v${VERSION}</div>`);
 
-/* ================= PELI ================= */
+/* ================= GAME ================= */
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const picOf=sp=>sp.photo?`<img src="${esc(sp.photo)}" alt="">`:svg(sp.draw());
+const picOf=sp=>sp.photo?`<img src="${esc(sp.photo)}" alt="">`:sp.draw?svg(sp.draw()):'';
 
 const st=Object.assign({lang:'fi',region:'fi',mode:'pic'},store.get('lv-prefs2',{}));
 const tr=k=>{const d=I18N[st.lang]||I18N.fi;return d[k]!==undefined?d[k]:I18N.fi[k]};
@@ -963,7 +1004,7 @@ const sub1=sp=>st.lang==='en'?sp.fi:sp.en;
 const factOf=sp=>(st.lang==='sv'&&sp.fact_sv)||(st.lang==='en'&&sp.fact_en)||sp.fact;
 const regName=id=>id==='all'?tr('all'):(REGIONS.find(r=>r.id===id)||REGIONS[0]).name[st.lang];
 let G=null;
-/* pelimuodot: pic = kuvasta, latin = tieteellisestä nimestä, sound = äänestä. Latina- ja äänimuodossa vain eläimet. */
+/* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only. */
 const MODES=['pic','latin','sound'];
 const isAnimal=sp=>sp.cat!=='plant';
 const MODE_POOL={pic:()=>true,latin:isAnimal,sound:sp=>isAnimal(sp)&&hasSound(sp)};
@@ -982,7 +1023,7 @@ function sfxLabel(){const b=$('sfxBtn'),t=tr(SFX?'sfxOn':'sfxOff');b.setAttribut
  b.innerHTML=ic+`<span class="lbl">${t}</span>`}
 function renderLang(){
  $('langs').innerHTML=LANGS.map(l=>`<button class="lang" data-lang="${l.id}" aria-pressed="${l.id===st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
- $('regSub').textContent='Tunnista laji · Känn igen arten · Name the species';
+ $('regSub').textContent='A Free Nature Quiz Game';
 }
 function credits(){
  const list=(c,cr,src,t,note)=>c.length?`<details><summary>${tr(t)} (${c.length})</summary><p>${tr(note)}</p><ul>${c.map(x=>`<li><b>${esc(nm(x))}</b>: ${esc(x[cr])}${x[src]?` · <a href="https://commons.wikimedia.org/wiki/${encodeURI(x[src].replace(/ /g,'_'))}" target="_blank" rel="noopener">${tr('source')}</a>`:''}</li>`).join('')}</ul></details>`:'';
@@ -992,7 +1033,7 @@ function renderCountry(){
  const card=(id,ic,name,info,dis)=>`<button class="country${id==='all'?' all':''}" data-r="${id}" ${dis?'disabled':''}>${ic}<div><b>${esc(name)}</b><span>${esc(info)}</span></div></button>`;
  $('countries').innerHTML=card('all',GLOBE,tr('all'),tr('nSpecies')(poolFor('all','pic').length))+REGIONS.map(r=>card(r.id,flag(r.id),r.name[st.lang],r.soon?tr('soon'):tr('nSpecies')(poolFor(r.id,'pic').length),r.soon)).join('');
  const n=k=>ALLSP.filter(s=>s.cat===k).length;
- const a={tot:ALLSP.length,b:n('bird'),m:n('mammal'),p:n('plant'),i:n('insect'),s:ALLSP.filter(hasSound).length,r:ALLSP.filter(s=>s.sound).length};
+ const a={tot:ALLSP.length,b:n('bird'),m:n('mammal'),h:n('herp'),f:n('fish'),p:n('plant'),i:n('insect'),s:ALLSP.filter(hasSound).length,r:ALLSP.filter(s=>s.sound).length};
  const li=st.lang==='sv'?2:st.lang==='en'?3:1;
  $('foot').innerHTML=`<button class="linkish" id="browseBtn">${tr('browse')}</button>
   <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
@@ -1030,7 +1071,7 @@ function round(){
  const clue=G.mode==='latin'?`<div class="pic clue" id="pic"><small>${tr('latinLabel')}</small><div class="laBig" lang="la">${esc(sp.la)}</div></div>`
   :G.mode==='sound'?`<div class="pic clue" id="pic">${sndBtn('q')}</div>`
   :`<div class="pic" id="pic">${picOf(sp)}${hasSound(sp)?sndBtn('q'):''}</div>`;
- /* latina- ja äänimuodossa vaihtoehdot ovat kuvakortteja; latinamuodossa tieteellistä nimeä ei näytetä vaihtoehdoissa */
+ /* in the Latin and sound modes the options are picture cards; in the Latin mode the options do not show the scientific name */
  const opt=(o,k)=>G.mode==='pic'
   ?`<button class="opt o${k+1}" data-k="${k}"><span class="n">${k+1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(sub1(o))}</span><span class="la">${esc(o.la)}</span></button>`
   :`<button class="opt card o${k+1}" data-k="${k}"><span class="th">${picOf(o)}</span><span class="n">${k+1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(G.mode==='latin'?sub1(o):o.la)}</span></button>`;
@@ -1078,7 +1119,7 @@ function end(){
  view('endView');
 }
 
-/* tapahtumat */
+/* events */
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
  if(t.dataset.s!=null){const s=t.dataset.s==='q'?G.q[G.i]:ALLSP[+t.dataset.s];if(s)playSpecies(s,t)}
