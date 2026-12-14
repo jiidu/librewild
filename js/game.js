@@ -152,12 +152,13 @@ function rememberIntroSeen() {
 function view(v) {
   ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
   $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
-  /* The static intro (written by tools/lang_pages.py) shows only in the first view of a visit.
-     Choosing a language loads the language page, so the session remembers that the intro was seen. */
+  /* The static intro (written by tools/lang_pages.py) shows in the language view, and in the first view
+     of a visit. Choosing a language loads the language page, so the session remembers that the intro was seen. */
   firstView = firstView || v;
   if (v !== firstView)
     rememberIntroSeen();
-  $('intro').hidden = v !== firstView || introSeenBefore;
+  const firstLook = v === firstView && !introSeenBefore;
+  $('intro').hidden = !(v === 'langView' || firstLook);
   window.scrollTo(0, 0);
   currentView = v;
   keepBackEntry();
