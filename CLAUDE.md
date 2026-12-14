@@ -20,4 +20,4 @@
   - The same free licences apply as for recordings.
 - **Licence:** GPL-3.0-or-later, with an attribution term. The attribution term is at the end of `LICENSE`: modified versions must show "Based on LibreWild by JP Hakoluoto". Keep the GPL text in `LICENSE` unchanged above that term, and keep the author line in the game's About section.
 - **Branches:** work on `dev` (or a branch off `dev`). Never commit straight to `main`. Changes reach `main` only through a pull request from `dev`.
-- **Versioning:** when releasing, bump `VERSION`, `VDATE` and `CHANGES`. Each `CHANGES` entry is written in fi, sv and en.
+- **Versioning:** bump `VERSION`, `VDATE` and `CHANGES` with every set of user-visible changes, but moderately: one bump per pull request, not per commit. Use a patch bump (1.6.0 → 1.6.1) for fixes and small tweaks, and a minor bump (1.6 → 1.7) for new features. Each `CHANGES` entry is written in fi, sv and en. The version shows in the bottom-right corner of the game.

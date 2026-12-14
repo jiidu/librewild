@@ -85,7 +85,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;text-align:left;background:var(--card);color:var(--cink);border:3px solid transparent;border-radius:16px;padding:12px 14px;min-height:84px;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .12s}
 .opt:hover:not(:disabled){transform:translateY(-2px)}
 .opt .n{grid-row:span 3;width:30px;height:30px;border-radius:50%;background:#e4ece6;display:grid;place-items:center;font-weight:800;font-size:14px;color:#3b5a4c}
-.opt .fi{font-weight:800;font-size:19px;line-height:1.15}
+.opt .fi{font-weight:800;font-size:19px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
 .opt .en{font-size:13px;color:#4d6358;line-height:1.2}
 .opt .la{font-size:13px;color:#4d6358;font-style:italic;line-height:1.2}
 .opt:disabled{cursor:default}
@@ -106,8 +106,11 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .fb .names{color:var(--ink)}
 .fb .cr{font-size:12px;opacity:.75}
 .next{background:var(--acc);color:#2a1a05;border:0;border-radius:12px;padding:12px 24px;font-weight:800;font-size:17px;min-height:48px}
-.sndNote{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);max-width:min(92vw,520px);background:var(--panel);color:inherit;border:1px solid var(--acc);border-radius:14px;padding:10px 16px;font-size:14px;line-height:1.4;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
-.sndNote.on{opacity:1;transform:translate(-50%,0)}
+.sndNote{position:fixed;top:78px;right:12px;transform:translateY(-12px);max-width:min(300px,calc(100vw - 24px));background:var(--panel);color:inherit;border:1px solid var(--acc);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.35;box-shadow:0 6px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
+.sndNote.on{opacity:1;transform:translateY(0)}
+.ver{position:fixed;right:10px;bottom:6px;font-size:11px;color:var(--mute);opacity:.7;pointer-events:none;z-index:1}
+#sfxBtn{display:inline-flex;align-items:center;gap:6px}
+#sfxBtn svg{width:18px;height:18px;flex:none}
 .pop{position:absolute;right:14px;top:14px;background:var(--ok);color:#06331a;font-weight:800;border-radius:999px;padding:6px 14px;font-size:18px;animation:pop .5s ease-out}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 
@@ -127,7 +130,7 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
 .missed{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:22px 0;text-align:left}
 .mcard{background:var(--card);color:var(--cink);border-radius:14px;overflow:hidden}
 .mcard .th{aspect-ratio:4/3}
-.mcard .th svg{width:100%;height:100%;display:block}
+.mcard .th svg,.mcard .th img{width:100%;height:100%;display:block;object-fit:cover}
 .mcard div.t{padding:8px 12px 12px}
 .mcard b{display:block}
 .mcard small{color:#4d6358;display:block;line-height:1.25}
@@ -164,10 +167,33 @@ header.top{display:flex;align-items:center;gap:14px;justify-content:space-betwee
  .opt .fi{font-size:17px}
  .stage.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic pic" "o1 o2" "o3 o4"}
 }
+/* puhelin pystyssä: tiivis yläpalkki, vaihtoehdot kahdessa sarakkeessa ja palaute näkyvissä alareunassa */
+@media(max-width:560px){
+ .wrap{padding:10px 12px 28px}
+ header.top{flex-wrap:nowrap;gap:8px;padding-bottom:8px}
+ .brand{gap:8px;min-width:0}.brand svg{width:34px;height:34px}.brand h1{font-size:22px}
+ .brand small{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .brand div{min-width:0}
+ .ghost{padding:6px 12px;min-height:40px;font-size:14px;white-space:nowrap}
+ #sfxBtn{padding:0;width:40px;justify-content:center}#sfxBtn .lbl{display:none}
+ .screen{padding-top:24px}
+ .bar{gap:8px;padding:10px 0 6px}.stat{padding:4px 10px;font-size:13px}.stat b{font-size:16px}
+ .q{font-size:20px;margin:4px 0 10px}
+ .pic{border-radius:16px}
+ .fb{position:sticky;bottom:8px;z-index:5;margin-top:12px;padding:12px 14px;gap:10px;box-shadow:0 -6px 24px rgba(0,0,0,.4)}
+ .fb .txt{flex-basis:100%}.fb h3{font-size:20px}.fb p{font-size:14px}
+ .next{width:100%}
+ .stage.cards .pic{height:130px}
+ .sndNote{top:60px;right:8px}
+ .hint{font-size:16px;margin-top:10px}
+}
+@media(hover:none){.note{display:none}}
 @media(max-width:420px){
  .langs{gap:6px}.lang{min-width:0;padding:8px}.lang svg{width:92px;height:61px}.lang span{font-size:16px}
- .stage{grid-template-columns:1fr;grid-template-areas:"pic" "o1" "o2" "o3" "o4"}
- .opt{min-height:64px}
+ .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic pic" "o1 o2" "o3 o4";gap:8px}
+ .opt{min-height:64px;grid-template-columns:minmax(0,1fr);padding:8px 10px;gap:2px}
+ .opt .n{display:none}
+ .opt .fi{font-size:16px}.opt .en,.opt .la{font-size:12px}
  .stage.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pic pic" "o1 o2" "o3 o4"}
  .opt.card .fi{font-size:15px}
  .modes{grid-template-columns:1fr}.mode{min-height:0;padding:14px}
@@ -911,8 +937,9 @@ const REGIONS=[
 ];
 const LIVE=REGIONS.filter(r=>!r.soon),ALLSP=[...new Set(LIVE.flatMap(r=>r.species))];
 const LANGS=[{id:'fi',flag:'fi',name:'Suomi'},{id:'sv',flag:'se',name:'Svenska'},{id:'en',flag:'gb',name:'English'}];
-const VERSION='1.5.0',VDATE='14.12.2026';
+const VERSION='1.6.0',VDATE='14.12.2026';
 const CHANGES=[
+ ['1.6.0','Oikeat valokuvat kaikista lajeista, äänet toimivat aina (synteettinen ääni, jos äänite puuttuu), parempi käyttö puhelimella, versionumero näkyvissä','Riktiga foton av alla arter, ljudet fungerar alltid (syntetiskt läte om inspelningen saknas), bättre på mobilen, versionsnummer synligt','Real photos of every species, sound always works (synthesised if a recording is missing), better on phones, version number shown'],
  ['1.5.0','Uusi nimi LibreWild (ennen Luontovisa). Kaksi uutta pelimuotoa: tunnista eläin latinankielisestä nimestä tai äänestä. Pelimuoto valitaan maan jälkeen omassa näkymässään','Nytt namn LibreWild (tidigare Luontovisa). Två nya spellägen: känn igen djuret på det latinska namnet eller på lätet. Spelläget väljs efter landet i en egen vy','New name LibreWild (formerly Luontovisa). Two new game modes: identify the animal from its Latin name or from its sound. The game mode is chosen on its own screen after the country'],
  ['1.4.0','Rauhallinen aloitus: kieli lipusta (suomi, ruotsi, englanti), sitten maa tai kaikki maat, ja peli alkaa','Lugn start: välj språk med flagga (finska, svenska, engelska), sedan land eller alla länder, och spelet börjar','Calm start: pick a language by flag (Finnish, Swedish, English), then a country or all countries, and the game begins'],
  ['1.3.0','Väärän vastauksen jälkeen saa yrittää uudelleen, oikeasta vastauksesta kuuluu lajin ääni, oikeat äänitteet','Nytt försök efter fel svar, artens läte vid rätt svar, riktiga inspelningar','Try again after a wrong answer, species sound on a correct answer, real recordings'],
@@ -920,6 +947,7 @@ const CHANGES=[
  ['1.1.0','Neljä vaihtoehtoa ja lajien äänet','Fyra alternativ och artläten','Four options and species sounds'],
  ['1.0.0','Ensimmäinen versio: Suomen luonto, 56 lajia','Första versionen: Finlands natur, 56 arter','First version: nature of Finland, 56 species']];
 const ROUNDS=10;
+document.body.insertAdjacentHTML('beforeend',`<div class="ver" aria-hidden="true">v${VERSION}</div>`);
 
 /* ================= PELI ================= */
 const $=id=>document.getElementById(id);
@@ -949,7 +977,9 @@ function applyTexts(){
  $('brandBtn').setAttribute('aria-label',tr('home'));
  sfxLabel();
 }
-function sfxLabel(){$('sfxBtn').setAttribute('aria-pressed',SFX);$('sfxBtn').textContent=tr(SFX?'sfxOn':'sfxOff')}
+function sfxLabel(){const b=$('sfxBtn'),t=tr(SFX?'sfxOn':'sfxOff');b.setAttribute('aria-pressed',SFX);b.setAttribute('aria-label',t);b.title=t;
+ const ic=SFX?SPK:SPK.replace(/<path class="w"[^>]*>/g,'').replace('</svg>','<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+ b.innerHTML=ic+`<span class="lbl">${t}</span>`}
 function renderLang(){
  $('langs').innerHTML=LANGS.map(l=>`<button class="lang" data-lang="${l.id}" aria-pressed="${l.id===st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
  $('regSub').textContent='Tunnista laji · Känn igen arten · Name the species';
@@ -1032,6 +1062,7 @@ function answer(k){
  const head=G.tries===1?(G.streak>2?tr('okStreak')(G.streak):tr('ok1')):G.tries===2?tr('ok2'):G.tries===3?tr('ok3'):tr('ok4');
  $('fb').innerHTML=`<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b> · ${esc(sub1(sp))} · <i>${esc(sp.la)}</i></p><p>${esc(factOf(sp))}</p>${sp.pcredit?`<p class="cr">${tr('photoBy')}: ${esc(sp.pcredit)}</p>`:''}${sp.credit?`<p class="cr">${tr('soundBy')}: ${esc(sp.credit)}</p>`:''}</div><button class="next" id="nextBtn">${last?tr('results'):tr('next')}</button>`;
  $('fb').hidden=false;$('nextBtn').focus({preventScroll:true});
+ if(matchMedia('(max-width:560px)').matches)setTimeout(()=>$('fb').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
  $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function next(){if(!G||!G.done)return;G.i++;if(G.i>=G.q.length)end();else{round();window.scrollTo({top:0,behavior:'smooth'})}}
