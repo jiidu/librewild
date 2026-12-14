@@ -23,7 +23,7 @@ You can also run it on your own server if you like. It is a single static page, 
   - *By sound:* listen to a sound and pick the right animal (the 34 animals that have a sound).
   - Best scores are kept per mode and country.
 - **56 species of Finnish nature:** 18 birds, 11 mammals, 16 plants and fungi, and 11 insects.
-- **Drawings:** every picture is a hand-coded inline SVG that shows the species' real field marks.
+- **Photos:** every species has a real photo from Wikimedia Commons under a free licence. The game also contains hand-coded SVG drawings of every species.
 - **Sounds:**
   - 34 species have a sound.
   - 22 of them are real recordings from Wikimedia Commons.
@@ -60,6 +60,7 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
 | `index.html` | The whole game: styles, SVG drawing generators, species data, translations, sound engine and game logic |
 | `favicon.svg` | The LibreWild logo (a leaf-shaped bird), also used as the favicon |
 | `sounds/` | Real sound recordings (MP3), one per species |
+| `images/` | Species photos (WebP), one per species |
 | `CREDITS.md` | Author and licence of every sound recording |
 | `LICENSE` | GNU General Public License v3 |
 
@@ -87,6 +88,7 @@ This program is free software. You can redistribute it and/or modify it under th
 
 ### Third-party content
 
+- **Photos (`images/`):** not covered by the GPL. Each keeps its own licence (CC BY, CC BY-SA, CC0 or public domain). See [CREDITS.md](CREDITS.md).
 - **Sound recordings (`sounds/`):**
   - They are *not* covered by the GPL.
   - Each keeps its own licence (CC BY, CC BY-SA, CC0 or public domain). They are distributed alongside the program as separate works.
