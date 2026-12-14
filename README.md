@@ -6,7 +6,7 @@ LibreWild is a browser game for learning nature. It helps you recognise the spec
 
 ## Purpose of the project
 
-The purpose of the project is to teach people about nature and its diversity, and to help them learn to value the beauty of the natural world around them. It also helps you identify species while you are moving in nature: on a walk in the forest, by a lake or in your own garden, you will recognise the birds you hear and the plants and animals you see. Knowing the names, looks and sounds of the species you meet outdoors is the first step towards caring for them.
+LibreWild wants to teach people to recognise animals and other species while they are out in nature, and to value nature and its diversity.
 
 ## Play it
 
@@ -124,6 +124,10 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 1. Create `js/countries/<country>.js` with a constant that lists the ids of the country's species (like `FINLAND` in `finland.js`). Add records to `js/species/` for any species that are new.
 2. Load the new file in `index.html` before `js/regions.js`, then regenerate the language pages with `python tools/lang_pages.py`.
 3. In `js/regions.js`, use the list in the country's `REGIONS` entry (`species: speciesList(…)`), and remove `soon: 1`.
+
+## Disclaimer
+
+AI was used in developing this game. AI requires building data centres, and data centres should never be built in nature.
 
 ## Licence
 
