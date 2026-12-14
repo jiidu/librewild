@@ -603,4 +603,83 @@ const MAMMALS = [
       source: 'File:Muskrat swimming Ottawa.jpg',
     },
   },
+  {
+    id: 'wild-boar',
+    latin: 'Sus scrofa',
+    name: { fi: 'Villisika', sv: 'Vildsvin', en: 'Wild boar' },
+    fact: {
+      fi: 'Tumma, karvainen sika, jolla on pitkä kuono. Urokselta törröttävät torahampaat. Porsaat ovat raidallisia.',
+      sv: 'En mörk, borstig gris med lång tryne. Hanen har utstående betar. Kultingarna är randiga.',
+      en: 'A dark, bristly pig with a long snout. The male has protruding tusks. The piglets are striped.',
+    },
+    photo: {
+      file: 'images/wild-boar.webp',
+      credit: 'Valentin Panzirsch, CC BY-SA 3.0 at',
+      source: 'File:Wildschwein, Nähe Pulverstampftor (cropped).jpg',
+    },
+  },
+  {
+    id: 'fallow-deer',
+    latin: 'Dama dama',
+    kind: 'deer',
+    name: { fi: 'Kuusipeura', sv: 'Dovhjort', en: 'Fallow deer' },
+    fact: {
+      fi: 'Kesäturkki on punaruskea ja valkotäpläinen. Uroksella on leveät, lapiomaiset sarvet.',
+      sv: 'Sommarpälsen är rödbrun med vita fläckar. Hanen har breda, skovelformade horn.',
+      en: 'Its summer coat is reddish brown with white spots. The male has broad, shovel-shaped antlers.',
+    },
+    photo: {
+      file: 'images/fallow-deer.webp',
+      credit: 'Dietmar Rabich, CC BY-SA 4.0',
+      source: 'File:Dülmen, Wildpark -- 2018 -- 3762.jpg',
+    },
+  },
+  {
+    id: 'red-deer',
+    latin: 'Cervus elaphus',
+    kind: 'deer',
+    name: { fi: 'Saksanhirvi', sv: 'Kronhjort', en: 'Red deer' },
+    fact: {
+      fi: 'Iso punaruskea hirvieläin. Uroksella on monihaaraiset sarvet, ja syksyllä se ääntelee kovaa möreällä äänellä.',
+      sv: 'Ett stort rödbrunt hjortdjur. Hanen har grenade horn och bölar högt på hösten.',
+      en: 'A large reddish-brown deer. The male has branched antlers and roars loudly in autumn.',
+    },
+    photo: {
+      file: 'images/red-deer.webp',
+      credit: 'Lviatour, CC BY-SA 3.0',
+      source: 'File:Cervus elaphus Luc Viatour 6.jpg',
+    },
+  },
+  {
+    id: 'arctic-fox',
+    latin: 'Vulpes lagopus',
+    kind: 'canid',
+    name: { fi: 'Naali', sv: 'Fjällräv', en: 'Arctic fox' },
+    fact: {
+      fi: 'Tunturien pieni kettu, jolla on lyhyet korvat. Talvella lumivalkoinen, kesällä ruskeanharmaa. Erittäin uhanalainen.',
+      sv: 'En liten räv på fjället med korta öron. Snövit på vintern och gråbrun på sommaren. Starkt hotad.',
+      en: 'A small fox of the fells with short ears. Snow white in winter and grey-brown in summer. Highly endangered.',
+    },
+    photo: {
+      file: 'images/arctic-fox.webp',
+      credit: 'Jonatan Pie (unsplash.com/@r3dmax), CC0',
+      source: 'File:Vulpes lagopus in Iceland (cropped 3).jpg',
+    },
+  },
+  {
+    id: 'norway-lemming',
+    latin: 'Lemmus lemmus',
+    kind: 'rodent',
+    name: { fi: 'Tunturisopuli', sv: 'Fjällämmel', en: 'Norway lemming' },
+    fact: {
+      fi: 'Pieni, pyöreä tunturin jyrsijä, jonka turkki on kirjavan musta, keltainen ja ruskea. Sähisee rohkeasti uhkaajalle.',
+      sv: 'En liten, rund gnagare på fjället med svart, gul och brun päls. Fräser modigt mot den som hotar den.',
+      en: 'A small, round rodent of the fells with a black, yellow and brown coat. It hisses boldly at anything that threatens it.',
+    },
+    photo: {
+      file: 'images/norway-lemming.webp',
+      credit: 'Argus fin, public domain',
+      source: 'File:Tunturisopuli Lemmus Lemmus.jpg',
+    },
+  },
 ];

@@ -182,4 +182,34 @@ const FISH = [
       source: 'File:LeuciscusIdusWindeIde56cm 21-4-2009 16-46-58.JPG',
     },
   },
+  {
+    id: 'atlantic-cod',
+    latin: 'Gadus morhua',
+    name: { fi: 'Turska', sv: 'Torsk', en: 'Atlantic cod' },
+    fact: {
+      fi: 'Meren petokala, jonka kyljet ovat kirjavat ja kylkiviiva vaalea. Leuan alla on yksi viiksisäie.',
+      sv: 'En rovfisk i havet med spräckliga sidor och ljus sidolinje. Under hakan sitter en skäggtråd.',
+      en: 'A predatory sea fish with mottled sides and a pale lateral line. It has a single barbel under its chin.',
+    },
+    photo: {
+      file: 'images/atlantic-cod.webp',
+      credit: 'Wilhelm Thomas Fiege, CC BY-SA 4.0',
+      source: 'File:Atlantic Cod, Atlantischer Kabeljau (Gadus morhua).jpg',
+    },
+  },
+  {
+    id: 'european-eel',
+    latin: 'Anguilla anguilla',
+    name: { fi: 'Ankerias', sv: 'Ål', en: 'European eel' },
+    fact: {
+      fi: 'Käärmemäinen kala, joka syntyy kaukana Sargassomeressä ja vaeltaa Eurooppaan. Äärimmäisen uhanalainen.',
+      sv: 'En ormlik fisk som föds långt borta i Sargassohavet och vandrar till Europa. Akut hotad.',
+      en: 'A snake-like fish that is born far away in the Sargasso Sea and migrates to Europe. Critically endangered.',
+    },
+    photo: {
+      file: 'images/european-eel.webp',
+      credit: 'jujurenoult, CC BY 4.0',
+      source: 'File:Anguilla anguilla Corse.jpg',
+    },
+  },
 ];

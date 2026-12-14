@@ -599,4 +599,20 @@ const INSECTS = [
       source: 'File:Bombus pascuorum female 2 (aka).jpg',
     },
   },
+  {
+    id: 'stag-beetle',
+    latin: 'Lucanus cervus',
+    kind: 'beetle',
+    name: { fi: 'Tammihärkä', sv: 'Ekoxe', en: 'Stag beetle' },
+    fact: {
+      fi: 'Euroopan suurimpia kuoriaisia. Koiraalla on isot, sarvia muistuttavat leuat. Toukat elävät lahoavassa tammessa.',
+      sv: 'En av Europas största skalbaggar. Hanen har stora, hornliknande käkar. Larverna lever i murken ek.',
+      en: 'One of Europe\'s largest beetles. The male has big, antler-like jaws. The larvae live in rotting oak.',
+    },
+    photo: {
+      file: 'images/stag-beetle.webp',
+      credit: 'Ralf Hüsges, CC BY 2.0',
+      source: 'File:Hirschkäfer m - Flickr - Ralf Hüsges.jpg',
+    },
+  },
 ];

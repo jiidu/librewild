@@ -79,6 +79,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'smooth-newt',
     latin: 'Lissotriton vulgaris',
+    kind: 'newt',
     name: { fi: 'Vesilisko', sv: 'Mindre vattensalamander', en: 'Smooth newt' },
     fact: {
       fi: 'Pieni sammakkoeläin, joka näyttää liskolta. Vatsa on oranssi ja mustatäpläinen. Koiraalla on keväällä aaltoileva harja.',
@@ -137,6 +138,22 @@ const REPTILES_AMPHIBIANS = [
       file: 'images/moor-frog.webp',
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Moor frog (Rana arvalis) Uckermark.jpg',
+    },
+  },
+  {
+    id: 'great-crested-newt',
+    latin: 'Triturus cristatus',
+    kind: 'newt',
+    name: { fi: 'Rupilisko', sv: 'Större vattensalamander', en: 'Great crested newt' },
+    fact: {
+      fi: 'Iso, tumma ja nystyräinen vesilisko, jonka vatsa on oranssi ja mustatäpläinen. Koiraalla on keväällä korkea, sahalaitainen harja.',
+      sv: 'En stor, mörk och vårtig salamander med orange buk och svarta fläckar. Hanen har en hög, taggig kam på våren.',
+      en: 'A large, dark, warty newt with an orange, black-spotted belly. In spring the male has a tall, jagged crest.',
+    },
+    photo: {
+      file: 'images/great-crested-newt.webp',
+      credit: 'Rainer Theuer., public domain',
+      source: 'File:Kammmolchmaennchen.jpg',
     },
   },
 ];

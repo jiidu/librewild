@@ -1042,4 +1042,84 @@ const PLANTS_FUNGI = [
       source: 'File:Tilia-cordata2.JPG',
     },
   },
+  {
+    id: 'european-beech',
+    latin: 'Fagus sylvatica',
+    kind: 'tree',
+    name: { fi: 'Pyökki', sv: 'Bok', en: 'European beech' },
+    fact: {
+      fi: 'Jalopuu, jolla on sileä harmaa runko ja kiiltävät, soikeat lehdet. Muodostaa Etelä-Ruotsissa tummia pyökkimetsiä.',
+      sv: 'Ett ädellövträd med slät grå stam och blanka, ovala blad. Bildar mörka bokskogar i södra Sverige.',
+      en: 'A broadleaf tree with a smooth grey trunk and glossy oval leaves. It forms dark beech forests in southern Sweden.',
+    },
+    photo: {
+      file: 'images/european-beech.webp',
+      credit: 'GooseCanada, CC BY-SA 4.0',
+      source: 'File:Fagus-sylvatica-cansiglio-forest-italy.jpg',
+    },
+  },
+  {
+    id: 'common-hazel',
+    latin: 'Corylus avellana',
+    kind: 'tree',
+    name: { fi: 'Pähkinäpensas', sv: 'Hassel', en: 'Common hazel' },
+    fact: {
+      fi: 'Pensas, jonka keltaiset norkot roikkuvat jo varhain keväällä. Syksyllä siinä kasvaa syötäviä pähkinöitä.',
+      sv: 'En buske vars gula hängen hänger redan tidigt på våren. På hösten får den ätliga nötter.',
+      en: 'A shrub whose yellow catkins hang early in spring. In autumn it bears edible nuts.',
+    },
+    photo: {
+      file: 'images/common-hazel.webp',
+      credit: 'Lemmikkipuu (uploader), CC BY-SA 3.0',
+      source: 'File:Corylus avellana.jpg',
+    },
+  },
+  {
+    id: 'european-ash',
+    latin: 'Fraxinus excelsior',
+    kind: 'tree',
+    name: { fi: 'Saarni', sv: 'Ask', en: 'European ash' },
+    fact: {
+      fi: 'Jalopuu, jolla on parilehdykkäiset lehdet ja mustat silmut. Siemenet riippuvat tertuissa.',
+      sv: 'Ett ädellövträd med parbladiga blad och svarta knoppar. Fröna hänger i klasar.',
+      en: 'A broadleaf tree with divided leaves and black buds. Its seeds hang in bunches.',
+    },
+    photo: {
+      file: 'images/european-ash.webp',
+      credit: 'MPF, CC BY 2.5',
+      source: 'File:Fraxinus excelsior.jpg',
+    },
+  },
+  {
+    id: 'wild-garlic',
+    latin: 'Allium ursinum',
+    kind: 'flower',
+    name: { fi: 'Karhunlaukka', sv: 'Ramslök', en: 'Wild garlic' },
+    fact: {
+      fi: 'Lehtojen kevätkasvi, jolla on leveät lehdet ja valkoiset tähtikukat. Tuoksuu voimakkaasti valkosipulilta.',
+      sv: 'En vårväxt i lundar med breda blad och vita stjärnblommor. Doftar starkt av vitlök.',
+      en: 'A spring plant of woodland with broad leaves and white star-shaped flowers. It smells strongly of garlic.',
+    },
+    photo: {
+      file: 'images/wild-garlic.webp',
+      credit: 'Rodolph, CC BY-SA 3.0',
+      source: 'File:Photo of Allium Ursinum, wild garlic, north-west Hampshire, UK, May 2014.jpg',
+    },
+  },
+  {
+    id: 'cowslip',
+    latin: 'Primula veris',
+    kind: 'flower',
+    name: { fi: 'Kevätesikko', sv: 'Gullviva', en: 'Cowslip' },
+    fact: {
+      fi: 'Kevään keltainen kukka, jonka kellomaiset kukat riippuvat nipussa varren päässä.',
+      sv: 'En gul vårblomma med klockformade blommor som hänger i en klase i toppen av stjälken.',
+      en: 'A yellow spring flower whose bell-shaped flowers hang in a cluster at the top of the stem.',
+    },
+    photo: {
+      file: 'images/cowslip.webp',
+      credit: 'Picture taken by BerndH, CC BY-SA 3.0',
+      source: 'File:Primula veris 230405.jpg',
+    },
+  },
 ];

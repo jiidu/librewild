@@ -832,6 +832,7 @@ const BIRDS = [
   {
     id: 'white-tailed-eagle',
     latin: 'Haliaeetus albicilla',
+    kind: 'raptor',
     name: { fi: 'Merikotka', sv: 'Havsörn', en: 'White-tailed eagle' },
     fact: {
       fi: 'Suomen suurin petolintu. Aikuisella on valkoinen pyrstö ja iso keltainen nokka. Siivet ovat leveät kuin ovi.',
@@ -1016,6 +1017,117 @@ const BIRDS = [
       file: 'images/crested-tit.webp',
       credit: 'Carlos Delgado, CC BY-SA 4.0',
       source: 'File:Lophophanes cristatus - 01.jpg',
+    },
+  },
+  {
+    id: 'red-kite',
+    latin: 'Milvus milvus',
+    kind: 'raptor',
+    name: { fi: 'Haarahaukka', sv: 'Glada', en: 'Red kite' },
+    fact: {
+      fi: 'Punaruskea petolintu, jolla on syvästi haarautunut pyrstö ja vaalea pää. Liitelee usein peltojen yllä.',
+      sv: 'En rödbrun rovfågel med djupt kluven stjärt och ljust huvud. Glider ofta över åkrarna.',
+      en: 'A reddish-brown bird of prey with a deeply forked tail and a pale head. It often glides over fields.',
+    },
+    photo: {
+      file: 'images/red-kite.webp',
+      credit: 'Thomas Kraft (ThKraft), CC BY-SA 2.5',
+      source: 'File:Milvus milvus R(ThKraft).jpg',
+    },
+  },
+  {
+    id: 'white-stork',
+    latin: 'Ciconia ciconia',
+    kind: 'waterbird',
+    name: { fi: 'Kattohaikara', sv: 'Vit stork', en: 'White stork' },
+    fact: {
+      fi: 'Iso valkoinen lintu, jolla on mustat siivenkärjet sekä punaiset nokka ja jalat. Pesii katoilla ja pylväiden päissä.',
+      sv: 'En stor vit fågel med svarta vingspetsar och röd näbb och röda ben. Häckar på tak och stolpar.',
+      en: 'A large white bird with black wing tips and a red bill and legs. It nests on roofs and poles.',
+    },
+    photo: {
+      file: 'images/white-stork.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:White stork (Ciconia ciconia) Białowieza.jpg',
+    },
+  },
+  {
+    id: 'eurasian-nuthatch',
+    latin: 'Sitta europaea',
+    name: { fi: 'Pähkinänakkeli', sv: 'Nötväcka', en: 'Eurasian nuthatch' },
+    fact: {
+      fi: 'Sinharmaaselkäinen pikkulintu, jolla on musta silmäjuova. Ainoa lintu, joka kiipeää puunrunkoa myös pää alaspäin.',
+      sv: 'En liten fågel med blågrå rygg och svart ögonstreck. Den enda fågeln som klättrar nedför trädstammar med huvudet först.',
+      en: 'A small bird with a blue-grey back and a black eye stripe. The only bird that climbs down tree trunks head first.',
+    },
+    photo: {
+      file: 'images/eurasian-nuthatch.webp',
+      credit: 'Isiwal, CC BY-SA 4.0',
+      source: 'File:Kleiber Sitta europaea-0447.jpg',
+    },
+  },
+  {
+    id: 'common-eider',
+    latin: 'Somateria mollissima',
+    kind: 'waterbird',
+    name: { fi: 'Haahka', sv: 'Ejder', en: 'Common eider' },
+    fact: {
+      fi: 'Saariston iso sorsa. Koiras on mustavalkoinen ja niskassa on vihreää, naaras ruskeaksi kirjailtu.',
+      sv: 'En stor and i skärgården. Hanen är svartvit med grönt i nacken, honan brunspräcklig.',
+      en: 'A large sea duck of the archipelago. The male is black and white with green on the nape, the female mottled brown.',
+    },
+    photo: {
+      file: 'images/common-eider.webp',
+      credit: 'Ryzhkov Sergey, CC BY-SA 4.0',
+      source: 'File:Пухівка на Кінбурнській косі.jpg',
+    },
+  },
+  {
+    id: 'barnacle-goose',
+    latin: 'Branta leucopsis',
+    kind: 'waterbird',
+    name: { fi: 'Valkoposkihanhi', sv: 'Vitkindad gås', en: 'Barnacle goose' },
+    fact: {
+      fi: 'Hanhi, jolla on valkoiset kasvot, musta kaula ja harmaa, poikkiraitainen selkä. Laiduntaa puistojen nurmikoilla.',
+      sv: 'En gås med vitt ansikte, svart hals och grå, tvärrandig rygg. Betar på gräsmattor i parker.',
+      en: 'A goose with a white face, a black neck and a grey, barred back. It grazes on park lawns.',
+    },
+    photo: {
+      file: 'images/barnacle-goose.webp',
+      credit: 'Andreas Trepte, CC BY-SA 2.5',
+      source: 'File:Barnacle-Goose.jpg',
+    },
+  },
+  {
+    id: 'mute-swan',
+    latin: 'Cygnus olor',
+    kind: 'waterbird',
+    name: { fi: 'Kyhmyjoutsen', sv: 'Knölsvan', en: 'Mute swan' },
+    fact: {
+      fi: 'Valkoinen joutsen, jonka nokka on oranssi ja tyvessä musta kyhmy. Uidessa kaula on kauniilla S-mutkalla.',
+      sv: 'En vit svan med orange näbb och en svart knöl vid näbbroten. Den simmar med halsen i en vacker S-böj.',
+      en: 'A white swan with an orange bill and a black knob at its base. It swims with its neck in a graceful S-curve.',
+    },
+    photo: {
+      file: 'images/mute-swan.webp',
+      credit: 'Sanchezn, CC BY-SA 3.0',
+      source: 'File:CygneVaires.jpg',
+    },
+  },
+  {
+    id: 'great-cormorant',
+    latin: 'Phalacrocorax carbo',
+    kind: 'waterbird',
+    name: { fi: 'Merimetso', sv: 'Storskarv', en: 'Great cormorant' },
+    fact: {
+      fi: 'Iso musta vesilintu, jolla on koukkupäinen nokka. Kuivattaa siipiään levitettyinä kivillä istuen.',
+      sv: 'En stor svart vattenfågel med krokspetsad näbb. Torkar vingarna utbredda när den sitter på stenar.',
+      en: 'A large black waterbird with a hook-tipped bill. It dries its spread wings while sitting on rocks.',
+    },
+    photo: {
+      file: 'images/great-cormorant.webp',
+      credit: 'MPF, CC BY-SA 4.0',
+      source: 'File:2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg',
     },
   },
 ];

@@ -18,11 +18,14 @@ You can also run it on your own server if you like. It is a single static page, 
 
 - **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, over a hundred species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
-  - *By picture:* identify the species from a photo (all 170 species).
-  - *In Latin:* see a scientific name and pick the right animal from four picture cards (118 animals).
-  - *By sound:* listen to a sound and pick the right animal (the 47 animals that have a sound).
+  - *By picture:* identify the species from a photo (every species of the country).
+  - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a sound, 47 in all).
   - Best scores are kept per mode and country.
-- **170 species of Finnish nature:** 40 birds, 26 mammals, 8 reptiles and amphibians, 12 fish, 52 plants and fungi (12 of them fungi, 15 trees), and 32 insects (20 of them butterflies and moths).
+- **Two countries, 191 species:**
+  - *Finland:* 183 species.
+  - *Sweden:* 187 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
+  - In all: 47 birds, 31 mammals, 9 reptiles and amphibians, 14 fish, 57 plants and fungi (12 of them fungi, 18 trees), and 33 insects (20 of them butterflies and moths).
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
@@ -32,7 +35,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
 - **Species browser** for learning the field marks before you play.
-- **Room for more countries:** Sweden, Norway, the USA and Australia are already listed as "coming soon".
+- **Room for more countries:** Norway, the USA and Australia are already listed as "coming soon".
 
 ## Updates and suggestions
 
@@ -108,7 +111,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
   }
   ```
 - A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`). A species can be listed in many countries, and its data is written once.
-- `js/countries/finland.js` lists the ids of Finland's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
+- `js/countries/finland.js` and `js/countries/sweden.js` list the ids of each country's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
 - Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
 
 ### Adding a species
