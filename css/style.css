@@ -609,6 +609,15 @@ header.top {
   z-index: 1;
 }
 
+/* on phones the author and version line sits at the end of the page, so it does not cover the footer */
+@media (max-width: 560px) {
+  .ver {
+    position: static;
+    text-align: center;
+    padding: 4px 0 14px;
+  }
+}
+
 #sfxBtn {
   display: inline-flex;
   align-items: center;
