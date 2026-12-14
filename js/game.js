@@ -133,6 +133,8 @@ let currentView = null;
 function view(v) {
   ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
   $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
+  /* the static intro (written by tools/lang_pages.py) shows on the start screens only */
+  $('intro').hidden = !['langView', 'countryView'].includes(v);
   window.scrollTo(0, 0);
   currentView = v;
   keepBackEntry();

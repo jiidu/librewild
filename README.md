@@ -1,6 +1,6 @@
 # LibreWild
 
-LibreWild is a browser game for learning nature. It helps you recognise the species you meet when you are out in nature.
+LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, butterflies and other insects, reptiles and amphibians, plants and fungi from Finland, Sweden, Norway, the United States and Australia. It also has a quiz of 49 dog breeds. You play by photo, scientific name or sound.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 

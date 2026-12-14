@@ -627,6 +627,26 @@ header.top {
   transform: translateY(0);
 }
 
+.intro {
+  max-width: 720px;
+  margin: 8px auto 40px;
+  padding: 0 18px;
+  color: var(--mute);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.intro h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.intro p {
+  margin: 0 0 10px;
+}
+
 .ver {
   position: fixed;
   right: 10px;
