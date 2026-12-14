@@ -163,6 +163,8 @@ const SOUNDS = {
   'mountain-hare': () => rep(4, .32, t => T(t, .12, 95, 45, { v: .9 })),
   'european-hedgehog': () => [0, .12, .3, .38, .6, .7, .95, 1.05].map(t => N(t, .07, 1400, { q: 1, v: .5 })),
   'grey-wolf': () => [T(0, 3, 0, 0, { fs: [[0, 380], [.6, 700], [2.2, 650], [3, 420]], w: 'triangle', v: .3, vib: 5, vr: 5 }), T(1, 2.6, 0, 0, { fs: [[0, 450], [.5, 820], [2, 760], [2.6, 500]], w: 'triangle', v: .2, vib: 6, vr: 6 })],
+  /* no free recording of a wolverine exists; a low, rough growl */
+  'wolverine': () => rep(3, .6, t => T(t, .5, 150, 115, { w: 'sawtooth', bp: 420, q: 2, v: .4, vib: 20, vr: 24 })),
   'european-badger': () => [...rep(4, .3, t => T(t, .12, 180, 140, { w: 'sawtooth', bp: 500, v: .35 })), ...[1.3, 1.4, 1.55].map(t => N(t, .06, 1200, { v: .4 }))],
   'saimaa-ringed-seal': () => [T(0, .6, 120, 80, { v: .6 }), ...rep(4, .13, t => N(.8 + t, .05, 400, { q: 4, v: .6 })), T(1.5, .5, 160, 110, { v: .5 })],
   'rose-chafer': () => [T(0, 1.6, 110, 105, { w: 'sawtooth', bp: 500, q: 1, v: .28, vib: 8, vr: 4 })],

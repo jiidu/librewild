@@ -152,4 +152,34 @@ const FISH = [
       source: 'File:Gymnocephalus cernuus Pärnu River Estonia 2010-01-06.jpg',
     },
   },
+  {
+    id: 'european-flounder',
+    latin: 'Platichthys flesus',
+    name: { fi: 'Kampela', sv: 'Skrubbskädda', en: 'European flounder' },
+    fact: {
+      fi: 'Litteä kala, joka makaa merenpohjassa kylkensä varassa. Molemmat silmät ovat samalla puolella päätä.',
+      sv: 'En platt fisk som ligger på sidan på havsbotten. Båda ögonen sitter på samma sida av huvudet.',
+      en: 'A flat fish that lies on its side on the sea floor. Both eyes are on the same side of its head.',
+    },
+    photo: {
+      file: 'images/european-flounder.webp',
+      credit: 'Hans Hillewaert, CC BY-SA 4.0',
+      source: 'File:Platichthys flesus 1.jpg',
+    },
+  },
+  {
+    id: 'ide',
+    latin: 'Leuciscus idus',
+    name: { fi: 'Säyne', sv: 'Id', en: 'Ide' },
+    fact: {
+      fi: 'Hopeanharmaa särkikala, jonka evät ovat punertavat ja silmät keltaiset. Nousee keväällä jokiin kutemaan.',
+      sv: 'En silvergrå karpfisk med rödaktiga fenor och gula ögon. Vandrar upp i åar för att leka på våren.',
+      en: 'A silver-grey fish of the carp family with reddish fins and yellow eyes. It swims up rivers to spawn in spring.',
+    },
+    photo: {
+      file: 'images/ide.webp',
+      credit: 'Viridiflavus, CC BY-SA 3.0',
+      source: 'File:LeuciscusIdusWindeIde56cm 21-4-2009 16-46-58.JPG',
+    },
+  },
 ];

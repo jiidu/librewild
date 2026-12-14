@@ -6,6 +6,7 @@ const PLANTS_FUNGI = [
   {
     id: 'lily-of-the-valley',
     latin: 'Convallaria majalis',
+    kind: 'flower',
     name: { fi: 'Kielo', sv: 'Liljekonvalj', en: 'Lily of the valley' },
     fact: {
       fi: 'Suomen kansalliskukka. Valkoiset kellot riippuvat varressa. Kasvi on myrkyllinen.',
@@ -33,6 +34,7 @@ const PLANTS_FUNGI = [
   {
     id: 'liverleaf',
     latin: 'Hepatica nobilis',
+    kind: 'flower',
     name: { fi: 'Sinivuokko', sv: 'Blåsippa', en: 'Liverleaf' },
     fact: {
       fi: 'Kukkii aikaisin keväällä. Lehdet ovat kolmeliuskaiset.',
@@ -62,6 +64,7 @@ const PLANTS_FUNGI = [
   {
     id: 'wood-anemone',
     latin: 'Anemone nemorosa',
+    kind: 'flower',
     name: { fi: 'Valkovuokko', sv: 'Vitsippa', en: 'Wood anemone' },
     fact: {
       fi: 'Valkoiset kukat peittävät lehtojen pohjan keväällä. Varren lehdet ovat syvään liuskottuneet.',
@@ -96,6 +99,7 @@ const PLANTS_FUNGI = [
   {
     id: 'dandelion',
     latin: 'Taraxacum officinale',
+    kind: 'flower',
     name: { fi: 'Voikukka', sv: 'Maskros', en: 'Dandelion' },
     fact: {
       fi: 'Keltainen kukka, jonka lehdet ovat hampaiset. Kukasta kehittyy valkoinen siemenpallo.',
@@ -141,6 +145,7 @@ const PLANTS_FUNGI = [
   {
     id: 'oxeye-daisy',
     latin: 'Leucanthemum vulgare',
+    kind: 'flower',
     name: { fi: 'Päivänkakkara', sv: 'Prästkrage', en: 'Oxeye daisy' },
     fact: {
       fi: 'Valkoiset reunakukat ja keltainen keskusta. Tuttu niittyjen ja pientareiden kasvi.',
@@ -165,6 +170,7 @@ const PLANTS_FUNGI = [
   {
     id: 'harebell',
     latin: 'Campanula rotundifolia',
+    kind: 'flower',
     name: { fi: 'Kissankello', sv: 'Liten blåklocka', en: 'Harebell' },
     fact: {
       fi: 'Sinivioletit kellot nuokkuvat ohuissa varsissa.',
@@ -188,6 +194,7 @@ const PLANTS_FUNGI = [
   {
     id: 'heather',
     latin: 'Calluna vulgaris',
+    kind: 'flower',
     name: { fi: 'Kanerva', sv: 'Ljung', en: 'Heather' },
     fact: {
       fi: 'Varpu, jonka pienet vaaleanpunaiset kukat kukkivat loppukesällä.',
@@ -218,6 +225,7 @@ const PLANTS_FUNGI = [
   {
     id: 'bilberry',
     latin: 'Vaccinium myrtillus',
+    kind: 'berry',
     name: { fi: 'Mustikka', sv: 'Blåbär', en: 'Bilberry' },
     fact: {
       fi: 'Varpu, jonka varret ovat vihreät ja kulmikkaat. Marjat ovat sinimustia ja sisältä sinisiä.',
@@ -246,6 +254,7 @@ const PLANTS_FUNGI = [
   {
     id: 'lingonberry',
     latin: 'Vaccinium vitis-idaea',
+    kind: 'berry',
     name: { fi: 'Puolukka', sv: 'Lingon', en: 'Lingonberry' },
     fact: {
       fi: 'Ikivihreät, kiiltävät ja nahkeat lehdet. Punaiset marjat kasvavat terttuina.',
@@ -271,6 +280,7 @@ const PLANTS_FUNGI = [
   {
     id: 'wild-strawberry',
     latin: 'Fragaria vesca',
+    kind: 'berry',
     name: { fi: 'Metsämansikka', sv: 'Smultron', en: 'Wild strawberry' },
     fact: {
       fi: 'Lehdet ovat kolmisormiset ja kukat valkoiset. Pienet punaiset marjat ovat makeita.',
@@ -296,6 +306,7 @@ const PLANTS_FUNGI = [
   {
     id: 'fireweed',
     latin: 'Chamaenerion angustifolium',
+    kind: 'flower',
     name: { fi: 'Maitohorsma', sv: 'Mjölkört', en: 'Fireweed' },
     fact: {
       fi: 'Korkea, purppuranpunainen tähkä. Valtaa nopeasti hakkuuaukeat.',
@@ -331,6 +342,7 @@ const PLANTS_FUNGI = [
   {
     id: 'silver-birch',
     latin: 'Betula pendula',
+    kind: 'tree',
     name: { fi: 'Rauduskoivu', sv: 'Vårtbjörk', en: 'Silver birch' },
     fact: {
       fi: 'Valkoinen tuohi ja mustat kuviot. Tyvellä on tumma ja rosoinen kaarna.',
@@ -361,6 +373,7 @@ const PLANTS_FUNGI = [
   {
     id: 'norway-spruce',
     latin: 'Picea abies',
+    kind: 'tree',
     name: { fi: 'Kuusi', sv: 'Gran', en: 'Norway spruce' },
     fact: {
       fi: 'Kartiomainen havupuu. Pitkät kävyt riippuvat alaspäin.',
@@ -386,6 +399,7 @@ const PLANTS_FUNGI = [
   {
     id: 'scots-pine',
     latin: 'Pinus sylvestris',
+    kind: 'tree',
     name: { fi: 'Mänty', sv: 'Tall', en: 'Scots pine' },
     fact: {
       fi: 'Rungon yläosa on oranssinpunainen ja latvus usein laakea.',
@@ -408,6 +422,7 @@ const PLANTS_FUNGI = [
   {
     id: 'fly-agaric',
     latin: 'Amanita muscaria',
+    kind: 'fungus',
     name: { fi: 'Kärpässieni', sv: 'Röd flugsvamp', en: 'Fly agaric' },
     fact: {
       fi: 'Punainen lakki ja valkoiset täplät. Myrkyllinen!',
@@ -434,6 +449,7 @@ const PLANTS_FUNGI = [
   {
     id: 'chanterelle',
     latin: 'Cantharellus cibarius',
+    kind: 'fungus',
     name: { fi: 'Kantarelli', sv: 'Kantarell', en: 'Chanterelle' },
     fact: {
       fi: 'Munankeltainen suppilomainen sieni, jonka alapinnalla on matalat harjut. Arvostettu ruokasieni.',
@@ -455,6 +471,7 @@ const PLANTS_FUNGI = [
   {
     id: 'marsh-marigold',
     latin: 'Caltha palustris',
+    kind: 'flower',
     name: { fi: 'Rentukka', sv: 'Kabbleka', en: 'Marsh marigold' },
     fact: {
       fi: 'Kostean paikan kevätkukka, jolla on kiiltävät keltaiset kukat ja pyöreät, kiiltävät lehdet.',
@@ -470,6 +487,7 @@ const PLANTS_FUNGI = [
   {
     id: 'cloudberry',
     latin: 'Rubus chamaemorus',
+    kind: 'berry',
     name: { fi: 'Hilla', sv: 'Hjortron', en: 'Cloudberry' },
     fact: {
       fi: 'Suon marja. Valkoinen kukka, ja marja on kypsänä oranssi ja pehmeä. Tunnetaan myös nimellä lakka.',
@@ -485,6 +503,7 @@ const PLANTS_FUNGI = [
   {
     id: 'rowan',
     latin: 'Sorbus aucuparia',
+    kind: 'tree',
     name: { fi: 'Pihlaja', sv: 'Rönn', en: 'Rowan' },
     fact: {
       fi: 'Puu, jolla on parilehdykkäiset lehdet ja syksyllä kirkkaanpunaiset marjatertut. Marjat ovat lintujen talviruokaa.',
@@ -500,6 +519,7 @@ const PLANTS_FUNGI = [
   {
     id: 'common-juniper',
     latin: 'Juniperus communis',
+    kind: 'tree',
     name: { fi: 'Kataja', sv: 'En', en: 'Common juniper' },
     fact: {
       fi: 'Pistävä havupensas, jonka marjat ovat ensin vihreitä ja kypsyvät sinimustiksi kahdessa vuodessa.',
@@ -515,6 +535,7 @@ const PLANTS_FUNGI = [
   {
     id: 'bird-cherry',
     latin: 'Prunus padus',
+    kind: 'tree',
     name: { fi: 'Tuomi', sv: 'Hägg', en: 'Bird cherry' },
     fact: {
       fi: 'Puu, joka kukkii alkukesällä valkoisin, voimakkaasti tuoksuvin kukkaterttuin. Marjat ovat mustia.',
@@ -530,6 +551,7 @@ const PLANTS_FUNGI = [
   {
     id: 'red-clover',
     latin: 'Trifolium pratense',
+    kind: 'flower',
     name: { fi: 'Puna-apila', sv: 'Rödklöver', en: 'Red clover' },
     fact: {
       fi: 'Niittykasvi, jolla on pallomainen punavioletti kukinto ja kolmisormiset lehdet. Kimalaisten suosikki.',
@@ -545,6 +567,7 @@ const PLANTS_FUNGI = [
   {
     id: 'hares-tail-cottongrass',
     latin: 'Eriophorum vaginatum',
+    kind: 'flower',
     name: { fi: 'Tupasvilla', sv: 'Tuvull', en: 'Hare\'s-tail cottongrass' },
     fact: {
       fi: 'Suon tupaskasvi. Keväällä sen varren päässä on yksi valkoinen, pumpulimainen villatupsu.',
@@ -560,6 +583,7 @@ const PLANTS_FUNGI = [
   {
     id: 'wood-cranesbill',
     latin: 'Geranium sylvaticum',
+    kind: 'flower',
     name: { fi: 'Metsäkurjenpolvi', sv: 'Midsommarblomster', en: 'Wood cranesbill' },
     fact: {
       fi: 'Alkukesän sinivioletti kukka metsissä ja tienvarsilla. Lehdet ovat syvään liuskoittuneet.',
@@ -575,6 +599,7 @@ const PLANTS_FUNGI = [
   {
     id: 'twinflower',
     latin: 'Linnaea borealis',
+    kind: 'flower',
     name: { fi: 'Vanamo', sv: 'Linnea', en: 'Twinflower' },
     fact: {
       fi: 'Pieni varpu, jonka varressa riippuu kaksi vaaleanpunaista, tuoksuvaa kelloa. Kasvaa sammalikossa.',
@@ -590,6 +615,7 @@ const PLANTS_FUNGI = [
   {
     id: 'porcini',
     latin: 'Boletus edulis',
+    kind: 'fungus',
     name: { fi: 'Herkkutatti', sv: 'Karljohanssvamp', en: 'Porcini' },
     fact: {
       fi: 'Arvostettu ruokasieni. Ruskea lakki, paksu vaalea jalka ja lakin alla pillit, ei heltoja.',
@@ -605,6 +631,7 @@ const PLANTS_FUNGI = [
   {
     id: 'funnel-chanterelle',
     latin: 'Craterellus tubaeformis',
+    kind: 'fungus',
     name: { fi: 'Suppilovahvero', sv: 'Trattkantarell', en: 'Funnel chanterelle' },
     fact: {
       fi: 'Syksyn ruokasieni. Lakki on ruskea ja suppilomainen, jalka keltainen ja ontto.',
@@ -620,6 +647,7 @@ const PLANTS_FUNGI = [
   {
     id: 'false-morel',
     latin: 'Gyromitra esculenta',
+    kind: 'fungus',
     name: { fi: 'Korvasieni', sv: 'Stenmurkla', en: 'False morel' },
     fact: {
       fi: 'Kevään sieni, jonka ruskea lakki on aivomaisen poimuinen. Raakana erittäin myrkyllinen.',
@@ -635,6 +663,7 @@ const PLANTS_FUNGI = [
   {
     id: 'orange-birch-bolete',
     latin: 'Leccinum versipelle',
+    kind: 'fungus',
     name: { fi: 'Koivunpunikkitatti', sv: 'Tegelsopp', en: 'Orange birch bolete' },
     fact: {
       fi: 'Kasvaa koivujen alla. Lakki on oranssi, ja vaalealla jalalla on mustia suomuja.',
@@ -650,6 +679,7 @@ const PLANTS_FUNGI = [
   {
     id: 'tinder-fungus',
     latin: 'Fomes fomentarius',
+    kind: 'fungus',
     name: { fi: 'Taulakääpä', sv: 'Fnöskticka', en: 'Tinder fungus' },
     fact: {
       fi: 'Kavionmuotoinen, harmaa kääpä koivun rungolla. Sitä käytettiin ennen tulentekoon.',
@@ -665,6 +695,7 @@ const PLANTS_FUNGI = [
   {
     id: 'destroying-angel',
     latin: 'Amanita virosa',
+    kind: 'fungus',
     name: { fi: 'Valkokärpässieni', sv: 'Vit flugsvamp', en: 'Destroying angel' },
     fact: {
       fi: 'Kokonaan valkoinen sieni, jonka jalassa on rengas ja tyvessä tuppi. Tappavan myrkyllinen.',
@@ -675,6 +706,340 @@ const PLANTS_FUNGI = [
       file: 'images/destroying-angel.webp',
       credit: 'Ben DeRoy, public domain',
       source: 'File:Destroying Angel 02.jpg',
+    },
+  },
+  {
+    id: 'white-water-lily',
+    latin: 'Nymphaea alba',
+    kind: 'flower',
+    name: { fi: 'Valkolumme', sv: 'Vit näckros', en: 'European white water lily' },
+    fact: {
+      fi: 'Vesikasvi, jonka isot, pyöreät lehdet kelluvat veden pinnalla. Kukat ovat valkoiset ja keskellä keltaiset.',
+      sv: 'En vattenväxt med stora, runda flytblad. Blommorna är vita med gul mitt.',
+      en: 'A water plant with large, round leaves floating on the surface. The flowers are white with a yellow centre.',
+    },
+    photo: {
+      file: 'images/white-water-lily.webp',
+      credit: 'Jacek Halicki, CC BY-SA 4.0',
+      source: 'File:2016 Kwiat grzybieni białych 2.jpg',
+    },
+  },
+  {
+    id: 'marsh-labrador-tea',
+    latin: 'Rhododendron tomentosum',
+    kind: 'flower',
+    name: { fi: 'Suopursu', sv: 'Skvattram', en: 'Marsh Labrador tea' },
+    fact: {
+      fi: 'Suon varpu, jolla on valkoiset kukkasarjat ja kapeat, alta ruskeakarvaiset lehdet. Tuoksuu voimakkaasti ja on myrkyllinen.',
+      sv: 'En ris på myrar med vita blomklasar och smala blad som är rostfärgat håriga undertill. Doftar starkt och är giftig.',
+      en: 'A bog shrub with white flower clusters and narrow leaves that are rusty-haired underneath. It smells strong and is poisonous.',
+    },
+    photo: {
+      file: 'images/marsh-labrador-tea.webp',
+      credit: 'Dcoetzee (uploader), CC BY-SA 3.0',
+      source: 'File:Rhododendron-palustre.JPG',
+    },
+  },
+  {
+    id: 'cranberry',
+    latin: 'Vaccinium oxycoccos',
+    kind: 'berry',
+    name: { fi: 'Karpalo', sv: 'Tranbär', en: 'Cranberry' },
+    fact: {
+      fi: 'Suon rahkasammaleella rönsyilevä varpu. Isot punaiset marjat ovat happamia ja kypsyvät syksyllä.',
+      sv: 'Ett ris som kryper över vitmossan på myrar. De stora röda bären är sura och mognar på hösten.',
+      en: 'A shrub that creeps over the moss of bogs. Its large red berries are sour and ripen in autumn.',
+    },
+    photo: {
+      file: 'images/cranberry.webp',
+      credit: 'Christian Fischer, CC BY-SA 3.0',
+      source: 'File:VacciniumOxycoccos.jpg',
+    },
+  },
+  {
+    id: 'chickweed-wintergreen',
+    latin: 'Lysimachia europaea',
+    kind: 'flower',
+    name: { fi: 'Metsätähti', sv: 'Skogsstjärna', en: 'Chickweed-wintergreen' },
+    fact: {
+      fi: 'Pieni metsäkasvi, jonka valkoisessa, tähtimäisessä kukassa on yleensä seitsemän terälehteä. Lehdet ovat kiehkurana.',
+      sv: 'En liten skogsväxt med en vit, stjärnformad blomma som oftast har sju kronblad. Bladen sitter i krans.',
+      en: 'A small woodland plant with a white, star-shaped flower that usually has seven petals. Its leaves grow in a whorl.',
+    },
+    photo: {
+      file: 'images/chickweed-wintergreen.webp',
+      credit: 'Jörg Hempel, CC BY-SA 2.0 de',
+      source: 'File:Trientalis europaea LC0160.jpg',
+    },
+  },
+  {
+    id: 'coltsfoot',
+    latin: 'Tussilago farfara',
+    kind: 'flower',
+    name: { fi: 'Leskenlehti', sv: 'Hästhov', en: 'Coltsfoot' },
+    fact: {
+      fi: 'Yksi kevään ensimmäisistä kukista. Keltaiset kukat nousevat suomuisilla varsilla ennen kuin isot lehdet kasvavat.',
+      sv: 'En av vårens första blommor. De gula blommorna kommer på fjälliga stjälkar innan de stora bladen växer fram.',
+      en: 'One of the first flowers of spring. The yellow flowers rise on scaly stems before the big leaves appear.',
+    },
+    photo: {
+      file: 'images/coltsfoot.webp',
+      credit: 'Andreas Trepte, CC BY-SA 2.5',
+      source: 'File:Coltsfoot.jpg',
+    },
+  },
+  {
+    id: 'crowberry',
+    latin: 'Empetrum nigrum',
+    kind: 'berry',
+    name: { fi: 'Variksenmarja', sv: 'Kråkbär', en: 'Crowberry' },
+    fact: {
+      fi: 'Matala, havumainen varpu kankailla, soilla ja tuntureilla. Marjat ovat kiiltävän mustia.',
+      sv: 'Ett lågt ris med barrliknande blad på hedar, myrar och fjäll. Bären är blanksvarta.',
+      en: 'A low shrub with needle-like leaves on heaths, bogs and fells. The berries are shiny black.',
+    },
+    photo: {
+      file: 'images/crowberry.webp',
+      credit: 'Maseltov, CC BY-SA 3.0 de',
+      source: 'File:Empetrum nigrum by Maseltov 2.jpg',
+    },
+  },
+  {
+    id: 'ostrich-fern',
+    latin: 'Matteuccia struthiopteris',
+    name: { fi: 'Kotkansiipi', sv: 'Strutbräken', en: 'Ostrich fern' },
+    fact: {
+      fi: 'Iso saniainen, jonka lehdet kasvavat suppilon muotoon kuin sulkaviuhka. Viihtyy kosteissa lehdoissa.',
+      sv: 'En stor ormbunke vars blad växer i en tratt som en fjäderkvast. Trivs i fuktiga lundar.',
+      en: 'A large fern whose fronds grow in a funnel like a feather duster. It likes moist woodland.',
+    },
+    photo: {
+      file: 'images/ostrich-fern.webp',
+      credit: 'The Cosmonaut, CC BY-SA 2.5 ca',
+      source: 'File:Matteuccia struthiopteris fiddleheads.jpg',
+    },
+  },
+  {
+    id: 'reindeer-lichen',
+    latin: 'Cladonia rangiferina',
+    name: { fi: 'Harmaaporonjäkälä', sv: 'Grå renlav', en: 'Reindeer lichen' },
+    fact: {
+      fi: 'Harmaa, pensasmainen jäkälä kuivilla kankailla. Porojen tärkeää talviravintoa. Jäkälä on sienen ja levän yhteiselämää.',
+      sv: 'En grå, buskig lav på torra hedar. Viktig vinterföda för renar. En lav är ett samliv mellan en svamp och en alg.',
+      en: 'A grey, bushy lichen of dry heaths. Important winter food for reindeer. A lichen is a partnership of a fungus and an alga.',
+    },
+    photo: {
+      file: 'images/reindeer-lichen.webp',
+      credit: 'Jason Hollinger, CC BY-SA 3.0',
+      source: 'File:Cladonia rangiferina 205412.jpg',
+    },
+  },
+  {
+    id: 'norway-maple',
+    latin: 'Acer platanoides',
+    kind: 'tree',
+    name: { fi: 'Vaahtera', sv: 'Skogslönn', en: 'Norway maple' },
+    fact: {
+      fi: 'Lehtipuu, jonka lehdet ovat isot ja kärkiliuskaiset. Siemenet ovat siivellisiä ja pyörivät pudotessaan. Syksyllä lehdet hehkuvat keltaisina ja punaisina.',
+      sv: 'Ett lövträd med stora, spetsflikiga blad. Fröna har vingar och snurrar när de faller. På hösten lyser bladen gula och röda.',
+      en: 'A broadleaf tree with large leaves with pointed lobes. The winged seeds spin as they fall. In autumn the leaves glow yellow and red.',
+    },
+    photo: {
+      file: 'images/norway-maple.webp',
+      credit: 'Martin Bobka, CC BY-SA 2.5',
+      source: 'File:Spitz-Ahorn(mbo).jpg',
+    },
+  },
+  {
+    id: 'sheep-polypore',
+    latin: 'Albatrellus ovinus',
+    kind: 'fungus',
+    name: { fi: 'Lampaankääpä', sv: 'Fårticka', en: 'Sheep polypore' },
+    fact: {
+      fi: 'Vaalea maassa kasvava kääpä kuusikoissa. Lakin alla on pieniä huokosia. Ruokasieni.',
+      sv: 'En ljus markticka i granskog. Under hatten finns små porer. En matsvamp.',
+      en: 'A pale polypore that grows on the ground in spruce forests. It has small pores under the cap. Edible.',
+    },
+    photo: {
+      file: 'images/sheep-polypore.webp',
+      credit: 'Bernypisa, CC BY-SA 3.0',
+      source: 'File:Albatrellus-ovinus.jpg',
+    },
+  },
+  {
+    id: 'black-trumpet',
+    latin: 'Craterellus cornucopioides',
+    kind: 'fungus',
+    name: { fi: 'Mustatorvisieni', sv: 'Svart trumpetsvamp', en: 'Black trumpet' },
+    fact: {
+      fi: 'Musta tai tummanharmaa, torvimainen ja ontto sieni lehtimetsissä. Hyvä ruokasieni, mutta vaikea huomata.',
+      sv: 'En svart eller mörkgrå, trumpetformad och ihålig svamp i lövskog. En god matsvamp men svår att upptäcka.',
+      en: 'A black or dark grey, trumpet-shaped, hollow mushroom of broadleaf woods. A good edible, but hard to spot.',
+    },
+    photo: {
+      file: 'images/black-trumpet.webp',
+      credit: 'Jean-Pol GRANDMONT, CC BY 3.0',
+      source: 'File:Craterellus cornucopioides JPG1.jpg',
+    },
+  },
+  {
+    id: 'rufous-milkcap',
+    latin: 'Lactarius rufus',
+    kind: 'fungus',
+    name: { fi: 'Kangasrousku', sv: 'Pepparriska', en: 'Rufous milkcap' },
+    fact: {
+      fi: 'Punaruskea rousku kangasmetsissä. Rikottuna siitä tihkuu valkoista maitiaisnestettä. Raakana polttavan kitkerä.',
+      sv: 'En rödbrun riska i tallskog. Den avger vit mjölksaft när den bryts. Brännande skarp i rått tillstånd.',
+      en: 'A reddish-brown milkcap of pine heaths. It oozes white milk when broken. Burning hot when raw.',
+    },
+    photo: {
+      file: 'images/rufous-milkcap.webp',
+      credit: 'Zonda Grattus (Luridiformis), CC BY 3.0',
+      source: 'File:Lact.ruf.jpg',
+    },
+  },
+  {
+    id: 'hedgehog-mushroom',
+    latin: 'Hydnum repandum',
+    kind: 'fungus',
+    name: { fi: 'Vaaleaorakas', sv: 'Blek taggsvamp', en: 'Hedgehog mushroom' },
+    fact: {
+      fi: 'Vaalean oranssi ruokasieni, jonka lakin alla on heltojen sijaan pieniä piikkejä.',
+      sv: 'En ljust orange matsvamp som har små taggar i stället för skivor under hatten.',
+      en: 'A pale orange edible mushroom with small spines instead of gills under the cap.',
+    },
+    photo: {
+      file: 'images/hedgehog-mushroom.webp',
+      credit: 'D J Kelly, public domain',
+      source: 'File:Hedgehog fungi2.jpg',
+    },
+  },
+  {
+    id: 'downy-birch',
+    latin: 'Betula pubescens',
+    kind: 'tree',
+    name: { fi: 'Hieskoivu', sv: 'Glasbjörk', en: 'Downy birch' },
+    fact: {
+      fi: 'Rauduskoivun näköinen, mutta oksat eivät riipu, ja nuoret versot ovat nukkaisia. Viihtyy kosteilla mailla ja soilla.',
+      sv: 'Liknar vårtbjörken, men grenarna hänger inte, och unga skott är luddiga. Trivs på fuktig mark och myrar.',
+      en: 'Looks like the silver birch, but its branches do not droop and young shoots are downy. It likes damp ground and bogs.',
+    },
+    photo: {
+      file: 'images/downy-birch.webp',
+      credit: 'Willow, CC BY 2.5',
+      source: 'File:Betula pubescens - Burgwald 002.jpg',
+    },
+  },
+  {
+    id: 'dwarf-birch',
+    latin: 'Betula nana',
+    kind: 'tree',
+    name: { fi: 'Vaivaiskoivu', sv: 'Dvärgbjörk', en: 'Dwarf birch' },
+    fact: {
+      fi: 'Matala, pensasmainen koivu soilla ja tuntureilla. Lehdet ovat pienet, pyöreät ja nyhälaitaiset. Ruskaaikaan punainen.',
+      sv: 'En låg, buskformig björk på myrar och fjäll. Bladen är små, runda och naggade. Röd under höstfärgerna.',
+      en: 'A low, shrubby birch of bogs and fells. Its leaves are small, round and scalloped. It turns red in autumn.',
+    },
+    photo: {
+      file: 'images/dwarf-birch.webp',
+      credit: 'Jojoo64, CC BY-SA 4.0',
+      source: 'File:Abisko nationalpark Betula nana 1.jpg',
+    },
+  },
+  {
+    id: 'grey-alder',
+    latin: 'Alnus incana',
+    kind: 'tree',
+    name: { fi: 'Harmaaleppä', sv: 'Gråal', en: 'Grey alder' },
+    fact: {
+      fi: 'Yleinen lehtipuu, jolla on sileä harmaa runko ja suippokärkiset lehdet. Pienet kävyt jäävät talveksi oksille.',
+      sv: 'Ett vanligt lövträd med slät grå stam och spetsiga blad. De små kottarna sitter kvar på grenarna över vintern.',
+      en: 'A common broadleaf tree with a smooth grey trunk and pointed leaves. Small cones stay on the branches over winter.',
+    },
+    photo: {
+      file: 'images/grey-alder.webp',
+      credit: 'Quadell, CC BY-SA 3.0',
+      source: 'File:Alnus incana rugosa leaves.jpg',
+    },
+  },
+  {
+    id: 'black-alder',
+    latin: 'Alnus glutinosa',
+    kind: 'tree',
+    name: { fi: 'Tervaleppä', sv: 'Klibbal', en: 'Black alder' },
+    fact: {
+      fi: 'Rantojen leppä, jonka runko on tumma ja rosoinen. Lehtien kärki on pyöreä tai lovinen, ja nuoret lehdet ovat tahmeita.',
+      sv: 'En al vid stränder med mörk, skrovlig stam. Bladens spets är rund eller urnupen, och unga blad är klibbiga.',
+      en: 'An alder of shores with a dark, rough trunk. The leaf tips are round or notched, and young leaves are sticky.',
+    },
+    photo: {
+      file: 'images/black-alder.webp',
+      credit: 'AnRo0002, CC0',
+      source: 'File:20120904Alnus glutinosa01.jpg',
+    },
+  },
+  {
+    id: 'aspen',
+    latin: 'Populus tremula',
+    kind: 'tree',
+    name: { fi: 'Haapa', sv: 'Asp', en: 'Eurasian aspen' },
+    fact: {
+      fi: 'Lehtipuu, jonka pyöreät lehdet värisevät pienessäkin tuulessa. Runko on nuorena vihertävän harmaa. Ruskaaikaan punainen tai keltainen.',
+      sv: 'Ett lövträd vars runda blad darrar i minsta vind. Stammen är grönaktigt grå när trädet är ungt. Röd eller gul på hösten.',
+      en: 'A broadleaf tree whose round leaves tremble in the slightest breeze. Young trunks are greenish grey. Red or yellow in autumn.',
+    },
+    photo: {
+      file: 'images/aspen.webp',
+      credit: 'Šarūnas Šimkus, CC BY-SA 3.0',
+      source: 'File:PopulusTremula001.JPG',
+    },
+  },
+  {
+    id: 'goat-willow',
+    latin: 'Salix caprea',
+    kind: 'tree',
+    name: { fi: 'Raita', sv: 'Sälg', en: 'Goat willow' },
+    fact: {
+      fi: 'Paju, joka kukkii keväällä ennen lehtien puhkeamista. Pehmeät "pajunkissat" ovat mehiläisten tärkeää ensiruokaa.',
+      sv: 'En vide som blommar på våren innan bladen slår ut. De mjuka "videkissarna" är viktig tidig föda för bin.',
+      en: 'A willow that flowers in spring before its leaves open. Its soft catkins are an important early food for bees.',
+    },
+    photo: {
+      file: 'images/goat-willow.webp',
+      credit: 'Trougnouf (Benoit Brummer), CC BY 4.0',
+      source: 'File:Waterwilg (DSC 2539).jpg',
+    },
+  },
+  {
+    id: 'pedunculate-oak',
+    latin: 'Quercus robur',
+    kind: 'tree',
+    name: { fi: 'Tammi', sv: 'Ek', en: 'Pedunculate oak' },
+    fact: {
+      fi: 'Leveälatvainen jalopuu, jolla on pyöreäliuskaiset lehdet. Hedelmä on terho. Kasvaa luonnonvaraisena lounaisrannikolla.',
+      sv: 'Ett ädellövträd med bred krona och rundflikiga blad. Frukten är ett ekollon. Växer vilt i sydvästra Finland.',
+      en: 'A broad-crowned broadleaf tree with round-lobed leaves. Its fruit is the acorn. It grows wild on Finland\'s south-west coast.',
+    },
+    photo: {
+      file: 'images/pedunculate-oak.webp',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Fagales - Quercus robur - 4.jpg',
+    },
+  },
+  {
+    id: 'small-leaved-lime',
+    latin: 'Tilia cordata',
+    kind: 'tree',
+    name: { fi: 'Metsälehmus', sv: 'Skogslind', en: 'Small-leaved lime' },
+    fact: {
+      fi: 'Jalopuu, jonka lehdet ovat sydämenmuotoiset. Tuoksuvat kukat riippuvat kielimäisen siiven alla.',
+      sv: 'Ett ädellövträd med hjärtformade blad. De doftande blommorna hänger under en tunglik vinge.',
+      en: 'A broadleaf tree with heart-shaped leaves. Its scented flowers hang beneath a tongue-like wing.',
+    },
+    photo: {
+      file: 'images/small-leaved-lime.webp',
+      credit: 'JoJan (uploader), CC BY-SA 3.0',
+      source: 'File:Tilia-cordata2.JPG',
     },
   },
 ];

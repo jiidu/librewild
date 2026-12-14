@@ -18,15 +18,16 @@ You can also run it on your own server if you like. It is a single static page, 
 
 - **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, over a hundred species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
-  - *By picture:* identify the species from a photo (all 120 species).
-  - *In Latin:* see a scientific name and pick the right animal from four picture cards (89 animals).
-  - *By sound:* listen to a sound and pick the right animal (the 45 animals that have a sound).
+  - *By picture:* identify the species from a photo (all 170 species).
+  - *In Latin:* see a scientific name and pick the right animal from four picture cards (118 animals).
+  - *By sound:* listen to a sound and pick the right animal (the 47 animals that have a sound).
   - Best scores are kept per mode and country.
-- **120 species of Finnish nature:** 32 birds, 22 mammals, 7 reptiles and amphibians, 10 fish, 31 plants and fungi (8 of them fungi), and 18 insects (10 of them butterflies and moths).
+- **170 species of Finnish nature:** 40 birds, 26 mammals, 8 reptiles and amphibians, 12 fish, 52 plants and fungi (12 of them fungi, 15 trees), and 32 insects (20 of them butterflies and moths).
+- **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 45 species have a sound.
-  - 33 of them are real recordings from Wikimedia Commons.
+  - 47 species have a sound.
+  - 34 of them are real recordings from Wikimedia Commons.
   - The rest are synthesised with the Web Audio API.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
@@ -98,6 +99,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
   {
     id: 'great-tit',                        // stable id; also the photo and sound file name
     latin: 'Parus major',
+    kind: 'tit',                            // optional; wrong options are picked from the same kind first
     name: { fi: 'Talitiainen', sv: 'Talgoxe', en: 'Great tit' },
     fact: { fi: '…', sv: '…', en: '…' },    // field marks, shown after the answer
     photo: { file: 'images/great-tit.webp', credit: 'Author, CC BY 2.0', source: 'File:… (Wikimedia Commons)' },
@@ -111,7 +113,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 
 ### Adding a species
 
-1. Add a record to the right file in `js/species/`, with an `id` in English (lowercase, with hyphens), `latin`, and `name` and `fact` in fi, sv and en.
+1. Add a record to the right file in `js/species/`, with an `id` in English (lowercase, with hyphens), `latin`, and `name` and `fact` in fi, sv and en. If the species has look-alikes in the game, give it the same `kind` as them (for example `tree`, `butterfly`, `fungus` or `tit`).
 2. Add the id to each country's list in `js/countries/`.
 3. Add a photo:
    - Save it as `images/<id>.webp`, about 800 px wide.

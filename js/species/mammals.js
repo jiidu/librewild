@@ -6,6 +6,7 @@ const MAMMALS = [
   {
     id: 'red-fox',
     latin: 'Vulpes vulpes',
+    kind: 'canid',
     name: { fi: 'Kettu', sv: 'Rödräv', en: 'Red fox' },
     fact: {
       fi: 'Oranssinruskea turkki, mustat jalat ja tuuhea häntä, jonka pää on valkoinen.',
@@ -49,8 +50,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/eurasian-lynx.webp',
-      credit: 'Martin Mecnarowski, CC BY-SA 3.0',
-      source: 'File:Lynx lynx 2 (Martin Mecnarowski) (cropped).jpg',
+      credit: 'Noah.schuldt, CC BY-SA 4.0',
+      source: 'File:Luchs187.jpg',
     },
     draw: () => quad({
       body: '#c9a57a',
@@ -106,6 +107,7 @@ const MAMMALS = [
   {
     id: 'moose',
     latin: 'Alces alces',
+    kind: 'deer',
     name: { fi: 'Hirvi', sv: 'Älg', en: 'Moose' },
     fact: {
       fi: 'Suurin hirvieläin. Pitkät vaaleat jalat, roikkuva turpa, kaulan alla "parta" ja koiraalla lapiomaiset sarvet.',
@@ -136,6 +138,7 @@ const MAMMALS = [
   {
     id: 'reindeer',
     latin: 'Rangifer tarandus',
+    kind: 'deer',
     name: { fi: 'Poro', sv: 'Ren', en: 'Reindeer' },
     fact: {
       fi: 'Harmaanruskea, kaula vaalea. Sekä naarailla että uroksilla on haarautuvat sarvet.',
@@ -167,6 +170,7 @@ const MAMMALS = [
   {
     id: 'red-squirrel',
     latin: 'Sciurus vulgaris',
+    kind: 'rodent',
     name: { fi: 'Orava', sv: 'Ekorre', en: 'Red squirrel' },
     fact: {
       fi: 'Pieni jyrsijä, jolla on tuuhea häntä ja talvella korvatupsut. Vatsa on valkoinen.',
@@ -261,6 +265,7 @@ const MAMMALS = [
   {
     id: 'grey-wolf',
     latin: 'Canis lupus',
+    kind: 'canid',
     name: { fi: 'Susi', sv: 'Varg', en: 'Grey wolf' },
     fact: {
       fi: 'Harmaa, pitkäjalkainen koiraeläin. Häntä roikkuu alas.',
@@ -298,6 +303,7 @@ const MAMMALS = [
   {
     id: 'european-badger',
     latin: 'Meles meles',
+    kind: 'mustelid',
     name: { fi: 'Mäyrä', sv: 'Grävling', en: 'European badger' },
     fact: {
       fi: 'Harmaa ja lyhytjalkainen. Valkoisessa päässä on kaksi mustaa juovaa.',
@@ -363,6 +369,7 @@ const MAMMALS = [
   {
     id: 'siberian-flying-squirrel',
     latin: 'Pteromys volans',
+    kind: 'rodent',
     name: { fi: 'Liito-orava', sv: 'Flygekorre', en: 'Siberian flying squirrel' },
     fact: {
       fi: 'Pieni harmaa orava, jolla on suuret mustat silmät. Liitää puusta toiseen kylkien liitopoimujen avulla.',
@@ -378,6 +385,7 @@ const MAMMALS = [
   {
     id: 'wolverine',
     latin: 'Gulo gulo',
+    kind: 'mustelid',
     name: { fi: 'Ahma', sv: 'Järv', en: 'Wolverine' },
     fact: {
       fi: 'Tanakka, tummanruskea näätäeläin, jonka kyljissä on vaalea juova. Elää erämaissa Itä- ja Pohjois-Suomessa.',
@@ -393,6 +401,7 @@ const MAMMALS = [
   {
     id: 'eurasian-otter',
     latin: 'Lutra lutra',
+    kind: 'mustelid',
     name: { fi: 'Saukko', sv: 'Utter', en: 'Eurasian otter' },
     fact: {
       fi: 'Ruskea, sulavalinjainen näätäeläin, jolla on paksu häntä. Ui ja sukeltaa taitavasti ja syö kalaa.',
@@ -408,6 +417,7 @@ const MAMMALS = [
   {
     id: 'eurasian-beaver',
     latin: 'Castor fiber',
+    kind: 'rodent',
     name: { fi: 'Majava', sv: 'Bäver', en: 'Eurasian beaver' },
     fact: {
       fi: 'Suuri jyrsijä, jolla on leveä ja litteä häntä. Kaataa puita hampaillaan ja rakentaa patoja.',
@@ -423,6 +433,7 @@ const MAMMALS = [
   {
     id: 'raccoon-dog',
     latin: 'Nyctereutes procyonoides',
+    kind: 'canid',
     name: { fi: 'Supikoira', sv: 'Mårdhund', en: 'Common raccoon dog' },
     fact: {
       fi: 'Kettua pienempi, harmaanruskea koiraeläin, jolla on musta naamari silmien ympärillä. Ainoa talviuneen vaipuva koiraeläin.',
@@ -438,6 +449,7 @@ const MAMMALS = [
   {
     id: 'pine-marten',
     latin: 'Martes martes',
+    kind: 'mustelid',
     name: { fi: 'Näätä', sv: 'Mård', en: 'European pine marten' },
     fact: {
       fi: 'Notkea, ruskea metsän petoeläin, jolla on keltainen kurkkulaikku ja tuuhea häntä. Kiipeää taitavasti puissa.',
@@ -453,6 +465,7 @@ const MAMMALS = [
   {
     id: 'stoat',
     latin: 'Mustela erminea',
+    kind: 'mustelid',
     name: { fi: 'Kärppä', sv: 'Hermelin', en: 'Stoat' },
     fact: {
       fi: 'Pieni, pitkä ja solakka petoeläin. Kesällä ruskea ja vatsa valkoinen, talvella kokonaan valkoinen. Hännän pää on aina musta.',
@@ -468,6 +481,7 @@ const MAMMALS = [
   {
     id: 'white-tailed-deer',
     latin: 'Odocoileus virginianus',
+    kind: 'deer',
     name: { fi: 'Valkohäntäpeura', sv: 'Vitsvanshjort', en: 'White-tailed deer' },
     fact: {
       fi: 'Pohjois-Amerikasta tuotu hirvieläin. Pakeneva peura nostaa hännän pystyyn, ja sen valkoinen alapuoli näkyy kauas.',
@@ -498,6 +512,7 @@ const MAMMALS = [
   {
     id: 'bank-vole',
     latin: 'Clethrionomys glareolus',
+    kind: 'rodent',
     name: { fi: 'Metsämyyrä', sv: 'Skogssork', en: 'Bank vole' },
     fact: {
       fi: 'Pieni jyrsijä, jolla on punaruskea selkä, pyöreä kuono ja lyhyt häntä. Yleinen metsissä ja pihoilla.',
@@ -523,6 +538,69 @@ const MAMMALS = [
       file: 'images/grey-seal.webp',
       credit: 'Diego Delso, CC BY-SA 4.0',
       source: 'File:Focas grises (Halichoerus grypus), playa de Horsey, Norfolk, Inglaterra, 2022-11-20, DD 11.jpg',
+    },
+  },
+  {
+    id: 'roe-deer',
+    latin: 'Capreolus capreolus',
+    kind: 'deer',
+    name: { fi: 'Metsäkauris', sv: 'Rådjur', en: 'Roe deer' },
+    fact: {
+      fi: 'Pieni, siro hirvieläin, jolla on valkoinen takamuslaikku eikä juuri häntää. Uroksella on lyhyet sarvet.',
+      sv: 'Ett litet, smäckert hjortdjur med en vit fläck på bakdelen och nästan ingen svans. Hanen har korta horn.',
+      en: 'A small, graceful deer with a white rump patch and almost no tail. The male has short antlers.',
+    },
+    photo: {
+      file: 'images/roe-deer.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Roe deer (Capreolus capreolus) young male Cumnor.jpg',
+    },
+  },
+  {
+    id: 'american-mink',
+    latin: 'Neogale vison',
+    kind: 'mustelid',
+    name: { fi: 'Minkki', sv: 'Mink', en: 'American mink' },
+    fact: {
+      fi: 'Tummanruskea, pieni petoeläin rannoilla. Ui ja sukeltaa hyvin. Tuotu Pohjois-Amerikasta, ja se uhkaa lintuja.',
+      sv: 'Ett litet mörkbrunt rovdjur vid stränder. Simmar och dyker bra. Införd från Nordamerika och ett hot mot fåglar.',
+      en: 'A small dark brown predator of shores. It swims and dives well. Brought over from North America, it threatens birds.',
+    },
+    photo: {
+      file: 'images/american-mink.webp',
+      credit: 'Needsmoreritalin, CC BY-SA 3.0',
+      source: 'File:MinkforWiki.jpg',
+    },
+  },
+  {
+    id: 'european-mole',
+    latin: 'Talpa europaea',
+    name: { fi: 'Kontiainen', sv: 'Mullvad', en: 'European mole' },
+    fact: {
+      fi: 'Maan alla elävä, samettisen musta eläin, jolla on lapiomaiset etujalat. Sen kaivamista käytävistä nousee multakasoja.',
+      sv: 'Ett sammetssvart djur som lever under jorden, med spadliknande framben. Dess gångar ger högar av jord.',
+      en: 'A velvety black animal that lives underground, with spade-like front feet. Its tunnels push up molehills.',
+    },
+    photo: {
+      file: 'images/european-mole.webp',
+      credit: 'bristolian, CC BY 4.0',
+      source: 'File:Talpa europaea I.jpg',
+    },
+  },
+  {
+    id: 'muskrat',
+    latin: 'Ondatra zibethicus',
+    kind: 'rodent',
+    name: { fi: 'Piisami', sv: 'Bisamråtta', en: 'Muskrat' },
+    fact: {
+      fi: 'Ruskea vesijyrsijä, jolla on pitkä, sivuilta litteä häntä. Tuotu Suomeen Pohjois-Amerikasta.',
+      sv: 'En brun gnagare i vatten med lång, från sidorna platt svans. Införd till Finland från Nordamerika.',
+      en: 'A brown water rodent with a long tail flattened from side to side. Brought to Finland from North America.',
+    },
+    photo: {
+      file: 'images/muskrat.webp',
+      credit: 'D. Gordon E. Robertson, CC BY-SA 3.0',
+      source: 'File:Muskrat swimming Ottawa.jpg',
     },
   },
 ];

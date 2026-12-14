@@ -5,6 +5,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'common-european-adder',
     latin: 'Vipera berus',
+    kind: 'reptile',
     name: { fi: 'Kyy', sv: 'Huggorm', en: 'Common European adder' },
     fact: {
       fi: 'Suomen ainoa myrkkykäärme. Selässä on tumma siksak-kuvio. Väri vaihtelee harmaasta ruskeaan ja mustaan.',
@@ -20,6 +21,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'viviparous-lizard',
     latin: 'Zootoca vivipara',
+    kind: 'reptile',
     name: { fi: 'Sisilisko', sv: 'Skogsödla', en: 'Viviparous lizard' },
     fact: {
       fi: 'Pieni ruskea lisko, joka lämmittelee auringossa kivillä ja kannoilla. Synnyttää eläviä poikasia.',
@@ -35,6 +37,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'common-frog',
     latin: 'Rana temporaria',
+    kind: 'frog',
     name: { fi: 'Ruskosammakko', sv: 'Vanlig groda', en: 'Common frog' },
     fact: {
       fi: 'Ruskea sammakko, jolla on tumma laikku silmän takana. Kutee aikaisin keväällä, ja koiraat kurnuttavat matalasti.',
@@ -55,6 +58,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'common-toad',
     latin: 'Bufo bufo',
+    kind: 'frog',
     name: { fi: 'Rupikonna', sv: 'Vanlig padda', en: 'Common toad' },
     fact: {
       fi: 'Tanakka, nystyräinen ja ruskea. Kävelee kömpelösti hyppimisen sijaan ja liikkuu etenkin iltaisin.',
@@ -90,6 +94,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'slow-worm',
     latin: 'Anguis fragilis',
+    kind: 'reptile',
     name: { fi: 'Vaskitsa', sv: 'Kopparödla', en: 'Slow worm' },
     fact: {
       fi: 'Jalaton lisko, jota luullaan usein käärmeeksi. Kiiltävä ja vaskenruskea. Toisin kuin käärme, se voi räpyttää silmiään.',
@@ -105,6 +110,7 @@ const REPTILES_AMPHIBIANS = [
   {
     id: 'grass-snake',
     latin: 'Natrix natrix',
+    kind: 'reptile',
     name: { fi: 'Rantakäärme', sv: 'Snok', en: 'Grass snake' },
     fact: {
       fi: 'Vaaraton käärme, jonka tunnistaa niskan keltaisista laikuista. Viihtyy rannoilla ja ui hyvin.',
@@ -115,6 +121,22 @@ const REPTILES_AMPHIBIANS = [
       file: 'images/grass-snake.webp',
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Grass snake (Natrix natrix) Pieniny.jpg',
+    },
+  },
+  {
+    id: 'moor-frog',
+    latin: 'Rana arvalis',
+    kind: 'frog',
+    name: { fi: 'Viitasammakko', sv: 'Åkergroda', en: 'Moor frog' },
+    fact: {
+      fi: 'Ruskea sammakko, jolla on terävä kuono. Koiras muuttuu keväällä kutuaikaan sinertäväksi.',
+      sv: 'En brun groda med spetsig nos. Hanen blir blåaktig under leken på våren.',
+      en: 'A brown frog with a pointed snout. In spring, during spawning, the male turns bluish.',
+    },
+    photo: {
+      file: 'images/moor-frog.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Moor frog (Rana arvalis) Uckermark.jpg',
     },
   },
 ];
