@@ -6,6 +6,7 @@ const BIRDS = [
   {
     id: 'great-tit',
     latin: 'Parus major',
+    kind: 'tit',
     name: { fi: 'Talitiainen', sv: 'Talgoxe', en: 'Great tit' },
     fact: {
       fi: 'Musta pää, valkoiset posket ja keltaisessa vatsassa musta "solmio". Uroksella solmio levenee vatsalla.',
@@ -41,6 +42,7 @@ const BIRDS = [
   {
     id: 'eurasian-blue-tit',
     latin: 'Cyanistes caeruleus',
+    kind: 'tit',
     name: { fi: 'Sinitiainen', sv: 'Blåmes', en: 'Eurasian blue tit' },
     fact: {
       fi: 'Sininen päälaki, valkoiset kasvot ja tumma silmäjuova. Pienempi kuin talitiainen.',
@@ -80,6 +82,7 @@ const BIRDS = [
   {
     id: 'eurasian-bullfinch',
     latin: 'Pyrrhula pyrrhula',
+    kind: 'finch',
     name: { fi: 'Punatulkku', sv: 'Domherre', en: 'Eurasian bullfinch' },
     fact: {
       fi: 'Uroksella punainen rinta ja posket, musta päälaki ja harmaa selkä. Paksu, lyhyt nokka.',
@@ -117,6 +120,7 @@ const BIRDS = [
   {
     id: 'common-chaffinch',
     latin: 'Fringilla coelebs',
+    kind: 'finch',
     name: { fi: 'Peippo', sv: 'Bofink', en: 'Common chaffinch' },
     fact: {
       fi: 'Uroksella siniharmaa päälaki, ruskeanpunertava rinta ja kaksi valkoista siipijuovaa.',
@@ -151,6 +155,7 @@ const BIRDS = [
   {
     id: 'european-greenfinch',
     latin: 'Chloris chloris',
+    kind: 'finch',
     name: { fi: 'Viherpeippo', sv: 'Grönfink', en: 'European greenfinch' },
     fact: {
       fi: 'Oliivinvihreä lintu, jonka siivessä on kirkkaankeltainen reuna. Vaalea, paksu nokka.',
@@ -184,6 +189,7 @@ const BIRDS = [
   {
     id: 'yellowhammer',
     latin: 'Emberiza citrinella',
+    kind: 'finch',
     name: { fi: 'Keltasirkku', sv: 'Gulsparv', en: 'Yellowhammer' },
     fact: {
       fi: 'Keltainen pää ja vatsa, ruskea viiruinen selkä ja ruosteenruskea yläperä.',
@@ -322,6 +328,7 @@ const BIRDS = [
   {
     id: 'eurasian-magpie',
     latin: 'Pica pica',
+    kind: 'crow',
     name: { fi: 'Harakka', sv: 'Skata', en: 'Eurasian magpie' },
     fact: {
       fi: 'Mustavalkoinen lintu, jolla on pitkä, sinivihreänä kiiltävä pyrstö.',
@@ -357,6 +364,7 @@ const BIRDS = [
   {
     id: 'hooded-crow',
     latin: 'Corvus cornix',
+    kind: 'crow',
     name: { fi: 'Varis', sv: 'Gråkråka', en: 'Hooded crow' },
     fact: {
       fi: 'Harmaa vartalo, ja pää, kurkku, siivet ja pyrstö ovat mustat.',
@@ -390,6 +398,7 @@ const BIRDS = [
   {
     id: 'eurasian-jay',
     latin: 'Garrulus glandarius',
+    kind: 'crow',
     name: { fi: 'Närhi', sv: 'Nötskrika', en: 'Eurasian jay' },
     fact: {
       fi: 'Vaaleanruskea ja punertava lintu. Siivessä sininen, mustaraidallinen laikku ja kasvoissa musta viiksijuova.',
@@ -428,6 +437,7 @@ const BIRDS = [
   {
     id: 'great-spotted-woodpecker',
     latin: 'Dendrocopos major',
+    kind: 'woodpecker',
     name: { fi: 'Käpytikka', sv: 'Större hackspett', en: 'Great spotted woodpecker' },
     fact: {
       fi: 'Mustavalkoinen tikka, jolla on punainen alaperä. Koiraalla on punainen niskalaikku.',
@@ -465,6 +475,7 @@ const BIRDS = [
   {
     id: 'whooper-swan',
     latin: 'Cygnus cygnus',
+    kind: 'waterbird',
     name: { fi: 'Laulujoutsen', sv: 'Sångsvan', en: 'Whooper swan' },
     fact: {
       fi: 'Suomen kansallislintu. Valkoinen, ja nokan tyvessä on laaja keltainen alue.',
@@ -494,6 +505,7 @@ const BIRDS = [
   {
     id: 'mallard',
     latin: 'Anas platyrhynchos',
+    kind: 'waterbird',
     name: { fi: 'Sinisorsa', sv: 'Gräsand', en: 'Mallard' },
     fact: {
       fi: 'Koiraalla vihreä pää, valkoinen kaulapanta ja ruskea rinta. Siivessä sininen peililaikku.',
@@ -520,6 +532,7 @@ const BIRDS = [
   {
     id: 'common-goldeneye',
     latin: 'Bucephala clangula',
+    kind: 'waterbird',
     name: { fi: 'Telkkä', sv: 'Knipa', en: 'Common goldeneye' },
     fact: {
       fi: 'Koiraalla tumma pää, keltainen silmä ja pyöreä valkoinen laikku nokan tyvessä.',
@@ -548,6 +561,7 @@ const BIRDS = [
   {
     id: 'black-throated-loon',
     latin: 'Gavia arctica',
+    kind: 'waterbird',
     name: { fi: 'Kuikka', sv: 'Storlom', en: 'Black-throated loon' },
     fact: {
       fi: 'Harmaa pää, musta kurkku ja mustavalkoinen ruutukuvioinen selkä. Silmä on punainen.',
@@ -577,6 +591,7 @@ const BIRDS = [
   {
     id: 'eurasian-eagle-owl',
     latin: 'Bubo bubo',
+    kind: 'owl',
     name: { fi: 'Huuhkaja', sv: 'Berguv', en: 'Eurasian eagle-owl' },
     fact: {
       fi: 'Suomen suurin pöllö. Oranssit silmät ja isot korvatupsut.',
@@ -611,6 +626,7 @@ const BIRDS = [
   {
     id: 'common-crane',
     latin: 'Grus grus',
+    kind: 'waterbird',
     name: { fi: 'Kurki', sv: 'Trana', en: 'Common crane' },
     fact: {
       fi: 'Pitkäjalkainen harmaa lintu, jolla on musta-valkoinen kaula ja punainen päälaki. Toitottaa kovaa ja kauas kuuluvasti.',
@@ -651,6 +667,7 @@ const BIRDS = [
   {
     id: 'common-raven',
     latin: 'Corvus corax',
+    kind: 'crow',
     name: { fi: 'Korppi', sv: 'Korp', en: 'Common raven' },
     fact: {
       fi: 'Suurin varislintu ja kokonaan musta. Paksu nokka ja kiilamainen pyrstö. Ääni on syvä ja korahteleva.',
@@ -731,6 +748,7 @@ const BIRDS = [
   {
     id: 'western-capercaillie',
     latin: 'Tetrao urogallus',
+    kind: 'grouse',
     name: { fi: 'Metso', sv: 'Tjäder', en: 'Western capercaillie' },
     fact: {
       fi: 'Suurin kanalintu. Koiras on tumma, ja sillä on punainen kulma ja vaalea nokka. Naaras on kirjavan ruskea.',
@@ -742,10 +760,16 @@ const BIRDS = [
       credit: 'Simon Bailey, CC BY 2.0',
       source: 'File:Tetrao urogallus, Glenfeshie, Scotland 1.jpg',
     },
+    sound: {
+      file: 'sounds/western-capercaillie.mp3',
+      credit: 'Jugrü, CC BY-SA 3.0',
+      source: 'File:Auerhahn.ogg',
+    },
   },
   {
     id: 'black-grouse',
     latin: 'Lyrurus tetrix',
+    kind: 'grouse',
     name: { fi: 'Teeri', sv: 'Orre', en: 'Black grouse' },
     fact: {
       fi: 'Koiras on sinimusta, ja sen pyrstö on lyyran muotoinen ja alta valkoinen. Keväällä koiraat kuhertavat soitimella.',
@@ -766,6 +790,7 @@ const BIRDS = [
   {
     id: 'ural-owl',
     latin: 'Strix uralensis',
+    kind: 'owl',
     name: { fi: 'Viirupöllö', sv: 'Slaguggla', en: 'Ural owl' },
     fact: {
       fi: 'Iso, harmaanvaalea pöllö, jolla on pyöreä pää ilman korvatupsuja ja pienet tummat silmät. Puolustaa pesäänsä rohkeasti.',
@@ -786,6 +811,7 @@ const BIRDS = [
   {
     id: 'common-gull',
     latin: 'Larus canus',
+    kind: 'waterbird',
     name: { fi: 'Kalalokki', sv: 'Fiskmås', en: 'Common gull' },
     fact: {
       fi: 'Valkoinen lokki, jolla on harmaa selkä sekä keltavihreä nokka ja jalat. Pienempi kuin harmaalokki.',
@@ -806,6 +832,7 @@ const BIRDS = [
   {
     id: 'white-tailed-eagle',
     latin: 'Haliaeetus albicilla',
+    kind: 'raptor',
     name: { fi: 'Merikotka', sv: 'Havsörn', en: 'White-tailed eagle' },
     fact: {
       fi: 'Suomen suurin petolintu. Aikuisella on valkoinen pyrstö ja iso keltainen nokka. Siivet ovat leveät kuin ovi.',
@@ -836,6 +863,7 @@ const BIRDS = [
   {
     id: 'house-sparrow',
     latin: 'Passer domesticus',
+    kind: 'finch',
     name: { fi: 'Varpunen', sv: 'Gråsparv', en: 'House sparrow' },
     fact: {
       fi: 'Pieni ruskea lintu, joka elää ihmisten lähellä. Koiraalla on harmaa päälaki ja musta kurkku.',
@@ -851,6 +879,7 @@ const BIRDS = [
   {
     id: 'northern-lapwing',
     latin: 'Vanellus vanellus',
+    kind: 'waterbird',
     name: { fi: 'Töyhtöhyyppä', sv: 'Tofsvipa', en: 'Northern lapwing' },
     fact: {
       fi: 'Pellon ja rantaniityn lintu, jolla on pitkä musta töyhtö ja vihreänhohtoinen selkä. Huutaa "pii-vit".',
@@ -861,6 +890,244 @@ const BIRDS = [
       file: 'images/northern-lapwing.webp',
       credit: 'Andreas Trepte, CC BY-SA 2.5',
       source: 'File:Northern-Lapwing-Vanellus-vanellus.jpg',
+    },
+  },
+  {
+    id: 'great-crested-grebe',
+    latin: 'Podiceps cristatus',
+    kind: 'waterbird',
+    name: { fi: 'Silkkiuikku', sv: 'Skäggdopping', en: 'Great crested grebe' },
+    fact: {
+      fi: 'Järvien vesilintu, jolla on pitkä valkoinen kaula, musta töyhtö ja kesällä ruosteenruskea kaulus. Kantaa poikasia selässään.',
+      sv: 'En sjöfågel med lång vit hals, svart tofs och rostbrun krage på sommaren. Bär ungarna på ryggen.',
+      en: 'A lake bird with a long white neck, a black crest and a rusty ruff in summer. It carries its chicks on its back.',
+    },
+    photo: {
+      file: 'images/great-crested-grebe.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Podiceps cristatus 2 - Lake Dulverton.jpg',
+    },
+  },
+  {
+    id: 'grey-heron',
+    latin: 'Ardea cinerea',
+    kind: 'waterbird',
+    name: { fi: 'Harmaahaikara', sv: 'Gråhäger', en: 'Grey heron' },
+    fact: {
+      fi: 'Iso, pitkäjalkainen harmaa lintu, joka seisoo liikkumatta rantavedessä ja odottaa kaloja. Lentää kaula mutkalla.',
+      sv: 'En stor, långbent grå fågel som står stilla i strandvattnet och väntar på fisk. Flyger med böjd hals.',
+      en: 'A large, long-legged grey bird that stands still in shallow water waiting for fish. It flies with its neck folded.',
+    },
+    photo: {
+      file: 'images/grey-heron.webp',
+      credit: 'Giacomo Cimino, CC BY-SA 4.0',
+      source: 'File:Il pescatore solitario.jpg',
+    },
+  },
+  {
+    id: 'siberian-jay',
+    latin: 'Perisoreus infaustus',
+    kind: 'crow',
+    name: { fi: 'Kuukkeli', sv: 'Lavskrika', en: 'Siberian jay' },
+    fact: {
+      fi: 'Pohjoisen havumetsän utelias lintu. Harmaa, ja siivissä ja pyrstössä on ruosteenoranssia. Tulee usein retkeilijän luo.',
+      sv: 'En nyfiken fågel i nordlig barrskog. Grå med rostorange på vingar och stjärt. Kommer ofta fram till vandrare.',
+      en: 'A curious bird of northern conifer forests. Grey with rusty orange on the wings and tail. It often comes close to hikers.',
+    },
+    photo: {
+      file: 'images/siberian-jay.webp',
+      credit: 'Estormiz, CC0',
+      source: 'File:Perisoreus infaustus Kittilä 20180418 01.jpg',
+    },
+  },
+  {
+    id: 'black-woodpecker',
+    latin: 'Dryocopus martius',
+    kind: 'woodpecker',
+    name: { fi: 'Palokärki', sv: 'Spillkråka', en: 'Black woodpecker' },
+    fact: {
+      fi: 'Suomen suurin tikka. Kokonaan musta, ja päälaella on punainen laikku. Hakkaa puihin isoja, soikeita koloja.',
+      sv: 'Finlands största hackspett. Helt svart med en röd fläck på hjässan. Hackar stora, ovala hål i träd.',
+      en: 'Finland\'s largest woodpecker. All black with a red patch on the crown. It cuts large oval holes in trees.',
+    },
+    photo: {
+      file: 'images/black-woodpecker.webp',
+      credit: 'Dion Art, CC BY-SA 4.0',
+      source: 'File:Желна (Dryocopus martius, fem), «Городская шумашешая».jpg',
+    },
+  },
+  {
+    id: 'eurasian-skylark',
+    latin: 'Alauda arvensis',
+    name: { fi: 'Kiuru', sv: 'Sånglärka', en: 'Eurasian skylark' },
+    fact: {
+      fi: 'Ruskea peltolintu, jolla on pieni töyhtö. Laulaa keväällä pitkään korkealla taivaalla lepatellen.',
+      sv: 'En brun åkerfågel med en liten tofs. Sjunger länge högt uppe i luften på våren.',
+      en: 'A brown farmland bird with a small crest. In spring it sings for a long time while hovering high in the sky.',
+    },
+    photo: {
+      file: 'images/eurasian-skylark.webp',
+      credit: 'Diliff, CC BY-SA 3.0',
+      source: 'File:Skylark 2, Lake District, England - June 2009.jpg',
+    },
+  },
+  {
+    id: 'willow-tit',
+    latin: 'Poecile montanus',
+    kind: 'tit',
+    name: { fi: 'Hömötiainen', sv: 'Talltita', en: 'Willow tit' },
+    fact: {
+      fi: 'Pieni ruskeanharmaa tiainen, jolla on musta päälaki ja leukalaikku. Ääni on venyttelevä "tää tää tää".',
+      sv: 'En liten gråbrun mes med svart hjässa och haklapp. Lätet är ett utdraget "tjä tjä tjä".',
+      en: 'A small grey-brown tit with a black cap and bib. Its call is a drawn-out "tchay tchay".',
+    },
+    photo: {
+      file: 'images/willow-tit.webp',
+      credit: 'Francis C. Franklin, CC BY-SA 3.0',
+      source: 'File:Poecile montanus kleinschmidti.jpg',
+    },
+  },
+  {
+    id: 'coal-tit',
+    latin: 'Periparus ater',
+    kind: 'tit',
+    name: { fi: 'Kuusitiainen', sv: 'Svartmes', en: 'Coal tit' },
+    fact: {
+      fi: 'Pieni tiainen kuusikoissa. Pää on musta, posket valkoiset ja niskassa valkoinen laikku.',
+      sv: 'En liten mes i granskog. Huvudet är svart med vita kinder och en vit fläck i nacken.',
+      en: 'A small tit of spruce forests. Its head is black with white cheeks and a white patch on the nape.',
+    },
+    photo: {
+      file: 'images/coal-tit.webp',
+      credit: 'Alexis Lours, CC BY 4.0',
+      source: 'File:Coal Tit 2026 03 23.jpg',
+    },
+  },
+  {
+    id: 'crested-tit',
+    latin: 'Lophophanes cristatus',
+    kind: 'tit',
+    name: { fi: 'Töyhtötiainen', sv: 'Tofsmes', en: 'European crested tit' },
+    fact: {
+      fi: 'Ainoa töyhdöllinen tiainen. Töyhtö on mustavalkoisesti kirjava, ja kasvoissa on musta kuvio.',
+      sv: 'Den enda mesen med tofs. Tofsen är svartvitt spräcklig, och ansiktet har en svart teckning.',
+      en: 'The only tit with a crest. The crest is speckled black and white, and the face has a black pattern.',
+    },
+    photo: {
+      file: 'images/crested-tit.webp',
+      credit: 'Carlos Delgado, CC BY-SA 4.0',
+      source: 'File:Lophophanes cristatus - 01.jpg',
+    },
+  },
+  {
+    id: 'red-kite',
+    latin: 'Milvus milvus',
+    kind: 'raptor',
+    name: { fi: 'Haarahaukka', sv: 'Glada', en: 'Red kite' },
+    fact: {
+      fi: 'Punaruskea petolintu, jolla on syvästi haarautunut pyrstö ja vaalea pää. Liitelee usein peltojen yllä.',
+      sv: 'En rödbrun rovfågel med djupt kluven stjärt och ljust huvud. Glider ofta över åkrarna.',
+      en: 'A reddish-brown bird of prey with a deeply forked tail and a pale head. It often glides over fields.',
+    },
+    photo: {
+      file: 'images/red-kite.webp',
+      credit: 'Thomas Kraft (ThKraft), CC BY-SA 2.5',
+      source: 'File:Milvus milvus R(ThKraft).jpg',
+    },
+  },
+  {
+    id: 'white-stork',
+    latin: 'Ciconia ciconia',
+    kind: 'waterbird',
+    name: { fi: 'Kattohaikara', sv: 'Vit stork', en: 'White stork' },
+    fact: {
+      fi: 'Iso valkoinen lintu, jolla on mustat siivenkärjet sekä punaiset nokka ja jalat. Pesii katoilla ja pylväiden päissä.',
+      sv: 'En stor vit fågel med svarta vingspetsar och röd näbb och röda ben. Häckar på tak och stolpar.',
+      en: 'A large white bird with black wing tips and a red bill and legs. It nests on roofs and poles.',
+    },
+    photo: {
+      file: 'images/white-stork.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:White stork (Ciconia ciconia) Białowieza.jpg',
+    },
+  },
+  {
+    id: 'eurasian-nuthatch',
+    latin: 'Sitta europaea',
+    name: { fi: 'Pähkinänakkeli', sv: 'Nötväcka', en: 'Eurasian nuthatch' },
+    fact: {
+      fi: 'Sinharmaaselkäinen pikkulintu, jolla on musta silmäjuova. Ainoa lintu, joka kiipeää puunrunkoa myös pää alaspäin.',
+      sv: 'En liten fågel med blågrå rygg och svart ögonstreck. Den enda fågeln som klättrar nedför trädstammar med huvudet först.',
+      en: 'A small bird with a blue-grey back and a black eye stripe. The only bird that climbs down tree trunks head first.',
+    },
+    photo: {
+      file: 'images/eurasian-nuthatch.webp',
+      credit: 'Isiwal, CC BY-SA 4.0',
+      source: 'File:Kleiber Sitta europaea-0447.jpg',
+    },
+  },
+  {
+    id: 'common-eider',
+    latin: 'Somateria mollissima',
+    kind: 'waterbird',
+    name: { fi: 'Haahka', sv: 'Ejder', en: 'Common eider' },
+    fact: {
+      fi: 'Saariston iso sorsa. Koiras on mustavalkoinen ja niskassa on vihreää, naaras ruskeaksi kirjailtu.',
+      sv: 'En stor and i skärgården. Hanen är svartvit med grönt i nacken, honan brunspräcklig.',
+      en: 'A large sea duck of the archipelago. The male is black and white with green on the nape, the female mottled brown.',
+    },
+    photo: {
+      file: 'images/common-eider.webp',
+      credit: 'Ryzhkov Sergey, CC BY-SA 4.0',
+      source: 'File:Пухівка на Кінбурнській косі.jpg',
+    },
+  },
+  {
+    id: 'barnacle-goose',
+    latin: 'Branta leucopsis',
+    kind: 'waterbird',
+    name: { fi: 'Valkoposkihanhi', sv: 'Vitkindad gås', en: 'Barnacle goose' },
+    fact: {
+      fi: 'Hanhi, jolla on valkoiset kasvot, musta kaula ja harmaa, poikkiraitainen selkä. Laiduntaa puistojen nurmikoilla.',
+      sv: 'En gås med vitt ansikte, svart hals och grå, tvärrandig rygg. Betar på gräsmattor i parker.',
+      en: 'A goose with a white face, a black neck and a grey, barred back. It grazes on park lawns.',
+    },
+    photo: {
+      file: 'images/barnacle-goose.webp',
+      credit: 'Andreas Trepte, CC BY-SA 2.5',
+      source: 'File:Barnacle-Goose.jpg',
+    },
+  },
+  {
+    id: 'mute-swan',
+    latin: 'Cygnus olor',
+    kind: 'waterbird',
+    name: { fi: 'Kyhmyjoutsen', sv: 'Knölsvan', en: 'Mute swan' },
+    fact: {
+      fi: 'Valkoinen joutsen, jonka nokka on oranssi ja tyvessä musta kyhmy. Uidessa kaula on kauniilla S-mutkalla.',
+      sv: 'En vit svan med orange näbb och en svart knöl vid näbbroten. Den simmar med halsen i en vacker S-böj.',
+      en: 'A white swan with an orange bill and a black knob at its base. It swims with its neck in a graceful S-curve.',
+    },
+    photo: {
+      file: 'images/mute-swan.webp',
+      credit: 'Sanchezn, CC BY-SA 3.0',
+      source: 'File:CygneVaires.jpg',
+    },
+  },
+  {
+    id: 'great-cormorant',
+    latin: 'Phalacrocorax carbo',
+    kind: 'waterbird',
+    name: { fi: 'Merimetso', sv: 'Storskarv', en: 'Great cormorant' },
+    fact: {
+      fi: 'Iso musta vesilintu, jolla on koukkupäinen nokka. Kuivattaa siipiään levitettyinä kivillä istuen.',
+      sv: 'En stor svart vattenfågel med krokspetsad näbb. Torkar vingarna utbredda när den sitter på stenar.',
+      en: 'A large black waterbird with a hook-tipped bill. It dries its spread wings while sitting on rocks.',
+    },
+    photo: {
+      file: 'images/great-cormorant.webp',
+      credit: 'MPF, CC BY-SA 4.0',
+      source: 'File:2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg',
     },
   },
 ];

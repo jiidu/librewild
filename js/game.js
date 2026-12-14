@@ -6,6 +6,15 @@
 const subNames = (sp, sub, latin) => latin(sp.latin) + sub(sub1(sp));
 
 const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
+/* photos start hidden and fade in when loaded (see .loaded in style.css). Load events do not bubble, so listen in the capture phase.
+   A photo that fails to load is shown anyway, so the browser's own broken-image sign stays visible. */
+const showPhoto = e => {
+  if (e.target.tagName === 'IMG')
+    e.target.classList.add('loaded');
+};
+document.addEventListener('load', showPhoto, true);
+document.addEventListener('error', showPhoto, true);
+
 const ROUNDS = 10;
 document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
 const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
@@ -119,9 +128,15 @@ function startGame(rid) {
   round();
 }
 
+/* the wrong options look as much like the answer as possible: first species of the same kind
+   (trees, butterflies, tits …, see `kind` in js/species/), then of the same group, then any others */
 function options(sp) {
-  const same = shuffle(G.all.filter(s => s !== sp && s.group === sp.group)), rest = shuffle(G.all.filter(s => s !== sp && s.group !== sp.group));
-  return shuffle([sp].concat(same.concat(rest).slice(0, 3)));
+  const others = G.all.filter(s => s !== sp);
+  const sameKind = shuffle(others.filter(s => sp.kind && s.kind === sp.kind));
+  const sameGroup = shuffle(others.filter(s => s.group === sp.group && !sameKind.includes(s)));
+  const rest = shuffle(others.filter(s => s.group !== sp.group));
+  const wrong = sameKind.concat(sameGroup, rest).slice(0, 3);
+  return shuffle([sp].concat(wrong));
 }
 
 function round() {

@@ -6,6 +6,7 @@ const INSECTS = [
   {
     id: 'small-tortoiseshell',
     latin: 'Aglais urticae',
+    kind: 'butterfly',
     name: { fi: 'Nokkosperhonen', sv: 'Nässelfjäril', en: 'Small tortoiseshell' },
     fact: {
       fi: 'Oranssi perhonen, jonka siipien etureunassa on mustia ja keltaisia laikkuja ja reunoilla sinisiä täpliä.',
@@ -26,6 +27,7 @@ const INSECTS = [
   {
     id: 'common-brimstone',
     latin: 'Gonepteryx rhamni',
+    kind: 'butterfly',
     name: { fi: 'Sitruunaperhonen', sv: 'Citronfjäril', en: 'Common brimstone' },
     fact: {
       fi: 'Koiras on sitruunankeltainen, ja jokaisessa siivessä on pieni oranssi täplä. Lentää ensimmäisenä keväällä.',
@@ -45,6 +47,7 @@ const INSECTS = [
   {
     id: 'european-peacock',
     latin: 'Aglais io',
+    kind: 'butterfly',
     name: { fi: 'Neitoperhonen', sv: 'Påfågelöga', en: 'European peacock' },
     fact: {
       fi: 'Punaruskeat siivet, joissa on suuret silmätäplät.',
@@ -65,6 +68,7 @@ const INSECTS = [
   {
     id: 'red-admiral',
     latin: 'Vanessa atalanta',
+    kind: 'butterfly',
     name: { fi: 'Amiraali', sv: 'Amiral', en: 'Red admiral' },
     fact: {
       fi: 'Musta perhonen, jonka siivissä on punainen vyö ja kärjissä valkoisia täpliä.',
@@ -85,6 +89,7 @@ const INSECTS = [
   {
     id: 'old-world-swallowtail',
     latin: 'Papilio machaon',
+    kind: 'butterfly',
     name: { fi: 'Ritariperhonen', sv: 'Makaonfjäril', en: 'Old World swallowtail' },
     fact: {
       fi: 'Iso keltamusta perhonen. Takasiiven pyrstöjen vieressä on sininen vyö ja punainen silmätäplä.',
@@ -105,6 +110,7 @@ const INSECTS = [
   {
     id: 'seven-spot-ladybird',
     latin: 'Coccinella septempunctata',
+    kind: 'beetle',
     name: { fi: 'Seitsenpistepirkko', sv: 'Sjuprickig nyckelpiga', en: 'Seven-spot ladybird' },
     fact: {
       fi: 'Punaisissa peitinsiivissä on seitsemän mustaa pistettä. Syö kirvoja.',
@@ -126,6 +132,7 @@ const INSECTS = [
   {
     id: 'rose-chafer',
     latin: 'Cetonia aurata',
+    kind: 'beetle',
     name: { fi: 'Kultasepänkiitäjäinen', sv: 'Guldbagge', en: 'Rose chafer' },
     fact: {
       fi: 'Metallinvihreä kovakuoriainen, jonka siivissä on pieniä valkoisia viiruja. Viihtyy kukissa.',
@@ -148,6 +155,7 @@ const INSECTS = [
   {
     id: 'buff-tailed-bumblebee',
     latin: 'Bombus terrestris',
+    kind: 'bee',
     name: { fi: 'Maakimalainen', sv: 'Mörk jordhumla', en: 'Buff-tailed bumblebee' },
     fact: {
       fi: 'Pörröinen ja pyöreä. Keltaiset vyöt ja vaalea takapää.',
@@ -178,6 +186,7 @@ const INSECTS = [
   {
     id: 'western-honey-bee',
     latin: 'Apis mellifera',
+    kind: 'bee',
     name: { fi: 'Tarhamehiläinen', sv: 'Honungsbi', en: 'Western honey bee' },
     fact: {
       fi: 'Hoikka, kullanruskea ja tummaraitainen. Tekee hunajaa.',
@@ -207,6 +216,7 @@ const INSECTS = [
   {
     id: 'brown-hawker',
     latin: 'Aeshna grandis',
+    kind: 'dragonfly',
     name: { fi: 'Ukonkorento', sv: 'Brun mosaikslända', en: 'Brown hawker' },
     fact: {
       fi: 'Suuri sudenkorento, jolla on ruskea ruumis ja meripihkan sävyiset siivet.',
@@ -256,6 +266,7 @@ const INSECTS = [
   {
     id: 'camberwell-beauty',
     latin: 'Nymphalis antiopa',
+    kind: 'butterfly',
     name: { fi: 'Suruvaippa', sv: 'Sorgmantel', en: 'Camberwell beauty' },
     fact: {
       fi: 'Iso tummanruskea perhonen, jonka siipien reunassa on vaalea reunus ja sen sisäpuolella sinisiä täpliä.',
@@ -271,6 +282,7 @@ const INSECTS = [
   {
     id: 'orange-tip',
     latin: 'Anthocharis cardamines',
+    kind: 'butterfly',
     name: { fi: 'Auroraperhonen', sv: 'Aurorafjäril', en: 'Orange tip' },
     fact: {
       fi: 'Valkoinen kevätperhonen. Koiraan etusiipien kärjet ovat kirkkaan oranssit, siipien alapinta vihreäkirjava.',
@@ -286,6 +298,7 @@ const INSECTS = [
   {
     id: 'green-veined-white',
     latin: 'Pieris napi',
+    kind: 'butterfly',
     name: { fi: 'Lanttuperhonen', sv: 'Rapsfjäril', en: 'Green-veined white' },
     fact: {
       fi: 'Valkoinen perhonen, jonka takasiipien alapinnalla suonet ovat vihertävän harmaat.',
@@ -301,6 +314,7 @@ const INSECTS = [
   {
     id: 'common-blue',
     latin: 'Polyommatus icarus',
+    kind: 'butterfly',
     name: { fi: 'Ketosinisiipi', sv: 'Puktörneblåvinge', en: 'Common blue' },
     fact: {
       fi: 'Pieni perhonen niityillä. Koiraan siivet ovat kirkkaan siniset, alapinnalla on mustia ja oransseja pilkkuja.',
@@ -316,6 +330,7 @@ const INSECTS = [
   {
     id: 'elephant-hawk-moth',
     latin: 'Deilephila elpenor',
+    kind: 'butterfly',
     name: { fi: 'Viiniköynnöskiitäjä', sv: 'Större snabelsvärmare', en: 'Elephant hawk-moth' },
     fact: {
       fi: 'Iltaisin lentävä yöperhonen, joka on oliivinvihreä ja kirkkaan vaaleanpunainen. Imee mettä lennosta.',
@@ -331,6 +346,7 @@ const INSECTS = [
   {
     id: 'common-wasp',
     latin: 'Vespula vulgaris',
+    kind: 'bee',
     name: { fi: 'Ampiainen', sv: 'Vanlig geting', en: 'Common wasp' },
     fact: {
       fi: 'Keltamustaraidallinen pistiäinen, jolla on kapea "ampiaisvyötärö". Rakentaa pesänsä paperimaisesta massasta.',
@@ -339,13 +355,14 @@ const INSECTS = [
     },
     photo: {
       file: 'images/common-wasp.webp',
-      credit: 'Magne Flåten, CC BY-SA 3.0',
-      source: 'File:Vespula vulgaris-m.jpg',
+      credit: 'Frank Vassen from Brussels, Belgium, CC BY 2.0',
+      source: 'File:Guêpe commune (Vespula vulgaris) ♀, Parc de Woluwe, Bruxelles (52272964040).jpg',
     },
   },
   {
     id: 'banded-demoiselle',
     latin: 'Calopteryx splendens',
+    kind: 'dragonfly',
     name: { fi: 'Immenkorento', sv: 'Blåbandad jungfruslända', en: 'Banded demoiselle' },
     fact: {
       fi: 'Hoikka sudenkorento virtaavien vesien varsilla. Koiras on metallinsininen, ja sen siivissä on tumma vyö.',
@@ -356,6 +373,246 @@ const INSECTS = [
       file: 'images/banded-demoiselle.webp',
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Banded demoiselle damselfly (Calopteryx splendens) male 4.jpg',
+    },
+  },
+  {
+    id: 'painted-lady',
+    latin: 'Vanessa cardui',
+    kind: 'butterfly',
+    name: { fi: 'Ohdakeperhonen', sv: 'Tistelfjäril', en: 'Painted lady' },
+    fact: {
+      fi: 'Oranssinruskea perhonen, jonka etusiipien kärjet ovat mustavalkoiset. Vaeltaa Suomeen keväällä Afrikasta asti.',
+      sv: 'En orangebrun fjäril med svartvita framvingespetsar. Flyttar till Finland på våren ända från Afrika.',
+      en: 'An orange-brown butterfly with black-and-white forewing tips. In spring it migrates to Finland all the way from Africa.',
+    },
+    photo: {
+      file: 'images/painted-lady.webp',
+      credit: 'Jean-Pol GRANDMONT, CC BY 3.0',
+      source: 'File:0 Belle-dame (Vanessa cardui) - Echinacea purpurea - Havré (3).jpg',
+    },
+  },
+  {
+    id: 'comma',
+    latin: 'Polygonia c-album',
+    kind: 'butterfly',
+    name: { fi: 'Herukkaperhonen', sv: 'Vinbärsfuks', en: 'Comma' },
+    fact: {
+      fi: 'Oranssi perhonen, jonka siipien reunat ovat repaleiset. Takasiiven alapinnalla on pieni valkoinen C-kirjain.',
+      sv: 'En orange fjäril med flikiga vingkanter. På bakvingens undersida finns ett litet vitt C.',
+      en: 'An orange butterfly with ragged wing edges. There is a small white C on the underside of the hindwing.',
+    },
+    photo: {
+      file: 'images/comma.webp',
+      credit: 'Quartl, CC BY-SA 3.0',
+      source: 'File:Polygonia c-album qtl2.jpg',
+    },
+  },
+  {
+    id: 'scarce-copper',
+    latin: 'Lycaena virgaureae',
+    kind: 'butterfly',
+    name: { fi: 'Loistokultasiipi', sv: 'Vitfläckig guldvinge', en: 'Scarce copper' },
+    fact: {
+      fi: 'Pieni perhonen, jonka koiraan siivet hehkuvat tulisen oranssina ja niissä on kapea musta reunus.',
+      sv: 'En liten fjäril vars hanes vingar lyser eldorange med en smal svart kant.',
+      en: 'A small butterfly whose male has fiery orange wings with a narrow black border.',
+    },
+    photo: {
+      file: 'images/scarce-copper.webp',
+      credit: 'Algirdas, CC BY-SA 3.0',
+      source: 'File:Lycaena virgaureae.JPG',
+    },
+  },
+  {
+    id: 'dor-beetle',
+    latin: 'Anoplotrupes stercorosus',
+    kind: 'beetle',
+    name: { fi: 'Metsäsittiäinen', sv: 'Skogstordyvel', en: 'Dor beetle' },
+    fact: {
+      fi: 'Kiiltävän musta, sinisenä hohtava kuoriainen metsäpoluilla. Kaivaa maahan käytäviä ja vie niihin lantaa ja lehtiä.',
+      sv: 'En blanksvart, blåskimrande skalbagge på skogsstigar. Gräver gångar i marken och drar ner gödsel och löv.',
+      en: 'A shiny black beetle with a blue sheen, seen on forest paths. It digs tunnels and drags dung and leaves into them.',
+    },
+    photo: {
+      file: 'images/dor-beetle.webp',
+      credit: 'Hectonichus, CC BY-SA 3.0',
+      source: 'File:Geotrupidae - Anoplotrupes stercorosus.JPG',
+    },
+  },
+  {
+    id: 'northern-dune-tiger-beetle',
+    latin: 'Cicindela hybrida',
+    kind: 'beetle',
+    name: { fi: 'Hietakiitäjäinen', sv: 'Brun sandjägare', en: 'Northern dune tiger beetle' },
+    fact: {
+      fi: 'Nopea, ruskeanvihreä kuoriainen hiekkakankailla, ja sen peitinsiivissä on valkoisia kuvioita. Saalistaa juoksemalla.',
+      sv: 'En snabb, brungrön skalbagge på sandhedar, med vita teckningar på täckvingarna. Jagar genom att springa.',
+      en: 'A fast, brownish-green beetle of sandy heaths with white markings on its wing cases. It hunts by running.',
+    },
+    photo: {
+      file: 'images/northern-dune-tiger-beetle.webp',
+      credit: 'Andreas Eichler, CC BY-SA 4.0',
+      source: 'File:2015.07.07.-07-Mulde Eilenburg--Duenen-Sandlaufkaefer.jpg',
+    },
+  },
+  {
+    id: 'large-white',
+    latin: 'Pieris brassicae',
+    kind: 'butterfly',
+    name: { fi: 'Kaaliperhonen', sv: 'Kålfjäril', en: 'Large white' },
+    fact: {
+      fi: 'Iso valkoinen perhonen, jonka etusiipien kärjet ovat leveästi mustat. Toukat syövät kaalia.',
+      sv: 'En stor vit fjäril med breda svarta framvingespetsar. Larverna äter kål.',
+      en: 'A large white butterfly with broad black forewing tips. Its caterpillars eat cabbage.',
+    },
+    photo: {
+      file: 'images/large-white.webp',
+      credit: 'gailhampshire from Cradley, Malvern, U.K, CC BY 2.0',
+      source: 'File:Large White. Pieris brassicae - Flickr - gailhampshire (1).jpg',
+    },
+  },
+  {
+    id: 'small-white',
+    latin: 'Pieris rapae',
+    kind: 'butterfly',
+    name: { fi: 'Naurisperhonen', sv: 'Rovfjäril', en: 'Small white' },
+    fact: {
+      fi: 'Pieni valkoinen perhonen, jonka etusiiven kärki on harmahtava. Alapinnalla suonet eivät ole tummat.',
+      sv: 'En liten vit fjäril med gråaktig framvingespets. Ådrorna på undersidan är inte mörka.',
+      en: 'A small white butterfly with a greyish forewing tip. The veins on the underside are not dark.',
+    },
+    photo: {
+      file: 'images/small-white.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Cabbage white (Pieris rapae) Campbell River.jpg',
+    },
+  },
+  {
+    id: 'silver-studded-blue',
+    latin: 'Plebejus argus',
+    kind: 'butterfly',
+    name: { fi: 'Kangassinisiipi', sv: 'Ljungblåvinge', en: 'Silver-studded blue' },
+    fact: {
+      fi: 'Pieni sininen perhonen kanervakankailla. Siipien reunassa on leveä musta reunus, ja alapinnalla on hopeisia täpliä.',
+      sv: 'En liten blå fjäril på ljunghedar. Vingarna har en bred svart kant, och undersidan har silverfläckar.',
+      en: 'A small blue butterfly of heather heaths. The wings have a broad black border, and the underside has silver spots.',
+    },
+    photo: {
+      file: 'images/silver-studded-blue.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Silver-studded blue (Plebeius argus) male.jpg',
+    },
+  },
+  {
+    id: 'silver-washed-fritillary',
+    latin: 'Argynnis paphia',
+    kind: 'butterfly',
+    name: { fi: 'Keisarinviitta', sv: 'Silverstreckad pärlemorfjäril', en: 'Silver-washed fritillary' },
+    fact: {
+      fi: 'Iso oranssi perhonen, jossa on mustia täpliä. Takasiiven alapinnalla on hopeanhohtoisia juovia.',
+      sv: 'En stor orange fjäril med svarta fläckar. Bakvingens undersida har silverglänsande strimmor.',
+      en: 'A large orange butterfly with black spots. The underside of the hindwing has silvery streaks.',
+    },
+    photo: {
+      file: 'images/silver-washed-fritillary.webp',
+      credit: 'Uoaei1, CC BY-SA 4.0',
+      source: 'File:Argynnis paphia Mitterbach 01.jpg',
+    },
+  },
+  {
+    id: 'apollo',
+    latin: 'Parnassius apollo',
+    kind: 'butterfly',
+    name: { fi: 'Isoapollo', sv: 'Apollofjäril', en: 'Apollo' },
+    fact: {
+      fi: 'Iso valkoinen perhonen, jonka takasiivissä on punaiset, mustareunaiset silmätäplät. Rauhoitettu ja uhanalainen.',
+      sv: 'En stor vit fjäril med röda, svartkantade ögonfläckar på bakvingarna. Fridlyst och hotad.',
+      en: 'A large white butterfly with red, black-ringed eyespots on its hindwings. Protected and endangered.',
+    },
+    photo: {
+      file: 'images/apollo.webp',
+      credit: 'Hinox, CC BY-SA 3.0',
+      source: 'File:Parnassius apollo Pirineus.JPG',
+    },
+  },
+  {
+    id: 'meadow-brown',
+    latin: 'Maniola jurtina',
+    kind: 'butterfly',
+    name: { fi: 'Niittyruskosilmä', sv: 'Slåttergräsfjäril', en: 'Meadow brown' },
+    fact: {
+      fi: 'Ruskea niittyjen perhonen. Etusiiven kärjessä on musta silmätäplä, jossa on valkoinen piste.',
+      sv: 'En brun ängsfjäril. Framvingens spets har en svart ögonfläck med en vit prick.',
+      en: 'A brown meadow butterfly. The forewing tip has a black eyespot with a white dot.',
+    },
+    photo: {
+      file: 'images/meadow-brown.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Meadow brown butterfly (Maniola jurtina) female.jpg',
+    },
+  },
+  {
+    id: 'ringlet',
+    latin: 'Aphantopus hyperantus',
+    kind: 'butterfly',
+    name: { fi: 'Tesmaperhonen', sv: 'Luktgräsfjäril', en: 'Ringlet' },
+    fact: {
+      fi: 'Tummanruskea, lähes musta perhonen. Siipien alapinnalla on rivi keltareunaisia silmätäpliä.',
+      sv: 'En mörkbrun, nästan svart fjäril. Vingarnas undersida har en rad gulkantade ögonfläckar.',
+      en: 'A dark brown, almost black butterfly. The underside of the wings has a row of yellow-ringed eyespots.',
+    },
+    photo: {
+      file: 'images/ringlet.webp',
+      credit: 'Ivar Leidus, CC BY-SA 4.0',
+      source: 'File:Aphantopus hyperantus - Keila.jpg',
+    },
+  },
+  {
+    id: 'red-tailed-bumblebee',
+    latin: 'Bombus lapidarius',
+    kind: 'bee',
+    name: { fi: 'Kivikkokimalainen', sv: 'Stenhumla', en: 'Red-tailed bumblebee' },
+    fact: {
+      fi: 'Musta kimalainen, jonka takaruumiin pää on kirkkaan oranssinpunainen.',
+      sv: 'En svart humla vars bakkroppsspets är klart orangeröd.',
+      en: 'A black bumblebee with a bright orange-red tail.',
+    },
+    photo: {
+      file: 'images/red-tailed-bumblebee.webp',
+      credit: 'Ivar Leidus, CC BY-SA 4.0',
+      source: 'File:Bombus lapidarius queen - Echium vulgare - Keila.jpg',
+    },
+  },
+  {
+    id: 'common-carder-bee',
+    latin: 'Bombus pascuorum',
+    kind: 'bee',
+    name: { fi: 'Peltokimalainen', sv: 'Åkerhumla', en: 'Common carder bee' },
+    fact: {
+      fi: 'Ruskeankeltainen, pörröinen kimalainen ilman mustia raitoja. Yleinen pihoilla ja niityillä.',
+      sv: 'En brungul, luden humla utan svarta band. Vanlig i trädgårdar och på ängar.',
+      en: 'A fluffy, brownish-yellow bumblebee without black bands. Common in gardens and meadows.',
+    },
+    photo: {
+      file: 'images/common-carder-bee.webp',
+      credit: 'André Karwath aka Aka, CC BY-SA 2.5',
+      source: 'File:Bombus pascuorum female 2 (aka).jpg',
+    },
+  },
+  {
+    id: 'stag-beetle',
+    latin: 'Lucanus cervus',
+    kind: 'beetle',
+    name: { fi: 'Tammihärkä', sv: 'Ekoxe', en: 'Stag beetle' },
+    fact: {
+      fi: 'Euroopan suurimpia kuoriaisia. Koiraalla on isot, sarvia muistuttavat leuat. Toukat elävät lahoavassa tammessa.',
+      sv: 'En av Europas största skalbaggar. Hanen har stora, hornliknande käkar. Larverna lever i murken ek.',
+      en: 'One of Europe\'s largest beetles. The male has big, antler-like jaws. The larvae live in rotting oak.',
+    },
+    photo: {
+      file: 'images/stag-beetle.webp',
+      credit: 'Ralf Hüsges, CC BY 2.0',
+      source: 'File:Hirschkäfer m - Flickr - Ralf Hüsges.jpg',
     },
   },
 ];

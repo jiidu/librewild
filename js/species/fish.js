@@ -43,8 +43,8 @@ const FISH = [
     },
     photo: {
       file: 'images/atlantic-salmon.webp',
-      credit: 'Wolfgang Striewski, public domain',
-      source: 'File:Wst atlantischer lachs stoer 001.jpg',
+      credit: 'William W. Hartley (USFWS), public domain',
+      source: 'File:Atlantischer Lachs.jpg',
     },
   },
   {
@@ -58,8 +58,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-roach.webp',
-      credit: 'Algirdas (lt.wikipedia), crop by George Chernilevsky, CC BY-SA 3.0',
-      source: 'File:Rutilus rutilus by Algirdas cropped.jpg',
+      credit: 'Ullrich Mühlhoff, CC BY-SA 3.0',
+      source: 'File:Blausteinsee Tierwelt 03.jpg',
     },
   },
   {
@@ -88,8 +88,8 @@ const FISH = [
     },
     photo: {
       file: 'images/zander.webp',
-      credit: 'eLNuko, public domain',
-      source: 'File:Sander lucioperca 1.jpg',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Hal - Sander lucioperca - 1.jpg',
     },
   },
   {
@@ -134,7 +134,7 @@ const FISH = [
     photo: {
       file: 'images/brown-trout.webp',
       credit: 'USFWS Mountain Prairie, public domain',
-      source: 'File:Brown Trout (Salmo trutta) (53678765394).jpg',
+      source: 'File:Brown Trout (51238488071).jpg',
     },
   },
   {
@@ -150,6 +150,66 @@ const FISH = [
       file: 'images/ruffe.webp',
       credit: 'Tiit Hunt, CC BY-SA 3.0',
       source: 'File:Gymnocephalus cernuus Pärnu River Estonia 2010-01-06.jpg',
+    },
+  },
+  {
+    id: 'european-flounder',
+    latin: 'Platichthys flesus',
+    name: { fi: 'Kampela', sv: 'Skrubbskädda', en: 'European flounder' },
+    fact: {
+      fi: 'Litteä kala, joka makaa merenpohjassa kylkensä varassa. Molemmat silmät ovat samalla puolella päätä.',
+      sv: 'En platt fisk som ligger på sidan på havsbotten. Båda ögonen sitter på samma sida av huvudet.',
+      en: 'A flat fish that lies on its side on the sea floor. Both eyes are on the same side of its head.',
+    },
+    photo: {
+      file: 'images/european-flounder.webp',
+      credit: 'Peter van der Sluijs, CC BY-SA 4.0',
+      source: 'File:Beter een bot in het handje dan tien in het water.jpg',
+    },
+  },
+  {
+    id: 'ide',
+    latin: 'Leuciscus idus',
+    name: { fi: 'Säyne', sv: 'Id', en: 'Ide' },
+    fact: {
+      fi: 'Hopeanharmaa särkikala, jonka evät ovat punertavat ja silmät keltaiset. Nousee keväällä jokiin kutemaan.',
+      sv: 'En silvergrå karpfisk med rödaktiga fenor och gula ögon. Vandrar upp i åar för att leka på våren.',
+      en: 'A silver-grey fish of the carp family with reddish fins and yellow eyes. It swims up rivers to spawn in spring.',
+    },
+    photo: {
+      file: 'images/ide.webp',
+      credit: 'Viridiflavus, CC BY-SA 3.0',
+      source: 'File:LeuciscusIdusWindeIde56cm 21-4-2009 16-46-58.JPG',
+    },
+  },
+  {
+    id: 'atlantic-cod',
+    latin: 'Gadus morhua',
+    name: { fi: 'Turska', sv: 'Torsk', en: 'Atlantic cod' },
+    fact: {
+      fi: 'Meren petokala, jonka kyljet ovat kirjavat ja kylkiviiva vaalea. Leuan alla on yksi viiksisäie.',
+      sv: 'En rovfisk i havet med spräckliga sidor och ljus sidolinje. Under hakan sitter en skäggtråd.',
+      en: 'A predatory sea fish with mottled sides and a pale lateral line. It has a single barbel under its chin.',
+    },
+    photo: {
+      file: 'images/atlantic-cod.webp',
+      credit: 'Wilhelm Thomas Fiege, CC BY-SA 4.0',
+      source: 'File:Atlantic Cod, Atlantischer Kabeljau (Gadus morhua).jpg',
+    },
+  },
+  {
+    id: 'european-eel',
+    latin: 'Anguilla anguilla',
+    name: { fi: 'Ankerias', sv: 'Ål', en: 'European eel' },
+    fact: {
+      fi: 'Käärmemäinen kala, joka syntyy kaukana Sargassomeressä ja vaeltaa Eurooppaan. Äärimmäisen uhanalainen.',
+      sv: 'En ormlik fisk som föds långt borta i Sargassohavet och vandrar till Europa. Akut hotad.',
+      en: 'A snake-like fish that is born far away in the Sargasso Sea and migrates to Europe. Critically endangered.',
+    },
+    photo: {
+      file: 'images/european-eel.webp',
+      credit: 'jujurenoult, CC BY 4.0',
+      source: 'File:Anguilla anguilla Corse.jpg',
     },
   },
 ];

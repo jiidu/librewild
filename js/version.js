@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.9.0',
+    'Ruotsi on nyt pelattavissa: 187 lajia, mukana mm. haarahaukka, kattohaikara, kuusipeura, pyökki ja tammihärkä. 71 uutta lajia, yhteensä 191, joista Suomessa 183: muun muassa hieskoivu, tervaleppä, haapa, tammi, kuukkeli, palokärki, metsäkauris, isoapollo, kyhmyjoutsen, haahka, villisika ja turska. Väärät vaihtoehdot ovat mahdollisuuksien mukaan samantyyppisiä lajeja (puita, perhosia, tiaisia, sieniä …), joten kysymykset ovat vaikeampia. Metsolla on oikea ääni ja ahmalla syntetisoitu ääni. Kuvat häivytetään näkyviin tummaa taustaa vasten, useita kuvia on rajattu paremmin, ja lohesta, taimenesta, särjestä, kuhasta, kampelasta ja ampiaisesta on nyt kuvat elävinä',
+    'Sverige går nu att spela: 187 arter, bland annat glada, vit stork, dovhjort, bok och ekoxe. 71 nya arter, totalt 191, varav 183 i Finland: bland annat glasbjörk, klibbal, asp, ek, lavskrika, spillkråka, rådjur, apollofjäril, knölsvan, ejder, vildsvin och torsk. De felaktiga alternativen är om möjligt arter av samma slag (träd, fjärilar, mesar, svampar …), så frågorna blir svårare. Tjädern har ett riktigt läte och järven ett syntetiskt. Bilderna tonas fram mot en mörk bakgrund, flera bilder är bättre beskurna, och lax, öring, mört, gös, skrubbskädda och geting visas nu levande',
+    'Sweden is now playable: 187 species, including the red kite, white stork, fallow deer, beech and stag beetle. 71 new species, 191 in all, 183 of them in Finland, including downy birch, black alder, aspen, oak, Siberian jay, black woodpecker, roe deer, Apollo, mute swan, eider, wild boar and cod. The wrong options are species of the same kind where possible (trees, butterflies, tits, fungi …), so the questions are harder. The capercaillie has a real recording and the wolverine a synthesised sound. Photos fade in over a dark background, several photos are framed better, and the salmon, brown trout, roach, zander, flounder and wasp are now shown alive',
+  ],
   [
     '1.8.0',
     '44 uutta lajia, yhteensä 120: muun muassa herkkutatti, korvasieni, hilla, vanamo, supikoira, kärppä, halli, suruvaippa, auroraperhonen, merikotka, lohi, kuha ja muikku. Valikoissa ja vastausvaihtoehdoissa voi liikkua nuolinäppäimillä ja valita Enterillä',
