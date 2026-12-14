@@ -42,6 +42,8 @@ Suggestions are welcome through [GitHub issues](https://github.com/jiidu/librewi
 - suggest animals, plants or other species to add,
 - suggest improvements to the game.
 
+Want to help with code, translations, photos or recordings? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Running it
 
 The game is a single static page with no build step. To host it yourself, copy the files to any static web server.
@@ -62,6 +64,7 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
 | `index.html` | The whole game: styles, SVG drawing generators, species data, translations, sound engine and game logic. Also the language choice page at the site root |
 | `fi/`, `sv/`, `en/` | Language pages, generated from `index.html` with their own titles, descriptions and hreflang links |
 | `tools/lang_pages.py` | Generates the language pages and the SEO tags |
+| `tools/prepare_audio.py` | Prepares a recording: cuts, normalises loudness, encodes MP3 |
 | `fonts/` | Self-hosted fonts (Baloo 2, Nunito) and their licences |
 | `og.png` | The image shown when a link to the game is shared |
 | `robots.txt`, `sitemap.xml` | For search engines |
@@ -70,6 +73,7 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
 | `images/` | Species photos (WebP), one per species |
 | `CREDITS.md` | Author and licence of every photo and sound recording |
 | `LICENSE` | GNU General Public License v3 |
+| `CONTRIBUTING.md` | How to suggest changes and contribute |
 
 ### Adding a species
 
@@ -81,8 +85,8 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
    - List the photo in `CREDITS.md`.
    - A species without a photo needs a drawing (`draw`) instead.
 4. Optionally, add a recording:
-   - Put the file in `sounds/`.
-   - Add a line to `REC` with the file, credit, source, start offset and gain.
+   - Prepare it with `python tools/prepare_audio.py SOURCE sounds/NAME.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
+   - Add a line to `REC` with the file, credit and Commons file.
    - List the recording in `CREDITS.md`.
 5. Without a recording, you can add a synthesised sound to `SOUNDS`.
 
