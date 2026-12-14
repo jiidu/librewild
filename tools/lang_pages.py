@@ -42,7 +42,7 @@ META = {
 }
 
 # Static intro under the game, in the page's own language: crawlers read it without running the scripts,
-# and game.js shows it only in the first view of a visit. It has no heading; the author is named in the text.
+# and game.js shows it in the language view only. It has no heading; the author is named in the text.
 INTRO = {
     "fi": [
         "LibreWild on ilmainen luontovisa, jota pelataan suoraan selaimessa puhelimella, tabletilla tai "

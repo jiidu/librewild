@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.11.1';
+const VERSION = '1.11.2';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.11.2',
+    'Pelin esittely näkyy nyt vain kielen valinnassa eikä enää alueen valinnassa',
+    'Presentationen av spelet visas nu bara i språkvalet och inte längre i valet av region',
+    'The introduction to the game now shows in the language view only, no longer in the region view',
+  ],
   [
     '1.11.1',
     '13 uutta oikeaa äänitettä, enimmäkseen Yhdysvalloista ja Australiasta: punakardinaali, amerikanrastas, surukyyhky, punahäntähiirihaukka, amerikanharmaahaikara, rubiinikurkkukolibri, kojootti, wapiti, biisoni, australianharakka, ruusukaija, pikkupingviini ja mustajoutsen. Ääni on nyt 57 lajilla. Aloitusnäkymissä on lyhyt esittely pelistä, ja hakukoneille on paremmat kuvaukset',
