@@ -20,7 +20,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
-  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 44 in all).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 57 in all).
   - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
 - **Five countries, 309 species:**
@@ -34,7 +34,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 44 species have a real recording from Wikimedia Commons under a free licence.
+  - 57 species have a real recording from Wikimedia Commons under a free licence.
   - Only real recordings are used. More will be added over time.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Going back:** the browser's back button, the phone's back gesture, a swipe to the right and Escape all go back to the previous view, instead of leaving the game.
