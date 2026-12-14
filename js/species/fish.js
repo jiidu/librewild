@@ -212,4 +212,34 @@ const FISH = [
       source: 'File:Anguilla anguilla Corse.jpg',
     },
   },
+  {
+    id: 'atlantic-mackerel',
+    latin: 'Scomber scombrus',
+    name: { fi: 'Makrilli', sv: 'Makrill', en: 'Atlantic mackerel' },
+    fact: {
+      fi: 'Virtaviivainen parvikala, jonka sinivihreässä selässä on mustia aaltoraitoja ja vatsa on hopeinen.',
+      sv: 'En strömlinjeformad stimfisk med svarta vågiga ränder på den blågröna ryggen och silvrig buk.',
+      en: 'A streamlined schooling fish with black wavy stripes on its blue-green back and a silvery belly.',
+    },
+    photo: {
+      file: 'images/atlantic-mackerel.webp',
+      credit: 'Mikael Nyman, CC BY 4.0',
+      source: 'File:Scomber scombrus 217326414.jpg',
+    },
+  },
+  {
+    id: 'arctic-char',
+    latin: 'Salvelinus alpinus',
+    name: { fi: 'Nieriä', sv: 'Röding', en: 'Arctic char' },
+    fact: {
+      fi: 'Lohikala kylmistä tunturijärvistä. Kutuaikaan vatsa on kirkkaanpunainen ja evien etureunat valkoiset.',
+      sv: 'En laxfisk i kalla fjällsjöar. Under leken är buken klarröd och fenornas framkanter vita.',
+      en: 'A salmon-like fish of cold mountain lakes. At spawning time its belly is bright red and the front edges of its fins are white.',
+    },
+    photo: {
+      file: 'images/arctic-char.webp',
+      credit: 'Xepheid, CC BY-SA 4.0',
+      source: 'File:Salvelinus alpinus Lake Inari.jpg',
+    },
+  },
 ];

@@ -22,10 +22,11 @@ You can also run it on your own server if you like. It is a single static page, 
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
   - *By sound:* listen to a sound and pick the right animal (the animals that have a sound, 47 in all).
   - Best scores are kept per mode and country.
-- **Two countries, 191 species:**
-  - *Finland:* 183 species.
-  - *Sweden:* 187 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
-  - In all: 47 birds, 31 mammals, 9 reptiles and amphibians, 14 fish, 57 plants and fungi (12 of them fungi, 18 trees), and 33 insects (20 of them butterflies and moths).
+- **Three countries, 205 species:**
+  - *Finland:* 190 species.
+  - *Sweden:* 197 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
+  - *Norway:* 194 species, including the puffin, gannet, musk ox, orca and the dipper, Norway's national bird.
+  - In all: 53 birds, 35 mammals, 9 reptiles and amphibians, 16 fish, 59 plants and fungi (12 of them fungi, 18 trees), and 33 insects (20 of them butterflies and moths).
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
@@ -35,7 +36,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
 - **Species browser** for learning the field marks before you play.
-- **Room for more countries:** Norway, the USA and Australia are already listed as "coming soon".
+- **Room for more countries:** the USA and Australia are already listed as "coming soon".
 
 ## Updates and suggestions
 
@@ -111,7 +112,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
   }
   ```
 - A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`). A species can be listed in many countries, and its data is written once.
-- `js/countries/finland.js` and `js/countries/sweden.js` list the ids of each country's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
+- `js/countries/finland.js`, `sweden.js` and `norway.js` list the ids of each country's species. `js/regions.js` turns those ids into species records. An unknown id stops the game with an error that names the id.
 - Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
 
 ### Adding a species

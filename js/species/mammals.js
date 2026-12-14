@@ -339,6 +339,7 @@ const MAMMALS = [
   {
     id: 'saimaa-ringed-seal',
     latin: 'Pusa hispida saimensis',
+    kind: 'sea-mammal',
     name: { fi: 'Saimaannorppa', sv: 'Saimenvikare', en: 'Saimaa ringed seal' },
     fact: {
       fi: 'Erittäin uhanalainen hylje, jota tavataan vain Saimaalla. Turkissa on vaaleita renkaita.',
@@ -528,6 +529,7 @@ const MAMMALS = [
   {
     id: 'grey-seal',
     latin: 'Halichoerus grypus',
+    kind: 'sea-mammal',
     name: { fi: 'Halli', sv: 'Gråsäl', en: 'Grey seal' },
     fact: {
       fi: 'Itämeren suurin hylje. Pitkä, suora "hevosenpää" ja täplikäs turkki. Lepää luodoilla ja jäällä.',
@@ -680,6 +682,69 @@ const MAMMALS = [
       file: 'images/norway-lemming.webp',
       credit: 'Argus fin, public domain',
       source: 'File:Tunturisopuli Lemmus Lemmus.jpg',
+    },
+  },
+  {
+    id: 'musk-ox',
+    latin: 'Ovibos moschatus',
+    name: { fi: 'Myskihärkä', sv: 'Myskoxe', en: 'Muskox' },
+    fact: {
+      fi: 'Iso, pitkäkarvainen sorkkaeläin, jolla on alaspäin kaartuvat sarvet. Norjan Dovrefjellillä elää luonnonvarainen lauma.',
+      sv: 'Ett stort, långhårigt klövdjur med nedåtböjda horn. En vild flock lever på Dovrefjell i Norge.',
+      en: 'A large, long-haired hoofed animal with downward-curving horns. A wild herd lives on Dovrefjell in Norway.',
+    },
+    photo: {
+      file: 'images/musk-ox.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Muskox (Ovibos moschatus) male Dovrefjell 4.jpg',
+    },
+  },
+  {
+    id: 'orca',
+    latin: 'Orcinus orca',
+    kind: 'sea-mammal',
+    name: { fi: 'Miekkavalas', sv: 'Späckhuggare', en: 'Orca' },
+    fact: {
+      fi: 'Mustavalkoinen valas, jolla on korkea selkäevä ja valkoinen laikku silmän takana. Seuraa silliparvia Norjan vuonoihin.',
+      sv: 'En svartvit val med hög ryggfena och en vit fläck bakom ögat. Följer sillstimmen in i de norska fjordarna.',
+      en: 'A black-and-white whale with a tall dorsal fin and a white patch behind the eye. It follows herring shoals into Norway\'s fjords.',
+    },
+    photo: {
+      file: 'images/orca.webp',
+      credit: 'Robert Pittman, public domain',
+      source: 'File:Killerwhales jumping.jpg',
+    },
+  },
+  {
+    id: 'harbour-porpoise',
+    latin: 'Phocoena phocoena',
+    kind: 'sea-mammal',
+    name: { fi: 'Pyöriäinen', sv: 'Tumlare', en: 'Harbour porpoise' },
+    fact: {
+      fi: 'Pieni harmaa valas, jolla on matala kolmionmuotoinen selkäevä ja tylppä kuono. Näkyy pinnalla vain hetken.',
+      sv: 'En liten grå val med låg trekantig ryggfena och trubbig nos. Syns bara en kort stund i ytan.',
+      en: 'A small grey whale with a low triangular dorsal fin and a blunt snout. It shows at the surface only briefly.',
+    },
+    photo: {
+      file: 'images/harbour-porpoise.webp',
+      credit: 'Ecomare/Salko de Wolf, CC BY-SA 4.0',
+      source: 'File:Ecomare - bruinvis Michael in 2015 (bruinvis-michael2015-9313-sw).jpg',
+    },
+  },
+  {
+    id: 'harbour-seal',
+    latin: 'Phoca vitulina',
+    kind: 'sea-mammal',
+    name: { fi: 'Kirjohylje', sv: 'Knubbsäl', en: 'Harbour seal' },
+    fact: {
+      fi: 'Hylje, jolla on pyöreä pää ja koiramainen kuono. Turkki on täplikäs. Lepää rantakivillä laskuveden aikaan.',
+      sv: 'En säl med runt huvud och hundlik nos. Pälsen är fläckig. Vilar på strandstenar vid lågvatten.',
+      en: 'A seal with a round head and a dog-like snout. Its coat is spotted. It rests on shore rocks at low tide.',
+    },
+    photo: {
+      file: 'images/harbour-seal.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Common seal (Phoca vitulina) 2.jpg',
     },
   },
 ];

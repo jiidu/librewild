@@ -1130,4 +1130,99 @@ const BIRDS = [
       source: 'File:2021-05-05 Phalacrocorax carbo carbo, Killingworth Lake, Northumberland 1-1.jpg',
     },
   },
+  {
+    id: 'atlantic-puffin',
+    latin: 'Fratercula arctica',
+    kind: 'waterbird',
+    name: { fi: 'Lunni', sv: 'Lunnefågel', en: 'Atlantic puffin' },
+    fact: {
+      fi: 'Mustavalkoinen merilintu, jolla on iso, kolmivärinen nokka ja oranssit jalat. Pesii jyrkänteiden koloissa.',
+      sv: 'En svartvit havsfågel med stor, trefärgad näbb och orange fötter. Häckar i hålor på branta klippor.',
+      en: 'A black-and-white seabird with a large, three-coloured bill and orange feet. It nests in burrows on steep cliffs.',
+    },
+    photo: {
+      file: 'images/atlantic-puffin.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Puffin (Fratercula arctica).jpg',
+    },
+  },
+  {
+    id: 'northern-gannet',
+    latin: 'Morus bassanus',
+    kind: 'waterbird',
+    name: { fi: 'Suula', sv: 'Havssula', en: 'Northern gannet' },
+    fact: {
+      fi: 'Iso valkoinen merilintu, jolla on mustat siivenkärjet ja keltainen pää. Syöksyy kalaan suoraan korkealta.',
+      sv: 'En stor vit havsfågel med svarta vingspetsar och gult huvud. Störtdyker efter fisk från hög höjd.',
+      en: 'A large white seabird with black wing tips and a yellow head. It plunges for fish from high above.',
+    },
+    photo: {
+      file: 'images/northern-gannet.webp',
+      credit: 'Andreas Trepte, CC BY-SA 2.5',
+      source: 'File:Morus bassanus adu.jpg',
+    },
+  },
+  {
+    id: 'white-throated-dipper',
+    latin: 'Cinclus cinclus',
+    name: { fi: 'Koskikara', sv: 'Strömstare', en: 'White-throated dipper' },
+    fact: {
+      fi: 'Tummanruskea lintu, jolla on valkoinen rinta. Sukeltaa virtaavaan veteen ja kävelee pohjaa pitkin. Norjan kansallislintu.',
+      sv: 'En mörkbrun fågel med vitt bröst. Dyker i strömmande vatten och går längs botten. Norges nationalfågel.',
+      en: 'A dark brown bird with a white breast. It dives into running water and walks along the bottom. Norway\'s national bird.',
+    },
+    photo: {
+      file: 'images/white-throated-dipper.webp',
+      credit: 'Mark Medcalf, CC BY 2.0',
+      source: 'File:Cinclus cinclus -Kirkcudbright, Scotland-8.jpg',
+    },
+  },
+  {
+    id: 'rock-ptarmigan',
+    latin: 'Lagopus muta',
+    kind: 'grouse',
+    name: { fi: 'Kiiruna', sv: 'Fjällripa', en: 'Rock ptarmigan' },
+    fact: {
+      fi: 'Tunturien kanalintu. Talvella valkoinen, ja koiraalla on musta juova silmästä nokkaan. Kesällä harmaankirjava.',
+      sv: 'En hönsfågel på kalfjället. Vit på vintern, och hanen har ett svart streck från ögat till näbben. Gråspräcklig på sommaren.',
+      en: 'A gamebird of the bare fells. White in winter, and the male has a black stripe from eye to bill. Grey-mottled in summer.',
+    },
+    photo: {
+      file: 'images/rock-ptarmigan.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Rock ptarmigan (Lagopus muta islandorum) female breeding Botnsvatn.jpg',
+    },
+  },
+  {
+    id: 'willow-ptarmigan',
+    latin: 'Lagopus lagopus',
+    kind: 'grouse',
+    name: { fi: 'Riekko', sv: 'Dalripa', en: 'Willow ptarmigan' },
+    fact: {
+      fi: 'Kiirunan näköinen kanalintu, mutta talvella ilman mustaa silmäjuovaa. Kesällä koiras on punaruskea. Elää soilla ja tunturikoivikoissa.',
+      sv: 'Liknar fjällripan men saknar det svarta ögonstrecket på vintern. Hanen är rödbrun på sommaren. Lever på myrar och i fjällbjörkskog.',
+      en: 'Looks like the rock ptarmigan but has no black eye stripe in winter. The male is reddish brown in summer. Lives on bogs and in mountain birch woods.',
+    },
+    photo: {
+      file: 'images/willow-ptarmigan.webp',
+      credit: 'Yathin S Krishnappa, CC BY-SA 3.0',
+      source: 'File:Lagopus lagopus - adult (Denali, 2010).jpg',
+    },
+  },
+  {
+    id: 'golden-eagle',
+    latin: 'Aquila chrysaetos',
+    kind: 'raptor',
+    name: { fi: 'Maakotka', sv: 'Kungsörn', en: 'Golden eagle' },
+    fact: {
+      fi: 'Iso tummanruskea kotka, jonka niska on kullanruskea. Pyrstö on pidempi ja nokka pienempi kuin merikotkalla.',
+      sv: 'En stor mörkbrun örn med gyllenbrun nacke. Stjärten är längre och näbben mindre än havsörnens.',
+      en: 'A large dark brown eagle with a golden-brown nape. Its tail is longer and its bill smaller than the white-tailed eagle\'s.',
+    },
+    photo: {
+      file: 'images/golden-eagle.webp',
+      credit: 'Giles Laurent, CC BY-SA 4.0',
+      source: 'File:015 Wild Golden Eagle in flight at Pfyn-Finges (Switzerland) Photo by Giles Laurent.jpg',
+    },
+  },
 ];
