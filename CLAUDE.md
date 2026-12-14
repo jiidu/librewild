@@ -2,6 +2,8 @@
 
 - This is a static single-page game. Everything lives in `index.html`, inside one `<script>` block wrapped in `{ }`, so nothing leaks to `window`.
 - There is no build step and no dependencies. Test with `python -m http.server` and a browser.
+- **Language pages:** `fi/`, `sv/` and `en/` hold copies of `index.html` with their own SEO tags (title, description, canonical, hreflang, Open Graph, JSON-LD). Never edit them by hand. After **every** change to `index.html`, run `python tools/lang_pages.py`, and commit the generated pages with the change. `python tools/lang_pages.py --check` tells you if they are out of date. The SEO texts live in `tools/lang_pages.py`; the `<!--SEO-->` block in `index.html` is generated too.
+- **Relative paths:** the language pages use `<base href="../">`, so keep asset paths relative to the site root (`images/…`, `sounds/…`, `fonts/…`) and never start them with `/` or `./`.
 - **Order inside the script:**
   1. SVG helpers and species drawing generators.
   2. Sound synthesis (`SOUNDS`, `playEv`, `bus`) and recording playback (`playSpecies`).

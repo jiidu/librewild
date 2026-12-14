@@ -15,18 +15,40 @@
   Sound recordings in sounds/ are NOT covered by the GPL; each keeps its
   own Creative Commons / public domain licence, listed in CREDITS.md.
 -->
-<html lang="fi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LibreWild</title>
+<!--SEO-->
+<title>LibreWild – A Free Nature Quiz Game</title>
+<meta name="description" content="A free nature quiz for the whole family and for schools. Identify birds, mammals, reptiles, fish, plants and insects by photo, scientific name and sound. In Finnish, Swedish and English. No ads.">
+<link rel="canonical" href="https://librewild.org/">
+<link rel="alternate" hreflang="fi" href="https://librewild.org/fi/">
+<link rel="alternate" hreflang="sv" href="https://librewild.org/sv/">
+<link rel="alternate" hreflang="en" href="https://librewild.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://librewild.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LibreWild">
+<meta property="og:title" content="LibreWild – A Free Nature Quiz Game">
+<meta property="og:description" content="A free nature quiz for the whole family and for schools. Identify birds, mammals, reptiles, fish, plants and insects by photo, scientific name and sound. In Finnish, Swedish and English. No ads.">
+<meta property="og:url" content="https://librewild.org/">
+<meta property="og:image" content="https://librewild.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LibreWild – A Free Nature Quiz Game">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "LearningResource"], "name": "LibreWild", "url": "https://librewild.org/", "description": "A free nature quiz for the whole family and for schools. Identify birds, mammals, reptiles, fish, plants and insects by photo, scientific name and sound. In Finnish, Swedish and English. No ads.", "inLanguage": ["fi", "sv", "en"], "applicationCategory": "EducationalApplication", "genre": "Nature quiz", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "learningResourceType": "Game", "educationalUse": "Species identification", "audience": {"@type": "Audience", "audienceType": "Families, schools"}, "author": {"@type": "Person", "name": "JP Hakoluoto"}, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://librewild.org/og.png"}</script>
+<!--/SEO-->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#143128">
-<meta name="claude:search" content="LibreWild is a browser quiz game where you identify birds, mammals, plants, fungi and insects from illustrated pictures. Each round shows one drawing with four answer choices around it, and many species have a synthesized call or song to listen to, named in Finnish with English and Latin names underneath. A start screen lets you pick a country, shows a short description, the game version and how many birds, mammals, plants and insects the database holds. Finland is playable first, with more countries planned. Like a nature identification flashcard or species quiz game.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<meta name="claude:search" content="LibreWild is a free browser quiz game for learning nature. Identify birds, mammals, reptiles, amphibians, fish, plants, fungi and insects of Finland by photo, scientific name or sound, in Finnish, Swedish or English. Photos and real recordings come from Wikimedia Commons under free licences.">
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* fonts are self-hosted (SIL Open Font License, see fonts/) */
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/baloo2.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url(fonts/nunito-italic.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#143128;--bg2:#1c4135;--panel:#22493c;--ink:#eef4ec;--mute:#b5c9bd;--card:#fbfcf8;--cink:#13261f;--acc:#f4a63a;--ok:#5fcf86;--bad:#ef6b5b;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -979,7 +1001,7 @@ const LIVE=REGIONS.filter(r=>!r.soon),ALLSP=[...new Set(LIVE.flatMap(r=>r.specie
 const LANGS=[{id:'fi',flag:'fi',name:'Suomi'},{id:'sv',flag:'se',name:'Svenska'},{id:'en',flag:'gb',name:'English'}];
 const VERSION='1.7.0',VDATE='14.12.2026';
 const CHANGES=[
- ['1.7.0','20 uutta lajia: muun muassa kurki, käki, korppi, liito-orava, ahma, kyy ja hauki. Uudet ryhmät: matelijat ja sammakkoeläimet sekä kalat. 11 uutta oikeaa äänitettä. Selkeämpi aloitusnäkymä','20 nya arter, bland annat trana, gök, korp, flygekorre, järv, huggorm och gädda. Nya grupper: kräldjur och groddjur samt fiskar. 11 nya riktiga inspelningar. Tydligare startvy','20 new species, including the common crane, cuckoo, raven, flying squirrel, wolverine, adder and pike. New groups: reptiles and amphibians, and fish. 11 new real recordings. A cleaner start screen'],
+ ['1.7.0','20 uutta lajia: muun muassa kurki, käki, korppi, liito-orava, ahma, kyy ja hauki. Uudet ryhmät: matelijat ja sammakkoeläimet sekä kalat. 11 uutta oikeaa äänitettä. Selkeämpi aloitusnäkymä. Jokaisella kielellä oma osoite (/fi/, /sv/, /en/), ja fontit ladataan pelin omalta palvelimelta','20 nya arter, bland annat trana, gök, korp, flygekorre, järv, huggorm och gädda. Nya grupper: kräldjur och groddjur samt fiskar. 11 nya riktiga inspelningar. Tydligare startvy. Varje språk har en egen adress (/fi/, /sv/, /en/), och typsnitten laddas från spelets egen server','20 new species, including the common crane, cuckoo, raven, flying squirrel, wolverine, adder and pike. New groups: reptiles and amphibians, and fish. 11 new real recordings. A cleaner start screen. Each language has its own address (/fi/, /sv/, /en/), and the fonts are served with the game'],
  ['1.6.0','Oikeat valokuvat kaikista lajeista, äänet toimivat aina (synteettinen ääni, jos äänite puuttuu), parempi käyttö puhelimella, versionumero näkyvissä','Riktiga foton av alla arter, ljudet fungerar alltid (syntetiskt läte om inspelningen saknas), bättre på mobilen, versionsnummer synligt','Real photos of every species, sound always works (synthesised if a recording is missing), better on phones, version number shown'],
  ['1.5.0','Uusi nimi LibreWild (ennen Luontovisa). Kaksi uutta pelimuotoa: tunnista eläin latinankielisestä nimestä tai äänestä. Pelimuoto valitaan maan jälkeen omassa näkymässään','Nytt namn LibreWild (tidigare Luontovisa). Två nya spellägen: känn igen djuret på det latinska namnet eller på lätet. Spelläget väljs efter landet i en egen vy','New name LibreWild (formerly Luontovisa). Two new game modes: identify the animal from its Latin name or from its sound. The game mode is chosen on its own screen after the country'],
  ['1.4.0','Rauhallinen aloitus: kieli lipusta (suomi, ruotsi, englanti), sitten maa tai kaikki maat, ja peli alkaa','Lugn start: välj språk med flagga (finska, svenska, engelska), sedan land eller alla länder, och spelet börjar','Calm start: pick a language by flag (Finnish, Swedish, English), then a country or all countries, and the game begins'],
@@ -995,9 +1017,15 @@ const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const picOf=sp=>sp.photo?`<img src="${esc(sp.photo)}" alt="">`:sp.draw?svg(sp.draw()):'';
+/* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
+const picOf=(sp,alt='')=>sp.photo?`<img src="${esc(sp.photo)}" alt="${esc(alt)}" loading="lazy" decoding="async">`:sp.draw?svg(sp.draw()):'';
 
 const st=Object.assign({lang:'fi',region:'fi',mode:'pic'},store.get('lv-prefs2',{}));
+/* language pages (fi/, sv/, en/) set data-preset on <html>; the root page shows the language choice */
+const PRESET=document.documentElement.dataset.preset;
+if(PRESET)st.lang=PRESET;
+/* open the page of a language; relative to <base>, so it works from the root and from a language page */
+const langUrl=l=>new URL(l+'/'+(location.protocol==='file:'?'index.html':''),document.baseURI).href;
 const tr=k=>{const d=I18N[st.lang]||I18N.fi;return d[k]!==undefined?d[k]:I18N.fi[k]};
 const nm=sp=>st.lang==='sv'?(sp.sv||sp.fi):st.lang==='en'?sp.en:sp.fi;
 const sub1=sp=>st.lang==='en'?sp.fi:sp.en;
@@ -1107,7 +1135,7 @@ function answer(k){
  $('fb').scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 function next(){if(!G||!G.done)return;G.i++;if(G.i>=G.q.length)end();else{round();window.scrollTo({top:0,behavior:'smooth'})}}
-const card=s=>`<div class="mcard"><div class="th">${picOf(s)}${hasSound(s)?sndBtn(ALLSP.indexOf(s),1):''}</div><div class="t"><b>${esc(nm(s))}</b><small>${esc(sub1(s))}</small><small><i>${esc(s.la)}</i></small>`;
+const card=s=>`<div class="mcard"><div class="th">${picOf(s,`${nm(s)} (${s.la})`)}${hasSound(s)?sndBtn(ALLSP.indexOf(s),1):''}</div><div class="t"><b>${esc(nm(s))}</b><small>${esc(sub1(s))}</small><small><i>${esc(s.la)}</i></small>`;
 function end(){
  stopAud();
  const tot=G.q.length,b=store.get(bestKey(),null),isBest=!b||G.score>b.score;
@@ -1125,7 +1153,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.s!=null){const s=t.dataset.s==='q'?G.q[G.i]:ALLSP[+t.dataset.s];if(s)playSpecies(s,t)}
  else if(t.id==='sfxBtn'){SFX=!SFX;store.set('lv-sfx',SFX);sfxLabel();if(!SFX)stopAud()}
  else if(t.dataset.mode){st.mode=t.dataset.mode;store.set('lv-prefs2',st);startGame(st.region)}
- else if(t.dataset.lang){st.lang=t.dataset.lang;store.set('lv-prefs2',st);renderCountry();view('countryView')}
+ else if(t.dataset.lang){st.lang=t.dataset.lang;store.set('lv-prefs2',st);if(t.dataset.lang!==PRESET){location.href=langUrl(t.dataset.lang);return}renderCountry();view('countryView')}
  else if(t.dataset.r){st.region=t.dataset.r;store.set('lv-prefs2',st);renderMode();view('modeView')}
  else if(t.id==='modeBtn'){stopAud();renderMode();view('modeView')}
  else if(t.id==='brandBtn'){stopAud();renderLang();view('langView')}
@@ -1142,7 +1170,8 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'&&G&&G.done&&document.activeElement.id!=='nextBtn'){e.preventDefault();next()}
 });
 
-SFX=store.get('lv-sfx',true);applyTexts();renderLang();view('langView');
+SFX=store.get('lv-sfx',true);applyTexts();
+if(PRESET){renderCountry();view('countryView')}else{renderLang();view('langView')}
 }
 </script>
 </body>

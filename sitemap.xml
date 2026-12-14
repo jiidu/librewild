@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://librewild.org/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://librewild.org/fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://librewild.org/sv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://librewild.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://librewild.org/"/>
+  </url>
+  <url>
+    <loc>https://librewild.org/fi/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://librewild.org/fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://librewild.org/sv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://librewild.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://librewild.org/"/>
+  </url>
+  <url>
+    <loc>https://librewild.org/sv/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://librewild.org/fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://librewild.org/sv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://librewild.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://librewild.org/"/>
+  </url>
+  <url>
+    <loc>https://librewild.org/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://librewild.org/fi/"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://librewild.org/sv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://librewild.org/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://librewild.org/"/>
+  </url>
+</urlset>

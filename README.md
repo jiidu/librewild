@@ -46,6 +46,8 @@ Suggestions are welcome through [GitHub issues](https://github.com/jiidu/librewi
 
 The game is a single static page with no build step. To host it yourself, copy the files to any static web server.
 
+The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and committed. After changing `index.html`, run `python tools/lang_pages.py` to update them.
+
 ```sh
 python -m http.server 8000
 # open http://localhost:8000
@@ -57,11 +59,16 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The whole game: styles, SVG drawing generators, species data, translations, sound engine and game logic |
+| `index.html` | The whole game: styles, SVG drawing generators, species data, translations, sound engine and game logic. Also the language choice page at the site root |
+| `fi/`, `sv/`, `en/` | Language pages, generated from `index.html` with their own titles, descriptions and hreflang links |
+| `tools/lang_pages.py` | Generates the language pages and the SEO tags |
+| `fonts/` | Self-hosted fonts (Baloo 2, Nunito) and their licences |
+| `og.png` | The image shown when a link to the game is shared |
+| `robots.txt`, `sitemap.xml` | For search engines |
 | `favicon.svg` | The LibreWild logo (a leaf-shaped bird), also used as the favicon |
 | `sounds/` | Real sound recordings (MP3), one per species |
 | `images/` | Species photos (WebP), one per species |
-| `CREDITS.md` | Author and licence of every sound recording |
+| `CREDITS.md` | Author and licence of every photo and sound recording |
 | `LICENSE` | GNU General Public License v3 |
 | `CLAUDE.md` | Notes for working on the project with Claude Code |
 
@@ -99,4 +106,4 @@ This program is free software. You can redistribute it and/or modify it under th
   - They are *not* covered by the GPL.
   - Each keeps its own licence (CC BY, CC BY-SA, CC0 or public domain). They are distributed alongside the program as separate works.
   - See [CREDITS.md](CREDITS.md) for authors, licences and source pages. Keep that attribution when you redistribute them.
-- **Fonts:** Baloo 2 and Nunito are loaded from Google Fonts under the SIL Open Font License.
+- **Fonts (`fonts/`):** Baloo 2 and Nunito, under the SIL Open Font License 1.1. The licence texts are in `fonts/`. The fonts are hosted with the game, so nothing is loaded from Google.
