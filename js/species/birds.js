@@ -1260,6 +1260,11 @@ const BIRDS = [
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:American robin (71307).jpg',
     },
+    sound: {
+      file: 'sounds/american-robin.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 4.0',
+      source: 'File:Turdus migratorius - American Robin XC175222.mp3',
+    },
   },
   {
     id: 'northern-cardinal',
@@ -1275,6 +1280,11 @@ const BIRDS = [
       file: 'images/northern-cardinal.webp',
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:Male northern cardinal in Central Park (52612).jpg',
+    },
+    sound: {
+      file: 'sounds/northern-cardinal.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 4.0',
+      source: 'File:Cardinalis cardinalis - Northern Cardinal XC175226.mp3',
     },
   },
   {
@@ -1354,6 +1364,11 @@ const BIRDS = [
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:Mourning dove perched (61179).jpg',
     },
+    sound: {
+      file: 'sounds/mourning-dove.mp3',
+      credit: 'Francis C, Ortega C, Cruz A, CC BY 2.5',
+      source: 'File:Zenaida macroura vocalizations - pone.0027052.s009.oga',
+    },
   },
   {
     id: 'american-goldfinch',
@@ -1385,6 +1400,11 @@ const BIRDS = [
       file: 'images/red-tailed-hawk.webp',
       credit: 'Becky Matsubara, CC BY 2.0',
       source: 'File:Red-tailed Hawk (45812546121).jpg',
+    },
+    sound: {
+      file: 'sounds/red-tailed-hawk.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 3.0',
+      source: 'File:Buteo jamaicensis - Red-tailed Hawk XC71575.mp3',
     },
   },
   {
@@ -1444,6 +1464,11 @@ const BIRDS = [
       credit: 'DallasPenner, CC BY-SA 4.0',
       source: 'File:GreatBlueHeronInARiver.jpg',
     },
+    sound: {
+      file: 'sounds/great-blue-heron.mp3',
+      credit: 'G. McGrane, public domain',
+      source: 'File:Great Blue Heron1.ogg',
+    },
   },
   {
     id: 'ruby-throated-hummingbird',
@@ -1458,6 +1483,11 @@ const BIRDS = [
       file: 'images/ruby-throated-hummingbird.webp',
       credit: 'jeffreyw, CC BY 2.0',
       source: 'File:Archilochus colubris -flying -male-8.jpg',
+    },
+    sound: {
+      file: 'sounds/ruby-throated-hummingbird.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 3.0',
+      source: 'File:Archilochus colubris - Ruby-throated Hummingbird XC109598.mp3',
     },
   },
   {
@@ -1569,6 +1599,11 @@ const BIRDS = [
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Galah (Eolophus roseicapilla albiceps) male Adelaide.jpg',
     },
+    sound: {
+      file: 'sounds/galah.mp3',
+      credit: 'Ronnievonjohnson, CC BY-SA 4.0',
+      source: 'File:Eolophus roseicapilla - Pink and grey cockatoo (galah) call, near the Swan River in Perth, Western Australia.ogg',
+    },
   },
   {
     id: 'rainbow-lorikeet',
@@ -1601,6 +1636,11 @@ const BIRDS = [
       credit: 'JJ Harrison, CC BY-SA 3.0',
       source: 'File:Cracticus tibicen hypoleuca male domain.jpg',
     },
+    sound: {
+      file: 'sounds/australian-magpie.mp3',
+      credit: 'Meganesia, CC BY-SA 4.0',
+      source: 'File:Magpiesong.ogg',
+    },
   },
   {
     id: 'superb-fairywren',
@@ -1631,6 +1671,11 @@ const BIRDS = [
       file: 'images/black-swan.webp',
       credit: 'Charles J. Sharp, CC BY-SA 4.0',
       source: 'File:Black swan (Cygnus atratus) Scottsdale.jpg',
+    },
+    sound: {
+      file: 'sounds/black-swan.mp3',
+      credit: 'Marc Anderson, CC BY 4.0',
+      source: 'File:Black Swan call (Cygnus atratus).ogg',
     },
   },
   {
@@ -1746,6 +1791,11 @@ const BIRDS = [
       file: 'images/little-penguin.webp',
       credit: 'JJ Harrison, CC BY-SA 3.0',
       source: 'File:Eudyptula minor Bruny 1.jpg',
+    },
+    sound: {
+      file: 'sounds/little-penguin.mp3',
+      credit: 'Benchill, CC BY 3.0',
+      source: 'File:Little Penguin (Eudyptula minor).ogg',
     },
   },
 ];

@@ -1,12 +1,12 @@
 # LibreWild
 
-LibreWild is a browser game for learning nature. It helps you recognise the species you meet when you are out in nature.
+LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, butterflies and other insects, reptiles and amphibians, plants and fungi from Finland, Sweden, Norway, the United States and Australia. It also has a quiz of 49 dog breeds. You play by photo, scientific name or sound.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
 ## Purpose of the project
 
-LibreWild wants to teach people to recognise animals and other species while they are out in nature, and to value nature and its diversity.
+LibreWild wants to teach people about the diversity of nature, and to help them recognise animals and other species while they are out in nature.
 
 ## Play it
 
@@ -20,7 +20,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
-  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 44 in all).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 57 in all).
   - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
 - **Five countries, 309 species:**
@@ -34,7 +34,7 @@ You can also run it on your own server if you like. It is a single static page, 
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 44 species have a real recording from Wikimedia Commons under a free licence.
+  - 57 species have a real recording from Wikimedia Commons under a free licence.
   - Only real recordings are used. More will be added over time.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Going back:** the browser's back button, the phone's back gesture, a swipe to the right and Escape all go back to the previous view, instead of leaving the game.

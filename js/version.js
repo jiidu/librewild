@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.11.0';
+const VERSION = '1.11.1';
 const VDATE = '14.12.2026';
 
 const CHANGES = [
+  [
+    '1.11.1',
+    '13 uutta oikeaa äänitettä, enimmäkseen Yhdysvalloista ja Australiasta: punakardinaali, amerikanrastas, surukyyhky, punahäntähiirihaukka, amerikanharmaahaikara, rubiinikurkkukolibri, kojootti, wapiti, biisoni, australianharakka, ruusukaija, pikkupingviini ja mustajoutsen. Ääni on nyt 57 lajilla. Aloitusnäkymissä on lyhyt esittely pelistä, ja hakukoneille on paremmat kuvaukset',
+    '13 nya riktiga inspelningar, mest från USA och Australien: röd kardinal, vandringstrast, sorgduva, rödstjärtad vråk, amerikansk gråhäger, rubinstrupig kolibri, prärievarg, wapiti, bisonoxe, flöjtkråka, rosenkakadua, dvärgpingvin och svart svan. Nu har 57 arter ett läte. Startvyerna har en kort presentation av spelet, och sökmotorerna får bättre beskrivningar',
+    '13 new real recordings, mostly from the United States and Australia: northern cardinal, American robin, mourning dove, red-tailed hawk, great blue heron, ruby-throated hummingbird, coyote, elk, bison, Australian magpie, galah, little penguin and black swan. 57 species now have a sound. The start screens have a short introduction to the game, and search engines get better descriptions',
+  ],
   [
     '1.11.0',
     'Yhdysvallat ja Australia ovat nyt pelattavissa. Yhdysvalloissa on 116 lajia, mukana mm. valkopäämerikotka, punakardinaali, pesukarhu, biisoni, alligaattori, monarkkiperhonen ja punapuu. Australiassa on 66 lajia, mukana mm. kengurut, koala, vesinokkaeläin, naurukookaburra, emu ja kultaakaasia. Uusi alue Koirarodut: 49 rotua suomenpystykorvasta, lapinkoirasta ja islanninlammaskoirasta labradorinnoutajaan ja chihuahuaan. 10 uutta oikeaa äänitettä, mm. naurukookaburra, amerikanjääkuikka ja sininärhi. Syntetisoidut äänet on poistettu: ääniarvoituksissa käytetään vain oikeita äänitteitä (44 lajia), ja lisää tulee myöhemmin. Puhelimen paluuele, selaimen takaisin-painike, pyyhkäisy oikealle ja Esc vievät nyt edelliseen näkymään eivätkä poistu pelistä. Lajiselaimessa koirarodut ovat omana osionaan. Väärästä vastauksesta ei enää kuulu äänimerkkiä, pystykuvat näytetään kokonaisina, ja Kuvasta-pelimuodon kuvaus puhuu nyt valokuvasta eikä piirroksesta',

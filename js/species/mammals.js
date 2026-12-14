@@ -779,6 +779,11 @@ const MAMMALS = [
       credit: 'Jack Dykinga, public domain',
       source: 'File:American bison k5680-1.jpg',
     },
+    sound: {
+      file: 'sounds/american-bison.mp3',
+      credit: 'National Park Service, public domain',
+      source: 'File:Bison.ogg',
+    },
   },
   {
     id: 'raccoon',
@@ -825,6 +830,11 @@ const MAMMALS = [
       file: 'images/coyote.webp',
       credit: 'Yathin S Krishnappa, CC BY-SA 3.0',
       source: 'File:2009-Coyote-Yosemite.jpg',
+    },
+    sound: {
+      file: 'sounds/coyote.mp3',
+      credit: 'Rybkovich, CC BY-SA 4.0',
+      source: 'File:Pack of coyotes howling.ogg',
     },
   },
   {
@@ -951,6 +961,11 @@ const MAMMALS = [
       file: 'images/elk.webp',
       credit: 'Membeth, CC0',
       source: 'File:Jasper.Wapiti-Hirsch.P1033401.jpg',
+    },
+    sound: {
+      file: 'sounds/elk.mp3',
+      credit: 'Jim Pisarowicz, public domain',
+      source: 'File:American Elk Bugling.ogg',
     },
   },
   {
