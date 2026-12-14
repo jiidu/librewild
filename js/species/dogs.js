@@ -770,4 +770,20 @@ const DOGS = [
       source: 'File:Chow-chow in Tallinn.JPG',
     },
   },
+  {
+    id: 'icelandic-sheepdog',
+    latin: 'Canis familiaris',
+    kind: 'spitz',
+    name: { fi: 'Islanninlammaskoira', sv: 'Isländsk fårhund', en: 'Icelandic Sheepdog' },
+    fact: {
+      fi: 'Islannin ainoa kotoperäinen koirarotu. Iloinen pystykorva, jolla on selälle kiertyvä häntä ja usein kaksinkertaiset kannukset takajaloissa.',
+      sv: 'Islands enda inhemska hundras. En glad spets med svans som ringlar sig över ryggen och ofta dubbla sporrar på bakbenen.',
+      en: 'Iceland\'s only native dog breed. A cheerful spitz with a tail curled over its back and often double dewclaws on its hind legs.',
+    },
+    photo: {
+      file: 'images/icelandic-sheepdog.webp',
+      credit: 'Veronica Druk, CC BY-SA 3.0',
+      source: 'File:Icelandic Sheepdog Alisa von Lehenberg.jpg',
+    },
+  },
 ];

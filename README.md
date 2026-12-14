@@ -30,7 +30,7 @@ You can also run it on your own server if you like. It is a single static page, 
   - *United States:* 116 species, such as the bald eagle, cardinal, raccoon, bison, alligator, monarch and coast redwood. 64 of them are shared with the Nordic countries.
   - *Australia:* 66 species, such as the kangaroo, koala, platypus, kookaburra, emu and golden wattle.
   - In all: 83 birds, 60 mammals, 21 reptiles and amphibians, 26 fish, 76 plants and fungi (12 of them fungi, 26 trees), and 43 insects (24 of them butterflies and moths).
-- **Dog breeds:** a region of its own with 48 breeds, from the Finnish Spitz and Finnish Lapphund to the Labrador and Chihuahua. It plays by picture only (every breed is *Canis familiaris*), and it is not part of "All countries".
+- **Dog breeds:** a region of its own with 49 breeds, from the Finnish Spitz, Finnish Lapphund and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture only (every breed is *Canis familiaris*), and it is not part of "All countries". The species browser lists the breeds under their own heading.
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**

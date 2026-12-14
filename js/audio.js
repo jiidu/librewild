@@ -271,13 +271,6 @@ const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l
 const sndBtn = (i, small) => `<button class="snd" data-s="${i}" aria-label="${tr('sndLabel')}">${SPK}${small ? '' : tr('listen')}</button>`;
 let SFX = true;
 
-/* short low buzz for a wrong answer (a correct answer plays the species' own sound instead) */
-const wrongSound = () => {
-  if (!SFX)
-    return;
-  playEv([T(0, .3, 220, 160, { w: 'square', bp: 600, v: .15 })], .5);
-};
-
 function setSFX(v) {
   SFX = v;
 }

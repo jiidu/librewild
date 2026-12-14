@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, wrongSound, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -82,6 +82,17 @@ function credits() {
   return list('sound', 'credits', 'creditsNote') + list('photo', 'photoCredits', 'photoCreditsNote');
 }
 
+/* an open book, on the species browser button */
+const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="2"/></svg>';
+
+/* the species browser: the wild species first, then the dog breeds under their own heading */
+function renderBrowse() {
+  const cards = list => list.map(s => card(s) + `<small style="margin-top:6px">${esc(factOf(s))}</small></div></div>`).join('');
+  const dogs = ALLSP.filter(s => s.group === 'dog');
+  $('browseGrid').innerHTML = cards(NATURE)
+    + (dogs.length ? `<h3 class="browseHead">${tr('dogBreeds')}</h3>` + cards(dogs) : '');
+}
+
 function renderCountry() {
   applyTexts();
   $('regSub').textContent = tr('tagline');
@@ -101,7 +112,7 @@ function renderCountry() {
     r: ALLSP.filter(s => s.sound).length,
   };
   const li = st.lang === 'sv' ? 2 : st.lang === 'en' ? 3 : 1;
-  $('foot').innerHTML = `<button class="linkish" id="browseBtn">${tr('browse')}</button>
+  $('foot').innerHTML = `<button class="linkish" id="browseBtn">${BOOK}${tr('browse')}</button>
   <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
   <p>${tr('purpose')}</p>
   <p>${tr('stats')(a)}</p>
@@ -271,7 +282,6 @@ function answer(k) {
       G.streak = 0;
       G.missed.push(sp);
     }
-    wrongSound();
     $('kTxt').textContent = G.streak;
     $('hint').textContent = G.opts.length - G.tries > 1 ? tr('tryAgain') : tr('oneLeft');
     return;
@@ -398,7 +408,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'nextBtn')
     next();
   else if (t.id === 'browseBtn') {
-    $('browseGrid').innerHTML = ALLSP.map(s => card(s) + `<small style="margin-top:6px">${esc(factOf(s))}</small></div></div>`).join('');
+    renderBrowse();
     view('browseView');
   }
   else if (t.id === 'homeBtn' || t.id === 'menuBtn') {
