@@ -2,15 +2,23 @@
 
 **LibreWild – original project by JP Hakoluoto**
 
-*Formerly known as Luontovisa.*
-
 LibreWild is a browser game for learning nature. Each round shows a picture of a species, and you pick the right one from four choices. A wrong answer can be retried. After a correct answer you hear the species' sound and read a short description of its field marks.
 
 *LibreWild on selainpeli, jossa tunnistetaan lintuja, nisäkkäitä, kasveja, sieniä ja hyönteisiä kuvasta ja äänestä.*
 
+## Why LibreWild
+
+The purpose of the project is to teach people about nature and its diversity, and to help them learn to value the beauty of the natural world around them. Knowing the names, looks and sounds of the species you meet outdoors is the first step towards caring for them.
+
+## Play it
+
+Play LibreWild online at **[librewild.org](https://librewild.org)** or **[librewild.com](https://librewild.com)**.
+
+You can also run it on your own server if you like. It is a single static page, so any web server will do (see [Running it](#running-it)).
+
 ## Features
 
-- **Calm step-by-step start:** pick a language by flag (Finnish, Swedish, English), then a country or all countries, then a game mode, and the game starts.
+- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, dozens of species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a drawing (all 56 species).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (40 animals).
@@ -26,9 +34,19 @@ LibreWild is a browser game for learning nature. Each round shows a picture of a
 - **Species browser** for learning the field marks before you play.
 - **Room for more countries:** Sweden, Norway, the USA and Australia are already listed as "coming soon".
 
+## Updates and suggestions
+
+LibreWild is updated continuously, with new species, countries and features.
+
+Suggestions are welcome through [GitHub issues](https://github.com/jiidu/librewild/issues). You can, for example:
+
+- propose a new country,
+- suggest animals, plants or other species to add,
+- suggest improvements to the game.
+
 ## Running it
 
-The game is a single static page with no build step.
+The game is a single static page with no build step. To host it yourself, copy the files to any static web server.
 
 ```sh
 python -m http.server 8000
