@@ -1,10 +1,10 @@
 # LibreWild
 
-LibreWild is a browser game for learning nature. Each round shows a picture of a species, and you pick the right one from four choices. A wrong answer can be retried. After a correct answer you hear the species' sound and read a short description of its field marks.
+LibreWild is a browser game for learning nature.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
-## Why LibreWild
+## Purpose of the project
 
 The purpose of the project is to teach people about nature and its diversity, and to help them learn to value the beauty of the natural world around them. Knowing the names, looks and sounds of the species you meet outdoors is the first step towards caring for them.
 
