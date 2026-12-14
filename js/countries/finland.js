@@ -1,5 +1,5 @@
 /* Species of Finland, in the order they are listed in the game. The ids are defined in js/species/. */
-export default [
+const FINLAND = [
   'great-tit',
   'eurasian-blue-tit',
   'eurasian-bullfinch',

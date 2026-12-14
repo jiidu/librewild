@@ -1,9 +1,8 @@
 /* Sound: Web Audio synthesis, game effects and playback of real recordings. */
-import { tr } from './i18n.js';
-import { $ } from './state.js';
-export let AC = null, CUR = {}, NB = null;
+/* Uses: tr (i18n.js); $ (state.js) */
+let AC = null, CUR = {}, NB = null;
 
-export function ac() {
+function ac() {
   if (!AC) {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C)
@@ -15,7 +14,7 @@ export function ac() {
   return AC;
 }
 
-export function noiseBuf(c) {
+function noiseBuf(c) {
   if (NB)
     return NB;
   NB = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
@@ -25,7 +24,7 @@ export function noiseBuf(c) {
   return NB;
 }
 
-export function env(c, g, t, d, v) {
+function env(c, g, t, d, v) {
   const a = Math.min(.012, d * .25);
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(v, t + a);
@@ -33,7 +32,7 @@ export function env(c, g, t, d, v) {
   g.gain.exponentialRampToValueAtTime(0.0001, t + d);
 }
 
-export function tone(c, out, t, e) {
+function tone(c, out, t, e) {
   const o = c.createOscillator(), g = c.createGain();
   o.type = e.w || 'sine';
   if (e.fs) {
@@ -67,7 +66,7 @@ export function tone(c, out, t, e) {
   o.stop(t + e.d + .02);
 }
 
-export function noise(c, out, t, e) {
+function noise(c, out, t, e) {
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
   s.buffer = noiseBuf(c);
   f.type = e.lp ? 'lowpass' : 'bandpass';
@@ -80,9 +79,9 @@ export function noise(c, out, t, e) {
 }
 
 /* a more natural tone: soft low-pass, light compression and a forest-like reverb */
-export let BUS = null;
+let BUS = null;
 
-export function bus(c) {
+function bus(c) {
   if (BUS)
     return BUS;
   const inp = c.createGain(), lp = c.createBiquadFilter(), comp = c.createDynamicsCompressor(), cv = c.createConvolver(), wet = c.createGain(), dry = c.createGain();
@@ -109,7 +108,7 @@ export function bus(c) {
 }
 
 /* ch separates channels: game effects (fx) do not cut off the species sound (sp) */
-export function playEv(ev, vol, ch = 'fx') {
+function playEv(ev, vol, ch = 'fx') {
   const c = ac();
   if (!c)
     return 0;
@@ -131,10 +130,10 @@ export function playEv(ev, vol, ch = 'fx') {
   return end;
 }
 
-export const T = (t, d, f, f2, o) => Object.assign({ t, d, f, f2 }, o), N = (t, d, bp, o) => Object.assign({ n: 1, t, d, bp }, o);
-export const rep = (n, step, fn) => Array.from({ length: n }, (_, i) => fn(i * step, i)).flat();
+const T = (t, d, f, f2, o) => Object.assign({ t, d, f, f2 }, o), N = (t, d, bp, o) => Object.assign({ n: 1, t, d, bp }, o);
+const rep = (n, step, fn) => Array.from({ length: n }, (_, i) => fn(i * step, i)).flat();
 
-export const SOUNDS = {
+const SOUNDS = {
   'great-tit': () => rep(3, .44, t => [T(t, .1, 5200, 4900, { v: .16 }), T(t + .16, .17, 3600, 3400, { v: .16 })]),
   'eurasian-blue-tit': () => [T(0, .12, 7000, 6500, { v: .12 }), T(.2, .12, 7000, 6500, { v: .12 }), ...rep(12, .05, t => T(.42 + t, .035, 5200, 4500, { v: .12 }))],
   'eurasian-bullfinch': () => [T(0, .38, 1900, 1480, { v: .25, vib: 14, vr: 9 }), T(.95, .38, 1880, 1450, { v: .25, vib: 14, vr: 9 })],
@@ -173,13 +172,13 @@ export const SOUNDS = {
   'red-wood-ant': () => rep(26, .06, (t, i) => N(t + (i * 37 % 10) / 400, .012, 5000, { q: 1, v: .3 }))
 };
 
-export const hasSound = sp => !!(sp.sound || SOUNDS[sp.id]);
+const hasSound = sp => !!(sp.sound || SOUNDS[sp.id]);
 
 /* fallback sound when a species has no synthesised sound of its own and the recording fails */
-export const GENERIC = () => [T(0, .18, 2400, 3000, { v: .14, vib: 20, vr: 12 }), T(.28, .22, 3000, 2300, { v: .14, vib: 20, vr: 12 })];
+const GENERIC = () => [T(0, .18, 2400, 3000, { v: .14, vib: 20, vr: 12 }), T(.28, .22, 3000, 2300, { v: .14, vib: 20, vr: 12 })];
 
 /* notice shown when a synthesised sound plays instead of a real recording */
-export function sndNote(key) {
+function sndNote(key) {
   let n = $('sndNote');
   if (!n) {
     n = document.createElement('div');
@@ -194,10 +193,10 @@ export function sndNote(key) {
   n._t = setTimeout(() => n.classList.remove('on'), 6000);
 }
 
-export let AUD = null, AUDW = null;
+let AUD = null, AUDW = null;
 
 /* stop the current recording with a short fade (iOS ignores volume, so it just pauses there) */
-export function stopAud() {
+function stopAud() {
   clearTimeout(AUDW);
   if (!AUD)
     return;
@@ -219,7 +218,7 @@ export function stopAud() {
    synthesised sound; and as a last resort a generic sound. The user is told when a sound is synthesised.
    Recordings are prepared in advance: about 12 s long, loudness-normalised, with the fades built in. */
 
-export function playSpecies(sp, btn) {
+function playSpecies(sp, btn) {
   stopAud();
   const mark = d => {
     if (btn && d) {
@@ -266,16 +265,16 @@ export function playSpecies(sp, btn) {
   watch();
 }
 
-export const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="w" d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
-export const sndBtn = (i, small) => `<button class="snd" data-s="${i}" aria-label="${tr('sndLabel')}">${SPK}${small ? '' : tr('listen')}</button>`;
-export let SFX = true;
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="w" d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const sndBtn = (i, small) => `<button class="snd" data-s="${i}" aria-label="${tr('sndLabel')}">${SPK}${small ? '' : tr('listen')}</button>`;
+let SFX = true;
 
-export const sfx = ok => {
+const sfx = ok => {
   if (!SFX)
     return;
   playEv(ok ? [T(0, .12, 880, 880, { v: .18 }), T(.12, .22, 1320, 1320, { v: .18 })] : [T(0, .3, 220, 160, { w: 'square', bp: 600, v: .15 })], .5);
 };
 
-export function setSFX(v) {
+function setSFX(v) {
   SFX = v;
 }

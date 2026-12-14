@@ -1,7 +1,7 @@
 /* UI texts in Finnish, Swedish and English, and the helpers that pick the current language. */
-import { st } from './state.js';
+/* Uses: st (state.js) */
 
-export const I18N = {
+const I18N = {
   fi: {
     tagline: 'Tunnista laji kuvasta ja äänestä', pickCountry: 'Valitse alue', countrySub: 'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.', all: 'Kaikki maat', soon: 'Tulossa', nSpecies: n => `${n} lajia`,
     version: 'Versio', about: 'Tietoja pelistä',
@@ -55,12 +55,12 @@ export const I18N = {
   }
 };
 
-export const tr = k => {
+const tr = k => {
   const d = I18N[st.lang] || I18N.fi;
   return d[k] !== undefined ? d[k] : I18N.fi[k];
 };
 
 /* species name in the current language, and the secondary name shown under it */
-export const nm = sp => sp.name[st.lang] || sp.name.en;
-export const sub1 = sp => st.lang === 'en' ? sp.name.fi : sp.name.en;
-export const factOf = sp => sp.fact[st.lang] || sp.fact.en;
+const nm = sp => sp.name[st.lang] || sp.name.en;
+const sub1 = sp => st.lang === 'en' ? sp.name.fi : sp.name.en;
+const factOf = sp => sp.fact[st.lang] || sp.fact.en;

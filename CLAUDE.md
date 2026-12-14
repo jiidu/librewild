@@ -1,6 +1,6 @@
 # LibreWild – notes for Claude Code
 
-- This is a static site with no build step and no dependencies. `index.html` holds the HTML of the views and loads `css/style.css` and the ES module `js/game.js`, which imports the rest. Test with `python -m http.server` and a browser (modules do not load from `file://`).
+- This is a static site with no build step and no dependencies. `index.html` holds the HTML of the views and loads `css/style.css` and the files in `js/` as plain `<script defer>` tags in dependency order (not ES modules: the game must also work when `index.html` is opened from a folder via `file://`). The scripts share one scope, so top-level names must be unique across files. Each file starts with a `/* Uses: … */` comment; keep it up to date. A new file in `js/` needs a script tag in `index.html` in the right place. Test with `python -m http.server` and a browser, and with `index.html` opened directly.
 - **Code layout:** see "Project structure" and "How the code fits together" in `README.md`. In short:
   - `js/species/<group>.js`: one record per species (`id`, `latin`, `name{fi,sv,en}`, `fact{fi,sv,en}`, `photo{file,credit,source}`, optional `sound{…}` and `draw`). The group comes from the file.
   - `js/countries/<country>.js`: species ids of a country. `js/regions.js`: `REGIONS` and `LANGS`.
@@ -10,7 +10,7 @@
   - `js/game.js`: views and game logic.
 - **Readable code:** this project must stay easy to develop without AI. Write normal, formatted JavaScript (2-space indent, one statement per line, descriptive names). No minified one-liners. Keep data in the data files and logic in the modules.
 - **Language pages:** `fi/`, `sv/` and `en/` hold copies of `index.html` with their own SEO tags (title, description, canonical, hreflang, Open Graph, JSON-LD). Never edit them by hand. After **every** change to `index.html`, run `python tools/lang_pages.py`, and commit the generated pages with the change. Changes in `js/` and `css/` need no regeneration. `python tools/lang_pages.py --check` tells you if they are out of date. The SEO texts live in `tools/lang_pages.py`; the `<!--SEO-->` block in `index.html` is generated too.
-- **Relative paths:** the language pages use `<base href="../">`, so keep asset paths in HTML and data relative to the site root (`images/…`, `sounds/…`). Imports inside `js/` are relative to the module, and `css/style.css` refers to `../fonts/`.
+- **Relative paths:** the language pages use `<base href="../">`, so keep asset paths in HTML and data relative to the site root (`images/…`, `sounds/…`). `css/style.css` refers to `../fonts/`.
 - **Views:** `langView`, `countryView`, `modeView`, `gameView`, `endView` and `browseView`. `view(id)` switches between them.
 - **Game modes:** `MODES` (`pic`, `latin`, `sound`). `MODE_POOL` decides which species each mode uses, and `poolFor(region, mode)` gives the pool.
 - **Code comments:** write them in English.

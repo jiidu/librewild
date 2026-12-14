@@ -1,8 +1,8 @@
 /* Mammals. One record per species; the id is used by the regions and the synthesised sounds.
    A drawing (draw) is only a fallback for species without a photo. */
-import { bg, hedgehog, quad, rnd, seal } from '../draw.js';
+/* Uses: bg, hedgehog, quad, rnd, seal (draw.js) */
 
-export default [
+const MAMMALS = [
   {
     id: 'red-fox',
     latin: 'Vulpes vulpes',

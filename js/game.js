@@ -1,10 +1,5 @@
-/* Views, game logic and events. This is the entry module loaded by index.html. */
-import { hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, sfx, setSFX } from './audio.js';
-import { svg } from './draw.js';
-import { tr, nm, sub1, factOf } from './i18n.js';
-import { flag, GLOBE, REGIONS, ALLSP, LANGS } from './regions.js';
-import { $, esc, shuffle, store, st, PRESET, langUrl } from './state.js';
-import { VERSION, VDATE, CHANGES } from './version.js';
+/* Views, game logic and events. Loaded last by index.html, after everything it uses. */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, sfx, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
