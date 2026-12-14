@@ -18,15 +18,15 @@ You can also run it on your own server if you like. It is a single static page, 
 
 - **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, dozens of species, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
-  - *By picture:* identify the species from a drawing (all 56 species).
-  - *In Latin:* see a scientific name and pick the right animal from four picture cards (40 animals).
-  - *By sound:* listen to a sound and pick the right animal (the 34 animals that have a sound).
+  - *By picture:* identify the species from a photo (all 76 species).
+  - *In Latin:* see a scientific name and pick the right animal from four picture cards (60 animals).
+  - *By sound:* listen to a sound and pick the right animal (the 45 animals that have a sound).
   - Best scores are kept per mode and country.
-- **56 species of Finnish nature:** 18 birds, 11 mammals, 16 plants and fungi, and 11 insects.
+- **76 species of Finnish nature:** 28 birds, 15 mammals, 4 reptiles and amphibians, 2 fish, 16 plants and fungi, and 11 insects.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. The game also contains hand-coded SVG drawings of every species.
 - **Sounds:**
-  - 34 species have a sound.
-  - 22 of them are real recordings from Wikimedia Commons.
+  - 45 species have a sound.
+  - 33 of them are real recordings from Wikimedia Commons.
   - The rest are synthesised with the Web Audio API.
 - **Answers:** four choices around the picture, with a retry after a wrong answer. Scores, streaks and a best result are kept per country.
 - **Species browser** for learning the field marks before you play.
@@ -66,13 +66,18 @@ You can also open `index.html` directly in a browser. Some browsers block audio 
 
 ### Adding a species
 
-1. Add an entry to the `FI` array in `index.html`. It needs `cat`, `fi`, `en`, `la`, `fact` and `draw`.
+1. Add an entry to the `FI` array in `index.html`. It needs `cat` (`bird`, `mammal`, `herp`, `fish`, `plant` or `insect`), `fi`, `en`, `la` and `fact`.
 2. Add the Swedish name and the English and Swedish descriptions to `TR_SP`.
-3. Optionally, add a recording:
+3. Add a photo:
+   - Put it in `images/` as WebP, about 800 px wide.
+   - Add a line to `PHOTO` with the file, author and licence, and the Commons file.
+   - List the photo in `CREDITS.md`.
+   - A species without a photo needs a drawing (`draw`) instead.
+4. Optionally, add a recording:
    - Put the file in `sounds/`.
    - Add a line to `REC` with the file, credit, source, start offset and gain.
    - List the recording in `CREDITS.md`.
-4. Without a recording, you can add a synthesised sound to `SOUNDS`.
+5. Without a recording, you can add a synthesised sound to `SOUNDS`.
 
 ### Adding a country
 
