@@ -1157,4 +1157,148 @@ const MAMMALS = [
       source: 'File:Grey headed flying fox - Mating behaviour - AndrewMercer - DSC11277 - crop.jpg',
     },
   },
+  {
+    id: 'numbat',
+    latin: 'Myrmecobius fasciatus',
+    kind: 'marsupial',
+    name: { fi: 'Pussimuurahaiskarhu', sv: 'Myrpungdjur', en: 'Numbat' },
+    fact: {
+      fi: 'Pieni pussieläin, jolla on valkoisia raitoja selässä ja tuuhea häntä. Syö päivisin termiittejä pitkällä kielellään.',
+      sv: 'Ett litet pungdjur med vita ränder på ryggen och yvig svans. Äter termiter på dagen med sin långa tunga.',
+      en: 'A small marsupial with white stripes on its back and a bushy tail. It eats termites by day with its long tongue.',
+    },
+    photo: {
+      file: 'images/numbat.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Numbat, Dryandra Woodland, Western Australia.jpg',
+    },
+  },
+  {
+    id: 'greater-bilby',
+    latin: 'Macrotis lagotis',
+    kind: 'marsupial',
+    name: { fi: 'Isopussikaniini', sv: 'Större kaninpunggrävling', en: 'Greater bilby' },
+    fact: {
+      fi: 'Aavikon pussieläin, jolla on kaninmaiset korvat ja pitkä, terävä kuono. Kaivaa syviä koloja ja liikkuu öisin.',
+      sv: 'Ett pungdjur i öknen med kaninlika öron och lång, spetsig nos. Gräver djupa hålor och är aktivt på natten.',
+      en: 'A desert marsupial with rabbit-like ears and a long, pointed snout. It digs deep burrows and is active at night.',
+    },
+    photo: {
+      file: 'images/greater-bilby.webp',
+      credit: 'Dcoetzee, public domain',
+      source: 'File:Bilby at Sydney Wildlife World.jpg',
+    },
+  },
+  {
+    id: 'spotted-tailed-quoll',
+    latin: 'Dasyurus maculatus',
+    kind: 'marsupial',
+    name: { fi: 'Tiikeripussikissa', sv: 'Fläcksvansad pungmård', en: 'Spotted-tailed quoll' },
+    fact: {
+      fi: 'Manner-Australian suurin petopussieläin. Ruskea, ja valkoisia täpliä on myös hännässä, toisin kuin muilla pussikissoilla.',
+      sv: 'Det största rovpungdjuret på Australiens fastland. Brunt, med vita fläckar även på svansen till skillnad från andra pungmårdar.',
+      en: 'The largest marsupial carnivore on the Australian mainland. It is brown, and unlike other quolls it has white spots on its tail too.',
+    },
+    photo: {
+      file: 'images/spotted-tailed-quoll.webp',
+      credit: 'pimelea, CC BY 4.0',
+      source: 'File:Dasyurus maculatus 398569942.jpg',
+    },
+  },
+  {
+    id: 'red-necked-wallaby',
+    latin: 'Notamacropus rufogriseus',
+    kind: 'kangaroo',
+    name: { fi: 'Punaniskakenguru', sv: 'Rödhalsad vallaby', en: 'Red-necked wallaby' },
+    fact: {
+      fi: 'Keskikokoinen vallabi, jolla on punaruskea niska ja hartiat sekä musta kuono ja mustat käpälät.',
+      sv: 'En medelstor vallaby med rödbrun nacke och rödbruna skuldror samt svart nos och svarta tassar.',
+      en: 'A medium-sized wallaby with a reddish neck and shoulders, and a black nose and paws.',
+    },
+    photo: {
+      file: 'images/red-necked-wallaby.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Macropus rufogriseus rufogriseus Bruny.jpg',
+    },
+  },
+  {
+    id: 'swamp-wallaby',
+    latin: 'Wallabia bicolor',
+    kind: 'kangaroo',
+    name: { fi: 'Suovallabi', sv: 'Svartsvansvallaby', en: 'Swamp wallaby' },
+    fact: {
+      fi: 'Tumma, karkeakarvainen vallabi, jolla on ruosteenruskea vatsa ja vaalea poskijuova. Viihtyy tiheässä aluskasvillisuudessa.',
+      sv: 'En mörk vallaby med sträv päls, rostfärgad buk och ljust kindstreck. Trivs i tät undervegetation.',
+      en: 'A dark wallaby with coarse fur, a rusty belly and a pale cheek stripe. It likes dense undergrowth.',
+    },
+    photo: {
+      file: 'images/swamp-wallaby.webp',
+      credit: 'Toby Hudson, CC BY-SA 3.0',
+      source: 'File:Wallabia bicolor Jenolan Caves.jpg',
+    },
+  },
+  {
+    id: 'lumholtzs-tree-kangaroo',
+    latin: 'Dendrolagus lumholtzi',
+    kind: 'kangaroo',
+    name: { fi: 'Lumholtzinpuukenguru', sv: 'Lumholtz trädkänguru', en: 'Lumholtz\'s tree-kangaroo' },
+    fact: {
+      fi: 'Puissa elävä kenguru Queenslandin sademetsistä. Tumma naama, vahvat etujalat ja pitkä häntä, joka auttaa tasapainoilussa.',
+      sv: 'En känguru som lever i träden i Queenslands regnskogar. Mörkt ansikte, starka framben och lång svans som hjälper balansen.',
+      en: 'A kangaroo that lives in the trees of Queensland\'s rainforests. It has a dark face, strong forelimbs and a long tail for balance.',
+    },
+    photo: {
+      file: 'images/lumholtzs-tree-kangaroo.webp',
+      credit: 'Rolf Lawrenz, CC BY 4.0',
+      source: 'File:Dendrolagus lumholtzi 104798724.jpg',
+    },
+  },
+  {
+    id: 'common-ringtail-possum',
+    latin: 'Pseudocheirus peregrinus',
+    kind: 'marsupial',
+    name: { fi: 'Rengashäntäpossumi', sv: 'Vanlig pungekorre', en: 'Common ringtail possum' },
+    fact: {
+      fi: 'Yöllinen kiipeilijä, jonka valkokärkinen häntä kiertyy oksan ympärille. Rakentaa risuista pallomaisen pesän.',
+      sv: 'En nattlig klättrare vars vitspetsade svans rullar sig runt grenen. Bygger ett klotformat bo av kvistar.',
+      en: 'A climber of the night whose white-tipped tail curls around branches. It builds a ball-shaped nest of twigs.',
+    },
+    photo: {
+      file: 'images/common-ringtail-possum.webp',
+      credit: 'Benjamint444, CC BY-SA 3.0',
+      source: 'File:Possum Ring-tailed444.jpg',
+    },
+  },
+  {
+    id: 'australian-sea-lion',
+    latin: 'Neophoca cinerea',
+    kind: 'sea-mammal',
+    name: { fi: 'Australianmerileijona', sv: 'Australiskt sjölejon', en: 'Australian sea lion' },
+    fact: {
+      fi: 'Elää vain Australian etelä- ja länsirannikolla. Naaras on hopeanharmaa ja vatsasta kermanvärinen, koiras tummanruskea.',
+      sv: 'Lever bara vid Australiens syd- och västkust. Honan är silvergrå med gräddfärgad buk, hanen mörkbrun.',
+      en: 'Lives only on the southern and western coasts of Australia. The female is silver-grey with a cream belly, the male dark brown.',
+    },
+    photo: {
+      file: 'images/australian-sea-lion.webp',
+      credit: 'Peterdownunder, CC BY-SA 3.0',
+      source: 'File:Australian sea lion 02.JPG',
+    },
+  },
+  {
+    id: 'dugong',
+    latin: 'Dugong dugon',
+    kind: 'sea-mammal',
+    name: { fi: 'Dugongi', sv: 'Dugong', en: 'Dugong' },
+    fact: {
+      fi: 'Rauhallinen merinisäkäs, joka laiduntaa meriruohoa. Pyrstö on haarukkamainen kuin valaalla, toisin kuin manaatilla.',
+      sv: 'Ett lugnt havsdäggdjur som betar sjögräs. Stjärten är kluven som en vals, till skillnad från manatens.',
+      en: 'A gentle sea mammal that grazes on seagrass. Its tail is forked like a whale\'s, unlike a manatee\'s.',
+    },
+    photo: {
+      file: 'images/dugong.webp',
+      credit: 'Gejuni, CC BY-SA 3.0 DE',
+      source: 'File:Dugong.JPG',
+    },
+  },
 ];

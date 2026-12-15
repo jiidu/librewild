@@ -888,7 +888,7 @@ header.top {
   font-weight: 700;
 }
 
-/* a mode with too few species in the region (e.g. the Latin mode for dog breeds) */
+/* a mode with too few species in the region (e.g. the sound mode for domestic animals) */
 .mode:disabled {
   opacity: .45;
   cursor: not-allowed;

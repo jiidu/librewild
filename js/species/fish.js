@@ -380,6 +380,7 @@ const FISH = [
   {
     id: 'great-white-shark',
     latin: 'Carcharodon carcharias',
+    kind: 'shark',
     name: { fi: 'Valkohai', sv: 'Vithaj', en: 'Great white shark' },
     fact: {
       fi: 'Iso hai, jonka selkä on harmaa ja vatsa valkoinen. Suurin saalistava kala.',
@@ -390,6 +391,99 @@ const FISH = [
       file: 'images/great-white-shark.webp',
       credit: 'Terry Goss, CC BY 2.5',
       source: 'File:White shark.jpg',
+    },
+  },
+  {
+    id: 'leafy-seadragon',
+    latin: 'Phycodurus eques',
+    name: { fi: 'Raitalehvähevonen', sv: 'Flikfisk', en: 'Leafy seadragon' },
+    fact: {
+      fi: 'Merihevosen sukulainen, jonka lehtimäiset ulokkeet naamioivat sen levän sekaan. Koiras kantaa munat hännässään.',
+      sv: 'En släkting till sjöhästen vars bladlika utskott döljer den bland tången. Hanen bär äggen på stjärten.',
+      en: 'A relative of the seahorse whose leaf-like lobes hide it among seaweed. The male carries the eggs on his tail.',
+    },
+    photo: {
+      file: 'images/leafy-seadragon.webp',
+      credit: 'James Rosindell, CC BY-SA 4.0',
+      source: 'File:Leafy Seadragon on Kangaroo Island.jpg',
+    },
+  },
+  {
+    id: 'australian-lungfish',
+    latin: 'Neoceratodus forsteri',
+    name: { fi: 'Australiankeuhkokala', sv: 'Australisk lungfisk', en: 'Australian lungfish' },
+    fact: {
+      fi: 'Ikivanha kalalaji, jolla on kidusten lisäksi yksi keuhko. Isot suomut ja lihaksikkaat, melamaiset evät.',
+      sv: 'En uråldrig fiskart som har en lunga utöver gälarna. Stora fjäll och köttiga, paddellika fenor.',
+      en: 'An ancient kind of fish that has a lung as well as gills. It has large scales and fleshy, paddle-like fins.',
+    },
+    photo: {
+      file: 'images/australian-lungfish.webp',
+      credit: 'Mitch Ames, CC BY-SA 4.0',
+      source: 'File:Neoceratodus forsteri, 2014-09-19.JPG',
+    },
+  },
+  {
+    id: 'port-jackson-shark',
+    latin: 'Heterodontus portusjacksoni',
+    kind: 'shark',
+    name: { fi: 'Australiansarvihai', sv: 'Port Jacksonhaj', en: 'Port Jackson shark' },
+    fact: {
+      fi: 'Pieni pohjahai, jolla on tylppä pää ja tummia, valjasmaisia juovia. Munakotelo on korkkiruuvin muotoinen.',
+      sv: 'En liten bottenhaj med trubbigt huvud och mörka, selliknande band. Äggkapseln är formad som en korkskruv.',
+      en: 'A small bottom-dwelling shark with a blunt head and dark, harness-like bands. Its egg case is shaped like a corkscrew.',
+    },
+    photo: {
+      file: 'images/port-jackson-shark.webp',
+      credit: 'Mark Norman / Museum Victoria, CC BY 3.0',
+      source: 'File:Heterodontus portusjacksoni wilsons promontory.jpg',
+    },
+  },
+  {
+    id: 'spotted-wobbegong',
+    latin: 'Orectolobus maculatus',
+    kind: 'shark',
+    name: { fi: 'Täpläpartahai', sv: 'Fläckig wobbegong', en: 'Spotted wobbegong' },
+    fact: {
+      fi: 'Litteä hai, jonka kuviot ja suuta reunustavat ihopoimut naamioivat sen merenpohjaan. Väijyy saalista paikallaan.',
+      sv: 'En platt haj vars mönster och hudflikar runt munnen döljer den på botten. Ligger stilla och lurar på byten.',
+      en: 'A flat shark whose pattern and skin flaps around the mouth hide it on the sea floor. It lies still and ambushes its prey.',
+    },
+    photo: {
+      file: 'images/spotted-wobbegong.webp',
+      credit: 'Rick Stuart-Smith / Reef Life Survey, CC BY 4.0',
+      source: 'File:Orectolobus maculatus cod ground.jpg',
+    },
+  },
+  {
+    id: 'eastern-blue-groper',
+    latin: 'Achoerodus viridis',
+    name: { fi: 'Australiansinihuulikala', sv: 'Östlig blågylta', en: 'Eastern blue groper' },
+    fact: {
+      fi: 'Iso ja utelias huulikala. Koiras on sininen, naaras ruskea tai punertava. Kaikki syntyvät naaraina, ja osa muuttuu koiraiksi.',
+      sv: 'En stor och nyfiken läppfisk. Hanen är blå, honan brun eller rödaktig. Alla föds som honor, och en del blir hanar.',
+      en: 'A large, curious wrasse. The male is blue, the female brown or reddish. All are born female, and some later become male.',
+    },
+    photo: {
+      file: 'images/eastern-blue-groper.webp',
+      credit: 'Andrew Harvey, CC BY 4.0',
+      source: 'File:Eastern Blue Groper, Manly, New South Wales, Australia imported from iNaturalist photo 62196538 (cropped).jpg',
+    },
+  },
+  {
+    id: 'whale-shark',
+    latin: 'Rhincodon typus',
+    kind: 'shark',
+    name: { fi: 'Valashai', sv: 'Valhaj', en: 'Whale shark' },
+    fact: {
+      fi: 'Maailman suurin kala, joka siivilöi vedestä planktonia. Selässä on vaaleita täpliä. Vierailee Ningaloon riutalla.',
+      sv: 'Världens största fisk, som silar plankton ur vattnet. Har ljusa fläckar på ryggen. Besöker Ningaloorevet.',
+      en: 'The largest fish in the world, which filters plankton from the water. It has pale spots on its back and visits Ningaloo Reef.',
+    },
+    photo: {
+      file: 'images/whale-shark.webp',
+      credit: 'Abe Khao Lak, CC BY-SA 4.0',
+      source: 'File:Similan Dive Center - great whale shark.jpg',
     },
   },
 ];

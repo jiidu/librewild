@@ -46,9 +46,8 @@ META = {
 INTRO = {
     "fi": [
         "LibreWild on ilmainen luontovisa, jota pelataan suoraan selaimessa puhelimella, tabletilla tai "
-        "tietokoneella. Tunnista yli 300 lintua, nisäkästä, kalaa, perhosta ja muuta hyönteistä, matelijaa, "
-        "kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta sekä 49 koirarotua: valokuvasta, "
-        "tieteellisestä nimestä tai oikeasta äänitteestä.",
+        "tietokoneella. Tunnista lintuja, nisäkkäitä, kaloja, hyönteisiä, matelijoita, kasveja, sieniä ja "
+        "kotieläimiä ympäri maailmaa.",
         "Peli opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajit luonnossa liikkuessa. "
         "Se sopii koko perheelle ja kouluopetukseen.",
         "Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. Pelin on tehnyt JP Hakoluoto, "
@@ -56,9 +55,7 @@ INTRO = {
     ],
     "sv": [
         "LibreWild är ett gratis naturquiz som spelas direkt i webbläsaren på mobil, surfplatta eller dator. "
-        "Känn igen över 300 fåglar, däggdjur, fiskar, fjärilar och andra insekter, kräldjur, växter och svampar från Finland, "
-        "Sverige, Norge, USA och Australien, och 49 hundraser: på foto, vetenskapligt namn eller en riktig "
-        "inspelning.",
+        "Känn igen fåglar, däggdjur, fiskar, insekter, kräldjur, växter, svampar och husdjur från hela världen.",
         "Spelet lär ut naturens mångfald och hjälper dig att känna igen arterna ute i naturen. "
         "Det passar hela familjen och skolan.",
         "Helt gratis: inga annonser, ingen registrering och inga avgifter. Spelet har gjorts av JP Hakoluoto "
@@ -66,9 +63,7 @@ INTRO = {
     ],
     "en": [
         "LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. "
-        "Identify over 300 birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi from Finland, Sweden, "
-        "Norway, the United States and Australia, and 49 dog breeds: by photo, scientific name or a real "
-        "recording.",
+        "Identify birds, mammals, fish, insects, reptiles, plants, fungi and domestic animals from around the world.",
         "The game teaches the diversity of nature and helps you recognise species when you are out in nature. "
         "It suits the whole family and schools.",
         "Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, "
@@ -77,9 +72,9 @@ INTRO = {
 }
 INTRO["x"] = INTRO["en"]
 KEYWORDS = {
-    "fi": "luontopeli, luontovisa, lajintunnistus, lintupeli, linnut, eläimet, kalat, perhoset, kasvit, koirarodut, koirarotuvisa, ilmainen peli, opetuspeli",
-    "sv": "naturspel, naturquiz, artkännedom, fågelspel, fåglar, djur, fiskar, fjärilar, växter, hundraser, hundrasquiz, gratis spel, lärospel",
-    "en": "nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, dog breeds, dog breed quiz, free game, educational game",
+    "fi": "luontopeli, luontovisa, lajintunnistus, lintupeli, linnut, eläimet, kalat, perhoset, kasvit, kotieläimet, koirarodut, koirarotuvisa, ilmainen peli, opetuspeli",
+    "sv": "naturspel, naturquiz, artkännedom, fågelspel, fåglar, djur, fiskar, fjärilar, växter, husdjur, hundraser, hundrasquiz, gratis spel, lärospel",
+    "en": "nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, domestic animals, dog breeds, dog breed quiz, free game, educational game",
 }
 KEYWORDS["x"] = KEYWORDS["en"]
 OG_LOCALE = {"fi": "fi_FI", "sv": "sv_SE", "en": "en_GB"}
@@ -116,7 +111,7 @@ def seo_block(key):
         "isFamilyFriendly": True,
         "keywords": KEYWORDS[key],
         "featureList": ["Free, no ads, no sign-up", "Five countries: Finland, Sweden, Norway, United States, Australia",
-                        "Over 300 species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "49 dog breeds", "Quiz by photo, scientific name or sound",
+                        "Over 300 species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "Domestic animals and 49 dog breeds", "Quiz by photo, scientific name or sound",
                         "Finnish, Swedish and English"],
         "author": AUTHOR,
         "creator": AUTHOR,
@@ -150,9 +145,10 @@ def seo_block(key):
 
 
 def intro_block(key):
-    paras = INTRO[key]
-    e = html.escape
-    return f"{ISTART}\n" + "".join(f" <p>{e(p)}</p>\n" for p in paras) + f" {IEND}"
+    paragraphs = lambda k: "".join(f" <p>{html.escape(p)}</p>\n" for p in INTRO[k])
+    # the page's own language is visible; game.js swaps in a template when a language button is pointed at
+    templates = "".join(f' <template data-intro="{l}">\n{paragraphs(l)} </template>\n' for l in LANGS)
+    return f'{ISTART}\n <div id="introText">\n{paragraphs(key)} </div>\n{templates} {IEND}'
 
 
 def page(src, key):

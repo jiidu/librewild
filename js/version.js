@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.11.2';
-const VDATE = '14.12.2026';
+const VERSION = '1.12.0';
+const VDATE = '15.12.2026';
 
 const CHANGES = [
+  [
+    '1.12.0',
+    'Koirarodut-alue on nyt Kotieläimet: koirarotujen lisäksi mukana on 23 muuta kotieläintä, kuten lehmä, lammas, hevonen, kissa, kana, marsu ja alpakka. Australiaan tuli 50 eläintä lisää, muun muassa numbatti, dugongi, parta-agama, valashai ja neitokakadu, ja lajeja on nyt 116. Kielivalikon tekstit vaihtuvat sen kielen mukaan, jonka lippua osoitetaan',
+    'Regionen Hundraser heter nu Husdjur: utöver hundraserna finns 23 andra husdjur, bland annat ko, får, häst, katt, höna, marsvin och alpacka. Australien fick 50 djur till, bland annat myrpungdjur, dugong, skäggagam, valhaj och nymfkakadua, och har nu 116 arter. Texterna i språkvalet byter språk efter flaggan man pekar på',
+    'The Dog breeds region is now Domestic animals: besides the dog breeds it has 23 other domestic animals, such as the cow, sheep, horse, cat, chicken, guinea pig and alpaca. Australia gained 50 more animals, including the numbat, dugong, bearded dragon, whale shark and cockatiel, and now has 116 species. The texts of the language view change to the language of the flag you point at',
+  ],
   [
     '1.11.2',
     'Pelin esittely näkyy nyt vain kielen valinnassa eikä enää alueen valinnassa',

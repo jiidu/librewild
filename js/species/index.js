@@ -7,6 +7,7 @@ const GROUPS = {
   fish: FISH,
   plant: PLANTS_FUNGI,
   insect: INSECTS,
+  domestic: DOMESTIC_ANIMALS,
   dog: DOGS,
 };
 

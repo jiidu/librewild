@@ -3,14 +3,14 @@
 
 const I18N = {
   fi: {
-    tagline: 'Tunnista laji kuvasta ja äänestä', pickCountry: 'Valitse alue', countrySub: 'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.', all: 'Kaikki maat', soon: 'Tulossa', nSpecies: n => `${n} lajia`, nBreeds: n => `${n} rotua`,
+    langTagline: 'Ilmainen luontovisa', tagline: 'Tunnista laji kuvasta ja äänestä', pickCountry: 'Valitse alue', countrySub: 'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.', all: 'Kaikki maat', soon: 'Tulossa', nSpecies: n => `${n} lajia`, nAnimals: n => `${n} eläintä`,
     version: 'Versio', about: 'Tietoja pelistä',
-    purpose: 'LibreWild on ilmainen peli luonnon oppimiseen. Sen tarkoitus on opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajeja luonnossa liikkuessa.', stats: (a) => `Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.h} matelijaa ja sammakkoeläintä, ${a.f} kalaa, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. Lisäksi mukana on ${a.d} koirarotua. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
+    purpose: 'LibreWild on ilmainen peli luonnon oppimiseen. Sen tarkoitus on opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajeja luonnossa liikkuessa.', stats: (a) => `Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.h} matelijaa ja sammakkoeläintä, ${a.f} kalaa, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. Lisäksi mukana on ${a.k} kotieläintä ja ${a.d} koirarotua. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
     changes: 'Muutokset', credits: 'Äänten lähteet', creditsNote: 'Oikeat äänitteet ovat Wikimedia Commonsista vapailla lisensseillä.', source: 'lähde',
-    browse: 'Selaa lajeja', browseTitle: 'Lajit', dogBreeds: 'Koirarodut', browseSub: 'Opettele tuntomerkit ennen peliä.', sfxOn: 'Äänet päällä', sfxOff: 'Äänet pois', menu: 'Valikko',
+    browse: 'Selaa lajeja', browseTitle: 'Lajit', domesticAnimals: 'Kotieläimet', dogBreeds: 'Koirarodut', browseSub: 'Opettele tuntomerkit ennen peliä.', sfxOn: 'Äänet päällä', sfxOff: 'Äänet pois', menu: 'Valikko',
     pickMode: 'Valitse pelimuoto', changeMode: 'Vaihda pelimuotoa', mode_pic: 'Kuvasta', mode_pic_d: 'Tunnista laji valokuvasta', mode_latin: 'Latinaksi', mode_latin_d: 'Valitse eläin tieteellisen nimen perusteella', mode_sound: 'Äänestä', mode_sound_d: 'Kuuntele ja tunnista eläin',
     q_latin: 'Mikä eläin on kyseessä?', q_sound: 'Kenen ääni tämä on?', latinLabel: 'Tieteellinen nimi',
-    round: 'Kierros', points: 'Pisteet', streak: 'Putki', q: 'Mikä laji kuvassa on?', q_dog: 'Mikä koirarotu kuvassa on?', listen: 'Kuuntele', sndLabel: 'Kuuntele lajin ääni',
+    round: 'Kierros', points: 'Pisteet', streak: 'Putki', q: 'Mikä laji kuvassa on?', q_domestic: 'Mikä kotieläin kuvassa on?', q_dog: 'Mikä koirarotu kuvassa on?', listen: 'Kuuntele', sndLabel: 'Kuuntele lajin ääni',
     tryAgain: 'Ei aivan. Yritä uudelleen!', oneLeft: 'Vielä yksi vaihtoehto jäljellä.', ok1: 'Oikein!', okStreak: n => `Oikein! ${n} peräkkäin`, ok2: 'Oikein toisella yrityksellä', ok3: 'Oikein kolmannella yrityksellä', ok4: 'Nyt löytyi!',
     soundBy: 'Ääni', photoBy: 'Kuva', photoCredits: 'Kuvien lähteet', photoCreditsNote: 'Valokuvat ovat Wikimedia Commonsista vapailla lisensseillä.', sndFailed: 'Äänitettä ei voitu soittaa. Yritä uudelleen.', next: 'Seuraava', results: 'Katso tulokset', gameOver: 'Peli päättyi', firstTry: (c, t) => `${c}/${t} oikein ensimmäisellä yrityksellä`, newBest: 'Uusi ennätys!',
     msgs: [
@@ -20,14 +20,14 @@ const I18N = {
     keys: 'Näppäimet: nuolinäppäimet liikkuvat vaihtoehdoissa, Enter valitsee, 1–4 valitsee vastauksen suoraan ja K soittaa äänen.', home: 'Alkuun'
   },
   sv: {
-    tagline: 'Känn igen arten på bild och läte', pickCountry: 'Välj område', countrySub: 'Titta på bilden, lyssna på lätet och välj rätt art.', all: 'Alla länder', soon: 'Kommer snart', nSpecies: n => `${n} arter`, nBreeds: n => `${n} raser`,
+    langTagline: 'Ett gratis naturquiz', tagline: 'Känn igen arten på bild och läte', pickCountry: 'Välj område', countrySub: 'Titta på bilden, lyssna på lätet och välj rätt art.', all: 'Alla länder', soon: 'Kommer snart', nSpecies: n => `${n} arter`, nAnimals: n => `${n} djur`,
     version: 'Version', about: 'Om spelet',
-    purpose: 'LibreWild är ett gratis spel för att lära sig om naturen. Syftet är att lära ut naturens mångfald och att hjälpa dig att känna igen arter när du rör dig i naturen.', stats: (a) => `Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.h} kräldjur och groddjur, ${a.f} fiskar, ${a.p} växter och svampar och ${a.i} insekter. Dessutom finns ${a.d} hundraser. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
+    purpose: 'LibreWild är ett gratis spel för att lära sig om naturen. Syftet är att lära ut naturens mångfald och att hjälpa dig att känna igen arter när du rör dig i naturen.', stats: (a) => `Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.h} kräldjur och groddjur, ${a.f} fiskar, ${a.p} växter och svampar och ${a.i} insekter. Dessutom finns ${a.k} husdjur och ${a.d} hundraser. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
     changes: 'Ändringar', credits: 'Ljudkällor', creditsNote: 'De riktiga inspelningarna kommer från Wikimedia Commons med fria licenser.', source: 'källa',
-    browse: 'Bläddra bland arterna', browseTitle: 'Arter', dogBreeds: 'Hundraser', browseSub: 'Lär dig kännetecknen före spelet.', sfxOn: 'Ljud på', sfxOff: 'Ljud av', menu: 'Meny',
+    browse: 'Bläddra bland arterna', browseTitle: 'Arter', domesticAnimals: 'Husdjur', dogBreeds: 'Hundraser', browseSub: 'Lär dig kännetecknen före spelet.', sfxOn: 'Ljud på', sfxOff: 'Ljud av', menu: 'Meny',
     pickMode: 'Välj spelläge', changeMode: 'Byt spelläge', mode_pic: 'Från bild', mode_pic_d: 'Känn igen arten på fotot', mode_latin: 'På latin', mode_latin_d: 'Välj djuret utifrån det vetenskapliga namnet', mode_sound: 'Från läte', mode_sound_d: 'Lyssna och känn igen djuret',
     q_latin: 'Vilket djur är det?', q_sound: 'Vems läte är det här?', latinLabel: 'Vetenskapligt namn',
-    round: 'Runda', points: 'Poäng', streak: 'Svit', q: 'Vilken art är det på bilden?', q_dog: 'Vilken hundras är det på bilden?', listen: 'Lyssna', sndLabel: 'Lyssna på artens läte',
+    round: 'Runda', points: 'Poäng', streak: 'Svit', q: 'Vilken art är det på bilden?', q_domestic: 'Vilket husdjur är det på bilden?', q_dog: 'Vilken hundras är det på bilden?', listen: 'Lyssna', sndLabel: 'Lyssna på artens läte',
     tryAgain: 'Inte riktigt. Försök igen!', oneLeft: 'Ett alternativ kvar.', ok1: 'Rätt!', okStreak: n => `Rätt! ${n} i rad`, ok2: 'Rätt på andra försöket', ok3: 'Rätt på tredje försöket', ok4: 'Där satt den!',
     soundBy: 'Ljud', photoBy: 'Bild', photoCredits: 'Bildkällor', photoCreditsNote: 'Fotona kommer från Wikimedia Commons med fria licenser.', sndFailed: 'Inspelningen kunde inte spelas upp. Försök igen.', next: 'Nästa', results: 'Se resultat', gameOver: 'Spelet är slut', firstTry: (c, t) => `${c}/${t} rätt på första försöket`, newBest: 'Nytt rekord!',
     msgs: [
@@ -37,14 +37,14 @@ const I18N = {
     keys: 'Tangenter: piltangenterna flyttar mellan alternativen, Enter väljer, 1–4 väljer svar direkt och K spelar lätet.', home: 'Till början'
   },
   en: {
-    tagline: 'Identify species by picture and sound', pickCountry: 'Choose a region', countrySub: 'Look at the picture, listen to the sound and pick the right species.', all: 'All countries', soon: 'Coming soon', nSpecies: n => `${n} species`, nBreeds: n => `${n} breeds`,
+    langTagline: 'A Free Nature Quiz Game', tagline: 'Identify species by picture and sound', pickCountry: 'Choose a region', countrySub: 'Look at the picture, listen to the sound and pick the right species.', all: 'All countries', soon: 'Coming soon', nSpecies: n => `${n} species`, nAnimals: n => `${n} animals`,
     version: 'Version', about: 'About the game',
-    purpose: 'LibreWild is a free game for learning about nature. Its purpose is to teach the diversity of nature and to help you recognise species when you are out in nature.', stats: (a) => `The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.h} reptiles and amphibians, ${a.f} fish, ${a.p} plants and fungi and ${a.i} insects. There are also ${a.d} dog breeds. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
+    purpose: 'LibreWild is a free game for learning about nature. Its purpose is to teach the diversity of nature and to help you recognise species when you are out in nature.', stats: (a) => `The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.h} reptiles and amphibians, ${a.f} fish, ${a.p} plants and fungi and ${a.i} insects. There are also ${a.k} domestic animals and ${a.d} dog breeds. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
     changes: 'Changes', credits: 'Sound credits', creditsNote: 'The real recordings come from Wikimedia Commons under free licences.', source: 'source',
-    browse: 'Browse species', browseTitle: 'Species', dogBreeds: 'Dog breeds', browseSub: 'Learn the field marks before you play.', sfxOn: 'Sound on', sfxOff: 'Sound off', menu: 'Menu',
+    browse: 'Browse species', browseTitle: 'Species', domesticAnimals: 'Domestic animals', dogBreeds: 'Dog breeds', browseSub: 'Learn the field marks before you play.', sfxOn: 'Sound on', sfxOff: 'Sound off', menu: 'Menu',
     pickMode: 'Choose a game mode', changeMode: 'Change game mode', mode_pic: 'By picture', mode_pic_d: 'Identify the species from a photo', mode_latin: 'In Latin', mode_latin_d: 'Pick the animal from its scientific name', mode_sound: 'By sound', mode_sound_d: 'Listen and identify the animal',
     q_latin: 'Which animal is this?', q_sound: 'Whose sound is this?', latinLabel: 'Scientific name',
-    round: 'Round', points: 'Points', streak: 'Streak', q: 'Which species is in the picture?', q_dog: 'Which dog breed is in the picture?', listen: 'Listen', sndLabel: 'Listen to the species\' sound',
+    round: 'Round', points: 'Points', streak: 'Streak', q: 'Which species is in the picture?', q_domestic: 'Which domestic animal is in the picture?', q_dog: 'Which dog breed is in the picture?', listen: 'Listen', sndLabel: 'Listen to the species\' sound',
     tryAgain: 'Not quite. Try again!', oneLeft: 'One option left.', ok1: 'Correct!', okStreak: n => `Correct! ${n} in a row`, ok2: 'Correct on the second try', ok3: 'Correct on the third try', ok4: 'Got it!',
     soundBy: 'Sound', photoBy: 'Photo', photoCredits: 'Photo credits', photoCreditsNote: 'The photos come from Wikimedia Commons under free licences.', sndFailed: 'The recording could not be played. Please try again.', next: 'Next', results: 'See results', gameOver: 'Game over', firstTry: (c, t) => `${c}/${t} correct on the first try`, newBest: 'New best!',
     msgs: [

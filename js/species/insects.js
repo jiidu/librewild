@@ -773,4 +773,98 @@ const INSECTS = [
       source: 'File:Green Tree Ant two times life size.JPG',
     },
   },
+  {
+    id: 'orchard-swallowtail',
+    latin: 'Papilio aegeus',
+    kind: 'butterfly',
+    name: { fi: 'Australiansitrusritari', sv: 'Australisk citrusriddare', en: 'Orchard swallowtail' },
+    fact: {
+      fi: 'Suuri perhonen, jonka toukat syövät sitruspuiden lehtiä. Koiras on musta ja valkojuovainen, naaraalla on punaista ja sinistä takasiivissä.',
+      sv: 'En stor fjäril vars larver äter blad från citrusträd. Hanen är svart med vitt band, honan har rött och blått på bakvingarna.',
+      en: 'A large butterfly whose caterpillars eat the leaves of citrus trees. The male is black with a white band, and the female has red and blue on her hindwings.',
+    },
+    photo: {
+      file: 'images/orchard-swallowtail.webp',
+      credit: 'Summerdrought, CC BY-SA 4.0',
+      source: 'File:Papilio aegeus 7990.jpg',
+    },
+  },
+  {
+    id: 'blue-tiger',
+    latin: 'Tirumala hamata',
+    kind: 'butterfly',
+    name: { fi: 'Sinitiikeriperhonen', sv: 'Blå tigerfjäril', en: 'Blue tiger' },
+    fact: {
+      fi: 'Tumma perhonen, jolla on vaaleansinisiä laikkuja ja juovia. Vaeltaa itärannikolla suurina parvina.',
+      sv: 'En mörk fjäril med ljusblå fläckar och streck. Vandrar i stora svärmar längs östkusten.',
+      en: 'A dark butterfly with pale blue spots and streaks. It migrates along the east coast in large swarms.',
+    },
+    photo: {
+      file: 'images/blue-tiger.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Samoan blue tiger (Tirumala hamata melittula) male underside Upolu.jpg',
+    },
+  },
+  {
+    id: 'cairns-birdwing',
+    latin: 'Ornithoptera euphorion',
+    kind: 'butterfly',
+    name: { fi: 'Cairnsinlintusiipi', sv: 'Cairnsfågelvinge', en: 'Cairns birdwing' },
+    fact: {
+      fi: 'Australian suurin kotoperäinen perhonen. Koiraan siivissä on vihreää, mustaa ja keltaista, naaras on suurempi ja ruskeampi.',
+      sv: 'Australiens största inhemska fjäril. Hanens vingar är gröna, svarta och gula, honan är större och brunare.',
+      en: 'Australia\'s largest endemic butterfly. The male\'s wings are green, black and yellow, while the female is larger and browner.',
+    },
+    photo: {
+      file: 'images/cairns-birdwing.webp',
+      credit: 'Steve Fitzgerald, CC BY-SA 4.0',
+      source: 'File:Ornithoptera euphorion SF26099-6.jpg',
+    },
+  },
+  {
+    id: 'cotton-harlequin-bug',
+    latin: 'Tectocoris diophthalmus',
+    name: { fi: 'Puuvillakirjolude', sv: 'Bomullsskinnbagge', en: 'Cotton harlequin bug' },
+    fact: {
+      fi: 'Metallinhohtoinen lude: naaras on oranssi sinisin laikuin, koiras enimmäkseen sininen ja punainen. Emo vartioi muniaan.',
+      sv: 'En metallglänsande skinnbagge: honan är orange med blå fläckar, hanen mest blå och röd. Modern vaktar sina ägg.',
+      en: 'A shiny, metallic bug: the female is orange with blue patches, the male mostly blue and red. The mother guards her eggs.',
+    },
+    photo: {
+      file: 'images/cotton-harlequin-bug.webp',
+      credit: 'Louise, CC BY 2.0',
+      source: 'File:Cotton Harlequin Bugs.jpg',
+    },
+  },
+  {
+    id: 'australian-emperor',
+    latin: 'Anax papuensis',
+    kind: 'dragonfly',
+    name: { fi: 'Australiankeisarikorento', sv: 'Australisk kejsartrollslända', en: 'Australian emperor' },
+    fact: {
+      fi: 'Iso sudenkorento, jonka takaruumiissa on keltaisia ja mustia laikkuja. Lentää väsymättä lampien yllä.',
+      sv: 'En stor trollslända med gula och svarta fläckar på bakkroppen. Flyger outtröttligt över dammar.',
+      en: 'A large dragonfly with yellow and black markings on its abdomen. It flies tirelessly over ponds.',
+    },
+    photo: {
+      file: 'images/australian-emperor.webp',
+      credit: 'Summerdrought, CC BY-SA 4.0',
+      source: 'File:Australian Emperor 6630.jpg',
+    },
+  },
+  {
+    id: 'giant-prickly-stick-insect',
+    latin: 'Extatosoma tiaratum',
+    name: { fi: 'Australianpiikkisauvasirkka', sv: 'Australisk spökskräcka', en: 'Giant prickly stick insect' },
+    fact: {
+      fi: 'Piikikäs hyönteinen, joka näyttää kuivalta lehdeltä ja huojuu kuin tuulessa. Naaras on iso eikä osaa lentää.',
+      sv: 'En taggig insekt som ser ut som ett torrt löv och vajar som i vinden. Honan är stor och kan inte flyga.',
+      en: 'A spiny insect that looks like a dry leaf and sways as if in the wind. The female is large and cannot fly.',
+    },
+    photo: {
+      file: 'images/giant-prickly-stick-insect.webp',
+      credit: 'Rosa Pineda, CC BY-SA 3.0',
+      source: 'File:Australian Walking Stick.jpg',
+    },
+  },
 ];

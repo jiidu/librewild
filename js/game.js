@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -18,7 +18,6 @@ document.addEventListener('error', showPhoto, true);
 const ROUNDS = 10;
 document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
 const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
-const isDogs = id => id === 'dogs';
 let G = null;
 
 /* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only;
@@ -39,8 +38,8 @@ const poolFor = (rid, mode = modeOf()) => (rid === 'all' ? NATURE : regionOf(rid
 /* a game needs the answer and three wrong options; a mode with fewer species in the region cannot be played */
 const MIN_POOL = 4;
 
-/* the species count of a region, or the breed count for dog breeds */
-const countText = (rid, n) => rid !== 'all' && regionOf(rid).theme ? tr('nBreeds')(n) : tr('nSpecies')(n);
+/* the species count of a country, or the animal count for domestic animals (species and dog breeds together) */
+const countText = (rid, n) => rid !== 'all' && regionOf(rid).theme ? tr('nAnimals')(n) : tr('nSpecies')(n);
 
 const MODE_ICON = {
   pic: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
@@ -68,7 +67,28 @@ function sfxLabel() {
 
 function renderLang() {
   $('langs').innerHTML = LANGS.map(l => `<button class="lang" data-lang="${l.id}" aria-pressed="${l.id === st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
-  $('regSub').textContent = 'A Free Nature Quiz Game';
+  /* the root page starts in English, like its static texts; a language page starts in its own language */
+  if (PRESET)
+    previewLang(st.lang);
+  else
+    $('regSub').textContent = I18N.en.langTagline;
+}
+
+/* shows the language view in the language whose button is pointed at or focused, before it is chosen */
+function previewLang(lang) {
+  st.lang = lang;
+  applyTexts();
+  $('regSub').textContent = tr('langTagline');
+  $('introText').innerHTML = document.querySelector(`#intro template[data-intro="${lang}"]`).innerHTML;
+  document.querySelectorAll('.lang').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+
+for (const type of ['mouseover', 'focusin']) {
+  $('langs').addEventListener(type, e => {
+    const button = e.target.closest('.lang');
+    if (button)
+      previewLang(button.dataset.lang);
+  });
 }
 
 function credits() {
@@ -85,12 +105,11 @@ function credits() {
 /* an open book, on the species browser button */
 const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="2"/></svg>';
 
-/* the species browser: the wild species first, then the dog breeds under their own heading */
+/* the species browser: the wild species first, then the domestic animals and the dog breeds under their own headings */
 function renderBrowse() {
   const cards = list => list.map(s => card(s) + `<small style="margin-top:6px">${esc(factOf(s))}</small></div></div>`).join('');
-  const dogs = ALLSP.filter(s => s.group === 'dog');
-  $('browseGrid').innerHTML = cards(NATURE)
-    + (dogs.length ? `<h3 class="browseHead">${tr('dogBreeds')}</h3>` + cards(dogs) : '');
+  const section = (group, title) => `<h3 class="browseHead">${tr(title)}</h3>` + cards(ALLSP.filter(s => s.group === group));
+  $('browseGrid').innerHTML = cards(NATURE) + section('domestic', 'domesticAnimals') + section('dog', 'dogBreeds');
 }
 
 function renderCountry() {
@@ -107,6 +126,7 @@ function renderCountry() {
     f: n('fish'),
     p: n('plant'),
     i: n('insect'),
+    k: n('domestic'),
     d: n('dog'),
     s: ALLSP.filter(hasSound).length,
     r: ALLSP.filter(s => s.sound).length,
@@ -225,7 +245,6 @@ function startGame(rid) {
   const q = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
   G = { all: pool, q, i: 0, score: 0, streak: 0, correct: 0, missed: [], done: false, mode };
   $('regSub').textContent = `${regName(rid)} · ${tr('mode_' + mode)}`;
-  $('qTxt').textContent = tr(isDogs(rid) ? 'q_dog' : mode === 'pic' ? 'q' : 'q_' + mode);
   $('stage').classList.toggle('cards', mode !== 'pic');
   view('gameView');
   round();
@@ -242,9 +261,14 @@ function options(sp) {
   return shuffle([sp].concat(wrong));
 }
 
+/* the question above the picture; in the picture mode it depends on the group of the answer */
+const PICTURE_QUESTION = { dog: 'q_dog', domestic: 'q_domestic' };
+const questionKey = sp => G.mode === 'pic' ? PICTURE_QUESTION[sp.group] || 'q' : 'q_' + G.mode;
+
 function round() {
   stopAud();
   const sp = G.q[G.i];
+  $('qTxt').textContent = tr(questionKey(sp));
   G.done = false;
   G.tries = 0;
   G.opts = options(sp);

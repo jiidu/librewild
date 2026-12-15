@@ -1,6 +1,6 @@
 # LibreWild
 
-LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, butterflies and other insects, reptiles and amphibians, plants and fungi from Finland, Sweden, Norway, the United States and Australia. It also has a quiz of 49 dog breeds. You play by photo, scientific name or sound.
+LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals, including 49 dog breeds. You play by photo, scientific name or sound.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
@@ -16,21 +16,21 @@ You can also run it on your own server if you like. It is a single static page, 
 
 ## Features
 
-- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, five countries with over 300 species, dog breeds, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
+- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, five countries with over 300 species, domestic animals, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
   - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 57 in all).
   - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
-- **Five countries, 309 species:**
+- **Five countries, 358 species:**
   - *Finland:* 190 species.
   - *Sweden:* 197 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
   - *Norway:* 194 species, including the puffin, gannet, musk ox, orca and the dipper, Norway's national bird.
   - *United States:* 116 species, such as the bald eagle, cardinal, raccoon, bison, alligator, monarch and coast redwood. 64 of them are shared with the Nordic countries.
-  - *Australia:* 66 species, such as the kangaroo, koala, platypus, kookaburra, emu and golden wattle.
-  - In all: 83 birds, 60 mammals, 21 reptiles and amphibians, 26 fish, 76 plants and fungi (12 of them fungi, 26 trees), and 43 insects (24 of them butterflies and moths).
-- **Dog breeds:** a region of its own with 49 breeds, from the Finnish Spitz, Finnish Lapphund and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture only (every breed is *Canis familiaris*), and it is not part of "All countries". The species browser lists the breeds under their own heading.
+  - *Australia:* 116 species, 106 of them animals, such as the kangaroo, koala, platypus, numbat, kookaburra, emu, bearded dragon and whale shark.
+  - In all: 99 birds, 69 mammals, 33 reptiles and amphibians, 32 fish, 76 plants and fungi (12 of them fungi, 26 trees), and 49 insects (27 of them butterflies and moths).
+- **Domestic animals:** a region of its own with 72 animals: 23 farm animals and pets, such as the cow, sheep, horse, cat, chicken and guinea pig, and 49 dog breeds, from the Finnish Spitz and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture and in Latin. The dog breeds are left out of the Latin mode, because every breed is *Canis familiaris*. The region is not part of "All countries". The species browser lists the domestic animals and the dog breeds under their own headings.
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
@@ -114,8 +114,8 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
     draw: () => bird({ … }),                // optional; used only without a photo
   }
   ```
-- A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`, `dog`). A species can be listed in many countries, and its data is written once.
-- `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/regions.js` turns those ids into species records. The dog breeds (`js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the game with an error that names the id.
+- A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`, `domestic`, `dog`). A species can be listed in many countries, and its data is written once.
+- `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/regions.js` turns those ids into species records. The domestic animals (`js/species/domestic-animals.js` and `js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the game with an error that names the id.
 - Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
 
 ### Adding a species
