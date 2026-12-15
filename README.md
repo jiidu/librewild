@@ -1,6 +1,6 @@
 # LibreWild
 
-LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals, including 49 dog breeds. You play by photo, scientific name or sound.
+LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
@@ -16,25 +16,25 @@ You can also run it on your own server if you like. It is a single static page, 
 
 ## Features
 
-- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, five countries with over 400 species, domestic animals, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
+- **Simple, but with plenty to explore:** the game is easy to start and to play. Pick a language, a country and a game mode, and you are playing. Under the simple surface are three game modes, many species from several countries, domestic animals, real recordings and a species browser. It suits the whole family, and it works well for learning at home or at school.
 - **Three game modes**, chosen on their own screen after the country:
   - *By picture:* identify the species from a photo (every species of the country).
   - *In Latin:* see a scientific name and pick the right animal from four picture cards (the animals of the country).
-  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording, 57 in all).
+  - *By sound:* listen to a sound and pick the right animal (the animals that have a real recording).
   - A mode needs at least four species in the region; one with fewer cannot be chosen.
   - Best scores are kept per mode and country.
-- **Five countries, 408 species:**
-  - *Finland:* 206 species.
-  - *Sweden:* 214 species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
-  - *Norway:* 211 species, including the puffin, gannet, musk ox, orca and the dipper, Norway's national bird.
-  - *United States:* 134 species, such as the bald eagle, cardinal, raccoon, bison, alligator, monarch and coast redwood. 65 of them are shared with the Nordic countries.
-  - *Australia:* 132 species, 119 of them animals, such as the kangaroo, koala, platypus, numbat, kookaburra, emu, bearded dragon and whale shark.
-  - In all: 108 birds, 77 mammals, 40 reptiles and amphibians, 41 fish, 85 plants and fungi (12 of them fungi, 29 trees), and 57 insects (30 of them butterflies and moths).
-- **Domestic animals:** a region of its own with 72 animals: 23 farm animals and pets, such as the cow, sheep, horse, cat, chicken and guinea pig, and 49 dog breeds, from the Finnish Spitz and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture and in Latin. The dog breeds are left out of the Latin mode, because every breed is *Canis familiaris*. The region is not part of "All countries". The species browser lists the domestic animals and the dog breeds under their own headings.
+- **Many species from several countries:**
+  - *Finland:* many familiar species of Finnish nature.
+  - *Sweden:* many species. Most are shared with Finland, and a few are Swedish, such as the red kite, white stork, fallow deer, beech and stag beetle.
+  - *Norway:* many species, including the puffin, gannet, musk ox, orca and the dipper, Norway's national bird.
+  - *United States:* many species, such as the bald eagle, cardinal, raccoon, bison, alligator, monarch and coast redwood. Many of them are shared with the Nordic countries.
+  - *Australia:* many species, most of them animals, such as the kangaroo, koala, platypus, numbat, kookaburra, emu, bearded dragon and whale shark.
+  - Birds, mammals, reptiles and amphibians, fish, insects, plants and fungi.
+- **Domestic animals:** a region of its own with many farm animals and pets, such as the cow, sheep, horse, cat, chicken and guinea pig, and many dog breeds, from the Finnish Spitz and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture and in Latin. The dog breeds are left out of the Latin mode, because every breed is *Canis familiaris*. The region is not part of "All countries". The species browser lists the domestic animals and the dog breeds under their own headings.
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
 - **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
-  - 57 species have a real recording from Wikimedia Commons under a free licence.
+  - Many species have a real recording from Wikimedia Commons under a free licence.
   - Only real recordings are used. More will be added over time.
 - **Keyboard play:** the arrow keys move through the menus and the answer options, and Enter chooses. The number keys 1–4 answer directly.
 - **Going back:** the browser's back button, the phone's back gesture, a swipe to the right and Escape all go back to the previous view, instead of leaving the game.
