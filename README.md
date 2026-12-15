@@ -108,6 +108,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
     latin: 'Parus major',
     kind: 'tit',                            // optional; wrong options are picked from the same kind first
     name: { fi: 'Talitiainen', sv: 'Talgoxe', en: 'Great tit' },
+    unverified: ['sv'],                     // optional; languages whose name no source confirms, tagged "being checked" in the game
     fact: { fi: '…', sv: '…', en: '…' },    // field marks, shown after the answer
     photo: { file: 'images/great-tit.webp', credit: 'Author, CC BY 2.0', source: 'File:… (Wikimedia Commons)' },
     sound: { file: 'sounds/great-tit.mp3', credit: 'Author, CC BY-SA 3.0', source: 'File:…' },  // optional
@@ -120,7 +121,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
 
 ### Adding a species
 
-1. Add a record to the right file in `js/species/`, with an `id` in English (lowercase, with hyphens), `latin`, and `name` and `fact` in fi, sv and en. If the species has look-alikes in the game, give it the same `kind` as them (for example `tree`, `butterfly`, `fungus` or `tit`).
+1. Add a record to the right file in `js/species/`, with an `id` in English (lowercase, with hyphens), `latin`, and `name` and `fact` in fi, sv and en. If the species has look-alikes in the game, give it the same `kind` as them (for example `tree`, `butterfly`, `fungus` or `tit`). If you found no source for the name in some language, list that language in `unverified`; remove it when the name is confirmed.
 2. Add the id to each country's list in `js/countries/`.
 3. Add a photo:
    - Save it as `images/<id>.webp`, about 800 px wide.

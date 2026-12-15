@@ -275,7 +275,8 @@ const FISH = [
   {
     id: 'channel-catfish',
     latin: 'Ictalurus punctatus',
-    name: { fi: 'Täplämonni', sv: 'Kanalmal', en: 'Channel catfish' },
+    name: { fi: 'Täplämonni', sv: 'Prickig dvärgmal', en: 'Channel catfish' },
+    unverified: ['fi'],
     fact: {
       fi: 'Harmaa monni, jolla on pitkät viikset ja haarautunut pyrstö. Nuorilla on tummia täpliä.',
       sv: 'En grå mal med långa skäggtömmar och kluven stjärtfena. Unga fiskar har mörka prickar.',
@@ -290,7 +291,7 @@ const FISH = [
   {
     id: 'bluegill',
     latin: 'Lepomis macrochirus',
-    name: { fi: 'Sinikylki', sv: 'Blågälad solabborre', en: 'Bluegill' },
+    name: { fi: 'Isoaurinkoahven', sv: 'Blågälad solabborre', en: 'Bluegill' },
     fact: {
       fi: 'Pieni, korkea ja litteä kala, jonka kiduskannen kulmassa on musta laikku. Rinta on usein oranssi.',
       sv: 'En liten, hög och platt fisk med en svart fläck i gällockets hörn. Bröstet är ofta orange.',
@@ -320,7 +321,8 @@ const FISH = [
   {
     id: 'orange-clownfish',
     latin: 'Amphiprion percula',
-    name: { fi: 'Vuokkokala', sv: 'Clownfisk', en: 'Orange clownfish' },
+    name: { fi: 'Kiilavuokkokala', sv: 'Clownfisk', en: 'Orange clownfish' },
+    unverified: ['sv'],
     fact: {
       fi: 'Pieni oranssi kala, jossa on kolme mustareunaista valkoista vyötä. Asuu merivuokon pistävien lonkeroiden suojassa.',
       sv: 'En liten orange fisk med tre vita band med svarta kanter. Bor skyddad bland havsanemonens brännande tentakler.',
@@ -335,7 +337,7 @@ const FISH = [
   {
     id: 'murray-cod',
     latin: 'Maccullochella peelii',
-    name: { fi: 'Murrayjoenahven', sv: 'Murraytorsk', en: 'Murray cod' },
+    name: { fi: 'Jättibassi', sv: 'Murraytorsk', en: 'Murray cod' },
     fact: {
       fi: 'Australian suurin makean veden kala. Vihreänkirjava kylki ja iso suu. Voi elää yli 40-vuotiaaksi.',
       sv: 'Australiens största sötvattensfisk. Grönspräcklig sida och stor mun. Kan bli över 40 år gammal.',
@@ -365,7 +367,7 @@ const FISH = [
   {
     id: 'weedy-seadragon',
     latin: 'Phyllopteryx taeniolatus',
-    name: { fi: 'Levälohikäärme', sv: 'Sjödrake', en: 'Weedy seadragon' },
+    name: { fi: 'Korulehvähevonen', sv: 'Sjödrake', en: 'Weedy seadragon' },
     fact: {
       fi: 'Merihevosen sukulainen, jonka kehossa on levää muistuttavia lehtimäisiä ulokkeita. Koiras kantaa munia hännässään.',
       sv: 'En släkting till sjöhästen med lövlika utskott som liknar tång. Hanen bär äggen på stjärten.',
@@ -411,7 +413,7 @@ const FISH = [
   {
     id: 'australian-lungfish',
     latin: 'Neoceratodus forsteri',
-    name: { fi: 'Australiankeuhkokala', sv: 'Australisk lungfisk', en: 'Australian lungfish' },
+    name: { fi: 'Australiankeuhkokala', sv: 'Australiensisk lungfisk', en: 'Australian lungfish' },
     fact: {
       fi: 'Ikivanha kalalaji, jolla on kidusten lisäksi yksi keuhko. Isot suomut ja lihaksikkaat, melamaiset evät.',
       sv: 'En uråldrig fiskart som har en lunga utöver gälarna. Stora fjäll och köttiga, paddellika fenor.',
@@ -444,6 +446,7 @@ const FISH = [
     latin: 'Orectolobus maculatus',
     kind: 'shark',
     name: { fi: 'Täpläpartahai', sv: 'Fläckig wobbegong', en: 'Spotted wobbegong' },
+    unverified: ['sv'],
     fact: {
       fi: 'Litteä hai, jonka kuviot ja suuta reunustavat ihopoimut naamioivat sen merenpohjaan. Väijyy saalista paikallaan.',
       sv: 'En platt haj vars mönster och hudflikar runt munnen döljer den på botten. Ligger stilla och lurar på byten.',
@@ -459,6 +462,7 @@ const FISH = [
     id: 'eastern-blue-groper',
     latin: 'Achoerodus viridis',
     name: { fi: 'Australiansinihuulikala', sv: 'Östlig blågylta', en: 'Eastern blue groper' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso ja utelias huulikala. Koiras on sininen, naaras ruskea tai punertava. Kaikki syntyvät naaraina, ja osa muuttuu koiraiksi.',
       sv: 'En stor och nyfiken läppfisk. Hanen är blå, honan brun eller rödaktig. Alla föds som honor, och en del blir hanar.',
@@ -595,6 +599,7 @@ const FISH = [
     id: 'big-belly-seahorse',
     latin: 'Hippocampus abdominalis',
     name: { fi: 'Vankkamerihevonen', sv: 'Storbukig sjöhäst', en: 'Big-belly seahorse' },
+    unverified: ['sv'],
     fact: {
       fi: 'Yksi maailman suurimmista merihevosista, jopa 35 senttiä pitkä. Koiras kantaa poikaset isossa vatsapussissaan.',
       sv: 'En av världens största sjöhästar, upp till 35 centimeter lång. Hanen bär ungarna i sin stora bukpung.',

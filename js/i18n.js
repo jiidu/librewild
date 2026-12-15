@@ -9,7 +9,7 @@ const I18N = {
     changes: 'Muutokset', credits: 'Äänten lähteet', creditsNote: 'Oikeat äänitteet ovat Wikimedia Commonsista vapailla lisensseillä.', source: 'lähde',
     browse: 'Selaa lajeja', browseTitle: 'Lajit', domesticAnimals: 'Kotieläimet', dogBreeds: 'Koirarodut', browseSub: 'Opettele tuntomerkit ennen peliä.', sfxOn: 'Äänet päällä', sfxOff: 'Äänet pois', menu: 'Valikko',
     pickMode: 'Valitse pelimuoto', changeMode: 'Vaihda pelimuotoa', mode_pic: 'Kuvasta', mode_pic_d: 'Tunnista laji valokuvasta', mode_latin: 'Latinaksi', mode_latin_d: 'Valitse eläin tieteellisen nimen perusteella', mode_sound: 'Äänestä', mode_sound_d: 'Kuuntele ja tunnista eläin',
-    q_latin: 'Mikä eläin on kyseessä?', q_sound: 'Kenen ääni tämä on?', latinLabel: 'Tieteellinen nimi',
+    q_latin: 'Mikä eläin on kyseessä?', q_sound: 'Kenen ääni tämä on?', latinLabel: 'Tieteellinen nimi', unverified: 'tarkistettavana',
     round: 'Kierros', points: 'Pisteet', streak: 'Putki', q: 'Mikä laji kuvassa on?', q_domestic: 'Mikä kotieläin kuvassa on?', q_dog: 'Mikä koirarotu kuvassa on?', listen: 'Kuuntele', sndLabel: 'Kuuntele lajin ääni',
     tryAgain: 'Ei aivan. Yritä uudelleen!', oneLeft: 'Vielä yksi vaihtoehto jäljellä.', ok1: 'Oikein!', okStreak: n => `Oikein! ${n} peräkkäin`, ok2: 'Oikein toisella yrityksellä', ok3: 'Oikein kolmannella yrityksellä', ok4: 'Nyt löytyi!',
     soundBy: 'Ääni', photoBy: 'Kuva', photoCredits: 'Kuvien lähteet', photoCreditsNote: 'Valokuvat ovat Wikimedia Commonsista vapailla lisensseillä.', sndFailed: 'Äänitettä ei voitu soittaa. Yritä uudelleen.', next: 'Seuraava', results: 'Katso tulokset', gameOver: 'Peli päättyi', firstTry: (c, t) => `${c}/${t} oikein ensimmäisellä yrityksellä`, newBest: 'Uusi ennätys!',
@@ -26,7 +26,7 @@ const I18N = {
     changes: 'Ändringar', credits: 'Ljudkällor', creditsNote: 'De riktiga inspelningarna kommer från Wikimedia Commons med fria licenser.', source: 'källa',
     browse: 'Bläddra bland arterna', browseTitle: 'Arter', domesticAnimals: 'Husdjur', dogBreeds: 'Hundraser', browseSub: 'Lär dig kännetecknen före spelet.', sfxOn: 'Ljud på', sfxOff: 'Ljud av', menu: 'Meny',
     pickMode: 'Välj spelläge', changeMode: 'Byt spelläge', mode_pic: 'Från bild', mode_pic_d: 'Känn igen arten på fotot', mode_latin: 'På latin', mode_latin_d: 'Välj djuret utifrån det vetenskapliga namnet', mode_sound: 'Från läte', mode_sound_d: 'Lyssna och känn igen djuret',
-    q_latin: 'Vilket djur är det?', q_sound: 'Vems läte är det här?', latinLabel: 'Vetenskapligt namn',
+    q_latin: 'Vilket djur är det?', q_sound: 'Vems läte är det här?', latinLabel: 'Vetenskapligt namn', unverified: 'kontrolleras',
     round: 'Runda', points: 'Poäng', streak: 'Svit', q: 'Vilken art är det på bilden?', q_domestic: 'Vilket husdjur är det på bilden?', q_dog: 'Vilken hundras är det på bilden?', listen: 'Lyssna', sndLabel: 'Lyssna på artens läte',
     tryAgain: 'Inte riktigt. Försök igen!', oneLeft: 'Ett alternativ kvar.', ok1: 'Rätt!', okStreak: n => `Rätt! ${n} i rad`, ok2: 'Rätt på andra försöket', ok3: 'Rätt på tredje försöket', ok4: 'Där satt den!',
     soundBy: 'Ljud', photoBy: 'Bild', photoCredits: 'Bildkällor', photoCreditsNote: 'Fotona kommer från Wikimedia Commons med fria licenser.', sndFailed: 'Inspelningen kunde inte spelas upp. Försök igen.', next: 'Nästa', results: 'Se resultat', gameOver: 'Spelet är slut', firstTry: (c, t) => `${c}/${t} rätt på första försöket`, newBest: 'Nytt rekord!',
@@ -43,7 +43,7 @@ const I18N = {
     changes: 'Changes', credits: 'Sound credits', creditsNote: 'The real recordings come from Wikimedia Commons under free licences.', source: 'source',
     browse: 'Browse species', browseTitle: 'Species', domesticAnimals: 'Domestic animals', dogBreeds: 'Dog breeds', browseSub: 'Learn the field marks before you play.', sfxOn: 'Sound on', sfxOff: 'Sound off', menu: 'Menu',
     pickMode: 'Choose a game mode', changeMode: 'Change game mode', mode_pic: 'By picture', mode_pic_d: 'Identify the species from a photo', mode_latin: 'In Latin', mode_latin_d: 'Pick the animal from its scientific name', mode_sound: 'By sound', mode_sound_d: 'Listen and identify the animal',
-    q_latin: 'Which animal is this?', q_sound: 'Whose sound is this?', latinLabel: 'Scientific name',
+    q_latin: 'Which animal is this?', q_sound: 'Whose sound is this?', latinLabel: 'Scientific name', unverified: 'being checked',
     round: 'Round', points: 'Points', streak: 'Streak', q: 'Which species is in the picture?', q_domestic: 'Which domestic animal is in the picture?', q_dog: 'Which dog breed is in the picture?', listen: 'Listen', sndLabel: 'Listen to the species\' sound',
     tryAgain: 'Not quite. Try again!', oneLeft: 'One option left.', ok1: 'Correct!', okStreak: n => `Correct! ${n} in a row`, ok2: 'Correct on the second try', ok3: 'Correct on the third try', ok4: 'Got it!',
     soundBy: 'Sound', photoBy: 'Photo', photoCredits: 'Photo credits', photoCreditsNote: 'The photos come from Wikimedia Commons under free licences.', sndFailed: 'The recording could not be played. Please try again.', next: 'Next', results: 'See results', gameOver: 'Game over', firstTry: (c, t) => `${c}/${t} correct on the first try`, newBest: 'New best!',
@@ -61,6 +61,8 @@ const tr = k => {
 };
 
 /* species name in the current language, and the secondary name: English when playing in Finnish, otherwise Finnish */
-const nm = sp => sp.name[st.lang] || sp.name.en;
-const sub1 = sp => st.lang === 'fi' ? sp.name.en : sp.name.fi;
+/* a name that no source confirms (see `unverified` in js/species/) gets a tag after it */
+const nameIn = (sp, lang) => sp.name[lang] + ((sp.unverified || []).includes(lang) ? ` (${tr('unverified')})` : '');
+const nm = sp => nameIn(sp, sp.name[st.lang] ? st.lang : 'en');
+const sub1 = sp => nameIn(sp, st.lang === 'fi' ? 'en' : 'fi');
 const factOf = sp => sp.fact[st.lang] || sp.fact.en;

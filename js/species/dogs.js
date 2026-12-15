@@ -86,7 +86,7 @@ const DOGS = [
     id: 'swedish-vallhund',
     latin: 'Canis familiaris',
     kind: 'shepherd',
-    name: { fi: 'Västgötanpystykorva', sv: 'Västgötaspets', en: 'Swedish Vallhund' },
+    name: { fi: 'Länsigöötanmaanpystykorva', sv: 'Västgötaspets', en: 'Swedish Vallhund' },
     fact: {
       fi: 'Pieni, lyhytjalkainen ja pitkä paimenkoira Ruotsista. Muistuttaa corgia, ja turkki on harmaa.',
       sv: 'En liten, kortbent och lång vallhund från Sverige. Liknar corgin, och pälsen är grå.',
@@ -102,7 +102,7 @@ const DOGS = [
     id: 'norrbottenspets',
     latin: 'Canis familiaris',
     kind: 'spitz',
-    name: { fi: 'Norrbotteninpystykorva', sv: 'Norrbottenspets', en: 'Norrbottenspets' },
+    name: { fi: 'Pohjanpystykorva', sv: 'Norrbottenspets', en: 'Norrbottenspets' },
     fact: {
       fi: 'Pieni valkoinen pystykorva, jolla on punaruskeita laikkuja. Pohjois-Ruotsin ja Suomen metsästyskoira.',
       sv: 'En liten vit spets med rödbruna fläckar. En jakthund från norra Sverige och Finland.',
@@ -150,7 +150,7 @@ const DOGS = [
     id: 'norwegian-lundehund',
     latin: 'Canis familiaris',
     kind: 'spitz',
-    name: { fi: 'Norjanlunnikoira', sv: 'Lundehund', en: 'Norwegian Lundehund' },
+    name: { fi: 'Lunnikoira', sv: 'Norsk lundehund', en: 'Norwegian Lundehund' },
     fact: {
       fi: 'Pieni koira, jolla on kuusi varvasta tassussa ja hyvin notkea kaula. Kiipesi kallioilla etsimässä lunnien pesiä.',
       sv: 'En liten hund med sex tår på tassarna och mycket smidig hals. Klättrade på klippor efter lunnefåglarnas bon.',
@@ -198,7 +198,7 @@ const DOGS = [
     id: 'irish-setter',
     latin: 'Canis familiaris',
     kind: 'retriever',
-    name: { fi: 'Irlanninsetteri', sv: 'Irländsk setter', en: 'Irish Setter' },
+    name: { fi: 'Irlanninsetteri', sv: 'Irländsk röd setter', en: 'Irish Setter' },
     fact: {
       fi: 'Hoikka lintukoira, jolla on silkkinen, syvän punaruskea turkki ja hapsut korvissa ja jaloissa.',
       sv: 'En slank fågelhund med silkeslen, djupt rödbrun päls och fransar på öron och ben.',
@@ -214,7 +214,7 @@ const DOGS = [
     id: 'english-cocker-spaniel',
     latin: 'Canis familiaris',
     kind: 'retriever',
-    name: { fi: 'Englanninkokkerispanieli', sv: 'Engelsk cocker spaniel', en: 'English Cocker Spaniel' },
+    name: { fi: 'Cockerspanieli', sv: 'Engelsk cocker spaniel', en: 'English Cocker Spaniel' },
     fact: {
       fi: 'Pieni, iloinen spanieli, jolla on pitkät, riippuvat ja kiharat korvat.',
       sv: 'En liten, glad spaniel med långa, hängande och lockiga öron.',
@@ -230,7 +230,7 @@ const DOGS = [
     id: 'cavalier-king-charles-spaniel',
     latin: 'Canis familiaris',
     kind: 'retriever',
-    name: { fi: 'Cavalier kingcharlesinspanieli', sv: 'Cavalier king charles spaniel', en: 'Cavalier King Charles Spaniel' },
+    name: { fi: 'Cavalierkingcharlesinspanieli', sv: 'Cavalier king charles spaniel', en: 'Cavalier King Charles Spaniel' },
     fact: {
       fi: 'Pieni seurakoira, jolla on suuret tummat silmät ja pitkät silkkiset korvat. Usein valkoinen, jossa ruskeita laikkuja.',
       sv: 'En liten sällskapshund med stora mörka ögon och långa silkeslena öron. Ofta vit med bruna fläckar.',
@@ -246,7 +246,7 @@ const DOGS = [
     id: 'german-shepherd',
     latin: 'Canis familiaris',
     kind: 'shepherd',
-    name: { fi: 'Saksanpaimenkoira', sv: 'Schäferhund', en: 'German Shepherd' },
+    name: { fi: 'Saksanpaimenkoira', sv: 'Tysk schäferhund', en: 'German Shepherd' },
     fact: {
       fi: 'Iso, pystykorvainen paimenkoira, jolla on usein musta satula ruskeassa turkissa. Yleinen poliisi- ja palveluskoira.',
       sv: 'En stor vallhund med upprättstående öron, ofta med svart sadel på brun päls. Vanlig polis- och tjänstehund.',

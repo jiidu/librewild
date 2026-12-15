@@ -133,7 +133,7 @@ const INSECTS = [
     id: 'rose-chafer',
     latin: 'Cetonia aurata',
     kind: 'beetle',
-    name: { fi: 'Kultasepänkiitäjäinen', sv: 'Guldbagge', en: 'Rose chafer' },
+    name: { fi: 'Kultakuoriainen', sv: 'Guldbagge', en: 'Rose chafer' },
     fact: {
       fi: 'Metallinvihreä kovakuoriainen, jonka siivissä on pieniä valkoisia viiruja. Viihtyy kukissa.',
       sv: 'En metallgrön skalbagge med små vita streck på vingarna. Trivs i blommor.',
@@ -156,7 +156,7 @@ const INSECTS = [
     id: 'buff-tailed-bumblebee',
     latin: 'Bombus terrestris',
     kind: 'bee',
-    name: { fi: 'Maakimalainen', sv: 'Mörk jordhumla', en: 'Buff-tailed bumblebee' },
+    name: { fi: 'Kontukimalainen', sv: 'Mörk jordhumla', en: 'Buff-tailed bumblebee' },
     fact: {
       fi: 'Pörröinen ja pyöreä. Keltaiset vyöt ja vaalea takapää.',
       sv: 'Lurvig och rund. Gula band och ljus bakdel.',
@@ -217,7 +217,7 @@ const INSECTS = [
     id: 'brown-hawker',
     latin: 'Aeshna grandis',
     kind: 'dragonfly',
-    name: { fi: 'Ukonkorento', sv: 'Brun mosaikslända', en: 'Brown hawker' },
+    name: { fi: 'Ruskoukonkorento', sv: 'Brun mosaikslända', en: 'Brown hawker' },
     fact: {
       fi: 'Suuri sudenkorento, jolla on ruskea ruumis ja meripihkan sävyiset siivet.',
       sv: 'En stor trollslända med brun kropp och bärnstensfärgade vingar.',
@@ -315,7 +315,7 @@ const INSECTS = [
     id: 'common-blue',
     latin: 'Polyommatus icarus',
     kind: 'butterfly',
-    name: { fi: 'Ketosinisiipi', sv: 'Puktörneblåvinge', en: 'Common blue' },
+    name: { fi: 'Hohtosinisiipi', sv: 'Puktörneblåvinge', en: 'Common blue' },
     fact: {
       fi: 'Pieni perhonen niityillä. Koiraan siivet ovat kirkkaan siniset, alapinnalla on mustia ja oransseja pilkkuja.',
       sv: 'En liten fjäril på ängar. Hanens vingar är klarblå, och undersidan har svarta och orange prickar.',
@@ -331,7 +331,7 @@ const INSECTS = [
     id: 'elephant-hawk-moth',
     latin: 'Deilephila elpenor',
     kind: 'butterfly',
-    name: { fi: 'Viiniköynnöskiitäjä', sv: 'Större snabelsvärmare', en: 'Elephant hawk-moth' },
+    name: { fi: 'Horsmakiitäjä', sv: 'Större snabelsvärmare', en: 'Elephant hawk-moth' },
     fact: {
       fi: 'Iltaisin lentävä yöperhonen, joka on oliivinvihreä ja kirkkaan vaaleanpunainen. Imee mettä lennosta.',
       sv: 'En nattfjäril som flyger på kvällen, olivgrön och klarrosa. Suger nektar i flykten.',
@@ -347,7 +347,7 @@ const INSECTS = [
     id: 'common-wasp',
     latin: 'Vespula vulgaris',
     kind: 'bee',
-    name: { fi: 'Ampiainen', sv: 'Vanlig geting', en: 'Common wasp' },
+    name: { fi: 'Piha-ampiainen', sv: 'Vanlig geting', en: 'Common wasp' },
     fact: {
       fi: 'Keltamustaraidallinen pistiäinen, jolla on kapea "ampiaisvyötärö". Rakentaa pesänsä paperimaisesta massasta.',
       sv: 'En gul- och svartrandig stekel med smal "getingmidja". Bygger sitt bo av pappersliknande massa.',
@@ -443,7 +443,7 @@ const INSECTS = [
     id: 'northern-dune-tiger-beetle',
     latin: 'Cicindela hybrida',
     kind: 'beetle',
-    name: { fi: 'Hietakiitäjäinen', sv: 'Brun sandjägare', en: 'Northern dune tiger beetle' },
+    name: { fi: 'Hietikkokiitäjäinen', sv: 'Brun sandjägare', en: 'Northern dune tiger beetle' },
     fact: {
       fi: 'Nopea, ruskeanvihreä kuoriainen hiekkakankailla, ja sen peitinsiivissä on valkoisia kuvioita. Saalistaa juoksemalla.',
       sv: 'En snabb, brungrön skalbagge på sandhedar, med vita teckningar på täckvingarna. Jagar genom att springa.',
@@ -539,7 +539,7 @@ const INSECTS = [
     id: 'meadow-brown',
     latin: 'Maniola jurtina',
     kind: 'butterfly',
-    name: { fi: 'Niittyruskosilmä', sv: 'Slåttergräsfjäril', en: 'Meadow brown' },
+    name: { fi: 'Tummahäränsilmä', sv: 'Slåttergräsfjäril', en: 'Meadow brown' },
     fact: {
       fi: 'Ruskea niittyjen perhonen. Etusiiven kärjessä on musta silmätäplä, jossa on valkoinen piste.',
       sv: 'En brun ängsfjäril. Framvingens spets har en svart ögonfläck med en vit prick.',
@@ -636,6 +636,7 @@ const INSECTS = [
     latin: 'Papilio glaucus',
     kind: 'butterfly',
     name: { fi: 'Tiikeriritariperhonen', sv: 'Tigersvalstjärt', en: 'Eastern tiger swallowtail' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso keltainen ritariperhonen, jonka siivissä on mustat tiikerijuovat ja takasiivissä pyrstöt.',
       sv: 'En stor gul riddarfjäril med svarta tigerränder på vingarna och stjärtspröt på bakvingarna.',
@@ -652,6 +653,7 @@ const INSECTS = [
     latin: 'Actias luna',
     kind: 'butterfly',
     name: { fi: 'Kuukehrääjä', sv: 'Månspinnare', en: 'Luna moth' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso vaaleanvihreä yöperhonen, jonka takasiivet päättyvät pitkiin pyrstöihin. Siivissä on silmätäplät.',
       sv: 'En stor ljusgrön nattfjäril vars bakvingar slutar i långa spröt. Har ögonfläckar på vingarna.',
@@ -668,6 +670,7 @@ const INSECTS = [
     latin: 'Photinus pyralis',
     kind: 'beetle',
     name: { fi: 'Amerikantulikärpänen', sv: 'Amerikansk eldfluga', en: 'Common eastern firefly' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Kovakuoriainen, jonka takaruumis välkkyy keltaista valoa kesäilloissa. Koiraat lentävät ja vilkuttavat naaraille.',
       sv: 'En skalbagge vars bakkropp blinkar gult ljus på sommarkvällar. Hanarna flyger och blinkar till honorna.',
@@ -684,6 +687,7 @@ const INSECTS = [
     latin: 'Bombus pensylvanicus',
     kind: 'bee',
     name: { fi: 'Preeriakimalainen', sv: 'Amerikansk humla', en: 'American bumblebee' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Keltamusta kimalainen, jolla on pitkä kieli. Pölyttää apiloita ja preerian kukkia.',
       sv: 'En gulsvart humla med lång tunga. Pollinerar klöver och präriens blommor.',
@@ -700,6 +704,7 @@ const INSECTS = [
     latin: 'Papilio ulysses',
     kind: 'butterfly',
     name: { fi: 'Odysseusritariperhonen', sv: 'Ulyssesfjäril', en: 'Ulysses butterfly' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso ritariperhonen, jonka siivet hohtavat kirkkaansinisinä mustien reunojen sisällä. Elää sademetsissä.',
       sv: 'En stor riddarfjäril vars vingar lyser klarblå innanför svarta kanter. Lever i regnskogar.',
@@ -716,6 +721,7 @@ const INSECTS = [
     latin: 'Anoplognathus',
     kind: 'beetle',
     name: { fi: 'Joulukuoriainen', sv: 'Julskalbagge', en: 'Christmas beetle' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Kiiltävä kullanruskea kovakuoriainen, jota näkee eniten joulun aikaan Australian kesällä.',
       sv: 'En glänsande gyllenbrun skalbagge som syns mest kring jul, under den australiska sommaren.',
@@ -731,6 +737,7 @@ const INSECTS = [
     id: 'green-grocer-cicada',
     latin: 'Cyclochila australasiae',
     name: { fi: 'Vihreä laulukaskas', sv: 'Grön cikada', en: 'Green grocer cicada' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso vihreä laulukaskas, jolla on läpinäkyvät siivet. Koiraiden sirinä on yksi maailman kovimmista hyönteisäänistä.',
       sv: 'En stor grön cikada med genomskinliga vingar. Hanarnas sång är ett av världens högsta insektsljud.',
@@ -747,6 +754,7 @@ const INSECTS = [
     latin: 'Amegilla cingulata',
     kind: 'bee',
     name: { fi: 'Sinivyömehiläinen', sv: 'Blåbandat bi', en: 'Blue-banded bee' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Mehiläinen, jonka takaruumiissa on kirkkaansiniset vyöt. Pölyttää ravistamalla siitepölyn kukista.',
       sv: 'Ett bi med klarblå band på bakkroppen. Pollinerar genom att skaka loss pollen ur blommorna.',
@@ -762,6 +770,7 @@ const INSECTS = [
     id: 'green-tree-ant',
     latin: 'Oecophylla smaragdina',
     name: { fi: 'Kutojamuurahainen', sv: 'Vävarmyra', en: 'Green tree ant' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Muurahainen, jonka takaruumis on vihreä. Työläiset ompelevat lehtiä yhteen toukkien silkillä ja rakentavat pesiä puihin.',
       sv: 'En myra med grön bakkropp. Arbetarna syr ihop blad med larvernas silke och bygger bon i träd.',
@@ -778,6 +787,7 @@ const INSECTS = [
     latin: 'Papilio aegeus',
     kind: 'butterfly',
     name: { fi: 'Australiansitrusritari', sv: 'Australisk citrusriddare', en: 'Orchard swallowtail' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Suuri perhonen, jonka toukat syövät sitruspuiden lehtiä. Koiras on musta ja valkojuovainen, naaraalla on punaista ja sinistä takasiivissä.',
       sv: 'En stor fjäril vars larver äter blad från citrusträd. Hanen är svart med vitt band, honan har rött och blått på bakvingarna.',
@@ -794,6 +804,7 @@ const INSECTS = [
     latin: 'Tirumala hamata',
     kind: 'butterfly',
     name: { fi: 'Sinitiikeriperhonen', sv: 'Blå tigerfjäril', en: 'Blue tiger' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Tumma perhonen, jolla on vaaleansinisiä laikkuja ja juovia. Vaeltaa itärannikolla suurina parvina.',
       sv: 'En mörk fjäril med ljusblå fläckar och streck. Vandrar i stora svärmar längs östkusten.',
@@ -810,6 +821,7 @@ const INSECTS = [
     latin: 'Ornithoptera euphorion',
     kind: 'butterfly',
     name: { fi: 'Cairnsinlintusiipi', sv: 'Cairnsfågelvinge', en: 'Cairns birdwing' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Australian suurin kotoperäinen perhonen. Koiraan siivissä on vihreää, mustaa ja keltaista, naaras on suurempi ja ruskeampi.',
       sv: 'Australiens största inhemska fjäril. Hanens vingar är gröna, svarta och gula, honan är större och brunare.',
@@ -825,6 +837,7 @@ const INSECTS = [
     id: 'cotton-harlequin-bug',
     latin: 'Tectocoris diophthalmus',
     name: { fi: 'Puuvillakirjolude', sv: 'Bomullsskinnbagge', en: 'Cotton harlequin bug' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Metallinhohtoinen lude: naaras on oranssi sinisin laikuin, koiras enimmäkseen sininen ja punainen. Emo vartioi muniaan.',
       sv: 'En metallglänsande skinnbagge: honan är orange med blå fläckar, hanen mest blå och röd. Modern vaktar sina ägg.',
@@ -841,6 +854,7 @@ const INSECTS = [
     latin: 'Anax papuensis',
     kind: 'dragonfly',
     name: { fi: 'Australiankeisarikorento', sv: 'Australisk kejsartrollslända', en: 'Australian emperor' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso sudenkorento, jonka takaruumiissa on keltaisia ja mustia laikkuja. Lentää väsymättä lampien yllä.',
       sv: 'En stor trollslända med gula och svarta fläckar på bakkroppen. Flyger outtröttligt över dammar.',
@@ -856,6 +870,7 @@ const INSECTS = [
     id: 'giant-prickly-stick-insect',
     latin: 'Extatosoma tiaratum',
     name: { fi: 'Australianpiikkisauvasirkka', sv: 'Australisk spökskräcka', en: 'Giant prickly stick insect' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Piikikäs hyönteinen, joka näyttää kuivalta lehdeltä ja huojuu kuin tuulessa. Naaras on iso eikä osaa lentää.',
       sv: 'En taggig insekt som ser ut som ett torrt löv och vajar som i vinden. Honan är stor och kan inte flyga.',
@@ -918,6 +933,7 @@ const INSECTS = [
     latin: 'Junonia coenia',
     kind: 'butterfly',
     name: { fi: 'Amerikansilmätäpläperhonen', sv: 'Amerikansk ögonfjäril', en: 'Common buckeye' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Ruskea perhonen, jonka siivissä on isoja silmätäpliä ja oransseja juovia. Täplät pelottavat lintuja.',
       sv: 'En brun fjäril med stora ögonfläckar och orange band på vingarna. Fläckarna skrämmer fåglar.',
@@ -934,6 +950,7 @@ const INSECTS = [
     latin: 'Dynastes tityus',
     kind: 'beetle',
     name: { fi: 'Idänherkuleskuoriainen', sv: 'Östlig herkulesbagge', en: 'Eastern Hercules beetle' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Yksi Yhdysvaltojen suurimmista kovakuoriaisista. Vihertävänkeltainen ja mustatäpläinen, ja koiraalla on sarvet.',
       sv: 'En av USA:s största skalbaggar. Gröngul med svarta fläckar, och hanen har horn.',
@@ -949,6 +966,7 @@ const INSECTS = [
     id: 'periodical-cicada',
     latin: 'Magicicada septendecim',
     name: { fi: 'Seitsemäntoistavuotiskaskas', sv: 'Sjuttonårscikada', en: 'Periodical cicada' },
+    unverified: ['fi'],
     fact: {
       fi: 'Punasilmäinen kaskas, joka elää maan alla 17 vuotta. Sitten miljoonat yksilöt nousevat esiin samana keväänä.',
       sv: 'En rödögd cikada som lever under jorden i 17 år. Sedan kommer miljontals fram samma vår.',
@@ -965,6 +983,7 @@ const INSECTS = [
     latin: 'Chrysolopus spectabilis',
     kind: 'beetle',
     name: { fi: 'Timanttikärsäkäs', sv: 'Diamantvivel', en: 'Botany Bay weevil' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Musta kärsäkäs, jolla on kimaltavia vihreitä tai sinisiä suomuja. Ensimmäisiä Australiasta tieteelle kuvattuja hyönteisiä.',
       sv: 'En svart vivel med glittrande gröna eller blå fjäll. En av de första insekterna från Australien som beskrevs för vetenskapen.',
