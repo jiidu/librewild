@@ -1798,4 +1798,252 @@ const BIRDS = [
       source: 'File:Little Penguin (Eudyptula minor).ogg',
     },
   },
+  {
+    id: 'masked-lapwing',
+    latin: 'Vanellus miles',
+    name: { fi: 'Naamiohyyppä', sv: 'Maskvipa', en: 'Masked lapwing' },
+    fact: {
+      fi: 'Pitkäjalkainen kahlaaja, jolla on keltaiset helttamaiset kasvot ja valkoinen vatsa. Puolustaa pesäänsä rohkeasti.',
+      sv: 'En långbent vadare med gula hudflikar i ansiktet och vit buk. Försvarar sitt bo modigt.',
+      en: 'A long-legged wader with yellow wattles on its face and a white belly. It defends its nest boldly.',
+    },
+    photo: {
+      file: 'images/masked-lapwing.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Masked lapwing (Vanellus miles miles) Darwin.jpg',
+    },
+  },
+  {
+    id: 'australian-white-ibis',
+    latin: 'Threskiornis molucca',
+    kind: 'waterbird',
+    name: { fi: 'Australianpyhäiibis', sv: 'Australisk ibis', en: 'Australian white ibis' },
+    fact: {
+      fi: 'Valkoinen lintu, jolla on paljas musta pää ja pitkä, alaspäin kaartuva nokka. Tonkii kaupungeissa roskiksia.',
+      sv: 'En vit fågel med naket svart huvud och lång, nedåtböjd näbb. Letar mat i soptunnor i städerna.',
+      en: 'A white bird with a bare black head and a long, down-curved bill. In cities it raids rubbish bins.',
+    },
+    photo: {
+      file: 'images/australian-white-ibis.webp',
+      credit: 'Kym Nicolson, CC BY 4.0',
+      source: 'File:Australian Ibis, Adelaide SA, Australia imported from iNaturalist photo 119085931.jpg',
+    },
+  },
+  {
+    id: 'noisy-miner',
+    latin: 'Manorina melanocephala',
+    name: { fi: 'Sotilasmesikko', sv: 'Larmhonungsstare', en: 'Noisy miner' },
+    fact: {
+      fi: 'Harmaa mesikko, jolla on musta päälaki, keltainen nokka ja keltainen laikku silmän takana. Elää äänekkäissä parvissa.',
+      sv: 'En grå honungsfågel med svart hjässa, gul näbb och gul fläck bakom ögat. Lever i högljudda flockar.',
+      en: 'A grey honeyeater with a black crown, a yellow bill and a yellow patch behind the eye. It lives in loud groups.',
+    },
+    photo: {
+      file: 'images/noisy-miner.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Manorina melanocephala AF.jpg',
+    },
+  },
+  {
+    id: 'willie-wagtail',
+    latin: 'Rhipidura leucophrys',
+    name: { fi: 'Valkokulmaviuhko', sv: 'Ärlesolfjäderstjärt', en: 'Willie wagtail' },
+    fact: {
+      fi: 'Pieni mustavalkoinen lintu, joka heiluttaa pitkää pyrstöään puolelta toiselle. Silmän yllä on ohut valkoinen juova.',
+      sv: 'En liten svartvit fågel som vickar sin långa stjärt från sida till sida. Har ett smalt vitt streck ovanför ögat.',
+      en: 'A small black-and-white bird that swings its long tail from side to side. It has a thin white line above the eye.',
+    },
+    photo: {
+      file: 'images/willie-wagtail.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Rhipidura leucophrys - Glen Davis.jpg',
+    },
+  },
+  {
+    id: 'crested-pigeon',
+    latin: 'Ocyphaps lophotes',
+    name: { fi: 'Töyhtökyyhky', sv: 'Tofsduva', en: 'Crested pigeon' },
+    fact: {
+      fi: 'Harmaa kyyhky, jonka päässä on ohut, pysty töyhtö. Siivet viheltävät, kun lintu pyrähtää lentoon.',
+      sv: 'En grå duva med en smal, upprätt tofs på huvudet. Vingarna visslar när den lyfter.',
+      en: 'A grey pigeon with a thin, upright crest. Its wings whistle when it takes off.',
+    },
+    photo: {
+      file: 'images/crested-pigeon.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Ocyphaps lophotes - Lake Parramatta Reserve.jpg',
+    },
+  },
+  {
+    id: 'gouldian-finch',
+    latin: 'Chloebia gouldiae',
+    kind: 'finch',
+    name: { fi: 'Harlekiinipeippo', sv: 'Gouldsamadin', en: 'Gouldian finch' },
+    fact: {
+      fi: 'Yksi maailman värikkäimmistä linnuista: violetti rinta, keltainen vatsa ja vihreä selkä. Pää on punainen, musta tai keltainen.',
+      sv: 'En av världens mest färggranna fåglar: lila bröst, gul buk och grön rygg. Huvudet är rött, svart eller gult.',
+      en: 'One of the most colourful birds in the world, with a purple breast, yellow belly and green back. The head is red, black or yellow.',
+    },
+    photo: {
+      file: 'images/gouldian-finch.webp',
+      credit: 'Martybugs, CC BY-SA 3.0',
+      source: 'File:Male adult Gouldian Finch.jpg',
+    },
+  },
+  {
+    id: 'eastern-rosella',
+    latin: 'Platycercus eximius',
+    kind: 'parrot',
+    name: { fi: 'Valkokurkkurosella', sv: 'Praktrosella', en: 'Eastern rosella' },
+    fact: {
+      fi: 'Papukaija, jolla on punainen pää ja rinta sekä valkoiset posket. Selässä on keltaisia ja mustia suomukuvioita.',
+      sv: 'En papegoja med rött huvud och bröst och vita kinder. Ryggen har ett fjälligt mönster i gult och svart.',
+      en: 'A parrot with a red head and breast and white cheeks. Its back has a scaly pattern of yellow and black.',
+    },
+    photo: {
+      file: 'images/eastern-rosella.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Platycercus eximius diemenensis male.jpg',
+    },
+  },
+  {
+    id: 'australian-king-parrot',
+    latin: 'Alisterus scapularis',
+    kind: 'parrot',
+    name: { fi: 'Australiankuningaskaija', sv: 'Australisk kungspapegoja', en: 'Australian king parrot' },
+    fact: {
+      fi: 'Koiraan pää ja vatsa ovat kirkkaanpunaiset ja siivet vihreät. Naaraan pää on vihreä. Elää idän kosteissa metsissä.',
+      sv: 'Hanen har klarrött huvud och klarröd buk och gröna vingar. Honans huvud är grönt. Lever i fuktiga skogar i öster.',
+      en: 'The male has a bright red head and belly and green wings. The female\'s head is green. It lives in the moist forests of the east.',
+    },
+    photo: {
+      file: 'images/australian-king-parrot.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Australian King Parrot male 4737.jpg',
+    },
+  },
+  {
+    id: 'brolga',
+    latin: 'Antigone rubicunda',
+    kind: 'waterbird',
+    name: { fi: 'Australiankurki', sv: 'Brolgatrana', en: 'Brolga' },
+    fact: {
+      fi: 'Kookas harmaa kurki, jolla on punainen vyö päässä. Tunnettu näyttävästä tanssistaan.',
+      sv: 'En stor grå trana med ett rött band runt huvudet. Känd för sin ståtliga dans.',
+      en: 'A tall grey crane with a red band around its head. It is known for its impressive dance.',
+    },
+    photo: {
+      file: 'images/brolga.webp',
+      credit: 'jjron, edited by Fir0002, CC BY-SA 3.0',
+      source: 'File:Brolga-1-Healesville,-Vic,-3.1.2008 edit.jpg',
+    },
+  },
+  {
+    id: 'satin-bowerbird',
+    latin: 'Ptilonorhynchus violaceus',
+    name: { fi: 'Satiinilavastaja', sv: 'Satänglövsalsfågel', en: 'Satin bowerbird' },
+    fact: {
+      fi: 'Koiras on kiiltävän sinimusta. Se rakentaa risuista lehtimajan ja koristelee sen sinisillä esineillä.',
+      sv: 'Hanen är glänsande blåsvart. Den bygger en lövsal av kvistar och pryder den med blå föremål.',
+      en: 'The male is glossy blue-black. It builds a bower of twigs and decorates it with blue objects.',
+    },
+    photo: {
+      file: 'images/satin-bowerbird.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Satin Bowerbird at Bower 6533.jpg',
+    },
+  },
+  {
+    id: 'cockatiel',
+    latin: 'Nymphicus hollandicus',
+    kind: 'parrot',
+    name: { fi: 'Neitokakadu', sv: 'Nymfkakadua', en: 'Cockatiel' },
+    fact: {
+      fi: 'Pieni harmaa kakadu, jolla on pitkä pyrstö, pysty töyhtö ja oranssi poskilaikku. Suosittu lemmikki ympäri maailmaa.',
+      sv: 'En liten grå kakadua med lång stjärt, upprätt tofs och orange kindfläck. Ett populärt husdjur i hela världen.',
+      en: 'A small grey cockatoo with a long tail, an upright crest and an orange cheek patch. It is a popular pet around the world.',
+    },
+    photo: {
+      file: 'images/cockatiel.webp',
+      credit: 'Bidgee, CC BY-SA 3.0',
+      source: 'File:Cockatiel (Nymphicus hollandicus) perched in a tree.jpg',
+    },
+  },
+  {
+    id: 'australian-boobook',
+    latin: 'Ninox boobook',
+    kind: 'owl',
+    name: { fi: 'Australianhaukkapöllö', sv: 'Australisk spökuggla', en: 'Australian boobook' },
+    fact: {
+      fi: 'Australian pienin pöllö. Ruskea, valkotäpläinen, ja silmien ympärillä on tumma naamio. Huutaa öisin kaksitavuisesti "buu-buk".',
+      sv: 'Australiens minsta uggla. Brun med vita fläckar och en mörk mask runt ögonen. Ropar ett tvåstavigt "bo-bok" om natten.',
+      en: 'Australia\'s smallest owl. It is brown with white spots and a dark mask around the eyes. At night it calls a two-note "boo-book".',
+    },
+    photo: {
+      file: 'images/australian-boobook.webp',
+      credit: 'Vicki Nunn, CC BY-SA 4.0',
+      source: 'File:Southern Boobook (Ninox boobook) 02.jpg',
+    },
+  },
+  {
+    id: 'australian-brushturkey',
+    latin: 'Alectura lathami',
+    name: { fi: 'Kekokana', sv: 'Australisk buskhöna', en: 'Australian brushturkey' },
+    fact: {
+      fi: 'Iso musta maalintu, jolla on paljas punainen pää ja keltainen kaulus. Koiras hautoo munat lämpimässä lehtikasassa.',
+      sv: 'En stor svart markfågel med naket rött huvud och gul krage. Hanen låter äggen ruvas i en varm lövhög.',
+      en: 'A large black ground bird with a bare red head and a yellow collar. The male incubates the eggs in a warm mound of leaves.',
+    },
+    photo: {
+      file: 'images/australian-brushturkey.webp',
+      credit: 'JJ Harrison, CC BY-SA 4.0',
+      source: 'File:Australian Brushturkey 2 - Newington.jpg',
+    },
+  },
+  {
+    id: 'magpie-lark',
+    latin: 'Grallina cyanoleuca',
+    name: { fi: 'Mutaharakka', sv: 'Skatlärka', en: 'Magpie-lark' },
+    fact: {
+      fi: 'Mustavalkoinen, harakkaa pienempi lintu, jolla on vaalea nokka ja vaaleat silmät. Rakentaa kulhomaisen pesän mudasta.',
+      sv: 'En svartvit fågel, mindre än skatan, med ljus näbb och ljusa ögon. Bygger ett skålformat bo av lera.',
+      en: 'A black-and-white bird, smaller than a magpie, with a pale bill and pale eyes. It builds a bowl-shaped nest of mud.',
+    },
+    photo: {
+      file: 'images/magpie-lark.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Magpie-lark (Grallina cyanoleuca cyanoleuca) male Adelaide.jpg',
+    },
+  },
+  {
+    id: 'red-tailed-black-cockatoo',
+    latin: 'Calyptorhynchus banksii',
+    kind: 'parrot',
+    name: { fi: 'Punapyrstökakadu', sv: 'Rödstjärtad sotkakadua', en: 'Red-tailed black cockatoo' },
+    fact: {
+      fi: 'Iso musta kakadu, jonka pyrstössä on punaista. Naaraalla on keltaisia pilkkuja ja oranssinkeltaisia juovia pyrstössä.',
+      sv: 'En stor svart kakadua med rött i stjärten. Honan har gula prickar och orangegula band på stjärten.',
+      en: 'A large black cockatoo with red in its tail. The female has yellow spots and orange-yellow bars on the tail.',
+    },
+    photo: {
+      file: 'images/red-tailed-black-cockatoo.webp',
+      credit: 'Paulweberphoto, CC BY-SA 4.0',
+      source: 'File:Red-tailed Black Cockatoo (Female) cropped.jpg',
+    },
+  },
+  {
+    id: 'rainbow-bee-eater',
+    latin: 'Merops ornatus',
+    name: { fi: 'Australianmehiläissyöjä', sv: 'Regnbågsbiätare', en: 'Rainbow bee-eater' },
+    fact: {
+      fi: 'Australian ainoa mehiläissyöjä. Värikäs lintu, jolla on musta silmäjuova ja kaareva nokka. Hakkaa pistiäisen oksaan ennen syömistä.',
+      sv: 'Australiens enda biätare. En färggrann fågel med svart ögonstreck och böjd näbb. Slår stekeln mot en gren innan den äter.',
+      en: 'Australia\'s only bee-eater. A colourful bird with a black eye stripe and a curved bill. It beats a wasp or bee against a branch before eating it.',
+    },
+    photo: {
+      file: 'images/rainbow-bee-eater.webp',
+      credit: 'JJ Harrison, CC BY 3.0',
+      source: 'File:Merops ornatus - Centenary Lakes.jpg',
+    },
+  },
 ];

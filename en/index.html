@@ -24,7 +24,7 @@
 <title>LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds</title>
 <meta name="description" content="Free nature quiz: identify over 300 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.">
 <meta name="author" content="JP Hakoluoto">
-<meta name="keywords" content="nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, dog breeds, dog breed quiz, free game, educational game">
+<meta name="keywords" content="nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, domestic animals, dog breeds, dog breed quiz, free game, educational game">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://librewild.org/en/">
 <link rel="alternate" hreflang="fi" href="https://librewild.org/fi/">
@@ -47,7 +47,7 @@
 <meta name="twitter:title" content="LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds">
 <meta name="twitter:description" content="Free nature quiz: identify over 300 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.">
 <meta name="twitter:image" content="https://librewild.org/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "LearningResource"], "name": "LibreWild", "url": "https://librewild.org/en/", "description": "Free nature quiz: identify over 300 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.", "inLanguage": "en", "applicationCategory": "EducationalApplication", "genre": "Nature quiz", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "learningResourceType": "Game", "educationalUse": "Species identification", "teaches": ["Recognising species in nature", "Biodiversity"], "audience": {"@type": "Audience", "audienceType": "Families, schools"}, "isFamilyFriendly": true, "keywords": "nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, dog breeds, dog breed quiz, free game, educational game", "featureList": ["Free, no ads, no sign-up", "Five countries: Finland, Sweden, Norway, United States, Australia", "Over 300 species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "49 dog breeds", "Quiz by photo, scientific name or sound", "Finnish, Swedish and English"], "author": {"@type": "Person", "name": "JP Hakoluoto"}, "creator": {"@type": "Person", "name": "JP Hakoluoto"}, "copyrightHolder": {"@type": "Person", "name": "JP Hakoluoto"}, "copyrightYear": 2026, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://librewild.org/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["WebApplication", "LearningResource"], "name": "LibreWild", "url": "https://librewild.org/en/", "description": "Free nature quiz: identify over 300 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.", "inLanguage": "en", "applicationCategory": "EducationalApplication", "genre": "Nature quiz", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "learningResourceType": "Game", "educationalUse": "Species identification", "teaches": ["Recognising species in nature", "Biodiversity"], "audience": {"@type": "Audience", "audienceType": "Families, schools"}, "isFamilyFriendly": true, "keywords": "nature game, nature quiz, species identification, bird quiz, birds, animals, fish, butterflies, plants, domestic animals, dog breeds, dog breed quiz, free game, educational game", "featureList": ["Free, no ads, no sign-up", "Five countries: Finland, Sweden, Norway, United States, Australia", "Over 300 species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "Domestic animals and 49 dog breeds", "Quiz by photo, scientific name or sound", "Finnish, Swedish and English"], "author": {"@type": "Person", "name": "JP Hakoluoto"}, "creator": {"@type": "Person", "name": "JP Hakoluoto"}, "copyrightHolder": {"@type": "Person", "name": "JP Hakoluoto"}, "copyrightYear": 2026, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "image": "https://librewild.org/og.png"}</script>
 <!--/SEO-->
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#143128">
@@ -108,9 +108,26 @@
 
 <footer class="intro" id="intro">
  <!--INTRO-->
- <p>LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. Identify over 300 birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi from Finland, Sweden, Norway, the United States and Australia, and 49 dog breeds: by photo, scientific name or a real recording.</p>
+ <div id="introText">
+ <p>LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. Identify birds, mammals, fish, insects, reptiles, plants, fungi and domestic animals from around the world.</p>
  <p>The game teaches the diversity of nature and helps you recognise species when you are out in nature. It suits the whole family and schools.</p>
  <p>Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, and it will later be released as open source (GPLv3).</p>
+ </div>
+ <template data-intro="fi">
+ <p>LibreWild on ilmainen luontovisa, jota pelataan suoraan selaimessa puhelimella, tabletilla tai tietokoneella. Tunnista lintuja, nisäkkäitä, kaloja, hyönteisiä, matelijoita, kasveja, sieniä ja kotieläimiä ympäri maailmaa.</p>
+ <p>Peli opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajit luonnossa liikkuessa. Se sopii koko perheelle ja kouluopetukseen.</p>
+ <p>Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. Pelin on tehnyt JP Hakoluoto, ja se julkaistaan myöhemmin avoimena lähdekoodina (GPLv3).</p>
+ </template>
+ <template data-intro="sv">
+ <p>LibreWild är ett gratis naturquiz som spelas direkt i webbläsaren på mobil, surfplatta eller dator. Känn igen fåglar, däggdjur, fiskar, insekter, kräldjur, växter, svampar och husdjur från hela världen.</p>
+ <p>Spelet lär ut naturens mångfald och hjälper dig att känna igen arterna ute i naturen. Det passar hela familjen och skolan.</p>
+ <p>Helt gratis: inga annonser, ingen registrering och inga avgifter. Spelet har gjorts av JP Hakoluoto och kommer senare att publiceras som öppen källkod (GPLv3).</p>
+ </template>
+ <template data-intro="en">
+ <p>LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. Identify birds, mammals, fish, insects, reptiles, plants, fungi and domestic animals from around the world.</p>
+ <p>The game teaches the diversity of nature and helps you recognise species when you are out in nature. It suits the whole family and schools.</p>
+ <p>Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, and it will later be released as open source (GPLv3).</p>
+ </template>
  <!--/INTRO-->
 </footer>
 
@@ -126,6 +143,7 @@
 <script defer src="js/species/fish.js"></script>
 <script defer src="js/species/plants-fungi.js"></script>
 <script defer src="js/species/insects.js"></script>
+<script defer src="js/species/domestic-animals.js"></script>
 <script defer src="js/species/dogs.js"></script>
 <script defer src="js/species/index.js"></script>
 <script defer src="js/countries/finland.js"></script>
