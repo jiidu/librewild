@@ -1170,6 +1170,9 @@ header.top {
     grid-template-columns: minmax(0,1fr) minmax(0,1fr);
     grid-template-areas: "pic pic" "o1 o2" "o3 o4";
   }
+  .opt.card {
+    grid-template-columns: minmax(0,1fr);
+  }
   .opt.card .fi {
     font-size: 15px;
   }

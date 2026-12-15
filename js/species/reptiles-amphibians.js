@@ -160,7 +160,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'american-alligator',
     latin: 'Alligator mississippiensis',
     kind: 'reptile',
-    name: { fi: 'Mississipinalligaattori', sv: 'Mississippialligator', en: 'American alligator' },
+    name: { fi: 'Mississippinalligaattori', sv: 'Mississippialligator', en: 'American alligator' },
     fact: {
       fi: 'Iso tummanharmaa matelija, jolla on leveä, pyöreäkärkinen kuono. Elää Kaakkois-Yhdysvaltain soilla.',
       sv: 'En stor mörkgrå reptil med bred, rundad nos. Lever i träskmarker i sydöstra USA.',
@@ -192,7 +192,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'western-diamondback-rattlesnake',
     latin: 'Crotalus atrox',
     kind: 'reptile',
-    name: { fi: 'Timanttikalkkarokäärme', sv: 'Diamantskallerorm', en: 'Western diamondback rattlesnake' },
+    name: { fi: 'Texasinkalkkarokäärme', sv: 'Västlig diamantskallerorm', en: 'Western diamondback rattlesnake' },
     fact: {
       fi: 'Myrkyllinen käärme, jonka selässä on vinoneliökuvio. Häntä on mustavalkoraitainen ja päättyy kalkattimeen.',
       sv: 'En giftig orm med rutmönster på ryggen. Svansen är svartvitrandig och slutar i en skallra.',
@@ -208,7 +208,8 @@ const REPTILES_AMPHIBIANS = [
     id: 'common-garter-snake',
     latin: 'Thamnophis sirtalis',
     kind: 'reptile',
-    name: { fi: 'Sukkanauhakäärme', sv: 'Strumpebandsorm', en: 'Common garter snake' },
+    name: { fi: 'Sukkanauhakäärme', sv: 'Strumpebandssnok', en: 'Common garter snake' },
+    unverified: ['fi'],
     fact: {
       fi: 'Harmiton käärme, jonka kyljissä ja selässä kulkee kolme keltaista pitkittäisjuovaa.',
       sv: 'En ofarlig orm med tre gula längsgående ränder på ryggen och sidorna.',
@@ -224,7 +225,8 @@ const REPTILES_AMPHIBIANS = [
     id: 'painted-turtle',
     latin: 'Chrysemys picta',
     kind: 'reptile',
-    name: { fi: 'Maalattukilpikonna', sv: 'Målad sköldpadda', en: 'Painted turtle' },
+    name: { fi: 'Maalattukilpikonna', sv: 'Målad guldsköldpadda', en: 'Painted turtle' },
+    unverified: ['fi'],
     fact: {
       fi: 'Pieni kilpikonna, jonka kilven reunassa on punaista ja kaulassa keltaisia juovia. Paistattelee lammen tukeilla.',
       sv: 'En liten sköldpadda med rött längs skölden och gula ränder på halsen. Solar på stockar i dammen.',
@@ -256,7 +258,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'frilled-lizard',
     latin: 'Chlamydosaurus kingii',
     kind: 'reptile',
-    name: { fi: 'Kaulusagama', sv: 'Kragödla', en: 'Frilled-neck lizard' },
+    name: { fi: 'Kauluslisko', sv: 'Kragagam', en: 'Frilled lizard' },
     fact: {
       fi: 'Lisko, joka levittää uhattuna kaulansa ympärille ison kauluksen ja juoksee takajaloillaan.',
       sv: 'En ödla som vid hot fäller ut en stor krage runt halsen och springer på bakbenen.',
@@ -272,7 +274,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'thorny-devil',
     latin: 'Moloch horridus',
     kind: 'reptile',
-    name: { fi: 'Piikkipiru', sv: 'Molok', en: 'Thorny devil' },
+    name: { fi: 'Piikkipiru', sv: 'Taggagam', en: 'Thorny devil' },
     fact: {
       fi: 'Aavikon lisko, jonka koko keho on piikkien peitossa. Syö pelkkiä muurahaisia.',
       sv: 'En ökenödla vars hela kropp är täckt av taggar. Äter bara myror.',
@@ -288,7 +290,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'eastern-blue-tongued-skink',
     latin: 'Tiliqua scincoides',
     kind: 'reptile',
-    name: { fi: 'Sinikielirinkko', sv: 'Blåtungad skink', en: 'Eastern blue-tongued skink' },
+    name: { fi: 'Sinikieliskinkki', sv: 'Blåtunga', en: 'Eastern blue-tongued skink' },
     fact: {
       fi: 'Iso, lyhytjalkainen sileäsuomuinen lisko. Uhattuna se avaa suunsa ja näyttää kirkkaansinisen kielensä.',
       sv: 'En stor, kortbent ödla med släta fjäll. Vid hot gapar den och visar sin klarblå tunga.',
@@ -304,7 +306,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'australian-green-tree-frog',
     latin: 'Ranoidea caerulea',
     kind: 'frog',
-    name: { fi: 'Valkohuulipuusammakko', sv: 'Korallfingergroda', en: 'Australian green tree frog' },
+    name: { fi: 'Korallisormisammakko', sv: 'Korallfingergroda', en: 'Australian green tree frog' },
     fact: {
       fi: 'Pullea, kirkkaanvihreä puusammakko, jolla on isot tarttumalevyt varpaissa. Viihtyy usein ihmisten asumuksissa.',
       sv: 'En knubbig, klargrön lövgroda med stora fästskivor på tårna. Trivs ofta i människors bostäder.',
@@ -320,7 +322,8 @@ const REPTILES_AMPHIBIANS = [
     id: 'eastern-brown-snake',
     latin: 'Pseudonaja textilis',
     kind: 'reptile',
-    name: { fi: 'Itäruskokäärme', sv: 'Östlig brunorm', en: 'Eastern brown snake' },
+    name: { fi: 'Idänruskokäärme', sv: 'Östlig brunorm', en: 'Eastern brown snake' },
+    unverified: ['sv'],
     fact: {
       fi: 'Hoikka, ruskea ja nopea käärme. Yksi maailman myrkyllisimmistä maakäärmeistä.',
       sv: 'En smal, brun och snabb orm. En av världens giftigaste landormar.',
@@ -336,7 +339,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'lace-monitor',
     latin: 'Varanus varius',
     kind: 'reptile',
-    name: { fi: 'Pitsivaraani', sv: 'Spetsvaran', en: 'Lace monitor' },
+    name: { fi: 'Kirjovaraani', sv: 'Lacevaran', en: 'Lace monitor' },
     fact: {
       fi: 'Iso tumma varaani, jossa on vaaleita pilkkuja ja juovia. Kiipeää taitavasti puihin.',
       sv: 'En stor mörk varan med ljusa prickar och band. Klättrar skickligt i träd.',
@@ -385,6 +388,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Tiliqua rugosa',
     kind: 'reptile',
     name: { fi: 'Töpöhäntäskinkki', sv: 'Stubbsvansskink', en: 'Shingleback' },
+    unverified: ['fi'],
     fact: {
       fi: 'Hidas lisko, jolla on käpymäiset suomut ja lyhyt, päätä muistuttava häntä. Sama pari kohtaa usein vuodesta toiseen.',
       sv: 'En långsam ödla med kottelika fjäll och kort svans som liknar huvudet. Samma par möts ofta år efter år.',
@@ -449,6 +453,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Pseudechis porphyriacus',
     kind: 'reptile',
     name: { fi: 'Punavatsamustakäärme', sv: 'Rödbukig svartorm', en: 'Red-bellied black snake' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Kiiltävän musta myrkkykäärme, jonka kyljet ja vatsa ovat punaiset. Elää vesien lähellä ja syö sammakoita.',
       sv: 'En glänsande svart giftorm med röda sidor och röd buk. Lever nära vatten och äter grodor.',
@@ -465,6 +470,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Intellagama lesueurii',
     kind: 'reptile',
     name: { fi: 'Australianvesiagama', sv: 'Australisk vattenagam', en: 'Australian water dragon' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Iso agama, jolla on piikkiharja selässä ja tumma juova silmän takana. Pudottautuu veteen, jos se säikähtää.',
       sv: 'En stor agam med taggkam längs ryggen och mörkt streck bakom ögat. Släpper sig ner i vattnet om den blir skrämd.',
@@ -481,6 +487,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Chelodina longicollis',
     kind: 'reptile',
     name: { fi: 'Australiankäärmekaulakilpikonna', sv: 'Australisk ormhalssköldpadda', en: 'Eastern long-necked turtle' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Makean veden kilpikonna, jonka kaula voi olla yli puolet kilven pituudesta. Taittaa kaulansa sivulle kilven alle.',
       sv: 'En sötvattenssköldpadda vars hals kan vara över hälften så lång som skölden. Viker in halsen åt sidan under skölden.',
@@ -513,6 +520,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Pseudophryne corroboree',
     kind: 'frog',
     name: { fi: 'Corroboreenkonna', sv: 'Corroboreegroda', en: 'Southern corroboree frog' },
+    unverified: ['sv'],
     fact: {
       fi: 'Pieni, myrkyllinen sammakko, jolla on kirkkaankeltaisia ja mustia raitoja. Erittäin uhanalainen, elää vain Lumivuorilla.',
       sv: 'En liten, giftig groda med klargula och svarta ränder. Akut hotad och lever bara i Snowy Mountains.',
@@ -577,6 +585,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Anolis carolinensis',
     kind: 'reptile',
     name: { fi: 'Vihreäanolis', sv: 'Grön anolis', en: 'Green anole' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Pieni puulisko, joka vaihtaa väriä vihreästä ruskeaan. Koiras levittää vaaleanpunaisen kurkkupussinsa.',
       sv: 'En liten trädödla som skiftar färg mellan grönt och brunt. Hanen fäller ut sin rosa strupflik.',
@@ -625,6 +634,7 @@ const REPTILES_AMPHIBIANS = [
     latin: 'Lophosaurus boydii',
     kind: 'reptile',
     name: { fi: 'Boydinmetsäagama', sv: 'Boyds skogsagam', en: 'Boyd\'s forest dragon' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Sademetsän lisko, jolla on piikkiharja niskassa ja keltainen kurkkupussi. Siirtyy hiljaa puunrungon toiselle puolelle piiloon.',
       sv: 'En regnskogsödla med taggkam i nacken och gul strupsäck. Smyger runt trädstammen för att gömma sig.',

@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.13.0';
+const VERSION = '1.13.1';
 const VDATE = '15.12.2026';
 
 const CHANGES = [
+  [
+    '1.13.1',
+    'Lajien ja koirarotujen nimiä on tarkistettu ja lähes 80 korjattu: esimerkiksi västgötaspets on nyt länsigöötanmaanpystykorva. Nimet, joille ei löytynyt lähdettä, on merkitty sanalla (tarkistettavana). 21 kuvaa on rajattu uudelleen niin, että eläin näkyy kokonaan, ja pitkät nimet mahtuvat kortteihin puhelimella',
+    'Namnen på arter och hundraser har granskats och nästan 80 har rättats: till exempel heter baribal nu svartbjörn. Namn utan källa är märkta (kontrolleras). 21 bilder har beskurits på nytt så att hela djuret syns, och långa namn får plats på korten i telefonen',
+    'The names of species and dog breeds have been checked and almost 80 corrected, mostly in Finnish and Swedish. Names without a source are marked (being checked). 21 photos have been reframed so that the whole animal shows, and long names fit on the cards on a phone',
+  ],
   [
     '1.13.0',
     '50 uutta lajia tasaisesti Pohjoismaista, Yhdysvalloista ja Australiasta: muun muassa sääksi, lumikko, kangaskäärme, rasvakala, kihokki ja hepokatti, vyötiäinen, gilalisko, kärpäsloukku ja 17 vuoden kaskas sekä palmukakadu, vihreä puupyton, hietahai ja herkuleskehrääjä. Lajeja on nyt yhteensä 408',

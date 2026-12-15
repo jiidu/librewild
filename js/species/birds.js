@@ -1023,7 +1023,7 @@ const BIRDS = [
     id: 'red-kite',
     latin: 'Milvus milvus',
     kind: 'raptor',
-    name: { fi: 'Haarahaukka', sv: 'Glada', en: 'Red kite' },
+    name: { fi: 'Isohaarahaukka', sv: 'Glada', en: 'Red kite' },
     fact: {
       fi: 'Punaruskea petolintu, jolla on syvästi haarautunut pyrstö ja vaalea pää. Liitelee usein peltojen yllä.',
       sv: 'En rödbrun rovfågel med djupt kluven stjärt och ljust huvud. Glider ofta över åkrarna.',
@@ -1291,7 +1291,7 @@ const BIRDS = [
     id: 'blue-jay',
     latin: 'Cyanocitta cristata',
     kind: 'crow',
-    name: { fi: 'Sininärhi', sv: 'Blåskrika', en: 'Blue jay' },
+    name: { fi: 'Sinitöyhtönärhi', sv: 'Blåskrika', en: 'Blue jay' },
     fact: {
       fi: 'Sininen, töyhtöpäinen varislintu, jolla on valkoinen vatsa ja musta kaulus. Äänekäs ja utelias.',
       sv: 'En blå kråkfågel med tofs, vit buk och svart halsband. Högljudd och nyfiken.',
@@ -1333,7 +1333,7 @@ const BIRDS = [
     id: 'black-capped-chickadee',
     latin: 'Poecile atricapillus',
     kind: 'tit',
-    name: { fi: 'Mustalakkitiainen', sv: 'Svarthättad mes', en: 'Black-capped chickadee' },
+    name: { fi: 'Amerikanhömötiainen', sv: 'Amerikansk talltita', en: 'Black-capped chickadee' },
     fact: {
       fi: 'Pieni tiainen, jolla on musta päälaki ja kurkku sekä valkoiset posket. Muistuttaa hömötiaista.',
       sv: 'En liten mes med svart hätta och strupe och vita kinder. Liknar talltitan.',
@@ -1353,7 +1353,7 @@ const BIRDS = [
   {
     id: 'mourning-dove',
     latin: 'Zenaida macroura',
-    name: { fi: 'Surukyyhky', sv: 'Sorgduva', en: 'Mourning dove' },
+    name: { fi: 'Vaikertajakyyhky', sv: 'Spetsstjärtad duva', en: 'Mourning dove' },
     fact: {
       fi: 'Hoikka, harmaanruskea kyyhky, jolla on pitkä suippo pyrstö. Laulu on surumielistä kuhertelua.',
       sv: 'En slank, gråbrun duva med lång spetsig stjärt. Sången är ett sorgset kuttrande.',
@@ -1374,7 +1374,7 @@ const BIRDS = [
     id: 'american-goldfinch',
     latin: 'Spinus tristis',
     kind: 'finch',
-    name: { fi: 'Keltavarpunen', sv: 'Gulsiska', en: 'American goldfinch' },
+    name: { fi: 'Amerikantikli', sv: 'Guldsiska', en: 'American goldfinch' },
     fact: {
       fi: 'Kesällä koiras on sitruunankeltainen, ja sillä on musta otsa ja mustat siivet. Syö mielellään auringonkukan siemeniä.',
       sv: 'På sommaren är hanen citrongul med svart panna och svarta vingar. Äter gärna solrosfrön.',
@@ -1390,7 +1390,7 @@ const BIRDS = [
     id: 'red-tailed-hawk',
     latin: 'Buteo jamaicensis',
     kind: 'raptor',
-    name: { fi: 'Punahäntähiirihaukka', sv: 'Rödstjärtad vråk', en: 'Red-tailed hawk' },
+    name: { fi: 'Amerikanhiirihaukka', sv: 'Rödstjärtad vråk', en: 'Red-tailed hawk' },
     fact: {
       fi: 'Yhdysvaltain yleisin isokokoinen petolintu. Aikuisen pyrstö on ruosteenpunainen.',
       sv: 'Den vanligaste stora rovfågeln i USA. Den vuxna fågelns stjärt är rostfärgad.',
@@ -1473,7 +1473,7 @@ const BIRDS = [
   {
     id: 'ruby-throated-hummingbird',
     latin: 'Archilochus colubris',
-    name: { fi: 'Rubiinikurkkukolibri', sv: 'Rubinstrupig kolibri', en: 'Ruby-throated hummingbird' },
+    name: { fi: 'Rubiinikurkkukolibri', sv: 'Rubinkolibri', en: 'Ruby-throated hummingbird' },
     fact: {
       fi: 'Pienen pieni vihreä lintu, joka lepattaa paikallaan kukan edessä. Koiraan kurkku hehkuu rubiininpunaisena.',
       sv: 'En pytteliten grön fågel som ryttlar framför blommor. Hanens strupe lyser rubinröd.',
@@ -1551,7 +1551,7 @@ const BIRDS = [
   {
     id: 'laughing-kookaburra',
     latin: 'Dacelo novaeguineae',
-    name: { fi: 'Naurukookaburra', sv: 'Skrattande kookaburra', en: 'Laughing kookaburra' },
+    name: { fi: 'Kookaburra', sv: 'Skrattkokaburra', en: 'Laughing kookaburra' },
     fact: {
       fi: 'Iso kuningaskalastaja, jolla on raskas nokka ja tumma silmäjuova. Ääni kuulostaa kovalta naurulta.',
       sv: 'En stor kungsfiskare med kraftig näbb och mörkt ögonstreck. Lätet låter som ett högt skratt.',
@@ -1572,7 +1572,7 @@ const BIRDS = [
     id: 'sulphur-crested-cockatoo',
     latin: 'Cacatua galerita',
     kind: 'parrot',
-    name: { fi: 'Keltatöyhtökakadu', sv: 'Större gultofsad kakadua', en: 'Sulphur-crested cockatoo' },
+    name: { fi: 'Kultatöyhtökakadu', sv: 'Gultofskakadua', en: 'Sulphur-crested cockatoo' },
     fact: {
       fi: 'Iso valkoinen papukaija, jolla on keltainen töyhtö. Kirkuu kovaäänisesti parvissa.',
       sv: 'En stor vit papegoja med gul tofs. Skriker högljutt i flockar.',
@@ -1609,7 +1609,7 @@ const BIRDS = [
     id: 'rainbow-lorikeet',
     latin: 'Trichoglossus moluccanus',
     kind: 'parrot',
-    name: { fi: 'Sateenkaarilori', sv: 'Regnbågslori', en: 'Rainbow lorikeet' },
+    name: { fi: 'Sateenkaariluri', sv: 'Regnbågslorikit', en: 'Rainbow lorikeet' },
     fact: {
       fi: 'Kirjava papukaija: sininen pää, oranssi rinta ja vihreä selkä. Syö mettä ja siitepölyä.',
       sv: 'En färgglad papegoja med blått huvud, orange bröst och grön rygg. Äter nektar och pollen.',
@@ -1625,7 +1625,7 @@ const BIRDS = [
     id: 'australian-magpie',
     latin: 'Gymnorhina tibicen',
     kind: 'crow',
-    name: { fi: 'Huilunaakka', sv: 'Flöjtkråka', en: 'Australian magpie' },
+    name: { fi: 'Isohuiluvaris', sv: 'Flöjtkråka', en: 'Australian magpie' },
     fact: {
       fi: 'Mustavalkoinen lintu, jolla on vaalea nokka. Laulu on huilumaista liverrystä. Puolustaa pesäänsä syöksymällä ohikulkijoita kohti.',
       sv: 'En svartvit fågel med ljus näbb. Sången är flöjtlik. Försvarar boet genom att störtdyka mot förbipasserande.',
@@ -1645,7 +1645,7 @@ const BIRDS = [
   {
     id: 'superb-fairywren',
     latin: 'Malurus cyaneus',
-    name: { fi: 'Loistomaluri', sv: 'Blåhuvad blåsmyg', en: 'Superb fairywren' },
+    name: { fi: 'Sinikurkkumaluri', sv: 'Vitbukig blåsmyg', en: 'Superb fairywren' },
     fact: {
       fi: 'Pieni lintu, jolla on pysty pyrstö. Koiraan pää ja selkä ovat kirkkaansiniset, naaras on ruskea.',
       sv: 'En liten fågel med upprest stjärt. Hanens huvud och rygg är klarblå, honan är brun.',
@@ -1729,7 +1729,7 @@ const BIRDS = [
   {
     id: 'superb-lyrebird',
     latin: 'Menura novaehollandiae',
-    name: { fi: 'Isolyyralintu', sv: 'Större lyrfågel', en: 'Superb lyrebird' },
+    name: { fi: 'Lyyrypyrstö', sv: 'Praktlyrfågel', en: 'Superb lyrebird' },
     fact: {
       fi: 'Ruskea maassa elävä lintu, jonka koiraalla on lyyranmuotoinen pyrstö. Matkii taitavasti muita ääniä.',
       sv: 'En brun markfågel vars hane har lyrformad stjärt. Härmar skickligt andra ljud.',
@@ -1765,7 +1765,7 @@ const BIRDS = [
   {
     id: 'tawny-frogmouth',
     latin: 'Podargus strigoides',
-    name: { fi: 'Ruskosammakkosuu', sv: 'Tawnygrodmun', en: 'Tawny frogmouth' },
+    name: { fi: 'Australianpöllökehrääjä', sv: 'Australisk grodmun', en: 'Tawny frogmouth' },
     fact: {
       fi: 'Harmaa yölintu, jolla on leveä suu. Päivisin se istuu liikkumatta oksalla ja näyttää katkenneelta oksalta.',
       sv: 'En grå nattfågel med bred mun. På dagen sitter den stilla på en gren och ser ut som en avbruten gren.',
@@ -1781,7 +1781,7 @@ const BIRDS = [
     id: 'little-penguin',
     latin: 'Eudyptula minor',
     kind: 'waterbird',
-    name: { fi: 'Pikkupingviini', sv: 'Dvärgpingvin', en: 'Little penguin' },
+    name: { fi: 'Sinipingviini', sv: 'Dvärgpingvin', en: 'Little penguin' },
     fact: {
       fi: 'Maailman pienin pingviini. Selkä on sininen ja vatsa valkoinen. Tulee illalla rantaan pesilleen.',
       sv: 'Världens minsta pingvin. Ryggen är blå och buken vit. Kommer i land till boet på kvällen.',
