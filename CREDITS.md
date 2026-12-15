@@ -64,9 +64,9 @@ The recordings in `sounds/` come from [Wikimedia Commons](https://commons.wikime
 | Sinipingviini (Little penguin, *Eudyptula minor*) | `sounds/little-penguin.mp3` | Benchill | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Little Penguin (Eudyptula minor).ogg](https://commons.wikimedia.org/wiki/File:Little_Penguin_(Eudyptula_minor).ogg) |
 | Mustajoutsen (Black swan, *Cygnus atratus*) | `sounds/black-swan.mp3` | Marc Anderson | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | [Black Swan call (Cygnus atratus).ogg](https://commons.wikimedia.org/wiki/File:Black_Swan_call_(Cygnus_atratus).ogg) |
 
-Licence texts: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Licence texts: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
-Species without a recording use sounds synthesised in the browser by the game's own code (GPL).
+Species without a recording have no sound in the game.
 
 ## Photos
 

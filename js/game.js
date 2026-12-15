@@ -136,7 +136,7 @@ function renderCountry() {
   <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
   <p>${tr('purpose')}</p>
   <p>${tr('stats')(a)}</p>
-  <p class="small">© 2026 JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE})</p>
+  <p class="small">© 2026 JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE}) · <a href="https://github.com/jiidu/librewild" target="_blank" rel="noopener">${tr('sourceCode')}</a></p>
   <details><summary>${tr('changes')}</summary><ul>${CHANGES.map(c => `<li><b>${c[0]}</b> ${esc(c[li])}</li>`).join('')}</ul></details>
   ${credits()}</details>`;
 }

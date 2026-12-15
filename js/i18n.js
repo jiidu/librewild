@@ -4,7 +4,7 @@
 const I18N = {
   fi: {
     langTagline: 'Ilmainen luontovisa', tagline: 'Tunnista laji kuvasta ja äänestä', pickCountry: 'Valitse alue', countrySub: 'Katso kuvaa, kuuntele ääntä ja valitse oikea laji.', all: 'Kaikki maat', soon: 'Tulossa', nSpecies: n => `${n} lajia`, nAnimals: n => `${n} eläintä`,
-    version: 'Versio', about: 'Tietoja pelistä',
+    version: 'Versio', about: 'Tietoja pelistä', sourceCode: 'Lähdekoodi GitHubissa',
     purpose: 'LibreWild on ilmainen peli luonnon oppimiseen. Sen tarkoitus on opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajeja luonnossa liikkuessa.', stats: (a) => `Tietokannassa on ${a.tot} lajia: ${a.b} lintua, ${a.m} nisäkästä, ${a.h} matelijaa ja sammakkoeläintä, ${a.f} kalaa, ${a.p} kasvia ja sientä ja ${a.i} hyönteistä. Lisäksi mukana on ${a.k} kotieläintä ja ${a.d} koirarotua. ${a.s} lajilla on ääni, ja niistä ${a.r} on oikeita äänitteitä.`,
     changes: 'Muutokset', credits: 'Äänten lähteet', creditsNote: 'Oikeat äänitteet ovat Wikimedia Commonsista vapailla lisensseillä.', source: 'lähde',
     browse: 'Selaa lajeja', browseTitle: 'Lajit', domesticAnimals: 'Kotieläimet', dogBreeds: 'Koirarodut', browseSub: 'Opettele tuntomerkit ennen peliä.', sfxOn: 'Äänet päällä', sfxOff: 'Äänet pois', menu: 'Valikko',
@@ -21,7 +21,7 @@ const I18N = {
   },
   sv: {
     langTagline: 'Ett gratis naturquiz', tagline: 'Känn igen arten på bild och läte', pickCountry: 'Välj område', countrySub: 'Titta på bilden, lyssna på lätet och välj rätt art.', all: 'Alla länder', soon: 'Kommer snart', nSpecies: n => `${n} arter`, nAnimals: n => `${n} djur`,
-    version: 'Version', about: 'Om spelet',
+    version: 'Version', about: 'Om spelet', sourceCode: 'Källkoden på GitHub',
     purpose: 'LibreWild är ett gratis spel för att lära sig om naturen. Syftet är att lära ut naturens mångfald och att hjälpa dig att känna igen arter när du rör dig i naturen.', stats: (a) => `Databasen har ${a.tot} arter: ${a.b} fåglar, ${a.m} däggdjur, ${a.h} kräldjur och groddjur, ${a.f} fiskar, ${a.p} växter och svampar och ${a.i} insekter. Dessutom finns ${a.k} husdjur och ${a.d} hundraser. ${a.s} arter har läte, och ${a.r} av dem är riktiga inspelningar.`,
     changes: 'Ändringar', credits: 'Ljudkällor', creditsNote: 'De riktiga inspelningarna kommer från Wikimedia Commons med fria licenser.', source: 'källa',
     browse: 'Bläddra bland arterna', browseTitle: 'Arter', domesticAnimals: 'Husdjur', dogBreeds: 'Hundraser', browseSub: 'Lär dig kännetecknen före spelet.', sfxOn: 'Ljud på', sfxOff: 'Ljud av', menu: 'Meny',
@@ -38,7 +38,7 @@ const I18N = {
   },
   en: {
     langTagline: 'A Free Nature Quiz Game', tagline: 'Identify species by picture and sound', pickCountry: 'Choose a region', countrySub: 'Look at the picture, listen to the sound and pick the right species.', all: 'All countries', soon: 'Coming soon', nSpecies: n => `${n} species`, nAnimals: n => `${n} animals`,
-    version: 'Version', about: 'About the game',
+    version: 'Version', about: 'About the game', sourceCode: 'Source code on GitHub',
     purpose: 'LibreWild is a free game for learning about nature. Its purpose is to teach the diversity of nature and to help you recognise species when you are out in nature.', stats: (a) => `The database has ${a.tot} species: ${a.b} birds, ${a.m} mammals, ${a.h} reptiles and amphibians, ${a.f} fish, ${a.p} plants and fungi and ${a.i} insects. There are also ${a.k} domestic animals and ${a.d} dog breeds. ${a.s} species have a sound, and ${a.r} of them are real recordings.`,
     changes: 'Changes', credits: 'Sound credits', creditsNote: 'The real recordings come from Wikimedia Commons under free licences.', source: 'source',
     browse: 'Browse species', browseTitle: 'Species', domesticAnimals: 'Domestic animals', dogBreeds: 'Dog breeds', browseSub: 'Learn the field marks before you play.', sfxOn: 'Sound on', sfxOff: 'Sound off', menu: 'Menu',
