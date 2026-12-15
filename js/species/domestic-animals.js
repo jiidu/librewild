@@ -370,4 +370,68 @@ const DOMESTIC_ANIMALS = [
       source: 'File:Sarlyk Yak2.jpg',
     },
   },
+  {
+    id: 'goldfish',
+    latin: 'Carassius auratus',
+    kind: 'pet',
+    name: { fi: 'Kultakala', sv: 'Guldfisk', en: 'Goldfish' },
+    fact: {
+      fi: 'Kiinassa yli tuhat vuotta sitten kesytetty ruutanan sukulainen. Yksi maailman yleisimmistä lemmikkikaloista.',
+      sv: 'En släkting till rudan som tämjdes i Kina för över tusen år sedan. En av världens vanligaste sällskapsfiskar.',
+      en: 'A relative of the crucian carp that was tamed in China over a thousand years ago. It is one of the most common pet fish in the world.',
+    },
+    photo: {
+      file: 'images/goldfish.webp',
+      credit: 'לינה אבוגוש, CC BY-SA 3.0',
+      source: 'File:Gold fish1.jpg',
+    },
+  },
+  {
+    id: 'domestic-canary',
+    latin: 'Serinus canaria domestica',
+    kind: 'pet',
+    name: { fi: 'Kanarialintu', sv: 'Kanariefågel', en: 'Domestic canary' },
+    fact: {
+      fi: 'Laulustaan tunnettu häkkilintu, joka polveutuu Kanariansaarten kanarianhemposta. Väri on usein kirkkaankeltainen.',
+      sv: 'En burfågel känd för sin sång. Den härstammar från kanariesiskan på Kanarieöarna och är ofta klargul.',
+      en: 'A cage bird known for its song. It descends from the wild canary of the Canary Islands and is often bright yellow.',
+    },
+    photo: {
+      file: 'images/domestic-canary.webp',
+      credit: 'NEWSchr, CC BY-SA 4.0',
+      source: 'File:GelbA.JPG',
+    },
+  },
+  {
+    id: 'chinchilla',
+    latin: 'Chinchilla lanigera',
+    kind: 'pet',
+    name: { fi: 'Chinchilla', sv: 'Liten chinchilla', en: 'Long-tailed chinchilla' },
+    fact: {
+      fi: 'Andien vuoristosta kotoisin oleva jyrsijä, jolla on hyvin tiheä, pehmeä turkki ja tuuhea häntä. Kylpee hiekassa.',
+      sv: 'En gnagare från Anderna med mycket tät, mjuk päls och yvig svans. Badar i sand.',
+      en: 'A rodent from the Andes with very dense, soft fur and a bushy tail. It takes dust baths.',
+    },
+    photo: {
+      file: 'images/chinchilla.webp',
+      credit: 'Guérin Nicolas, CC BY-SA 3.0',
+      source: 'File:Chinchilla lanigera (Wroclaw zoo)-2.JPG',
+    },
+  },
+  {
+    id: 'mongolian-gerbil',
+    latin: 'Meriones unguiculatus',
+    kind: 'pet',
+    name: { fi: 'Mongoliangerbiili', sv: 'Mongolisk ökenråtta', en: 'Mongolian gerbil' },
+    fact: {
+      fi: 'Pieni hiekanruskea jyrsijä, jolla on karvainen häntä. Seurallinen ja innokas kaivaja.',
+      sv: 'En liten sandbrun gnagare med hårig svans. Sällskaplig och ivrig på att gräva.',
+      en: 'A small sandy-brown rodent with a furry tail. It is sociable and loves to dig.',
+    },
+    photo: {
+      file: 'images/mongolian-gerbil.webp',
+      credit: 'Alastair Rae, public domain',
+      source: 'File:Meriones unguiculatus (wild).jpg',
+    },
+  },
 ];

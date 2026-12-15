@@ -662,4 +662,148 @@ const REPTILES_AMPHIBIANS = [
       source: 'File:Eretmochelys-imbricata-Kélonia-2.JPG',
     },
   },
+  {
+    id: 'sand-lizard',
+    latin: 'Lacerta agilis',
+    kind: 'reptile',
+    name: { fi: 'Hietasisilisko', sv: 'Sandödla', en: 'Sand lizard' },
+    fact: {
+      fi: 'Sisiliskoa tukevampi lisko. Koiraan kyljet ovat keväällä kirkkaanvihreät. Viihtyy lämpimillä hiekkapaikoilla.',
+      sv: 'En ödla som är kraftigare än skogsödlan. Hanens sidor är klargröna på våren. Trivs på varma sandmarker.',
+      en: 'A stouter lizard than the viviparous lizard. The male\'s sides are bright green in spring. It likes warm, sandy places.',
+    },
+    photo: {
+      file: 'images/sand-lizard.webp',
+      credit: 'George Chernilevsky, public domain',
+      source: 'File:Lacerta agilis male 2014 G1.jpg',
+    },
+  },
+  {
+    id: 'natterjack-toad',
+    latin: 'Epidalea calamita',
+    kind: 'frog',
+    name: { fi: 'Haisukonna', sv: 'Strandpadda', en: 'Natterjack toad' },
+    fact: {
+      fi: 'Rupikonna, jonka selässä kulkee keltainen juova. Juoksee hyppimisen sijaan. Elää rannikon hiekkamailla.',
+      sv: 'En padda med en gul strimma längs ryggen. Springer i stället för att hoppa. Lever på sandmarker vid kusten.',
+      en: 'A toad with a yellow line down its back. It runs instead of hopping. It lives in sandy places by the coast.',
+    },
+    photo: {
+      file: 'images/natterjack-toad.webp',
+      credit: 'Marek Szczepanek, CC BY-SA 3.0',
+      source: 'File:Bufo calamita (Marek Szczepanek).jpg',
+    },
+  },
+  {
+    id: 'common-box-turtle',
+    latin: 'Terrapene carolina',
+    kind: 'reptile',
+    name: { fi: 'Idänkotelokilpikonna', sv: 'Carolinasköldpadda', en: 'Common box turtle' },
+    fact: {
+      fi: 'Maalla elävä kilpikonna, joka voi sulkea kuperan kilpensä kokonaan. Kilvessä on keltaisia kuvioita.',
+      sv: 'En landlevande sköldpadda som kan stänga sitt välvda skal helt. Skalet har gula teckningar.',
+      en: 'A land-living turtle that can close its domed shell completely. The shell has yellow markings.',
+    },
+    photo: {
+      file: 'images/common-box-turtle.webp',
+      credit: 'Jonathan Zander (Digon3), CC BY-SA 3.0',
+      source: 'File:Florida Box Turtle Digon3.jpg',
+    },
+  },
+  {
+    id: 'red-eared-slider',
+    latin: 'Trachemys scripta elegans',
+    kind: 'reptile',
+    name: { fi: 'Punakorvakilpikonna', sv: 'Rödörad vattensköldpadda', en: 'Red-eared slider' },
+    fact: {
+      fi: 'Vesikilpikonna, jolla on punainen juova silmän takana. Suosittu lemmikki, josta on tullut vieraslaji monissa maissa.',
+      sv: 'En vattensköldpadda med en röd strimma bakom ögat. Ett populärt husdjur som blivit främmande art i många länder.',
+      en: 'A water turtle with a red stripe behind its eye. It is a popular pet that has become an invasive species in many countries.',
+    },
+    photo: {
+      file: 'images/red-eared-slider.webp',
+      credit: 'Greg Hume, CC BY-SA 3.0',
+      source: 'File:RedEaredSlider05.jpg',
+    },
+  },
+  {
+    id: 'spotted-salamander',
+    latin: 'Ambystoma maculatum',
+    kind: 'newt',
+    name: { fi: 'Täpläsalamanteri', sv: 'Gulfläckig mullvadssalamander', en: 'Spotted salamander' },
+    fact: {
+      fi: 'Tumma salamanteri, jonka selässä on kaksi riviä keltaisia täpliä. Elää maan alla ja tulee esiin sateisina kevätöinä.',
+      sv: 'En mörk salamander med två rader gula fläckar på ryggen. Lever under jorden och kommer fram under regniga vårnätter.',
+      en: 'A dark salamander with two rows of yellow spots on its back. It lives underground and comes out on rainy spring nights.',
+    },
+    photo: {
+      file: 'images/spotted-salamander.webp',
+      credit: 'D. Gordon E. Robertson, CC BY-SA 3.0',
+      source: 'File:Spotted Salamander, Cantley, Quebec.jpg',
+    },
+  },
+  {
+    id: 'milk-snake',
+    latin: 'Lampropeltis triangulum',
+    kind: 'reptile',
+    name: { fi: 'Maitokäärme', sv: 'Mjölksnok', en: 'Milk snake' },
+    fact: {
+      fi: 'Vaaraton käärme, jolla on punaisia, mustia ja vaaleita renkaita tai laikkuja. Muistuttaa myrkyllistä korallikäärmettä.',
+      sv: 'En ofarlig orm med röda, svarta och ljusa ringar eller fläckar. Liknar den giftiga korallormen.',
+      en: 'A harmless snake with red, black and pale rings or blotches. It resembles the venomous coral snake.',
+    },
+    photo: {
+      file: 'images/milk-snake.webp',
+      credit: 'Peter Paplanus, CC BY 2.0',
+      source: 'File:Eastern Milksnake (Lampropeltis triangulum)1.jpg',
+    },
+  },
+  {
+    id: 'leatherback-sea-turtle',
+    latin: 'Dermochelys coriacea',
+    kind: 'reptile',
+    name: { fi: 'Merinahkakilpikonna', sv: 'Havslädersköldpadda', en: 'Leatherback sea turtle' },
+    fact: {
+      fi: 'Maailman suurin kilpikonna. Kovan kilven sijaan sitä peittää nahkamainen selkä, jossa on pitkittäisiä harjanteita.',
+      sv: 'Världens största sköldpadda. I stället för ett hårt skal har den en läderartad rygg med längsgående åsar.',
+      en: 'The largest turtle in the world. Instead of a hard shell it has a leathery back with long ridges.',
+    },
+    photo: {
+      file: 'images/leatherback-sea-turtle.webp',
+      credit: 'U.S. Fish and Wildlife Service Southeast Region, public domain',
+      source: 'File:Leatherback sea turtle Tinglar, USVI (5839996547).jpg',
+    },
+  },
+  {
+    id: 'tiger-snake',
+    latin: 'Notechis scutatus',
+    kind: 'reptile',
+    name: { fi: 'Tiikerikäärme', sv: 'Tigerorm', en: 'Tiger snake' },
+    fact: {
+      fi: 'Erittäin myrkyllinen käärme, jolla on usein vaaleita poikkiraitoja. Elää Etelä-Australian kosteikoilla.',
+      sv: 'En mycket giftig orm som ofta har ljusa tvärband. Lever i våtmarker i södra Australien.',
+      en: 'A highly venomous snake, often with pale bands. It lives in the wetlands of southern Australia.',
+    },
+    photo: {
+      file: 'images/tiger-snake.webp',
+      credit: 'Max Tibby, CC0',
+      source: 'File:Notechis scutatus 260523890.jpg',
+    },
+  },
+  {
+    id: 'inland-taipan',
+    latin: 'Oxyuranus microlepidotus',
+    kind: 'reptile',
+    name: { fi: 'Aavikkotaipaani', sv: 'Inlandstaipan', en: 'Inland taipan' },
+    fact: {
+      fi: 'Maailman myrkyllisin maakäärme, mutta arka ja harvoin nähty. Vaihtaa väriä: talvella se on tummempi.',
+      sv: 'Världens giftigaste landorm, men skygg och sällan sedd. Skiftar färg och är mörkare på vintern.',
+      en: 'The most venomous land snake in the world, but shy and rarely seen. It changes colour and is darker in winter.',
+    },
+    photo: {
+      file: 'images/inland-taipan.webp',
+      credit: 'XLerate, CC BY-SA 3.0',
+      source: 'File:Fierce Snake-Oxyuranus microlepidotus.jpg',
+    },
+  },
 ];

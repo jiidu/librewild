@@ -627,4 +627,186 @@ const FISH = [
       source: 'File:Sand tiger shark (Carcharias taurus).jpg',
     },
   },
+  {
+    id: 'atlantic-wolffish',
+    latin: 'Anarhichas lupus',
+    name: { fi: 'Merikissa', sv: 'Havskatt', en: 'Atlantic wolffish' },
+    fact: {
+      fi: 'Pitkä, sinertävä pohjakala, jolla on tummia poikkiraitoja. Murskaa vahvoilla hampaillaan simpukoita ja merisiilejä.',
+      sv: 'En lång, blåaktig bottenfisk med mörka tvärränder. Krossar musslor och sjöborrar med sina kraftiga tänder.',
+      en: 'A long, bluish bottom fish with dark bars. It crushes shellfish and sea urchins with its strong teeth.',
+    },
+    photo: {
+      file: 'images/atlantic-wolffish.webp',
+      credit: 'Bjørn Christian Tørrissen, CC BY-SA 4.0',
+      source: 'File:Anarhichas-lupus-Atlanterhavsparken.jpg',
+    },
+  },
+  {
+    id: 'basking-shark',
+    latin: 'Cetorhinus maximus',
+    kind: 'shark',
+    name: { fi: 'Jättiläishai', sv: 'Brugd', en: 'Basking shark' },
+    fact: {
+      fi: 'Maailman toiseksi suurin kala. Ui suu ammollaan ja siivilöi vedestä planktonia. Ihmiselle vaaraton.',
+      sv: 'Världens näst största fisk. Simmar med vidöppet gap och silar plankton ur vattnet. Ofarlig för människor.',
+      en: 'The second largest fish in the world. It swims with its mouth wide open, filtering plankton. It is harmless to people.',
+    },
+    photo: {
+      file: 'images/basking-shark.webp',
+      credit: 'Greg Skomal / NOAA Fisheries Service, public domain',
+      source: 'File:Cetorhinus maximus by greg skomal.JPG',
+    },
+  },
+  {
+    id: 'anglerfish',
+    latin: 'Lophius piscatorius',
+    name: { fi: 'Merikrotti', sv: 'Marulk', en: 'Angler' },
+    fact: {
+      fi: 'Litteä pohjakala, jolla on valtava suu. Houkuttelee saaliin lähelle otsassaan olevalla vieheellä.',
+      sv: 'En platt bottenfisk med enorm mun. Lockar till sig byten med ett spröt på pannan.',
+      en: 'A flat bottom fish with an enormous mouth. It draws prey close with a lure on its forehead.',
+    },
+    photo: {
+      file: 'images/anglerfish.webp',
+      credit: 'Libby Keatley, CC BY 4.0',
+      source: 'File:Lophius piscatorius in situ off of northern Ireland.jpg',
+    },
+  },
+  {
+    id: 'wels-catfish',
+    latin: 'Silurus glanis',
+    name: { fi: 'Monni', sv: 'Mal', en: 'Wels catfish' },
+    fact: {
+      fi: 'Euroopan suurimpia makean veden kaloja. Suomuton, leveäpäinen kala, jolla on pitkät viiksisäikeet.',
+      sv: 'En av Europas största sötvattensfiskar. En fjällös fisk med brett huvud och långa skäggtömmar.',
+      en: 'One of Europe\'s largest freshwater fish. It has no scales, a broad head and long barbels.',
+    },
+    photo: {
+      file: 'images/wels-catfish.webp',
+      credit: 'Dieter Florian, CC BY-SA 3.0 de',
+      source: 'File:Silurus glanis 02.jpg',
+    },
+  },
+  {
+    id: 'common-carp',
+    latin: 'Cyprinus carpio',
+    name: { fi: 'Karppi', sv: 'Karp', en: 'Common carp' },
+    fact: {
+      fi: 'Tukeva, isosuomuinen kala, jonka suupielissä on neljä viiksisäiettä. Levitetty istutuksilla ympäri maailmaa.',
+      sv: 'En kraftig fisk med stora fjäll och fyra skäggtömmar vid munnen. Har planterats ut över hela världen.',
+      en: 'A stout fish with large scales and four barbels at its mouth. It has been introduced all over the world.',
+    },
+    photo: {
+      file: 'images/common-carp.webp',
+      credit: 'George Chernilevsky, CC BY-SA 3.0',
+      source: 'File:Cyprinus carpio 2008 G1 (cropped).jpg',
+    },
+  },
+  {
+    id: 'brook-trout',
+    latin: 'Salvelinus fontinalis',
+    name: { fi: 'Puronieriä', sv: 'Bäckröding', en: 'Brook trout' },
+    fact: {
+      fi: 'Itäisen Pohjois-Amerikan kylmien purojen kala. Selässä on vaaleita kiemuroita ja evien etureuna on valkoinen.',
+      sv: 'En fisk i kalla bäckar i östra Nordamerika. Ryggen har ljusa slingor och fenorna har vit framkant.',
+      en: 'A fish of cold streams in eastern North America. It has pale squiggles on its back and white front edges on its fins.',
+    },
+    photo: {
+      file: 'images/brook-trout.webp',
+      credit: 'Jay Fleming (U.S. National Park Service), public domain',
+      source: 'File:Brook trout in water.jpg',
+    },
+  },
+  {
+    id: 'american-paddlefish',
+    latin: 'Polyodon spathula',
+    name: { fi: 'Lapasampi', sv: 'Skedstör', en: 'American paddlefish' },
+    fact: {
+      fi: 'Muinainen kala, jolla on pitkä, melamainen kuono. Siivilöi planktonia Mississippin vesistössä.',
+      sv: 'En urtida fisk med lång, paddelformad nos. Silar plankton i Mississippis vattensystem.',
+      en: 'An ancient fish with a long, paddle-shaped snout. It filters plankton in the Mississippi river system.',
+    },
+    photo: {
+      file: 'images/american-paddlefish.webp',
+      credit: 'U.S. Fish and Wildlife Service, public domain',
+      source: 'File:Paddlefish-USFWS-Fish-and-Aquatic-Conservation-2160x1440.jpg',
+    },
+  },
+  {
+    id: 'red-lionfish',
+    latin: 'Pterois volitans',
+    name: { fi: 'Siipisimppu', sv: 'Drakfisk', en: 'Red lionfish' },
+    fact: {
+      fi: 'Punavalkoraitainen riuttakala, jolla on viuhkamaiset evät ja myrkylliset piikit. Vieraslaji Yhdysvaltain rannikolla.',
+      sv: 'En rödvitrandig revfisk med solfjäderslika fenor och giftiga taggar. En främmande art vid USA:s kust.',
+      en: 'A red-and-white striped reef fish with fan-like fins and venomous spines. It is an invasive species on the coast of the United States.',
+    },
+    photo: {
+      file: 'images/red-lionfish.webp',
+      credit: 'Jens Petersen, edited by Olegiwit and Fir0002, CC BY 2.5',
+      source: 'File:Pterois volitans Manado-e edit.jpg',
+    },
+  },
+  {
+    id: 'giant-manta-ray',
+    latin: 'Mobula birostris',
+    name: { fi: 'Paholaisrausku', sv: 'Jättemanta', en: 'Giant manta ray' },
+    fact: {
+      fi: 'Maailman suurin rausku, leveys jopa seitsemän metriä. Syö planktonia ja on ihmiselle vaaraton.',
+      sv: 'Världens största rocka, upp till sju meter bred. Äter plankton och är ofarlig för människor.',
+      en: 'The largest ray in the world, up to seven metres wide. It eats plankton and is harmless to people.',
+    },
+    photo: {
+      file: 'images/giant-manta-ray.webp',
+      credit: 'jon hanson, CC BY-SA 2.0',
+      source: 'File:Manta birostris-Thailand4.jpg',
+    },
+  },
+  {
+    id: 'clown-triggerfish',
+    latin: 'Balistoides conspicillum',
+    name: { fi: 'Pantterisäppikala', sv: 'Clowntryckare', en: 'Clown triggerfish' },
+    fact: {
+      fi: 'Tumma riuttakala, jonka vatsassa on suuria valkoisia täpliä ja jonka suu on keltainen. Lukitsee selkäpiikkinsä pystyyn.',
+      sv: 'En mörk revfisk med stora vita fläckar på buken och gul mun. Kan låsa sin ryggtagg i upprätt läge.',
+      en: 'A dark reef fish with big white spots on its belly and a yellow mouth. It can lock its back spine upright.',
+    },
+    photo: {
+      file: 'images/clown-triggerfish.webp',
+      credit: 'Amada44, CC BY-SA 3.0',
+      source: 'File:Balistoides conspicillum 2607.jpg',
+    },
+  },
+  {
+    id: 'tiger-shark',
+    latin: 'Galeocerdo cuvier',
+    kind: 'shark',
+    name: { fi: 'Tiikerihai', sv: 'Tigerhaj', en: 'Tiger shark' },
+    fact: {
+      fi: 'Suuri hai, jonka kyljissä on tummia raitoja etenkin nuorena. Syö lähes kaikkea, myös merikilpikonnia.',
+      sv: 'En stor haj med mörka ränder på sidorna, särskilt som ung. Äter nästan allt, även havssköldpaddor.',
+      en: 'A large shark with dark stripes on its sides, especially when young. It eats almost anything, even sea turtles.',
+    },
+    photo: {
+      file: 'images/tiger-shark.webp',
+      credit: 'Albert kok, CC BY-SA 3.0',
+      source: 'File:Tiger shark.jpg',
+    },
+  },
+  {
+    id: 'blue-tang',
+    latin: 'Paracanthurus hepatus',
+    name: { fi: 'Palettivälskäri', sv: 'Palettkirurg', en: 'Blue tang' },
+    fact: {
+      fi: 'Kirkkaansininen riuttakala, jolla on musta kuvio ja keltainen pyrstö. Pyrstön tyvessä on terävä piikki.',
+      sv: 'En klarblå revfisk med svart teckning och gul stjärt. Vid stjärtroten sitter en vass tagg.',
+      en: 'A bright blue reef fish with a black pattern and a yellow tail. It has a sharp spine at the base of the tail.',
+    },
+    photo: {
+      file: 'images/blue-tang.webp',
+      credit: 'DerHans04, CC BY-SA 3.0',
+      source: 'File:Paletten-Doktorfisch Münster.JPG',
+    },
+  },
 ];
