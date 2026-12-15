@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.13.2';
+const VERSION = '1.14.0';
 const VDATE = '15.12.2026';
 
 const CHANGES = [
+  [
+    '1.14.0',
+    '100 uutta lajia: 30 lintua, 19 nisäkästä, 12 kalaa, 9 matelijaa ja sammakkoeläintä, 9 hyönteistä, 17 kasvia ja sientä ja 4 kotieläintä. Mukana ovat muun muassa tunturipöllö, muuttohaukka, jääkarhu, mursu, ryhävalas, merisaukko, tiikerihai, merikrotti, päiväkiitäjä, lehtotikankontti, mammuttipetäjä ja kultakala',
+    '100 nya arter: 30 fåglar, 19 däggdjur, 12 fiskar, 9 kräldjur och groddjur, 9 insekter, 17 växter och svampar och 4 husdjur. Bland dem finns fjälluggla, pilgrimsfalk, isbjörn, valross, knölval, havsutter, tigerhaj, marulk, större dagsvärmare, guckusko, mammutträd och guldfisk',
+    '100 new species: 30 birds, 19 mammals, 12 fish, 9 reptiles and amphibians, 9 insects, 17 plants and fungi and 4 domestic animals. They include the snowy owl, peregrine falcon, polar bear, walrus, humpback whale, sea otter, tiger shark, angler, hummingbird hawk-moth, lady\'s slipper orchid, giant sequoia and goldfish',
+  ],
   [
     '1.13.2',
     'LibreWild on nyt avointa lähdekoodia (GPLv3). Tietoja pelistä -osiossa on linkki lähdekoodiin GitHubissa',

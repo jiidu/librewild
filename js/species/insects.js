@@ -1011,4 +1011,147 @@ const INSECTS = [
       source: 'File:Coscinocera hercules - Kai Squires - 582475542.jpeg',
     },
   },
+  {
+    id: 'four-spotted-chaser',
+    latin: 'Libellula quadrimaculata',
+    kind: 'dragonfly',
+    name: { fi: 'Ruskohukankorento', sv: 'Fyrfläckad trollslända', en: 'Four-spotted chaser' },
+    fact: {
+      fi: 'Ruskea, leveäruumiinen sudenkorento, jonka jokaisen siiven etureunan keskellä on tumma täplä.',
+      sv: 'En brun, bredkroppad trollslända med en mörk fläck mitt på framkanten av varje vinge.',
+      en: 'A brown, broad-bodied dragonfly with a dark spot in the middle of the front edge of each wing.',
+    },
+    photo: {
+      file: 'images/four-spotted-chaser.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Four-spotted chaser dragonfly (Libellula quadrimaculata) male.jpg',
+    },
+  },
+  {
+    id: 'hummingbird-hawk-moth',
+    latin: 'Macroglossum stellatarum',
+    kind: 'butterfly',
+    name: { fi: 'Etelänpäiväkiitäjä', sv: 'Större dagsvärmare', en: 'Hummingbird hawk-moth' },
+    fact: {
+      fi: 'Päivällä lentävä kiitäjä, joka lepattaa kukan edessä kuin kolibri ja imee mettä pitkällä imukärsällään.',
+      sv: 'En dagaktiv svärmare som ryttlar framför blommor som en kolibri och suger nektar med sin långa snabel.',
+      en: 'A day-flying moth that hovers in front of flowers like a hummingbird and sips nectar with its long tongue.',
+    },
+    photo: {
+      file: 'images/hummingbird-hawk-moth.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Hummingbird hawk moth (Macroglossum stellatarum) in flight.jpg',
+    },
+  },
+  {
+    id: 'map-butterfly',
+    latin: 'Araschnia levana',
+    kind: 'butterfly',
+    name: { fi: 'Karttaperhonen', sv: 'Kartfjäril', en: 'Map butterfly' },
+    fact: {
+      fi: 'Keväällä oranssi ja tummatäpläinen, kesällä musta ja valkojuovainen. Siipien alapinta näyttää kartalta.',
+      sv: 'Orange med mörka fläckar på våren, svart med vita band på sommaren. Vingarnas undersida liknar en karta.',
+      en: 'Orange with dark spots in spring, black with white bands in summer. The underside of its wings looks like a map.',
+    },
+    photo: {
+      file: 'images/map-butterfly.webp',
+      credit: 'Jörg Hempel, CC BY-SA 3.0 de',
+      source: 'File:Araschnia levana LC0263.jpg',
+    },
+  },
+  {
+    id: 'small-emperor-moth',
+    latin: 'Saturnia pavonia',
+    kind: 'butterfly',
+    name: { fi: 'Pikkuriikinkukkokehrääjä', sv: 'Mindre påfågelsspinnare', en: 'Small emperor moth' },
+    fact: {
+      fi: 'Suuri yöperhonen, jonka jokaisessa siivessä on silmätäplä. Koiras haistaa naaraan jopa kilometrien päästä.',
+      sv: 'En stor nattfjäril med en ögonfläck på varje vinge. Hanen kan känna doften av en hona på flera kilometers håll.',
+      en: 'A large moth with an eyespot on each wing. The male can smell a female from kilometres away.',
+    },
+    photo: {
+      file: 'images/small-emperor-moth.webp',
+      credit: 'jean-pierre Hamon, CC BY-SA 3.0',
+      source: 'File:20 petit paon de nuit.jpg',
+    },
+  },
+  {
+    id: 'common-earwig',
+    latin: 'Forficula auricularia',
+    name: { fi: 'Isopihtihäntä', sv: 'Vanlig tvestjärt', en: 'Common earwig' },
+    fact: {
+      fi: 'Ruskea hyönteinen, jonka takaruumiin päässä on pihdit. Naaras hoitaa muniaan ja poikasiaan.',
+      sv: 'En brun insekt med en tång längst bak på kroppen. Honan vårdar sina ägg och ungar.',
+      en: 'A brown insect with pincers at the end of its body. The female looks after her eggs and young.',
+    },
+    photo: {
+      file: 'images/common-earwig.webp',
+      credit: 'Rhododendrites, CC BY-SA 4.0',
+      source: 'File:European earwig (81241).jpg',
+    },
+  },
+  {
+    id: 'six-spot-burnet',
+    latin: 'Zygaena filipendulae',
+    kind: 'butterfly',
+    name: { fi: 'Maitepunatäplä', sv: 'Sexfläckig bastardsvärmare', en: 'Six-spot burnet' },
+    fact: {
+      fi: 'Päivällä lentävä perhonen, jonka kiiltävänmustissa etusiivissä on kuusi punaista täplää. Väri varoittaa myrkystä.',
+      sv: 'En dagaktiv fjäril med sex röda fläckar på de glänsande svarta framvingarna. Färgen varnar för gift.',
+      en: 'A day-flying moth with six red spots on its glossy black forewings. The colours warn that it is poisonous.',
+    },
+    photo: {
+      file: 'images/six-spot-burnet.webp',
+      credit: 'Harald Süpfle, CC BY-SA 2.5',
+      source: 'File:Zygaena filipendulae - Sechsfleck-Widderchen 01 (HS).jpg',
+    },
+  },
+  {
+    id: 'common-cockchafer',
+    latin: 'Melolontha melolontha',
+    kind: 'beetle',
+    name: { fi: 'Saksanturilas', sv: 'Ollonborre', en: 'Common cockchafer' },
+    fact: {
+      fi: 'Iso ruskea kovakuoriainen, jolla on viuhkamaiset tuntosarvet. Aikuiset lentävät toukokuun iltoina.',
+      sv: 'En stor brun skalbagge med solfjäderslika antenner. De vuxna flyger på kvällarna i maj.',
+      en: 'A large brown beetle with fan-like antennae. The adults fly on May evenings.',
+    },
+    photo: {
+      file: 'images/common-cockchafer.webp',
+      credit: 'Frank Vassen, CC BY 2.0',
+      source: 'File:Hanneton commun (Melolontha melolontha) ♀, Parc de Woluwé, Bruxelles (51222810874).jpg',
+    },
+  },
+  {
+    id: 'european-rhinoceros-beetle',
+    latin: 'Oryctes nasicornis',
+    kind: 'beetle',
+    name: { fi: 'Sarvikuonokas', sv: 'Noshornsbagge', en: 'European rhinoceros beetle' },
+    fact: {
+      fi: 'Kiiltävän punaruskea jättikuoriainen. Koiraalla on päässään taaksepäin kaartuva sarvi. Toukat elävät komposteissa.',
+      sv: 'En glänsande rödbrun jätteskalbagge. Hanen har ett bakåtböjt horn på huvudet. Larverna lever i komposter.',
+      en: 'A big, glossy reddish-brown beetle. The male has a horn that curves back over its head. The larvae live in compost heaps.',
+    },
+    photo: {
+      file: 'images/european-rhinoceros-beetle.webp',
+      credit: 'Hectonichus, CC BY-SA 3.0',
+      source: 'File:Oryctes nasicornis-002.jpg',
+    },
+  },
+  {
+    id: 'colorado-potato-beetle',
+    latin: 'Leptinotarsa decemlineata',
+    kind: 'beetle',
+    name: { fi: 'Koloradonkuoriainen', sv: 'Coloradoskalbagge', en: 'Colorado potato beetle' },
+    fact: {
+      fi: 'Keltainen kuoriainen, jonka peitinsiivissä on kymmenen mustaa raitaa. Perunan pahimpia tuholaisia.',
+      sv: 'En gul skalbagge med tio svarta ränder på täckvingarna. En av potatisens värsta skadegörare.',
+      en: 'A yellow beetle with ten black stripes on its wing cases. It is one of the worst pests of potatoes.',
+    },
+    photo: {
+      file: 'images/colorado-potato-beetle.webp',
+      credit: 'Scott Bauer, USDA ARS, public domain',
+      source: 'File:Colorado potato beetle.jpg',
+    },
+  },
 ];
