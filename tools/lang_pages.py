@@ -22,22 +22,22 @@ META = {
     "x": {
         "lang": "en",
         "title": "LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds",
-        "desc": "Free nature quiz: identify over 400 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.",
+        "desc": "Free nature quiz: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
     },
     "fi": {
         "lang": "fi",
         "title": "LibreWild – ilmainen luontopeli: linnut, kalat, perhoset ja koirarodut",
-        "desc": "Ilmainen luontovisa: tunnista yli 400 lintua, nisäkästä, kalaa, perhosta ja kasvia sekä 49 koirarotua kuvasta ja äänestä. Ei mainoksia, ei rekisteröitymistä.",
+        "desc": "Ilmainen luontovisa: tunnista paljon lintuja, nisäkkäitä, kaloja, perhosia, kasveja ja koirarotuja kuvasta ja äänestä. Ei mainoksia, ei rekisteröitymistä.",
     },
     "sv": {
         "lang": "sv",
         "title": "LibreWild – gratis naturspel: fåglar, fiskar, fjärilar och hundraser",
-        "desc": "Gratis naturquiz: känn igen över 400 fåglar, däggdjur, fiskar, fjärilar och växter och 49 hundraser på bild och läte. Inga annonser, ingen registrering.",
+        "desc": "Gratis naturquiz: känn igen många fåglar, däggdjur, fiskar, fjärilar, växter och hundraser på bild och läte. Inga annonser, ingen registrering.",
     },
     "en": {
         "lang": "en",
         "title": "LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds",
-        "desc": "Free nature quiz: identify over 400 birds, mammals, fish, butterflies and plants, and 49 dog breeds, by photo and sound. No ads, no sign-up.",
+        "desc": "Free nature quiz: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
     },
 }
 
@@ -110,8 +110,8 @@ def seo_block(key):
         "audience": {"@type": "Audience", "audienceType": "Families, schools"},
         "isFamilyFriendly": True,
         "keywords": KEYWORDS[key],
-        "featureList": ["Free, no ads, no sign-up", "Five countries: Finland, Sweden, Norway, United States, Australia",
-                        "Over 400 species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "Domestic animals and 49 dog breeds", "Quiz by photo, scientific name or sound",
+        "featureList": ["Free, no ads, no sign-up", "Countries: Finland, Sweden, Norway, United States, Australia",
+                        "Many species: birds, mammals, fish, butterflies and other insects, reptiles, plants and fungi", "Domestic animals and many dog breeds", "Quiz by photo, scientific name or sound",
                         "Finnish, Swedish and English"],
         "author": AUTHOR,
         "creator": AUTHOR,
