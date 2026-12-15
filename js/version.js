@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.12.0';
+const VERSION = '1.13.0';
 const VDATE = '15.12.2026';
 
 const CHANGES = [
+  [
+    '1.13.0',
+    '50 uutta lajia tasaisesti Pohjoismaista, Yhdysvalloista ja Australiasta: muun muassa sääksi, lumikko, kangaskäärme, rasvakala, kihokki ja hepokatti, vyötiäinen, gilalisko, kärpäsloukku ja 17 vuoden kaskas sekä palmukakadu, vihreä puupyton, hietahai ja herkuleskehrääjä. Lajeja on nyt yhteensä 408',
+    '50 nya arter jämnt fördelade på Norden, USA och Australien: bland annat fiskgjuse, småvessla, hasselsnok, sjurygg, sileshår och vårtbitare, bälta, gilaödla, Venus flugfälla och sjuttonårscikada samt palmkakadua, grön trädpyton, sandtigerhaj och herkulesspinnare. Nu finns sammanlagt 408 arter',
+    '50 new species spread evenly over the Nordic countries, the United States and Australia: including the osprey, least weasel, smooth snake, lumpfish, sundew and bush-cricket, the armadillo, Gila monster, Venus flytrap and periodical cicada, and the palm cockatoo, green tree python, grey nurse shark and Hercules moth. There are now 408 species in all',
+  ],
   [
     '1.12.0',
     'Koirarodut-alue on nyt Kotieläimet: koirarotujen lisäksi mukana on 23 muuta kotieläintä, kuten lehmä, lammas, hevonen, kissa, kana, marsu ja alpakka. Australiaan tuli 50 eläintä lisää, muun muassa numbatti, dugongi, parta-agama, valashai ja neitokakadu, ja lajeja on nyt 116. Kielivalikon tekstit vaihtuvat sen kielen mukaan, jonka lippua osoitetaan',

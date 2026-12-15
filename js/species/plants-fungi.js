@@ -1423,4 +1423,148 @@ const PLANTS_FUNGI = [
       source: 'File:Derby boab, Western Australia.jpg',
     },
   },
+  {
+    id: 'stinging-nettle',
+    latin: 'Urtica dioica',
+    kind: 'flower',
+    name: { fi: 'Nokkonen', sv: 'Brännässla', en: 'Stinging nettle' },
+    fact: {
+      fi: 'Sahalaitaiset lehdet ja varret ovat polttavien karvojen peitossa. Nuoret lehdet ovat kypsennettyinä hyvää ruokaa.',
+      sv: 'Sågtandade blad och stjälkar täckta av brännhår. De unga bladen är god mat när de kokas.',
+      en: 'Its toothed leaves and stems are covered in stinging hairs. The young leaves are good food when cooked.',
+    },
+    photo: {
+      file: 'images/stinging-nettle.webp',
+      credit: 'Steffen Bauer, CC BY 4.0',
+      source: 'File:Urtica dioica (stinging nettle), stinging nettle clump with toothed leaves in a garden (SaatPilot).jpg',
+    },
+  },
+  {
+    id: 'round-leaved-sundew',
+    latin: 'Drosera rotundifolia',
+    kind: 'flower',
+    name: { fi: 'Pyöreälehtikihokki', sv: 'Rundsileshår', en: 'Round-leaved sundew' },
+    fact: {
+      fi: 'Soiden pieni lihansyöjäkasvi. Pyöreiden lehtien punaisissa karvoissa on tahmeita pisaroita, joihin hyönteiset tarttuvat.',
+      sv: 'En liten köttätande växt på myrar. De runda bladens röda hår har klibbiga droppar som insekter fastnar i.',
+      en: 'A small carnivorous plant of bogs. The red hairs on its round leaves carry sticky drops that trap insects.',
+    },
+    photo: {
+      file: 'images/round-leaved-sundew.webp',
+      credit: 'Alan Rockefeller, CC BY-SA 4.0',
+      source: 'File:Drosera rotundifolia Ohio.jpg',
+    },
+  },
+  {
+    id: 'bogbean',
+    latin: 'Menyanthes trifoliata',
+    kind: 'flower',
+    name: { fi: 'Raate', sv: 'Vattenklöver', en: 'Bogbean' },
+    fact: {
+      fi: 'Rantojen ja märkien soiden kasvi, jolla on kolmisormiset lehdet. Valkoisten kukkien terälehdet ovat ripsiset.',
+      sv: 'En växt på stränder och blöta myrar, med tredelade blad. De vita blommornas kronblad är fransiga.',
+      en: 'A plant of shores and wet bogs, with leaves in three parts. The petals of its white flowers are fringed.',
+    },
+    photo: {
+      file: 'images/bogbean.webp',
+      credit: 'Arnstein Rønning, CC BY 3.0',
+      source: 'File:Menyanthes trifoliata Bukkeblad.JPG',
+    },
+  },
+  {
+    id: 'joshua-tree',
+    latin: 'Yucca brevifolia',
+    kind: 'tree',
+    name: { fi: 'Joosuanjukka', sv: 'Joshuaträd', en: 'Joshua tree' },
+    fact: {
+      fi: 'Mojaven aavikon puumainen jukka, jonka haarojen päissä on teräväkärkisiä lehtiä. Yksi yöperhonen pölyttää sen.',
+      sv: 'En trädlik palmlilja i Mojaveöknen med vassa blad i grenarnas spetsar. Pollineras av en nattfjäril.',
+      en: 'A tree-like yucca of the Mojave Desert with sharp leaves at the ends of its branches. It is pollinated by a moth.',
+    },
+    photo: {
+      file: 'images/joshua-tree.webp',
+      credit: 'Bernard Gagnon, CC BY-SA 3.0',
+      source: 'File:Joshua Tree 01.jpg',
+    },
+  },
+  {
+    id: 'flowering-dogwood',
+    latin: 'Cornus florida',
+    kind: 'tree',
+    name: { fi: 'Lännenkukkakanukka', sv: 'Blomsterkornell', en: 'Flowering dogwood' },
+    fact: {
+      fi: 'Pieni puu, joka kukkii keväällä. Neljä isoa valkoista "terälehteä" ovat oikeasti suojuslehtiä pienten kukkien ympärillä.',
+      sv: 'Ett litet träd som blommar på våren. De fyra stora vita "kronbladen" är egentligen högblad runt de små blommorna.',
+      en: 'A small tree that blooms in spring. Its four large white "petals" are really bracts around the tiny flowers.',
+    },
+    photo: {
+      file: 'images/flowering-dogwood.webp',
+      credit: 'Eric Hunt, CC BY-SA 4.0',
+      source: 'File:Cornus florida Arkansas.jpg',
+    },
+  },
+  {
+    id: 'venus-flytrap',
+    latin: 'Dionaea muscipula',
+    kind: 'flower',
+    name: { fi: 'Kärpäsloukku', sv: 'Venus flugfälla', en: 'Venus flytrap' },
+    fact: {
+      fi: 'Lihansyöjäkasvi, jonka lehti napsahtaa kiinni, kun hyönteinen koskettaa tuntokarvoja. Kasvaa luonnossa vain Carolinan osavaltioissa.',
+      sv: 'En köttätande växt vars blad slår igen när en insekt rör känselhåren. Växer vilt bara i North och South Carolina.',
+      en: 'A carnivorous plant whose leaf snaps shut when an insect touches its trigger hairs. It grows wild only in the Carolinas.',
+    },
+    photo: {
+      file: 'images/venus-flytrap.webp',
+      credit: 'Noah Elhardt, CC BY-SA 2.5',
+      source: 'File:Venus Flytrap showing trigger hairs.jpg',
+    },
+  },
+  {
+    id: 'crimson-bottlebrush',
+    latin: 'Melaleuca citrina',
+    kind: 'flower',
+    name: { fi: 'Punalamppuharja', sv: 'Lampborste', en: 'Crimson bottlebrush' },
+    fact: {
+      fi: 'Pensas, jonka punaiset kukinnot näyttävät pulloharjalta. Lehdet tuoksuvat sitruunalta, ja linnut käyvät juomassa mettä.',
+      sv: 'En buske vars röda blomställningar ser ut som en flaskborste. Bladen doftar citron, och fåglar dricker nektarn.',
+      en: 'A shrub whose red flower spikes look like a bottle brush. The leaves smell of lemon, and birds come to drink the nectar.',
+    },
+    photo: {
+      file: 'images/crimson-bottlebrush.webp',
+      credit: 'Anna Anichkova, CC BY-SA 3.0',
+      source: 'File:Callistemon citrinus 3589.jpg',
+    },
+  },
+  {
+    id: 'flannel-flower',
+    latin: 'Actinotus helianthi',
+    kind: 'flower',
+    name: { fi: 'Flanellikukka', sv: 'Flanellblomma', en: 'Flannel flower' },
+    fact: {
+      fi: 'Sydneyn seudun hiekkakivimaiden kukka. Valkoiset, vihreäkärkiset suojuslehdet tuntuvat pehmeältä flanellilta.',
+      sv: 'En blomma på sandstensmarkerna kring Sydney. De vita högbladen med gröna spetsar känns som mjuk flanell.',
+      en: 'A flower of the sandstone country around Sydney. Its white bracts with green tips feel like soft flannel.',
+    },
+    photo: {
+      file: 'images/flannel-flower.webp',
+      credit: 'Casliber, public domain',
+      source: 'File:Flannel Flower Henry Head2 email.jpg',
+    },
+  },
+  {
+    id: 'wollemi-pine',
+    latin: 'Wollemia nobilis',
+    kind: 'tree',
+    name: { fi: 'Wollemia', sv: 'Wollemitall', en: 'Wollemi pine' },
+    fact: {
+      fi: 'Havupuu, joka tunnettiin vain fossiileista, kunnes se löydettiin elävänä vuonna 1994. Luonnossa kasvaa alle sata aikuista puuta.',
+      sv: 'Ett barrträd som bara var känt som fossil tills det hittades levande 1994. I naturen finns färre än hundra vuxna träd.',
+      en: 'A conifer known only from fossils until it was found alive in 1994. Fewer than a hundred adult trees grow in the wild.',
+    },
+    photo: {
+      file: 'images/wollemi-pine.webp',
+      credit: 'AndyScott, CC BY-SA 4.0',
+      source: 'File:Wakehurst Place woodland Wollemi pine.jpg',
+    },
+  },
 ];

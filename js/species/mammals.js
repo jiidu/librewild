@@ -1301,4 +1301,129 @@ const MAMMALS = [
       source: 'File:Dugong.JPG',
     },
   },
+  {
+    id: 'least-weasel',
+    latin: 'Mustela nivalis',
+    kind: 'mustelid',
+    name: { fi: 'Lumikko', sv: 'Småvessla', en: 'Least weasel' },
+    fact: {
+      fi: 'Maailman pienin petoeläin. Muistuttaa kärppää, mutta häntä on lyhyt eikä sen pää ole musta.',
+      sv: 'Världens minsta rovdjur. Liknar hermelinen, men svansen är kort och saknar svart spets.',
+      en: 'The smallest carnivore in the world. It looks like a stoat, but its tail is short and has no black tip.',
+    },
+    photo: {
+      file: 'images/least-weasel.webp',
+      credit: 'Keven Law, CC BY-SA 2.0',
+      source: 'File:Mustela nivalis -British Wildlife Centre-4.jpg',
+    },
+  },
+  {
+    id: 'northern-bat',
+    latin: 'Eptesicus nilssonii',
+    name: { fi: 'Pohjanlepakko', sv: 'Nordfladdermus', en: 'Northern bat' },
+    fact: {
+      fi: 'Yksi Pohjolan yleisimmistä lepakoista. Tumman turkin karvat ovat kullankärkisiä. Elää pohjoisempana kuin mikään muu lepakko.',
+      sv: 'En av Nordens vanligaste fladdermöss, med mörk päls och guldglänsande hårspetsar. Lever längre norrut än någon annan fladdermus.',
+      en: 'One of the most common Nordic bats, with dark fur and golden hair tips. It lives further north than any other bat.',
+    },
+    photo: {
+      file: 'images/northern-bat.webp',
+      credit: 'Mnolf, CC BY-SA 3.0',
+      source: 'File:Eptesicus nilssoni.jpg',
+    },
+  },
+  {
+    id: 'common-shrew',
+    latin: 'Sorex araneus',
+    name: { fi: 'Metsäpäästäinen', sv: 'Vanlig näbbmus', en: 'Common shrew' },
+    fact: {
+      fi: 'Pieni hyönteissyöjä, jolla on pitkä, liikkuva kuono. Se ei ole hiiri, ja sen on syötävä lähes tauotta.',
+      sv: 'En liten insektsätare med lång, rörlig nos. Den är ingen mus, och den måste äta nästan hela tiden.',
+      en: 'A tiny insect-eater with a long, mobile snout. It is not a mouse, and it has to eat almost all the time.',
+    },
+    photo: {
+      file: 'images/common-shrew.webp',
+      credit: 'Manuel R., CC BY 3.0',
+      source: 'File:Sorex araneus2.JPG',
+    },
+  },
+  {
+    id: 'nine-banded-armadillo',
+    latin: 'Dasypus novemcinctus',
+    name: { fi: 'Yhdeksänvyövyötiäinen', sv: 'Niobandad bälta', en: 'Nine-banded armadillo' },
+    fact: {
+      fi: 'Luisen panssarin suojaama kaivaja, jolla on pitkät korvat. Synnyttää lähes aina neljä samanlaista poikasta.',
+      sv: 'En grävare som skyddas av ett benpansar och har långa öron. Föder nästan alltid fyra identiska ungar.',
+      en: 'A digger protected by bony armour, with long ears. It almost always gives birth to four identical young.',
+    },
+    photo: {
+      file: 'images/nine-banded-armadillo.webp',
+      credit: 'Rhododendrites, CC BY-SA 4.0',
+      source: 'File:Nine-banded armadillo (13578).jpg',
+    },
+  },
+  {
+    id: 'black-tailed-prairie-dog',
+    latin: 'Cynomys ludovicianus',
+    kind: 'rodent',
+    name: { fi: 'Preerikko', sv: 'Svartsvansad präriehund', en: 'Black-tailed prairie dog' },
+    fact: {
+      fi: 'Preerialla suurissa yhdyskunnissa elävä maaorava. Varoittaa muita haukahtelemalla.',
+      sv: 'En jordekorre som lever i stora kolonier på prärien. Varnar de andra med skällande läten.',
+      en: 'A ground squirrel that lives in large colonies on the prairie. It warns the others with barking calls.',
+    },
+    photo: {
+      file: 'images/black-tailed-prairie-dog.webp',
+      credit: 'Christian Ursilva from København, Danmark, CC BY-SA 4.0',
+      source: 'File:Cynomys ludovicianus (54906540630).jpg',
+    },
+  },
+  {
+    id: 'north-american-porcupine',
+    latin: 'Erethizon dorsatum',
+    kind: 'rodent',
+    name: { fi: 'Kanadanpuupiikkisika', sv: 'Nordamerikanskt trädpiggsvin', en: 'North American porcupine' },
+    fact: {
+      fi: 'Hidas jyrsijä, jolla on jopa 30 000 piikkiä. Kiipeää puihin syömään kaarnaa ja neulasia.',
+      sv: 'En långsam gnagare med upp till 30 000 taggar. Klättrar i träd för att äta bark och barr.',
+      en: 'A slow rodent with up to 30,000 quills. It climbs trees to eat bark and needles.',
+    },
+    photo: {
+      file: 'images/north-american-porcupine.webp',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:North American porcupine (Erethizon dorsatum nigrescens) Yoho.jpg',
+    },
+  },
+  {
+    id: 'yellow-footed-rock-wallaby',
+    latin: 'Petrogale xanthopus',
+    kind: 'kangaroo',
+    name: { fi: 'Keltajalkakalliovallabi', sv: 'Gulfotad klippvallaby', en: 'Yellow-footed rock-wallaby' },
+    fact: {
+      fi: 'Ketterä kallioiden hyppijä, jolla on keltaoranssit jalat ja renkaallinen häntä.',
+      sv: 'En smidig hoppare bland klippor, med gulorange ben och ringad svans.',
+      en: 'An agile jumper on rocky cliffs, with orange-yellow legs and a ringed tail.',
+    },
+    photo: {
+      file: 'images/yellow-footed-rock-wallaby.webp',
+      credit: 'Christian Ursilva from København, Danmark, CC BY-SA 4.0',
+      source: 'File:Petrogale xanthopus (54906231846).jpg',
+    },
+  },
+  {
+    id: 'rakali',
+    latin: 'Hydromys chrysogaster',
+    kind: 'rodent',
+    name: { fi: 'Australianvesirotta', sv: 'Australisk vattenråtta', en: 'Rakali' },
+    fact: {
+      fi: 'Saukkomainen jyrsijä, jolla on räpylät takajaloissa ja valkoinen hännänpää. Syö rapuja, kaloja ja simpukoita.',
+      sv: 'En utterliknande gnagare med simhud på bakfötterna och vit svansspets. Äter kräftor, fisk och musslor.',
+      en: 'An otter-like rodent with webbed hind feet and a white-tipped tail. It eats crayfish, fish and mussels.',
+    },
+    photo: {
+      file: 'images/rakali.webp',
+      credit: 'patrickkavanagh, CC BY 2.0',
+      source: 'File:Rakali (Hydromys chrysogaster) Koondrook, Vic.jpg',
+    },
+  },
 ];

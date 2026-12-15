@@ -867,4 +867,129 @@ const INSECTS = [
       source: 'File:Australian Walking Stick.jpg',
     },
   },
+  {
+    id: 'great-green-bush-cricket',
+    latin: 'Tettigonia viridissima',
+    name: { fi: 'Lehtohepokatti', sv: 'Grön vårtbitare', en: 'Great green bush-cricket' },
+    fact: {
+      fi: 'Iso vihreä hepokatti, jonka tuntosarvet ovat ruumista pidemmät. Sirittää kovaa loppukesän iltoina.',
+      sv: 'En stor grön vårtbitare med antenner som är längre än kroppen. Spelar högt under sensommarkvällar.',
+      en: 'A large green bush-cricket with antennae longer than its body. It sings loudly on late summer evenings.',
+    },
+    photo: {
+      file: 'images/great-green-bush-cricket.webp',
+      credit: 'Didier Descouens, CC BY-SA 4.0',
+      source: 'File:(MHNT) Tettigonia viridissima on Avena fatua.jpg',
+    },
+  },
+  {
+    id: 'common-pond-skater',
+    latin: 'Gerris lacustris',
+    name: { fi: 'Juovavesimittari', sv: 'Allmän skräddare', en: 'Common pond skater' },
+    fact: {
+      fi: 'Hoikka lude, joka juoksee pitkillä jaloillaan veden pinnalla. Pintajännitys kantaa sen.',
+      sv: 'En smal skinnbagge som springer på vattenytan med sina långa ben. Ytspänningen bär den.',
+      en: 'A slender bug that runs across the surface of the water on its long legs. Surface tension holds it up.',
+    },
+    photo: {
+      file: 'images/common-pond-skater.webp',
+      credit: 'James K. Lindsey, CC BY-SA 3.0',
+      source: 'File:Gerris.lacustris.couple.jpg',
+    },
+  },
+  {
+    id: 'garden-tiger-moth',
+    latin: 'Arctia caja',
+    kind: 'butterfly',
+    name: { fi: 'Isosiilikäs', sv: 'Brun björnspinnare', en: 'Garden tiger moth' },
+    fact: {
+      fi: 'Yöperhonen, jolla on ruskeavalkoiset etusiivet. Häiritsijälle se väläyttää oranssinpunaisia takasiipiään. Toukka on pitkäkarvainen.',
+      sv: 'En nattfjäril med brunvita framvingar. Om den störs visar den sina orangeröda bakvingar. Larven är långhårig.',
+      en: 'A moth with brown and white forewings. If disturbed, it flashes its orange-red hindwings. The caterpillar is long-haired.',
+    },
+    photo: {
+      file: 'images/garden-tiger-moth.webp',
+      credit: 'B. Schoenmakers, CC BY 3.0',
+      source: 'File:Arctia caja (Erebidae) - (imago), Lamoille (VT), United States.jpg',
+    },
+  },
+  {
+    id: 'common-buckeye',
+    latin: 'Junonia coenia',
+    kind: 'butterfly',
+    name: { fi: 'Amerikansilmätäpläperhonen', sv: 'Amerikansk ögonfjäril', en: 'Common buckeye' },
+    fact: {
+      fi: 'Ruskea perhonen, jonka siivissä on isoja silmätäpliä ja oransseja juovia. Täplät pelottavat lintuja.',
+      sv: 'En brun fjäril med stora ögonfläckar och orange band på vingarna. Fläckarna skrämmer fåglar.',
+      en: 'A brown butterfly with large eyespots and orange bars on its wings. The spots scare off birds.',
+    },
+    photo: {
+      file: 'images/common-buckeye.webp',
+      credit: 'Rhododendrites, CC BY-SA 4.0',
+      source: 'File:Common buckeye (35663).jpg',
+    },
+  },
+  {
+    id: 'eastern-hercules-beetle',
+    latin: 'Dynastes tityus',
+    kind: 'beetle',
+    name: { fi: 'Idänherkuleskuoriainen', sv: 'Östlig herkulesbagge', en: 'Eastern Hercules beetle' },
+    fact: {
+      fi: 'Yksi Yhdysvaltojen suurimmista kovakuoriaisista. Vihertävänkeltainen ja mustatäpläinen, ja koiraalla on sarvet.',
+      sv: 'En av USA:s största skalbaggar. Gröngul med svarta fläckar, och hanen har horn.',
+      en: 'One of the largest beetles in the United States. It is greenish yellow with black spots, and the male has horns.',
+    },
+    photo: {
+      file: 'images/eastern-hercules-beetle.webp',
+      credit: 'David Hill, CC BY 2.0',
+      source: 'File:Dynastes tityus SC.jpg',
+    },
+  },
+  {
+    id: 'periodical-cicada',
+    latin: 'Magicicada septendecim',
+    name: { fi: 'Seitsemäntoistavuotiskaskas', sv: 'Sjuttonårscikada', en: 'Periodical cicada' },
+    fact: {
+      fi: 'Punasilmäinen kaskas, joka elää maan alla 17 vuotta. Sitten miljoonat yksilöt nousevat esiin samana keväänä.',
+      sv: 'En rödögd cikada som lever under jorden i 17 år. Sedan kommer miljontals fram samma vår.',
+      en: 'A red-eyed cicada that lives underground for 17 years. Then millions of them come out in the same spring.',
+    },
+    photo: {
+      file: 'images/periodical-cicada.webp',
+      credit: 'peterwchen, CC BY 4.0',
+      source: 'File:Magicicada septendecim-female ventral.jpg',
+    },
+  },
+  {
+    id: 'botany-bay-weevil',
+    latin: 'Chrysolopus spectabilis',
+    kind: 'beetle',
+    name: { fi: 'Timanttikärsäkäs', sv: 'Diamantvivel', en: 'Botany Bay weevil' },
+    fact: {
+      fi: 'Musta kärsäkäs, jolla on kimaltavia vihreitä tai sinisiä suomuja. Ensimmäisiä Australiasta tieteelle kuvattuja hyönteisiä.',
+      sv: 'En svart vivel med glittrande gröna eller blå fjäll. En av de första insekterna från Australien som beskrevs för vetenskapen.',
+      en: 'A black weevil with glittering green or blue scales. It was one of the first Australian insects described by science.',
+    },
+    photo: {
+      file: 'images/botany-bay-weevil.webp',
+      credit: 'Quartl, CC BY-SA 3.0',
+      source: 'File:Diamond Weevil Side.JPG',
+    },
+  },
+  {
+    id: 'hercules-moth',
+    latin: 'Coscinocera hercules',
+    kind: 'butterfly',
+    name: { fi: 'Herkuleskehrääjä', sv: 'Herkulesspinnare', en: 'Hercules moth' },
+    fact: {
+      fi: 'Australian suurin yöperhonen, jonka siipien kärkiväli voi olla 27 senttiä. Aikuinen ei syö mitään ja elää vain muutaman päivän.',
+      sv: 'Australiens största nattfjäril, med ett vingspann på upp till 27 centimeter. Den vuxna äter inget och lever bara några dagar.',
+      en: 'Australia\'s largest moth, with a wingspan of up to 27 centimetres. The adult does not eat and lives for only a few days.',
+    },
+    photo: {
+      file: 'images/hercules-moth.webp',
+      credit: 'Kai Squires, CC BY 4.0',
+      source: 'File:Coscinocera hercules - Kai Squires - 582475542.jpeg',
+    },
+  },
 ];

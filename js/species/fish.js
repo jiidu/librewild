@@ -486,4 +486,140 @@ const FISH = [
       source: 'File:Similan Dive Center - great whale shark.jpg',
     },
   },
+  {
+    id: 'tench',
+    latin: 'Tinca tinca',
+    name: { fi: 'Suutari', sv: 'Sutare', en: 'Tench' },
+    fact: {
+      fi: 'Vihertävän kullanruskea, limainen kala, jolla on pyöreät evät ja pienet punaiset silmät. Elää rehevissä, matalissa vesissä.',
+      sv: 'En grönaktigt guldbrun, slemmig fisk med rundade fenor och små röda ögon. Lever i näringsrika, grunda vatten.',
+      en: 'A greenish-gold, slimy fish with rounded fins and small red eyes. It lives in rich, shallow waters.',
+    },
+    photo: {
+      file: 'images/tench.webp',
+      credit: 'Mattia Nocciola, CC BY-SA 4.0',
+      source: 'File:Tinca tinca Natural History Museum University of Pisa.jpg',
+    },
+  },
+  {
+    id: 'crucian-carp',
+    latin: 'Carassius carassius',
+    name: { fi: 'Ruutana', sv: 'Ruda', en: 'Crucian carp' },
+    fact: {
+      fi: 'Korkea, pronssinvärinen kala, jonka selkäevän reuna on kupera. Selviää talven hapettomassa lammessa kuukausia.',
+      sv: 'En hög, bronsfärgad fisk med utåtböjd ryggfena. Klarar sig i månader i en syrefri damm på vintern.',
+      en: 'A deep-bodied, bronze fish with a rounded back fin. It can survive for months in a pond without oxygen in winter.',
+    },
+    photo: {
+      file: 'images/crucian-carp.webp',
+      credit: 'Viridiflavus, CC BY-SA 3.0',
+      source: 'File:CarassiusCarassius8.JPG',
+    },
+  },
+  {
+    id: 'three-spined-stickleback',
+    latin: 'Gasterosteus aculeatus',
+    name: { fi: 'Kolmipiikki', sv: 'Storspigg', en: 'Three-spined stickleback' },
+    fact: {
+      fi: 'Pikkukala, jonka selässä on kolme piikkiä. Keväällä koiraan vatsa on punainen, ja se rakentaa pesän ja vartioi sitä.',
+      sv: 'En liten fisk med tre taggar på ryggen. På våren får hanen röd buk, och den bygger ett bo och vaktar det.',
+      en: 'A small fish with three spines on its back. In spring the male has a red belly, and he builds a nest and guards it.',
+    },
+    photo: {
+      file: 'images/three-spined-stickleback.webp',
+      credit: 'Gilles San Martin, CC BY-SA 2.0',
+      source: 'File:Gasterosteus aculeatus - Epinoche - Three-spined stickleback.jpg',
+    },
+  },
+  {
+    id: 'lumpfish',
+    latin: 'Cyclopterus lumpus',
+    name: { fi: 'Rasvakala', sv: 'Sjurygg', en: 'Lumpfish' },
+    fact: {
+      fi: 'Pullea, suomuton merikala, jonka kyljissä on nystyrivejä. Kiinnittyy kiviin vatsan imukupilla, ja koiras vartioi mätiä.',
+      sv: 'En knubbig havsfisk utan fjäll, med rader av knölar längs sidorna. Suger sig fast vid stenar med en sugskål, och hanen vaktar rommen.',
+      en: 'A plump sea fish without scales, with rows of knobs along its sides. It clings to rocks with a sucker on its belly, and the male guards the eggs.',
+    },
+    photo: {
+      file: 'images/lumpfish.webp',
+      credit: 'Clumpus, CC BY 4.0',
+      source: 'File:Cyclopterus lumpus female.jpg',
+    },
+  },
+  {
+    id: 'longnose-gar',
+    latin: 'Lepisosteus osseus',
+    name: { fi: 'Luuhauki', sv: 'Långnosad bengädda', en: 'Longnose gar' },
+    fact: {
+      fi: 'Pitkä, panssarisuomuinen kala, jolla on hyvin pitkä ja kapea, hampaikas kuono. Voi hengittää myös ilmaa.',
+      sv: 'En lång fisk med pansarfjäll och mycket lång, smal nos full av tänder. Kan även andas luft.',
+      en: 'A long fish with armour-like scales and a very long, narrow snout full of teeth. It can also breathe air.',
+    },
+    photo: {
+      file: 'images/longnose-gar.webp',
+      credit: 'USFWS Mountain-Prairie, public domain',
+      source: 'File:Longnose Gar (Lepisosteus osseus) (53084345984).jpg',
+    },
+  },
+  {
+    id: 'lake-sturgeon',
+    latin: 'Acipenser fulvescens',
+    name: { fi: 'Järvisampi', sv: 'Amerikansk stör', en: 'Lake sturgeon' },
+    fact: {
+      fi: 'Suurten järvien jättiläinen, jolla on luukilpiä kyljissä ja neljä viiksisäiettä. Naaras voi elää yli sata vuotta.',
+      sv: 'De stora sjöarnas jätte, med benplattor längs sidorna och fyra skäggtömmar. Honan kan bli över hundra år.',
+      en: 'The giant of the Great Lakes, with bony plates along its sides and four barbels. The female can live for over a hundred years.',
+    },
+    photo: {
+      file: 'images/lake-sturgeon.webp',
+      credit: 'USFWS Mountain Prairie, public domain',
+      source: 'File:Juvenile Acipenser fulvescens black background.jpg',
+    },
+  },
+  {
+    id: 'bluespotted-ribbontail-ray',
+    latin: 'Taeniura lymma',
+    name: { fi: 'Täpläkeihäsrausku', sv: 'Blåfläckig stingrocka', en: 'Bluespotted ribbontail ray' },
+    fact: {
+      fi: 'Riuttojen rausku, jolla on kirkkaansinisiä täpliä ja siniset juovat hännässä. Hännän piikki on myrkyllinen.',
+      sv: 'En rocka på korallrev med klarblå fläckar och blå band på svansen. Svanstaggen är giftig.',
+      en: 'A ray of coral reefs with bright blue spots and blue stripes along its tail. The spine on its tail is venomous.',
+    },
+    photo: {
+      file: 'images/bluespotted-ribbontail-ray.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Raya de arrecife (Taeniura lymma), mar Rojo, Egipto, 2023 (cropped).jpg',
+    },
+  },
+  {
+    id: 'big-belly-seahorse',
+    latin: 'Hippocampus abdominalis',
+    name: { fi: 'Vankkamerihevonen', sv: 'Storbukig sjöhäst', en: 'Big-belly seahorse' },
+    fact: {
+      fi: 'Yksi maailman suurimmista merihevosista, jopa 35 senttiä pitkä. Koiras kantaa poikaset isossa vatsapussissaan.',
+      sv: 'En av världens största sjöhästar, upp till 35 centimeter lång. Hanen bär ungarna i sin stora bukpung.',
+      en: 'One of the largest seahorses in the world, up to 35 centimetres long. The male carries the young in his big pouch.',
+    },
+    photo: {
+      file: 'images/big-belly-seahorse.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Hippocampus abdominalis, macho.jpg',
+    },
+  },
+  {
+    id: 'grey-nurse-shark',
+    latin: 'Carcharias taurus',
+    kind: 'shark',
+    name: { fi: 'Hietahai', sv: 'Sandtigerhaj', en: 'Grey nurse shark' },
+    fact: {
+      fi: 'Pelottavan näköinen hai, jonka terävät hampaat näkyvät aina, mutta se on rauhallinen. Itärannikon kanta on hyvin uhanalainen.',
+      sv: 'En haj som ser skräckinjagande ut med sina synliga, vassa tänder men är lugn. Beståndet vid östkusten är akut hotat.',
+      en: 'A shark that looks fierce, with sharp teeth that always show, but is calm. The east coast population is critically endangered.',
+    },
+    photo: {
+      file: 'images/grey-nurse-shark.webp',
+      credit: 'Bryce Watts-Parker, CC BY 4.0',
+      source: 'File:Sand tiger shark (Carcharias taurus).jpg',
+    },
+  },
 ];
