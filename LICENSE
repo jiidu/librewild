@@ -694,5 +694,11 @@ term:
   section, if the work has one, and in its README or other
   accompanying documentation.
 
-Sound recordings in the sounds/ folder are not covered by this
-licence. Each keeps its own licence, listed in CREDITS.md.
+Some files distributed with LibreWild are separate works that are not
+covered by this licence, nor by the additional term above:
+
+  Photos in the images/ folder and sound recordings in the sounds/
+  folder. Each keeps its own licence, listed in CREDITS.md.
+
+  Fonts in the fonts/ folder. They are under the SIL Open Font
+  License 1.1; the licence texts are in the same folder.

@@ -51,7 +51,7 @@ INTRO = {
         "Peli opettaa luonnon monimuotoisuutta ja auttaa tunnistamaan lajit luonnossa liikkuessa. "
         "Se sopii koko perheelle ja kouluopetukseen.",
         "Täysin ilmainen: ei mainoksia, ei rekisteröitymistä eikä maksuja. Pelin on tehnyt JP Hakoluoto, "
-        "ja se julkaistaan myöhemmin avoimena lähdekoodina (GPLv3).",
+        "ja sen lähdekoodi on avointa (GPLv3).",
     ],
     "sv": [
         "LibreWild är ett gratis naturquiz som spelas direkt i webbläsaren på mobil, surfplatta eller dator. "
@@ -59,7 +59,7 @@ INTRO = {
         "Spelet lär ut naturens mångfald och hjälper dig att känna igen arterna ute i naturen. "
         "Det passar hela familjen och skolan.",
         "Helt gratis: inga annonser, ingen registrering och inga avgifter. Spelet har gjorts av JP Hakoluoto "
-        "och kommer senare att publiceras som öppen källkod (GPLv3).",
+        "och har öppen källkod (GPLv3).",
     ],
     "en": [
         "LibreWild is a free nature quiz that you play right in your browser, on a phone, tablet or computer. "
@@ -67,7 +67,7 @@ INTRO = {
         "The game teaches the diversity of nature and helps you recognise species when you are out in nature. "
         "It suits the whole family and schools.",
         "Completely free: no ads, no sign-up and no fees. The game is made by JP Hakoluoto, "
-        "and it will later be released as open source (GPLv3).",
+        "and it is open source (GPLv3).",
     ],
 }
 INTRO["x"] = INTRO["en"]
