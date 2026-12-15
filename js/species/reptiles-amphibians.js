@@ -540,4 +540,116 @@ const REPTILES_AMPHIBIANS = [
       source: 'File:Cane toad (Bufo marinus).jpg',
     },
   },
+  {
+    id: 'smooth-snake',
+    latin: 'Coronella austriaca',
+    kind: 'reptile',
+    name: { fi: 'Kangaskäärme', sv: 'Hasselsnok', en: 'Smooth snake' },
+    fact: {
+      fi: 'Myrkytön käärme, jolla on sileät suomut ja tumma juova silmän kohdalla. Sekoitetaan usein kyyhyn, mutta pupilli on pyöreä.',
+      sv: 'En giftfri orm med släta fjäll och ett mörkt streck genom ögat. Förväxlas ofta med huggormen, men pupillen är rund.',
+      en: 'A non-venomous snake with smooth scales and a dark stripe through the eye. It is often mistaken for an adder, but its pupils are round.',
+    },
+    photo: {
+      file: 'images/smooth-snake.webp',
+      credit: 'Bernard DUPONT from FRANCE, CC BY-SA 2.0',
+      source: 'File:Smooth Snake (Coronella austriaca) (44531299031).jpg',
+    },
+  },
+  {
+    id: 'gila-monster',
+    latin: 'Heloderma suspectum',
+    kind: 'reptile',
+    name: { fi: 'Gilalisko', sv: 'Gilaödla', en: 'Gila monster' },
+    fact: {
+      fi: 'Lounaan aavikoiden myrkyllinen lisko, jolla on helmimäinen, musta ja oranssinvaalea nahka. Varastoi rasvaa paksuun häntäänsä.',
+      sv: 'En giftig ödla från öknarna i sydväst med pärlliknande skinn i svart och ljust orange. Lagrar fett i sin tjocka svans.',
+      en: 'A venomous lizard of the south-western deserts with beaded skin in black and pale orange. It stores fat in its thick tail.',
+    },
+    photo: {
+      file: 'images/gila-monster.webp',
+      credit: 'Blueag9, CC BY-SA 3.0',
+      source: 'File:Gila monster2.JPG',
+    },
+  },
+  {
+    id: 'green-anole',
+    latin: 'Anolis carolinensis',
+    kind: 'reptile',
+    name: { fi: 'Vihreäanolis', sv: 'Grön anolis', en: 'Green anole' },
+    fact: {
+      fi: 'Pieni puulisko, joka vaihtaa väriä vihreästä ruskeaan. Koiras levittää vaaleanpunaisen kurkkupussinsa.',
+      sv: 'En liten trädödla som skiftar färg mellan grönt och brunt. Hanen fäller ut sin rosa strupflik.',
+      en: 'A small tree lizard that changes colour between green and brown. The male fans out a pink flap of skin on his throat.',
+    },
+    photo: {
+      file: 'images/green-anole.webp',
+      credit: 'Paul Hirst (Phirst), CC BY-SA 2.5',
+      source: 'File:Anole Lizard Hilo Hawaii edit.jpg',
+    },
+  },
+  {
+    id: 'common-snapping-turtle',
+    latin: 'Chelydra serpentina',
+    kind: 'reptile',
+    name: { fi: 'Näykkijäkilpikonna', sv: 'Snappsköldpadda', en: 'Common snapping turtle' },
+    fact: {
+      fi: 'Iso makean veden kilpikonna, jolla on vahvat leuat ja pitkä, sahalaitainen häntä. Puolustautuu puremalla.',
+      sv: 'En stor sötvattenssköldpadda med starka käkar och lång, sågtandad svans. Försvarar sig genom att bita.',
+      en: 'A large freshwater turtle with strong jaws and a long, saw-toothed tail. It defends itself by biting.',
+    },
+    photo: {
+      file: 'images/common-snapping-turtle.webp',
+      credit: 'Chuck Homler, Focus On Wildlife, CC BY-SA 4.0',
+      source: 'File:Snapping Turtle Heinz.png',
+    },
+  },
+  {
+    id: 'green-tree-python',
+    latin: 'Morelia viridis',
+    kind: 'reptile',
+    name: { fi: 'Vihreä puupyton', sv: 'Grön trädpyton', en: 'Green tree python' },
+    fact: {
+      fi: 'Kirkkaanvihreä sademetsän käärme, joka lepää oksalla kerälle kiertyneenä. Poikaset ovat keltaisia tai punaisia.',
+      sv: 'En klargrön regnskogsorm som vilar hoprullad på en gren. Ungarna är gula eller röda.',
+      en: 'A bright green rainforest snake that rests coiled over a branch. The young are yellow or red.',
+    },
+    photo: {
+      file: 'images/green-tree-python.webp',
+      credit: 'TarnishedPath, CC BY-SA 4.0',
+      source: 'File:M. viridis.jpg',
+    },
+  },
+  {
+    id: 'boyds-forest-dragon',
+    latin: 'Lophosaurus boydii',
+    kind: 'reptile',
+    name: { fi: 'Boydinmetsäagama', sv: 'Boyds skogsagam', en: 'Boyd\'s forest dragon' },
+    fact: {
+      fi: 'Sademetsän lisko, jolla on piikkiharja niskassa ja keltainen kurkkupussi. Siirtyy hiljaa puunrungon toiselle puolelle piiloon.',
+      sv: 'En regnskogsödla med taggkam i nacken och gul strupsäck. Smyger runt trädstammen för att gömma sig.',
+      en: 'A rainforest lizard with a spiny crest on its neck and a yellow throat pouch. It slips around the tree trunk to hide.',
+    },
+    photo: {
+      file: 'images/boyds-forest-dragon.webp',
+      credit: 'tjeales, CC BY-SA 4.0',
+      source: 'File:Lophosaurus boydii 111645882.jpg',
+    },
+  },
+  {
+    id: 'hawksbill-sea-turtle',
+    latin: 'Eretmochelys imbricata',
+    kind: 'reptile',
+    name: { fi: 'Karettikilpikonna', sv: 'Karettsköldpadda', en: 'Hawksbill sea turtle' },
+    fact: {
+      fi: 'Koralliriuttojen merikilpikonna, jolla on petolinnun nokkaa muistuttava suu. Syö sienieläimiä. Äärimmäisen uhanalainen.',
+      sv: 'En havssköldpadda på korallrev med en mun som liknar en rovfågels näbb. Äter svampdjur. Akut hotad.',
+      en: 'A sea turtle of coral reefs with a mouth like a hawk\'s bill. It eats sponges. It is critically endangered.',
+    },
+    photo: {
+      file: 'images/hawksbill-sea-turtle.webp',
+      credit: 'Thierry Caro, CC BY-SA 3.0',
+      source: 'File:Eretmochelys-imbricata-Kélonia-2.JPG',
+    },
+  },
 ];

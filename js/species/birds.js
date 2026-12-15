@@ -2046,4 +2046,146 @@ const BIRDS = [
       source: 'File:Merops ornatus - Centenary Lakes.jpg',
     },
   },
+  {
+    id: 'osprey',
+    latin: 'Pandion haliaetus',
+    kind: 'raptor',
+    name: { fi: 'Sääksi', sv: 'Fiskgjuse', en: 'Osprey' },
+    fact: {
+      fi: 'Kalaa syövä petolintu, jolla on valkoinen vatsa ja tumma silmäjuova. Syöksyy veteen jalat edellä.',
+      sv: 'En rovfågel som äter fisk, med vit buk och mörkt ögonstreck. Störtdyker med fötterna först.',
+      en: 'A fish-eating bird of prey with a white belly and a dark eye stripe. It plunges into the water feet first.',
+    },
+    photo: {
+      file: 'images/osprey.webp',
+      credit: 'Chuck Homler / Focus On Wildlife, CC BY-SA 4.0',
+      source: 'File:Osprey Perched Snag Heislerville.jpg',
+    },
+  },
+  {
+    id: 'tawny-owl',
+    latin: 'Strix aluco',
+    kind: 'owl',
+    name: { fi: 'Lehtopöllö', sv: 'Kattuggla', en: 'Tawny owl' },
+    fact: {
+      fi: 'Pyöreäpäinen pöllö, jolla on mustat silmät. Väri on ruskea tai harmaa. Huhuilee syys- ja kevätöinä värisevästi.',
+      sv: 'En rundhuvad uggla med svarta ögon, brun eller grå. Hoar med darrande röst under höst- och vårnätter.',
+      en: 'A round-headed owl with black eyes, brown or grey in colour. It gives a quavering hoot on autumn and spring nights.',
+    },
+    photo: {
+      file: 'images/tawny-owl.webp',
+      credit: 'Martin Mecnarowski, CC BY-SA 3.0',
+      source: 'File:Strix aluco 3 (Martin Mecnarowski).jpg',
+    },
+  },
+  {
+    id: 'long-tailed-tit',
+    latin: 'Aegithalos caudatus',
+    kind: 'tit',
+    name: { fi: 'Pyrstötiainen', sv: 'Stjärtmes', en: 'Long-tailed tit' },
+    fact: {
+      fi: 'Pieni, pallomainen lintu, jolla on hyvin pitkä pyrstö. Pohjolassa pää on kokonaan valkoinen. Liikkuu parvissa.',
+      sv: 'En liten, rund fågel med mycket lång stjärt. I Norden är huvudet helt vitt. Rör sig i flockar.',
+      en: 'A tiny, round bird with a very long tail. In the Nordic countries its head is all white. It moves in flocks.',
+    },
+    photo: {
+      file: 'images/long-tailed-tit.webp',
+      credit: 'GG Shrike, CC BY-SA 4.0',
+      source: 'File:Ополовник.jpg',
+    },
+  },
+  {
+    id: 'great-horned-owl',
+    latin: 'Bubo virginianus',
+    kind: 'owl',
+    name: { fi: 'Amerikanhuuhkaja', sv: 'Virginiauv', en: 'Great horned owl' },
+    fact: {
+      fi: 'Amerikan tutuin iso pöllö, jolla on korvatupsut, keltaiset silmät ja valkoinen kurkkulaikku.',
+      sv: 'Amerikas mest kända stora uggla, med örontofsar, gula ögon och vit strupfläck.',
+      en: 'The best-known large owl of the Americas, with ear tufts, yellow eyes and a white throat patch.',
+    },
+    photo: {
+      file: 'images/great-horned-owl.webp',
+      credit: 'Greg Hume, CC BY-SA 3.0',
+      source: 'File:Bubo virginianus 06.jpg',
+    },
+  },
+  {
+    id: 'brown-pelican',
+    latin: 'Pelecanus occidentalis',
+    kind: 'waterbird',
+    name: { fi: 'Ruskopelikaani', sv: 'Brun pelikan', en: 'Brown pelican' },
+    fact: {
+      fi: 'Rannikoiden pelikaani, joka syöksyy ilmasta mereen kalaa pyytämään. Useimmat muut pelikaanit kalastavat uiden.',
+      sv: 'En kustpelikan som störtdyker från luften efter fisk. De flesta andra pelikaner fiskar simmande.',
+      en: 'A pelican of the coasts that plunges from the air to catch fish. Most other pelicans fish while swimming.',
+    },
+    photo: {
+      file: 'images/brown-pelican.webp',
+      credit: 'Frank Schulenburg, CC BY-SA 4.0',
+      source: 'File:Brown pelican in flight (Bodega Bay).jpg',
+    },
+  },
+  {
+    id: 'roseate-spoonbill',
+    latin: 'Platalea ajaja',
+    kind: 'waterbird',
+    name: { fi: 'Ruusukapustahaikara', sv: 'Rosenskedstork', en: 'Roseate spoonbill' },
+    fact: {
+      fi: 'Vaaleanpunainen kahlaaja, jonka nokka on lusikan muotoinen. Väri tulee ravinnon äyriäisistä.',
+      sv: 'En rosa vadarfågel med skedformad näbb. Färgen kommer från kräftdjuren den äter.',
+      en: 'A pink wading bird with a spoon-shaped bill. Its colour comes from the crustaceans it eats.',
+    },
+    photo: {
+      file: 'images/roseate-spoonbill.webp',
+      credit: 'Mwanner, CC BY-SA 3.0',
+      source: 'File:Roseate Spoonbill - Myakka River State Park.jpg',
+    },
+  },
+  {
+    id: 'azure-kingfisher',
+    latin: 'Ceyx azureus',
+    name: { fi: 'Papuansinikalastaja', sv: 'Azurkungsfiskare', en: 'Azure kingfisher' },
+    fact: {
+      fi: 'Pieni kuningaskalastaja, jolla on syvänsininen selkä ja oranssi vatsa. Kalastaa varjoisilla puroilla ja joilla.',
+      sv: 'En liten kungsfiskare med djupblå rygg och orange buk. Fiskar vid skuggiga bäckar och floder.',
+      en: 'A small kingfisher with a deep blue back and an orange belly. It fishes along shady creeks and rivers.',
+    },
+    photo: {
+      file: 'images/azure-kingfisher.webp',
+      credit: 'JJ Harrison, CC BY 3.0',
+      source: 'File:Alcedo azurea - Julatten.jpg',
+    },
+  },
+  {
+    id: 'bush-stone-curlew',
+    latin: 'Burhinus grallarius',
+    name: { fi: 'Australianpaksujalka', sv: 'Stylttjockfot', en: 'Bush stone-curlew' },
+    fact: {
+      fi: 'Pitkäjalkainen maalintu, jolla on isot keltaiset silmät. Jähmettyy päivällä paikalleen ja huutaa öisin aavemaisesti.',
+      sv: 'En långbent markfågel med stora gula ögon. Står blickstilla på dagen och ropar spöklikt på natten.',
+      en: 'A long-legged ground bird with big yellow eyes. It freezes by day and gives eerie, wailing calls at night.',
+    },
+    photo: {
+      file: 'images/bush-stone-curlew.webp',
+      credit: 'Yu Chu Chin, CC BY 4.0',
+      source: 'File:Burhinus grallarius in Cleland Wildlife Park - 01.jpg',
+    },
+  },
+  {
+    id: 'palm-cockatoo',
+    latin: 'Probosciger aterrimus',
+    kind: 'parrot',
+    name: { fi: 'Palmukakadu', sv: 'Palmkakadua', en: 'Palm cockatoo' },
+    fact: {
+      fi: 'Iso tummanharmaa kakadu, jolla on komea töyhtö ja punaiset posket. Koiras rummuttaa puunrunkoa kepillä.',
+      sv: 'En stor mörkgrå kakadua med ståtlig tofs och röda kinder. Hanen trummar på trädstammen med en pinne.',
+      en: 'A large dark grey cockatoo with an impressive crest and red cheeks. The male drums on a tree trunk with a stick.',
+    },
+    photo: {
+      file: 'images/palm-cockatoo.webp',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Palm Cockatoo 0A2A7769.jpg',
+    },
+  },
 ];
