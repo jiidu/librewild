@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.17.0';
+const VERSION = '1.18.0';
 const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.18.0',
+    '479 uutta lajia, nyt 1059 lajia: 201 lintua, 50 nisäkästä, 30 matelijaa ja sammakkoeläintä, 60 kalaa, 64 hyönteistä ja 74 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa tikli, pyy, lapinpöllö, kuningaskalastaja, norppa, maitovalas, sarvivalas, harjus, holkeri, herhiläinen, kiiltomato, kullero, kavalakärpässieni, pakurikääpä ja rikkikääpä. 23 lajia sai oikean äänityksen. Nimet, joille ei löytynyt vakiintunutta lähdettä, on merkitty tarkistettaviksi',
+    '479 nya arter, nu 1059 arter: 201 fåglar, 50 däggdjur, 30 kräldjur och groddjur, 60 fiskar, 64 insekter och 74 växter och svampar från Finland, Sverige, Norge, USA och Australien. Bland dem finns steglits, järpe, lappuggla, kungsfiskare, vikare, vitval, narval, harr, håkäring, bålgeting, lysmask, smörbollar, lömsk flugsvamp, sprängticka och svavelticka. 23 arter fick en riktig inspelning. Namn utan en etablerad källa är märkta som under granskning',
+    '479 new species, 1059 in all: 201 birds, 50 mammals, 30 reptiles and amphibians, 60 fish, 64 insects and 74 plants and fungi from Finland, Sweden, Norway, the United States and Australia. They include the European goldfinch, hazel grouse, great grey owl, common kingfisher, ringed seal, beluga, narwhal, grayling, Greenland shark, European hornet, glow-worm, globeflower, death cap, chaga and chicken of the woods. 23 species got a real recording. Names with no established source are marked as under review',
+  ],
   [
     '1.17.0',
     'Pelin lopussa soi fanfaari ja ruudulle sataa konfettia: hyvästä tuloksesta iso fanfaari ja runsas konfettisade, muuten pienempi. Lajin oma ääni ei enää soi itsestään oikean vastauksen jälkeen, vaan sen voi kuunnella ääninapista',
