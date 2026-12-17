@@ -6,9 +6,9 @@ const VDATE = '17.12.2026';
 const CHANGES = [
   [
     '1.16.0',
-    'Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Vastausvaihtoehtojen leijunta on vaihdettu pehmeään hehkuun, joka toimii sulavasti kaikissa selaimissa. Kaikki otsikot hehkuvat kevyesti, ja juovavesimittarilla on uusi kuva',
-    'Plinget för rätt svar stiger ett tonsteg för varje rätt svar i rad. Svävandet hos svarsalternativen har ersatts av ett mjukt sken som fungerar smidigt i alla webbläsare, alla rubriker lyser svagt, och allmän skräddare har en ny bild',
-    'The correct-answer chime climbs a step with every correct answer in a row. The floating of the answer options is replaced by a soft glow that runs smoothly in every browser, all headings glow gently, and the common pond skater has a new photo',
+    'Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Leijunnan tilalla on uusia efektejä, jotka toimivat sulavasti kaikissa selaimissa: vastausvaihtoehdot liukuvat esiin vuorotellen, niiden yli kulkee valojuova ja reunat sykkivät vihreinä, otsikoissa kimaltaa valo ja taustalla leijuu lehtiä. Juovavesimittarilla on uusi kuva',
+    'Plinget för rätt svar stiger ett tonsteg för varje rätt svar i rad. Svävandet har ersatts av nya effekter som fungerar smidigt i alla webbläsare: svarsalternativen glider fram i tur och ordning, ett ljusstreck sveper över dem och kanterna pulserar i grönt, rubrikerna glittrar och löv svävar i bakgrunden. Allmän skräddare har en ny bild',
+    'The correct-answer chime climbs a step with every correct answer in a row. The floating is replaced by new effects that run smoothly in every browser: the answer options slide in one by one, a band of light sweeps across them and their borders pulse green, a light shimmers across the headings, and leaves drift in the background. The common pond skater has a new photo',
   ],
   [
     '1.15.0',
