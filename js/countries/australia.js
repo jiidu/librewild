@@ -267,4 +267,6 @@ const AUSTRALIA = [
   'rough-tree-fern',
   'pink-mulla-mulla',
   'manuka',
+  'ghost-fungus',
+  'devils-fingers',
 ];
