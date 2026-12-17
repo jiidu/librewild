@@ -6,9 +6,9 @@ const VDATE = '17.12.2026';
 const CHANGES = [
   [
     '1.16.0',
-    'Kielen ja alueen valinnassa soi hiljainen sademetsän taustaääni, jossa kuuluu tukaaneja ja ulvoja-apina. Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Leijunta on Firefoxissa nyt sulavaa, ja juovavesimittarilla on uusi kuva',
-    'I språk- och områdesvalet hörs ett tyst ljud från regnskogen med tukaner och en vrålapa. Plinget för rätt svar stiger ett tonsteg för varje rätt svar i rad. Svävandet är nu mjukt i Firefox, och allmän skräddare har en ny bild',
-    'A quiet rainforest ambience with toucans and a howler monkey plays while choosing the language and region. The correct-answer chime climbs a step with every correct answer in a row. The floating is now smooth in Firefox, and the common pond skater has a new photo',
+    'Kun aloitusnäkymää napauttaa ensimmäisen kerran, kuuluu lyhyt viidakkorummun pärinä. Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Vastausvaihtoehtojen ja Valitse alue -otsikon leijunta on vaihdettu pehmeään hehkuun, joka toimii sulavasti kaikissa selaimissa, ja juovavesimittarilla on uusi kuva',
+    'Första gången man trycker i startvyn hörs en kort djungeltrumma. Plinget för rätt svar stiger ett tonsteg för varje rätt svar i rad. Svävandet hos svarsalternativen och rubriken Välj område har ersatts av ett mjukt sken som fungerar smidigt i alla webbläsare, och allmän skräddare har en ny bild',
+    'The first tap in the start views plays a short jungle drum. The correct-answer chime climbs a step with every correct answer in a row. The floating of the answer options and the Choose a region heading is replaced by a soft glow that runs smoothly in every browser, and the common pond skater has a new photo',
   ],
   [
     '1.15.0',
