@@ -1429,4 +1429,290 @@ const FISH = [
       source: 'File:Choerodon fasciatus.jpg',
     },
   },
+  {
+    id: 'common-whitefish',
+    latin: 'Coregonus lavaretus',
+    name: { fi: 'Siika', sv: 'Sik', en: 'Common whitefish' },
+    fact: {
+      fi: 'Hopeinen lohikala, jolla on pieni pää ja rasvaevä. Arvostettu ruokakala järvissä ja Itämeressä.',
+      sv: 'En silverglänsande laxfisk med litet huvud och fettfena. En uppskattad matfisk i sjöar och i Östersjön.',
+      en: 'A silvery salmon relative with a small head and an adipose fin. A prized food fish in lakes and the Baltic Sea.',
+    },
+    photo: {
+      file: 'images/common-whitefish.webp',
+      credit: 'see Iduns kokbok, public domain',
+      source: 'File:Sik, Iduns kokbok.jpg',
+    },
+  },
+  {
+    id: 'european-sprat',
+    latin: 'Sprattus sprattus',
+    name: { fi: 'Kilohaili', sv: 'Skarpsill', en: 'European sprat' },
+    fact: {
+      fi: 'Pieni hopeinen parvikala, sillin sukulainen. Siitä tehdään anjovista ja savustettuja kilohaileja.',
+      sv: 'En liten silvrig stimfisk, släkt med sillen. Används till ansjovis och rökta skarpsillar.',
+      en: 'A small silvery schooling fish related to the herring. It is used for tinned and smoked sprats.',
+    },
+    photo: {
+      file: 'images/european-sprat.webp',
+      credit: 'andyjordan, CC BY 4.0',
+      source: 'File:Sprattus sprattus England.jpg',
+    },
+  },
+  {
+    id: 'silver-bream',
+    latin: 'Blicca bjoerkna',
+    name: { fi: 'Pasuri', sv: 'Björkna', en: 'Silver bream' },
+    fact: {
+      fi: 'Lattea, hopeinen särkikala, jonka evät ovat tyveltään punertavat. Muistuttaa nuorta lahnaa.',
+      sv: 'En hög, silvrig karpfisk med rödaktiga fenbaser. Liknar en ung braxen.',
+      en: 'A deep-bodied silvery carp fish with reddish fin bases. It looks like a young bream.',
+    },
+    photo: {
+      file: 'images/silver-bream.webp',
+      credit: 'Viridiflavus, CC BY-SA 3.0',
+      source: 'File:SilverBreamBliccaBjoerknaCropped.JPG',
+    },
+  },
+  {
+    id: 'common-dace',
+    latin: 'Leuciscus leuciscus',
+    name: { fi: 'Seipi', sv: 'Stäm', en: 'Common dace' },
+    fact: {
+      fi: 'Hoikka hopeinen särkikala, joka elää virtaavissa joissa.',
+      sv: 'En smal silvrig karpfisk som lever i strömmande vatten.',
+      en: 'A slim silvery member of the carp family that lives in flowing rivers.',
+    },
+    photo: {
+      file: 'images/common-dace.webp',
+      credit: 'Alexander Suvorov, public domain',
+      source: 'File:Leuciscus leuciscus.jpg',
+    },
+  },
+  {
+    id: 'common-rudd',
+    latin: 'Scardinius erythrophthalmus',
+    name: { fi: 'Sorva', sv: 'Sarv', en: 'Common rudd' },
+    fact: {
+      fi: 'Särjen näköinen kala, jolla on kirkkaanpunaiset evät ja kultainen silmä. Syö kasveja pinnan läheltä.',
+      sv: 'En mörtliknande fisk med klarröda fenor och gyllene öga. Äter växter nära ytan.',
+      en: 'A roach-like fish with bright red fins and a golden eye. It eats plants near the surface.',
+    },
+    photo: {
+      file: 'images/common-rudd.webp',
+      credit: 'George Chernilevsky, public domain',
+      source: 'File:Scardinius erythropthalmus 2009 G1.jpg',
+    },
+  },
+  {
+    id: 'vimba-bream',
+    latin: 'Vimba vimba',
+    name: { fi: 'Vimpa', sv: 'Vimma', en: 'Vimba bream' },
+    fact: {
+      fi: 'Särkikala, jolla on ulkoneva kuono. Kutuaikaan koiraan vatsa muuttuu oranssiksi.',
+      sv: 'En karpfisk med utskjutande nos. Under leken blir hanens buk orange.',
+      en: 'A carp fish with a protruding snout. In the spawning season the male\'s belly turns orange.',
+    },
+    photo: {
+      file: 'images/vimba-bream.webp',
+      credit: 'Tokic, CC BY-SA 2.5',
+      source: 'File:Vimba vimba.jpg',
+    },
+  },
+  {
+    id: 'gudgeon',
+    latin: 'Gobio gobio',
+    name: { fi: 'Törö', sv: 'Sandkrypare', en: 'Gudgeon' },
+    fact: {
+      fi: 'Pieni pohjakala, jolla on suupielissä kaksi viiksisäiettä. Elää hiekkapohjilla.',
+      sv: 'En liten bottenfisk med två skäggtömmar vid munnen. Lever på sandbottnar.',
+      en: 'A small bottom-living fish with two barbels at the corners of its mouth. It lives on sandy beds.',
+    },
+    photo: {
+      file: 'images/gudgeon.webp',
+      credit: 'Piet Spaans, CC BY-SA 3.0',
+      source: 'File:Riviergrondel.jpg',
+    },
+  },
+  {
+    id: 'stone-loach',
+    latin: 'Barbatula barbatula',
+    name: { fi: 'Kivennuoliainen', sv: 'Grönling', en: 'Stone loach' },
+    fact: {
+      fi: 'Pieni, laikukas pohjakala, jolla on kuusi viiksisäiettä. Piiloutuu päivisin kivien alle.',
+      sv: 'En liten fläckig bottenfisk med sex skäggtömmar. Gömmer sig under stenar på dagen.',
+      en: 'A small, mottled bottom fish with six barbels. It hides under stones by day.',
+    },
+    photo: {
+      file: 'images/stone-loach.webp',
+      credit: 'Michal Maňas, CC BY 3.0',
+      source: 'File:Barbatula barbatula.jpg',
+    },
+  },
+  {
+    id: 'european-bullhead',
+    latin: 'Cottus gobio',
+    name: { fi: 'Kivisimppu', sv: 'Stensimpa', en: 'European bullhead' },
+    fact: {
+      fi: 'Leveäpäinen pikkukala, joka lepää purojen kivien välissä. Koiras vartioi mätiä.',
+      sv: 'En bredhövdad liten fisk som vilar mellan stenar i bäckar. Hanen vaktar rommen.',
+      en: 'A small broad-headed fish that rests between stones in streams. The male guards the eggs.',
+    },
+    photo: {
+      file: 'images/european-bullhead.webp',
+      credit: 'Hans Hillewaert, CC BY-SA 4.0',
+      source: 'File:Cottus gobio (in situ).jpg',
+    },
+  },
+  {
+    id: 'common-ling',
+    latin: 'Molva molva',
+    name: { fi: 'Molva', sv: 'Långa', en: 'Common ling' },
+    fact: {
+      fi: 'Pitkä, ankeriasmainen turskakala, jolla on viiksisäie leuassa. Elää syvällä kallioisilla pohjilla.',
+      sv: 'En lång, ålliknande torskfisk med skäggtöm på hakan. Lever djupt på klippbottnar.',
+      en: 'A long, eel-like member of the cod family with a chin barbel. It lives deep over rocky seabeds.',
+    },
+    photo: {
+      file: 'images/common-ling.webp',
+      credit: 'Krüger, public domain',
+      source: 'File:Molva molva.png',
+    },
+  },
+  {
+    id: 'small-spotted-catshark',
+    latin: 'Scyliorhinus canicula',
+    kind: 'shark',
+    name: { fi: 'Pistepunahai', sv: 'Småfläckig rödhaj', en: 'Small-spotted catshark' },
+    fact: {
+      fi: 'Pieni, tiheästi täplikäs hai. Munii kotelomaisia munia, joita kutsutaan merenneidon kukkaroiksi.',
+      sv: 'En liten, tätt prickig haj. Lägger äggkapslar som kallas sjöjungfruns handväskor.',
+      en: 'A small, densely spotted shark. It lays egg cases known as mermaid\'s purses.',
+    },
+    photo: {
+      file: 'images/small-spotted-catshark.webp',
+      credit: 'Ernstla, CC BY-SA 2.5',
+      source: 'File:Kleingefleckter Katzenhai.jpg',
+    },
+  },
+  {
+    id: 'smallmouth-bass',
+    latin: 'Micropterus dolomieu',
+    name: { fi: 'Pikkubassi', sv: 'Svartabborre', en: 'Smallmouth bass' },
+    fact: {
+      fi: 'Ruskeanvihreä ahvenkala, jolla on tummat pystyraidat. Viihtyy kirkkaissa ja kivisissä joissa.',
+      sv: 'En brungrön abborrfisk med mörka lodränder. Trivs i klara, steniga floder.',
+      en: 'A brown-green perch-like fish with dark vertical bars. It likes clear, rocky rivers.',
+    },
+    photo: {
+      file: 'images/smallmouth-bass.webp',
+      credit: 'Eric Engbretson, U.S. Fish and Wildlife Service, public domain',
+      source: 'File:Micropterus dolomieu.jpg',
+    },
+  },
+  {
+    id: 'striped-bass',
+    latin: 'Morone saxatilis',
+    name: { fi: 'Juovabassi', sv: 'Strimmig havsabborre', en: 'Striped bass' },
+    fact: {
+      fi: 'Hopeinen kala, jonka kyljissä on tummia pitkittäisraitoja. Nousee merestä jokiin kutemaan.',
+      sv: 'En silvrig fisk med mörka längsränder på sidorna. Går upp från havet i floder för att leka.',
+      en: 'A silvery fish with dark stripes along its sides. It swims up rivers from the sea to spawn.',
+    },
+    photo: {
+      file: 'images/striped-bass.webp',
+      credit: 'Steven G. Johnson, CC BY-SA 3.0',
+      source: 'File:Striped bass, Boston Aquarium.JPG',
+    },
+  },
+  {
+    id: 'black-crappie',
+    latin: 'Pomoxis nigromaculatus',
+    name: { fi: 'Mustapilkkuahven', sv: 'Svart solabborre', en: 'Black crappie' },
+    fact: {
+      fi: 'Litteä, hopeinen ahvenkala, jonka pinnassa on mustia pilkkuja. Liikkuu parvina.',
+      sv: 'En platt, silvrig abborrfisk med svarta prickar. Rör sig i stim.',
+      en: 'A flat, silvery sunfish covered in black speckles. It moves in schools.',
+    },
+    photo: {
+      file: 'images/black-crappie.webp',
+      credit: 'USFWS Mountain-Prairie, public domain',
+      source: 'File:Black Crappie (Pomoxis nigromaculatus) (53084649608).jpg',
+    },
+  },
+  {
+    id: 'lake-trout',
+    latin: 'Salvelinus namaycush',
+    name: { fi: 'Harmaanieriä', sv: 'Kanadaröding', en: 'Lake trout' },
+    fact: {
+      fi: 'Iso nieriä, jonka tumman kyljen peittävät vaaleat täplät. Elää kylmissä ja syvissä järvissä.',
+      sv: 'En stor röding vars mörka sidor är täckta av ljusa prickar. Lever i kalla, djupa sjöar.',
+      en: 'A large char with pale spots covering its dark sides. It lives in cold, deep lakes.',
+    },
+    photo: {
+      file: 'images/lake-trout.webp',
+      credit: 'Knepp Timothy, U.S. Fish and Wildlife Service, public domain',
+      source: 'File:Lake trout fishes salvelinus namaycush.jpg',
+    },
+  },
+  {
+    id: 'bowfin',
+    latin: 'Amia calva',
+    name: { fi: 'Amia', sv: 'Bågfena', en: 'Bowfin' },
+    fact: {
+      fi: 'Ikivanha kala, jonka pitkä selkäevä ulottuu lähes koko selän mittaiseksi. Voi hengittää ilmaa.',
+      sv: 'En urgammal fisk med lång ryggfena längs nästan hela ryggen. Kan andas luft.',
+      en: 'An ancient fish with a long back fin that runs almost the whole length of its back. It can breathe air.',
+    },
+    photo: {
+      file: 'images/bowfin.webp',
+      credit: 'Stan Shebs, CC BY-SA 3.0',
+      source: 'File:Amia calva 4.jpg',
+    },
+  },
+  {
+    id: 'australian-bass',
+    latin: 'Percalates novemaculeata',
+    name: { fi: 'Australianbassi (tarkistettavana)', sv: 'Australisk bass (under granskning)', en: 'Australian bass' },
+    fact: {
+      fi: 'Pronssinruskea ahvenkala Itä-Australian joista. Vaeltaa talvella jokisuistoihin kutemaan.',
+      sv: 'En bronsbrun abborrfisk från floder i östra Australien. Vandrar till flodmynningarna för att leka på vintern.',
+      en: 'A bronze-brown perch-like fish from rivers in eastern Australia. It migrates to estuaries to spawn in winter.',
+    },
+    photo: {
+      file: 'images/australian-bass.webp',
+      credit: 'Codman at en.wikipedia, CC BY-SA 3.0',
+      source: 'File:Australian bass 2.jpg',
+    },
+  },
+  {
+    id: 'potato-grouper',
+    latin: 'Epinephelus tukula',
+    name: { fi: 'Hiilimeriahven', sv: 'Potatisgrouper', en: 'Potato grouper' },
+    fact: {
+      fi: 'Iso meriahven, jonka kyljissä on suuria tummia perunanmuotoisia läikkiä. Utelias sukeltajia kohtaan.',
+      sv: 'En stor havsabborre med stora mörka potatisformade fläckar. Nyfiken på dykare.',
+      en: 'A large grouper with big dark potato-shaped blotches. It is curious about divers.',
+    },
+    photo: {
+      file: 'images/potato-grouper.webp',
+      credit: 'Richard Ling, CC BY-SA 2.0',
+      source: 'File:Epinephelus tukula is cleaned by two Labroides dimidiatus.jpg',
+    },
+  },
+  {
+    id: 'giant-trevally',
+    latin: 'Caranx ignobilis',
+    name: { fi: 'Jättipiikkimakrilli', sv: 'Jättetaggmakrill (under granskning)', en: 'Giant trevally' },
+    fact: {
+      fi: 'Iso, hopeinen petokala, joka voi hypätä vedestä napatakseen lintuja.',
+      sv: 'En stor silvrig rovfisk som kan hoppa ur vattnet för att fånga fåglar.',
+      en: 'A large silvery predator that can leap out of the water to catch birds.',
+    },
+    photo: {
+      file: 'images/giant-trevally.webp',
+      credit: 'Dr. Dwayne Meadows, NOAA/NMFS/OPR, public domain',
+      source: 'File:Caranx ignobilis.jpg',
+    },
+  },
 ];

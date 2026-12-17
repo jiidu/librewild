@@ -1254,4 +1254,36 @@ const REPTILES_AMPHIBIANS = [
       source: 'File:Natator depressus in Australia 338715379.jpg',
     },
   },
+  {
+    id: 'mulga-snake',
+    latin: 'Pseudechis australis',
+    kind: 'reptile',
+    name: { fi: 'Mulgakäärme (tarkistettavana)', sv: 'Mulgaorm (under granskning)', en: 'Mulga snake' },
+    fact: {
+      fi: 'Iso, ruskea myrkkykäärme Australian sisämaasta. Kestää muiden käärmeiden myrkkyä ja syö niitä.',
+      sv: 'En stor brun giftorm från Australiens inland. Tål andra ormars gift och äter dem.',
+      en: 'A large brown venomous snake of inland Australia. It resists other snakes\' venom and eats them.',
+    },
+    photo: {
+      file: 'images/mulga-snake.webp',
+      credit: 'Sirrob01, CC0',
+      source: 'File:Eastern Brown Snake - Australian Zoo QLD (cropped).jpg',
+    },
+  },
+  {
+    id: 'olive-python',
+    latin: 'Liasis olivaceus',
+    kind: 'reptile',
+    name: { fi: 'Oliivipyton (tarkistettavana)', sv: 'Olivpyton (under granskning)', en: 'Olive python' },
+    fact: {
+      fi: 'Iso oliivinruskea pyton, joka voi kasvaa yli neljän metrin pituiseksi. Väijyy saalista vesistöjen lähellä.',
+      sv: 'En stor olivbrun pyton som kan bli över fyra meter lång. Ligger på lur efter byten nära vatten.',
+      en: 'A large olive-brown python that can grow over four metres long. It ambushes prey near water.',
+    },
+    photo: {
+      file: 'images/olive-python.webp',
+      credit: 'Max Tibby, CC0',
+      source: 'File:Liasis olivaceus 188042979.jpg',
+    },
+  },
 ];
