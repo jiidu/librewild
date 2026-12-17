@@ -137,20 +137,23 @@ function fxBell(ctx, freq, start) {
   fxNote(ctx, freq * 5.4, start, 0.07, 0.01, 'sine');
 }
 
-/* correct answer: a quick, high "ding-ding" up a fifth. The first note is picked at random
-   between C6 and E6, and a streak lifts it a little (at most to G6), so it never sounds low.
-   From the fourth correct answer in a row on, a third note an octave above the first is added. */
+/* correct answer: a quick, high "ding-ding" up a major third. Every correct answer in a row
+   climbs one step up a pentatonic scale from C6, so a streak can be heard rising; it tops out
+   at C7 and starts again from C6 after a miss. A tiny random detune keeps it from sounding
+   exactly the same every time. From the fourth correct answer in a row on, a third note an
+   octave above the first is added. */
 function playCorrectFx(streak) {
   if (!SFX)
     return;
   const ctx = fxContext();
   if (!ctx)
     return;
-  const steps = [0, 2, 4];
-  const lift = Math.min(streak || 0, 3);
-  const base = semitones(1047, steps[Math.floor(Math.random() * steps.length)] + lift);
+  const steps = [0, 2, 4, 7, 9, 12];
+  const step = steps[Math.min(streak || 0, steps.length - 1)];
+  const detune = (Math.random() - 0.5) * 0.3;
+  const base = semitones(1047, step + detune);
   fxBell(ctx, base, 0);
-  fxBell(ctx, semitones(base, 7), 0.08);
+  fxBell(ctx, semitones(base, 4), 0.08);
   if (streak >= 3)
     fxBell(ctx, semitones(base, 12), 0.16);
 }
