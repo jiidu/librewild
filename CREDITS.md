@@ -68,6 +68,7 @@ Licence texts: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [CC BY
 
 Species without a recording have no sound in the game.
 
+
 ## Photos
 
 The photos in `images/` come from [Wikimedia Commons](https://commons.wikimedia.org/) and are distributed under their own licences, not under the GPL. They are scaled down to 800 px wide and converted to WebP. Some are cropped to the game's 4:3 frame, and some tall or very wide photos are set on a plain or blurred background of the same photo to fill the frame; they are otherwise unchanged. Where the file page names no author, the uploader is credited.
@@ -519,7 +520,7 @@ The photos in `images/` come from [Wikimedia Commons](https://commons.wikimedia.
 | Pyöreälehtikihokki (Round-leaved sundew, *Drosera rotundifolia*) | `images/round-leaved-sundew.webp` | Alan Rockefeller | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Drosera rotundifolia Ohio.jpg](https://commons.wikimedia.org/wiki/File:Drosera_rotundifolia_Ohio.jpg) |
 | Raate (Bogbean, *Menyanthes trifoliata*) | `images/bogbean.webp` | Arnstein Rønning | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Menyanthes trifoliata Bukkeblad.JPG](https://commons.wikimedia.org/wiki/File:Menyanthes_trifoliata_Bukkeblad.JPG) |
 | Lehtohepokatti (Great green bush-cricket, *Tettigonia viridissima*) | `images/great-green-bush-cricket.webp` | Didier Descouens | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [(MHNT) Tettigonia viridissima on Avena fatua.jpg](https://commons.wikimedia.org/wiki/File:(MHNT)_Tettigonia_viridissima_on_Avena_fatua.jpg) |
-| Juovavesimittari (Common pond skater, *Gerris lacustris*) | `images/common-pond-skater.webp` | James K. Lindsey | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Gerris.lacustris.couple.jpg](https://commons.wikimedia.org/wiki/File:Gerris.lacustris.couple.jpg) |
+| Juovavesimittari (Common pond skater, *Gerris lacustris*) | `images/common-pond-skater.webp` | Hans Hillewaert | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Gerris lacustris (landing).jpg](https://commons.wikimedia.org/wiki/File:Gerris_lacustris_(landing).jpg) |
 | Isosiilikäs (Garden tiger moth, *Arctia caja*) | `images/garden-tiger-moth.webp` | B. Schoenmakers | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Arctia caja (Erebidae) - (imago), Lamoille (VT), United States.jpg](https://commons.wikimedia.org/wiki/File:Arctia_caja_(Erebidae)_-_(imago),_Lamoille_(VT),_United_States.jpg) |
 | Amerikanhuuhkaja (Great horned owl, *Bubo virginianus*) | `images/great-horned-owl.webp` | Greg Hume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Bubo virginianus 06.jpg](https://commons.wikimedia.org/wiki/File:Bubo_virginianus_06.jpg) |
 | Ruskopelikaani (Brown pelican, *Pelecanus occidentalis*) | `images/brown-pelican.webp` | Frank Schulenburg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Brown pelican in flight (Bodega Bay).jpg](https://commons.wikimedia.org/wiki/File:Brown_pelican_in_flight_(Bodega_Bay).jpg) |

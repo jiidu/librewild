@@ -563,6 +563,26 @@ document.addEventListener('keydown', e => {
 setSFX(store.get('lv-sfx', true));
 applyTexts();
 
+/* a few faint leaves drifting down the background, each with its own place,
+   size, speed and starting point. The animation is in style.css (#leaves). */
+function addBackgroundLeaves() {
+  const box = document.createElement('div');
+  box.id = 'leaves';
+  box.setAttribute('aria-hidden', 'true');
+  const count = 7;
+  for (let i = 0; i < count; i++) {
+    const leaf = document.createElement('span');
+    const time = 22 + Math.random() * 16;
+    leaf.style.left = `${(i + Math.random() * 0.8) * (100 / count)}%`;
+    leaf.style.setProperty('--size', `${(14 + Math.random() * 14).toFixed(0)}px`);
+    leaf.style.setProperty('--time', `${time.toFixed(1)}s`);
+    leaf.style.setProperty('--delay', `${(-Math.random() * time).toFixed(1)}s`);
+    box.appendChild(leaf);
+  }
+  document.body.appendChild(box);
+}
+addBackgroundLeaves();
+
 if (PRESET) {
   renderCountry();
   view('countryView');
