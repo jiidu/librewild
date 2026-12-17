@@ -4643,7 +4643,7 @@ const BIRDS = [
     id: 'australasian-swamphen',
     latin: 'Porphyrio melanotus',
     kind: 'waterbird',
-    name: { fi: 'Australianpurppurakana', sv: 'Australisk purpurhöna', en: 'Australasian swamphen' },
+    name: { fi: 'Australianpurppurakana (tarkistettavana)', sv: 'Australisk purpurhöna', en: 'Australasian swamphen' },
     fact: {
       fi: 'Sinivioletti kana, jolla on punainen nokka ja otsakilpi sekä pitkät varpaat. Elää kosteikkojen reunoilla.',
       sv: 'En blålila höna med röd näbb och pannsköld och långa tår. Lever i kanten av våtmarker.',

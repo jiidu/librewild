@@ -1425,7 +1425,7 @@ const INSECTS = [
     id: 'black-swallowtail',
     latin: 'Papilio polyxenes',
     kind: 'butterfly',
-    name: { fi: 'Mustaritariperhonen', sv: 'Svart makaonfjäril', en: 'Black swallowtail' },
+    name: { fi: 'Mustaritariperhonen (tarkistettavana)', sv: 'Svart makaonfjäril (under granskning)', en: 'Black swallowtail' },
     fact: {
       fi: 'Musta ritariperhonen, jonka siivissä on keltaisia täplärivejä ja sinistä. Toukat syövät porkkanan ja tillin lehtiä.',
       sv: 'En svart makaonfjäril med rader av gula prickar och blått på vingarna. Larverna äter morots- och dillblad.',
@@ -1441,7 +1441,7 @@ const INSECTS = [
     id: 'giant-swallowtail',
     latin: 'Papilio cresphontes',
     kind: 'butterfly',
-    name: { fi: 'Jättiritariperhonen', sv: 'Jättemakaonfjäril', en: 'Giant swallowtail' },
+    name: { fi: 'Jättiritariperhonen (tarkistettavana)', sv: 'Jättemakaonfjäril (under granskning)', en: 'Giant swallowtail' },
     fact: {
       fi: 'Pohjois-Amerikan suurin perhonen, musta ja keltainen. Toukka näyttää linnun ulosteelta.',
       sv: 'Nordamerikas största fjäril, svart och gul. Larven ser ut som fågelspillning.',
@@ -1457,7 +1457,7 @@ const INSECTS = [
     id: 'zebra-swallowtail',
     latin: 'Eurytides marcellus',
     kind: 'butterfly',
-    name: { fi: 'Seepraritariperhonen', sv: 'Zebramakaonfjäril', en: 'Zebra swallowtail' },
+    name: { fi: 'Seepraritariperhonen (tarkistettavana)', sv: 'Zebramakaonfjäril (under granskning)', en: 'Zebra swallowtail' },
     fact: {
       fi: 'Mustavalkoraitainen ritariperhonen, jolla on pitkät pyrstöt takasiivissä.',
       sv: 'En svartvitrandig makaonfjäril med långa stjärtspröt på bakvingarna.',
@@ -1473,7 +1473,7 @@ const INSECTS = [
     id: 'viceroy',
     latin: 'Limenitis archippus',
     kind: 'butterfly',
-    name: { fi: 'Varakuningas', sv: 'Vicekung', en: 'Viceroy' },
+    name: { fi: 'Varakuningas (tarkistettavana)', sv: 'Vicekung (under granskning)', en: 'Viceroy' },
     fact: {
       fi: 'Oranssi ja musta perhonen, joka näyttää monarkkiperhoselta. Takasiipien poikki kulkee musta juova, jota monarkilla ei ole.',
       sv: 'En orange och svart fjäril som liknar monarkfjärilen. Ett svart band går tvärs över bakvingarna, vilket monarken saknar.',
@@ -1489,7 +1489,7 @@ const INSECTS = [
     id: 'io-moth',
     latin: 'Automeris io',
     kind: 'butterfly',
-    name: { fi: 'Iokehrääjä', sv: 'Iospinnare', en: 'Io moth' },
+    name: { fi: 'Iokehrääjä (tarkistettavana)', sv: 'Iospinnare (under granskning)', en: 'Io moth' },
     fact: {
       fi: 'Keltainen yöperhonen, jonka takasiivissä on suuret silmätäplät. Toukan piikit polttavat kuin nokkonen.',
       sv: 'En gul nattfjäril med stora ögonfläckar på bakvingarna. Larvens taggar bränns som nässlor.',
@@ -1505,7 +1505,7 @@ const INSECTS = [
     id: 'rosy-maple-moth',
     latin: 'Dryocampa rubicunda',
     kind: 'butterfly',
-    name: { fi: 'Ruusuvaahterakehrääjä', sv: 'Rosa lönnspinnare', en: 'Rosy maple moth' },
+    name: { fi: 'Ruusuvaahterakehrääjä (tarkistettavana)', sv: 'Rosa lönnspinnare (under granskning)', en: 'Rosy maple moth' },
     fact: {
       fi: 'Pörröinen pieni yöperhonen, joka on vaaleanpunainen ja keltainen kuin karkki. Toukat syövät vaahteran lehtiä.',
       sv: 'En luden liten nattfjäril som är rosa och gul som godis. Larverna äter lönnblad.',
@@ -1520,7 +1520,7 @@ const INSECTS = [
   {
     id: 'carolina-mantis',
     latin: 'Stagmomantis carolina',
-    name: { fi: 'Karolinanrukoilijasirkka', sv: 'Karolinabönsyrsa', en: 'Carolina mantis' },
+    name: { fi: 'Karolinanrukoilijasirkka (tarkistettavana)', sv: 'Karolinabönsyrsa (under granskning)', en: 'Carolina mantis' },
     fact: {
       fi: 'Harmaa tai vihreä rukoilijasirkka, joka odottaa saalista liikkumatta etujalat koukussa.',
       sv: 'En grå eller grön bönsyrsa som väntar orörligt på byten med frambenen böjda.',
@@ -1535,7 +1535,7 @@ const INSECTS = [
   {
     id: 'eastern-lubber-grasshopper',
     latin: 'Romalea microptera',
-    name: { fi: 'Idänkömpelösirkka', sv: 'Östlig lubbergräshoppa', en: 'Eastern lubber grasshopper' },
+    name: { fi: 'Idänkömpelösirkka (tarkistettavana)', sv: 'Östlig lubbergräshoppa (under granskning)', en: 'Eastern lubber grasshopper' },
     fact: {
       fi: 'Iso, kömpelö ja huonosti lentävä heinäsirkka, joka on keltainen, musta ja punainen. Uhattuna se sihisee ja vaahtoaa.',
       sv: 'En stor, klumpig gräshoppa som flyger dåligt, gul, svart och röd. När den hotas väser den och löddrar.',
@@ -1551,7 +1551,7 @@ const INSECTS = [
     id: 'ebony-jewelwing',
     latin: 'Calopteryx maculata',
     kind: 'dragonfly',
-    name: { fi: 'Mustaneidonkorento', sv: 'Ebenholtsjungfruslända', en: 'Ebony jewelwing' },
+    name: { fi: 'Mustaneidonkorento (tarkistettavana)', sv: 'Ebenholtsjungfruslända (under granskning)', en: 'Ebony jewelwing' },
     fact: {
       fi: 'Neidonkorento, jolla on mustat siivet ja metallinvihreä ruumis. Lepattaa varjoisten purojen varsilla.',
       sv: 'En jungfruslända med svarta vingar och metallgrön kropp. Fladdrar längs skuggiga bäckar.',
@@ -1582,7 +1582,7 @@ const INSECTS = [
     id: 'richmond-birdwing',
     latin: 'Ornithoptera richmondia',
     kind: 'butterfly',
-    name: { fi: 'Richmondinlintusiipi', sv: 'Richmondfågelvinge', en: 'Richmond birdwing' },
+    name: { fi: 'Richmondinlintusiipi (tarkistettavana)', sv: 'Richmondfågelvinge (under granskning)', en: 'Richmond birdwing' },
     fact: {
       fi: 'Suuri lintusiipiperhonen, jonka koiras on mustan ja smaragdinvihreän kirjava. Toukat syövät vain yhtä köynnöslajia.',
       sv: 'En stor fågelvingefjäril där hanen är svart och smaragdgrön. Larverna äter bara en enda klätterväxt.',
@@ -1598,7 +1598,7 @@ const INSECTS = [
     id: 'common-crow-butterfly',
     latin: 'Euploea core',
     kind: 'butterfly',
-    name: { fi: 'Varisperhonen', sv: 'Kråkfjäril', en: 'Common crow butterfly' },
+    name: { fi: 'Varisperhonen (tarkistettavana)', sv: 'Kråkfjäril (under granskning)', en: 'Common crow butterfly' },
     fact: {
       fi: 'Ruskeanmusta perhonen, jonka siipien reunoissa on valkoisia täpliä. Myrkyllinen linnuille, kuten monarkkikin.',
       sv: 'En brunsvart fjäril med vita prickar längs vingkanterna. Giftig för fåglar, precis som monarken.',
@@ -1614,7 +1614,7 @@ const INSECTS = [
     id: 'bogong-moth',
     latin: 'Agrotis infusa',
     kind: 'butterfly',
-    name: { fi: 'Bogongyökkönen', sv: 'Bogongfly', en: 'Bogong moth' },
+    name: { fi: 'Bogongyökkönen (tarkistettavana)', sv: 'Bogongfly (under granskning)', en: 'Bogong moth' },
     fact: {
       fi: 'Ruskea yöperhonen, joka muuttaa miljoonina Australian Alpeille kesäksi ja suunnistaa tähtien avulla.',
       sv: 'En brun nattfjäril som flyttar i miljoner till de australiska Alperna över sommaren och navigerar efter stjärnorna.',
@@ -1629,7 +1629,7 @@ const INSECTS = [
   {
     id: 'giant-burrowing-cockroach',
     latin: 'Macropanesthia rhinoceros',
-    name: { fi: 'Jättikaivajatorakka', sv: 'Jättegrävkackerlacka', en: 'Giant burrowing cockroach' },
+    name: { fi: 'Jättikaivajatorakka (tarkistettavana)', sv: 'Jättegrävkackerlacka (under granskning)', en: 'Giant burrowing cockroach' },
     fact: {
       fi: 'Maailman painavin torakka, joka voi elää kymmenen vuotta. Kaivaa maahan metrin syvyisen kolon ja syö kuolleita lehtiä.',
       sv: 'Världens tyngsta kackerlacka, som kan bli tio år. Gräver en meterdjup håla och äter döda löv.',
@@ -1644,7 +1644,7 @@ const INSECTS = [
   {
     id: 'red-bull-ant',
     latin: 'Myrmecia gulosa',
-    name: { fi: 'Punahärkämuurahainen', sv: 'Röd bulldoggsmyra', en: 'Red bull ant' },
+    name: { fi: 'Punahärkämuurahainen (tarkistettavana)', sv: 'Röd bulldoggsmyra (under granskning)', en: 'Red bull ant' },
     fact: {
       fi: 'Iso punamusta muurahainen, jolla on pitkät hampaiset leuat ja kipeä pisto. Hyppää ja näkee hyvin.',
       sv: 'En stor rödsvart myra med långa tandade käkar och smärtsamt stick. Hoppar och ser bra.',
@@ -1659,7 +1659,7 @@ const INSECTS = [
   {
     id: 'giant-rainforest-mantis',
     latin: 'Hierodula majuscula',
-    name: { fi: 'Sademetsänrukoilijasirkka', sv: 'Regnskogsbönsyrsa', en: 'Giant rainforest mantis' },
+    name: { fi: 'Sademetsänrukoilijasirkka (tarkistettavana)', sv: 'Regnskogsbönsyrsa (under granskning)', en: 'Giant rainforest mantis' },
     fact: {
       fi: 'Iso vihreä rukoilijasirkka, joka saalistaa hyönteisiä ja joskus jopa pieniä liskoja.',
       sv: 'En stor grön bönsyrsa som fångar insekter och ibland till och med små ödlor.',
@@ -1675,7 +1675,7 @@ const INSECTS = [
     id: 'siamese-rhinoceros-beetle',
     latin: 'Xylotrupes ulysses',
     kind: 'beetle',
-    name: { fi: 'Haarasarvikuoriainen', sv: 'Siamesisk noshörningsbagge', en: 'Siamese rhinoceros beetle' },
+    name: { fi: 'Haarasarvikuoriainen (tarkistettavana)', sv: 'Siamesisk noshörningsbagge (under granskning)', en: 'Siamese rhinoceros beetle' },
     fact: {
       fi: 'Iso, kiiltävä ruskea kuoriainen. Koiraalla on haarautuvat sarvet, joilla se kampeaa kilpailijat oksalta.',
       sv: 'En stor, glänsande brun skalbagge. Hanen har grenade horn som den bänder ner rivaler från grenen med.',

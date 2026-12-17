@@ -2024,7 +2024,7 @@ const MAMMALS = [
     id: 'california-ground-squirrel',
     latin: 'Otospermophilus beecheyi',
     kind: 'rodent',
-    name: { fi: 'Kalifornianmaaorava', sv: 'Kalifornisk jordekorre', en: 'California ground squirrel' },
+    name: { fi: 'Kalifornianmaaorava (tarkistettavana)', sv: 'Kalifornisk jordekorre (under granskning)', en: 'California ground squirrel' },
     fact: {
       fi: 'Täpläselkäinen maaorava, joka elää yhdyskunnissa koloissa. Lämmittää häntäänsä pelotellakseen kalkkarokäärmeitä.',
       sv: 'En prickryggig jordekorre som lever i kolonier i hålor. Värmer upp svansen för att skrämma skallerormar.',
@@ -2040,7 +2040,7 @@ const MAMMALS = [
     id: 'american-red-squirrel',
     latin: 'Tamiasciurus hudsonicus',
     kind: 'rodent',
-    name: { fi: 'Kanadanpunaorava', sv: 'Amerikansk röd ekorre', en: 'American red squirrel' },
+    name: { fi: 'Kanadanpunaorava (tarkistettavana)', sv: 'Amerikansk röd ekorre (under granskning)', en: 'American red squirrel' },
     fact: {
       fi: 'Pieni punaruskea orava, jolla on valkoinen silmärengas. Kerää käpyjä suuriin kasoihin ja puolustaa niitä äänekkäästi.',
       sv: 'En liten rödbrun ekorre med vit ring runt ögat. Samlar kottar i stora högar och försvarar dem högljutt.',
@@ -2056,7 +2056,7 @@ const MAMMALS = [
     id: 'fox-squirrel',
     latin: 'Sciurus niger',
     kind: 'rodent',
-    name: { fi: 'Kettuorava', sv: 'Östlig rävekorre', en: 'Fox squirrel' },
+    name: { fi: 'Kettuorava (tarkistettavana)', sv: 'Östlig rävekorre', en: 'Fox squirrel' },
     fact: {
       fi: 'Pohjois-Amerikan suurin puuorava, väriltään usein oranssinruskea. Kätkee pähkinöitä maahan.',
       sv: 'Nordamerikas största trädekorre, ofta orangebrun. Gömmer nötter i marken.',
@@ -2072,7 +2072,7 @@ const MAMMALS = [
     id: 'collared-peccary',
     latin: 'Dicotyles tajacu',
     kind: 'hoofed',
-    name: { fi: 'Kauluspekari', sv: 'Halsbandspekari', en: 'Collared peccary' },
+    name: { fi: 'Kauluspekari (tarkistettavana)', sv: 'Halsbandspekari (under granskning)', en: 'Collared peccary' },
     fact: {
       fi: 'Sian näköinen sorkkaeläin, jolla on vaalea kaulus. Elää laumoissa aavikoilla ja syö piikkikaktuksiakin.',
       sv: 'Ett grislikt klövdjur med en ljus halskrage. Lever i flockar i öknar och äter även taggiga kaktusar.',
@@ -2151,7 +2151,7 @@ const MAMMALS = [
     id: 'greater-glider',
     latin: 'Petauroides volans',
     kind: 'marsupial',
-    name: { fi: 'Jättiliitopussikas', sv: 'Jätteflygfalanger', en: 'Greater glider' },
+    name: { fi: 'Jättiliitopussikas (tarkistettavana)', sv: 'Jätteflygfalanger', en: 'Greater glider' },
     fact: {
       fi: 'Kissan kokoinen pussieläin, joka liitää puusta toiseen jopa sata metriä. Syö vain eukalyptuksen lehtiä.',
       sv: 'Ett kattstort pungdjur som glider upp till hundra meter mellan träden. Äter bara eukalyptusblad.',
@@ -2183,7 +2183,7 @@ const MAMMALS = [
     id: 'agile-wallaby',
     latin: 'Notamacropus agilis',
     kind: 'kangaroo',
-    name: { fi: 'Hietakenguru', sv: 'Sandvallaby', en: 'Agile wallaby' },
+    name: { fi: 'Hietakenguru', sv: 'Sandvallaby (under granskning)', en: 'Agile wallaby' },
     fact: {
       fi: 'Hiekanvärinen vallabi, jolla on vaalea juova poskessa ja lantiolla. Yleisin kenguru Pohjois-Australiassa.',
       sv: 'En sandfärgad vallaby med ljust streck på kinden och höften. Den vanligaste kängurun i norra Australien.',
@@ -2199,7 +2199,7 @@ const MAMMALS = [
     id: 'western-grey-kangaroo',
     latin: 'Macropus fuliginosus',
     kind: 'kangaroo',
-    name: { fi: 'Harmaajättikenguru', sv: 'Västlig grå jättekänguru', en: 'Western grey kangaroo' },
+    name: { fi: 'Harmaajättikenguru', sv: 'Västlig grå jättekänguru (under granskning)', en: 'Western grey kangaroo' },
     fact: {
       fi: 'Suklaanruskea jättikenguru Etelä-Australiasta. Koirasta sanotaan sen voimakkaan hajun vuoksi "haisijaksi".',
       sv: 'En chokladbrun jättekänguru från södra Australien. Hanen kallas "stinker" för sin starka lukt.',
@@ -2215,7 +2215,7 @@ const MAMMALS = [
     id: 'long-nosed-bandicoot',
     latin: 'Perameles nasuta',
     kind: 'marsupial',
-    name: { fi: 'Pitkäkuonopussimäyrä', sv: 'Långnosad punggrävling', en: 'Long-nosed bandicoot' },
+    name: { fi: 'Pitkäkuonopussimäyrä (tarkistettavana)', sv: 'Långnosad punggrävling (under granskning)', en: 'Long-nosed bandicoot' },
     fact: {
       fi: 'Rotan kokoinen pussieläin, jolla on pitkä terävä kuono. Kaivaa nurmikoista suppilomaisia kuoppia etsiessään toukkia.',
       sv: 'Ett råttstort pungdjur med lång spetsig nos. Gräver trattformade gropar i gräsmattor när den letar larver.',
@@ -2262,7 +2262,7 @@ const MAMMALS = [
   {
     id: 'black-flying-fox',
     latin: 'Pteropus alecto',
-    name: { fi: 'Mustalentäväkoira', sv: 'Svart flyghund', en: 'Black flying fox' },
+    name: { fi: 'Mustalentäväkoira (tarkistettavana)', sv: 'Svart flyghund (under granskning)', en: 'Black flying fox' },
     fact: {
       fi: 'Iso musta hedelmälepakko, jolla on ruosteinen niska. Yöpyy tuhansien yksilöiden kolonioissa puissa.',
       sv: 'En stor svart fruktfladdermus med rostfärgad nacke. Vilar i kolonier på tusentals djur i träden.',
@@ -2278,7 +2278,7 @@ const MAMMALS = [
     id: 'australian-fur-seal',
     latin: 'Arctocephalus pusillus',
     kind: 'sea-mammal',
-    name: { fi: 'Australianmerikarhu', sv: 'Australisk pälssäl', en: 'Australian fur seal' },
+    name: { fi: 'Australianmerikarhu (tarkistettavana)', sv: 'Australisk pälssäl (under granskning)', en: 'Australian fur seal' },
     fact: {
       fi: 'Suuri ruskea merikarhu, jolla on paksu turkki ja näkyvät korvalehdet. Lepää rannikon kallioilla suurina joukkoina.',
       sv: 'En stor brun pälssäl med tjock päls och synliga öron. Vilar i stora grupper på kustens klippor.',

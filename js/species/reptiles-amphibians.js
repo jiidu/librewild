@@ -826,7 +826,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'european-green-toad',
     latin: 'Bufotes viridis',
     kind: 'frog',
-    name: { fi: 'Viherkonna', sv: 'Grönfläckig padda', en: 'European green toad' },
+    name: { fi: 'Viherkonna', sv: 'Grönfläckig padda (under granskning)', en: 'European green toad' },
     fact: {
       fi: 'Rupikonna, jonka vaaleassa nahassa on vihreitä laikkuja. Ruotsissa se elää Etelä-Ruotsin rannikolla.',
       sv: 'En padda med gröna fläckar på den ljusa huden. I Sverige lever den vid sydkusten.',
@@ -874,7 +874,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'american-toad',
     latin: 'Anaxyrus americanus',
     kind: 'frog',
-    name: { fi: 'Amerikanrupikonna', sv: 'Amerikansk padda', en: 'American toad' },
+    name: { fi: 'Amerikanrupikonna (tarkistettavana)', sv: 'Amerikansk padda (under granskning)', en: 'American toad' },
     fact: {
       fi: 'Ruskea, syylänahkainen rupikonna. Koiraan pitkä trillaus kuuluu keväällä lammikoilta.',
       sv: 'En brun padda med vårtig hud. Hanens långa drill hörs från dammarna på våren.',
@@ -890,7 +890,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'spring-peeper',
     latin: 'Pseudacris crucifer',
     kind: 'frog',
-    name: { fi: 'Kevätpiipittäjä', sv: 'Vårpipare', en: 'Spring peeper' },
+    name: { fi: 'Kevätpiipittäjä (tarkistettavana)', sv: 'Vårpipare', en: 'Spring peeper' },
     fact: {
       fi: 'Pieni ruskea sammakko, jonka selässä on X-kuvio. Sen korkea piipitys on idän kevään ensimmäisiä ääniä.',
       sv: 'En liten brun groda med ett X på ryggen. Dess höga pipande är ett av vårens första ljud i östra USA.',
@@ -906,7 +906,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'gopher-tortoise',
     latin: 'Gopherus polyphemus',
     kind: 'reptile',
-    name: { fi: 'Gofferikilpikonna', sv: 'Gophersköldpadda', en: 'Gopher tortoise' },
+    name: { fi: 'Gofferikilpikonna (tarkistettavana)', sv: 'Gophersköldpadda (under granskning)', en: 'Gopher tortoise' },
     fact: {
       fi: 'Maakilpikonna, joka kaivaa jopa kymmenen metriä pitkiä koloja. Sadat muut eläinlajit käyttävät koloja suojanaan.',
       sv: 'En landsköldpadda som gräver upp till tio meter långa hålor. Hundratals andra arter söker skydd i dem.',
@@ -922,7 +922,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'desert-tortoise',
     latin: 'Gopherus agassizii',
     kind: 'reptile',
-    name: { fi: 'Aavikkokilpikonna', sv: 'Ökensköldpadda', en: 'Desert tortoise' },
+    name: { fi: 'Aavikkokilpikonna (tarkistettavana)', sv: 'Ökensköldpadda (under granskning)', en: 'Desert tortoise' },
     fact: {
       fi: 'Maakilpikonna, joka elää Mojaven aavikolla ja viettää kuumimman ajan maan alla. Voi elää yli 50-vuotiaaksi.',
       sv: 'En landsköldpadda som lever i Mojaveöknen och tillbringar den hetaste tiden under jord. Kan bli över 50 år.',
@@ -970,7 +970,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'timber-rattlesnake',
     latin: 'Crotalus horridus',
     kind: 'reptile',
-    name: { fi: 'Metsäkalkkarokäärme', sv: 'Skogsskallerorm', en: 'Timber rattlesnake' },
+    name: { fi: 'Metsäkalkkarokäärme (tarkistettavana)', sv: 'Skogsskallerorm', en: 'Timber rattlesnake' },
     fact: {
       fi: 'Myrkyllinen kalkkarokäärme, jonka selässä on tummia poikkiraitoja. Talvehtii yhteisissä kallioluolissa.',
       sv: 'En giftig skallerorm med mörka tvärband på ryggen. Övervintrar i gemensamma klippskrevor.',
@@ -986,7 +986,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'eastern-copperhead',
     latin: 'Agkistrodon contortrix',
     kind: 'reptile',
-    name: { fi: 'Kuparipää', sv: 'Kopparhuvud', en: 'Eastern copperhead' },
+    name: { fi: 'Kuparipää (tarkistettavana)', sv: 'Kopparhuvud', en: 'Eastern copperhead' },
     fact: {
       fi: 'Myrkyllinen käärme, jolla on kuparinvärinen pää ja tiimalasikuvio. Häviää täysin syksyn lehtien sekaan.',
       sv: 'En giftig orm med kopparfärgat huvud och timglasmönster. Försvinner helt bland höstlöven.',
@@ -1002,7 +1002,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'cottonmouth',
     latin: 'Agkistrodon piscivorus',
     kind: 'reptile',
-    name: { fi: 'Vesimokkasiinikäärme', sv: 'Vattenmockasin', en: 'Cottonmouth' },
+    name: { fi: 'Vesimokkasiinikäärme', sv: 'Vattenmockasin (under granskning)', en: 'Cottonmouth' },
     fact: {
       fi: 'Myrkyllinen vesikäärme, joka uhattuna avaa suunsa ja näyttää sen valkoisen sisäpuolen.',
       sv: 'En giftig vattenorm som gapar och visar sin vita munhåla när den hotas.',
@@ -1018,7 +1018,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'eastern-coral-snake',
     latin: 'Micrurus fulvius',
     kind: 'reptile',
-    name: { fi: 'Harlekiinikorallikäärme', sv: 'Östlig korallorm', en: 'Eastern coral snake' },
+    name: { fi: 'Harlekiinikorallikäärme', sv: 'Östlig korallorm (under granskning)', en: 'Eastern coral snake' },
     fact: {
       fi: 'Punaisen, keltaisen ja mustan renkaan kirjoma myrkkykäärme. Punainen ja keltainen rengas koskettavat toisiaan.',
       sv: 'En giftorm med röda, gula och svarta ringar. De röda och gula ringarna ligger intill varandra.',
@@ -1050,7 +1050,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'eastern-hognose-snake',
     latin: 'Heterodon platirhinos',
     kind: 'reptile',
-    name: { fi: 'Idänsianenäkäärme', sv: 'Östlig grisnosorm', en: 'Eastern hognose snake' },
+    name: { fi: 'Idänsianenäkäärme (tarkistettavana)', sv: 'Östlig grisnosorm (under granskning)', en: 'Eastern hognose snake' },
     fact: {
       fi: 'Käärme, jolla on ylöspäin kääntynyt kuono. Uhattuna se sihisee ja tekeytyy lopulta kuolleeksi kieli ulkona.',
       sv: 'En orm med uppåtvänd nos. När den hotas väser den och spelar till slut död med tungan ute.',
@@ -1066,7 +1066,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'texas-horned-lizard',
     latin: 'Phrynosoma cornutum',
     kind: 'reptile',
-    name: { fi: 'Teksasinsarvikonna', sv: 'Texas paddödla', en: 'Texas horned lizard' },
+    name: { fi: 'Teksasinsarvikonna (tarkistettavana)', sv: 'Texas paddödla (under granskning)', en: 'Texas horned lizard' },
     fact: {
       fi: 'Litteä, piikkinen lisko, joka syö muurahaisia. Hätätilassa se voi ruiskuttaa verta silmistään.',
       sv: 'En platt, taggig ödla som äter myror. I nödfall kan den spruta blod ur ögonen.',
@@ -1162,7 +1162,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'sand-goanna',
     latin: 'Varanus gouldii',
     kind: 'reptile',
-    name: { fi: 'Gouldinvaraani', sv: 'Goulds varan', en: 'Sand goanna' },
+    name: { fi: 'Gouldinvaraani', sv: 'Goulds varan (under granskning)', en: 'Sand goanna' },
     fact: {
       fi: 'Australian yleinen varaani, joka kaivaa saalista maasta. Nousee usein takajaloilleen katselemaan ympärilleen.',
       sv: 'En vanlig australisk varan som gräver fram byten ur marken. Reser sig ofta på bakbenen för att se sig omkring.',
@@ -1194,7 +1194,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'black-headed-python',
     latin: 'Aspidites melanocephalus',
     kind: 'reptile',
-    name: { fi: 'Mustapääpyton', sv: 'Svarthuvudpyton', en: 'Black-headed python' },
+    name: { fi: 'Mustapääpyton (tarkistettavana)', sv: 'Svarthuvudpyton (under granskning)', en: 'Black-headed python' },
     fact: {
       fi: 'Myrkytön pyton, jolla on kiiltävän musta pää ja raidallinen ruumis. Syö muita käärmeitä, myrkyllisiäkin.',
       sv: 'En ofarlig pyton med glänsande svart huvud och randig kropp. Äter andra ormar, även giftiga.',
@@ -1210,7 +1210,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'mary-river-turtle',
     latin: 'Elusor macrurus',
     kind: 'reptile',
-    name: { fi: 'Maryjoenkilpikonna', sv: 'Maryflodsköldpadda', en: 'Mary River turtle' },
+    name: { fi: 'Maryjoenkilpikonna (tarkistettavana)', sv: 'Maryflodsköldpadda (under granskning)', en: 'Mary River turtle' },
     fact: {
       fi: 'Kilpikonna, jonka päähän kasvaa vihreitä leviä kuin punkkarin kampaus. Hengittää veden alla takapään kautta.',
       sv: 'En sköldpadda som får gröna alger på huvudet som en punkfrisyr. Andas under vattnet genom bakdelen.',
@@ -1226,7 +1226,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'turtle-frog',
     latin: 'Myobatrachus gouldii',
     kind: 'frog',
-    name: { fi: 'Kilpikonnasammakko', sv: 'Sköldpaddsgroda', en: 'Turtle frog' },
+    name: { fi: 'Kilpikonnasammakko (tarkistettavana)', sv: 'Sköldpaddsgroda (under granskning)', en: 'Turtle frog' },
     fact: {
       fi: 'Pallomainen sammakko, joka näyttää kuorettomalta kilpikonnalta. Kaivautuu eteenpäin pää edellä ja syö termiittejä.',
       sv: 'En klotrund groda som ser ut som en sköldpadda utan skal. Gräver sig framåt med huvudet först och äter termiter.',
@@ -1242,7 +1242,7 @@ const REPTILES_AMPHIBIANS = [
     id: 'flatback-sea-turtle',
     latin: 'Natator depressus',
     kind: 'reptile',
-    name: { fi: 'Litteäselkäkilpikonna', sv: 'Australisk havssköldpadda', en: 'Flatback sea turtle' },
+    name: { fi: 'Litteäselkäkilpikonna', sv: 'Australisk havssköldpadda (under granskning)', en: 'Flatback sea turtle' },
     fact: {
       fi: 'Merikilpikonna, jolla on matala, litteä kilpi. Pesii vain Australian rannoilla.',
       sv: 'En havssköldpadda med lågt, platt skal. Häckar bara på Australiens stränder.',
