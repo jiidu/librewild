@@ -294,6 +294,34 @@ function round() {
     }, 350);
 }
 
+/* Throws a small burst of confetti pieces and leaves inside the given element.
+   Each piece gets its own direction, height, spin and colour as CSS variables; the
+   animation itself is in style.css. Nothing is shown when the user prefers reduced motion. */
+const CONFETTI_COLOURS = ['#f4a63a', '#5fcf86', '#ffd95e', '#7cc4f0', '#f28bb0', '#a5e07a'];
+
+function confetti(host, amount) {
+  if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  box.setAttribute('aria-hidden', 'true');
+  const random = (min, max) => min + Math.random() * (max - min);
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement('span');
+    piece.className = Math.random() < 0.35 ? 'leaf' : 'bit';
+    const up = random(-170, -90);
+    piece.style.setProperty('--dx', `${random(-150, 150).toFixed(0)}px`);
+    piece.style.setProperty('--up', `${up.toFixed(0)}px`);
+    piece.style.setProperty('--fall', `${(up + random(70, 130)).toFixed(0)}px`);
+    piece.style.setProperty('--rot', `${random(-540, 540).toFixed(0)}deg`);
+    piece.style.setProperty('--c', CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]);
+    piece.style.animationDelay = `${random(0, 0.12).toFixed(2)}s`;
+    box.appendChild(piece);
+  }
+  host.appendChild(box);
+  setTimeout(() => box.remove(), 1800);
+}
+
 function answer(k) {
   if (!G || G.done)
     return;
@@ -337,6 +365,8 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
+  /* a small burst of confetti and leaves: more on the first try and on a streak */
+  confetti($('pic'), G.tries === 1 ? 14 + Math.min(G.streak, 5) * 2 : 8);
   /* a correct answer plays a short chime, then the species' own sound */
   playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
   if (SFX && hasSound(sp))

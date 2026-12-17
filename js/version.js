@@ -6,9 +6,9 @@ const VDATE = '17.12.2026';
 const CHANGES = [
   [
     '1.15.0',
-    'Oikeasta vastauksesta kuuluu lyhyt kilahdus ja väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot leijuvat kevyesti',
-    'Ett rätt svar ger ett kort pling och ett fel svar ett litet lågt ljud. Tonhöjden varierar lite varje gång, och en lång svit höjer plinget. Inställningen Ljud av tystar även dessa. Svarsalternativen svävar lätt',
-    'A correct answer now plays a short chime and a wrong answer a small low sound. The pitch varies a little every time, and a long streak lifts the chime. Sound off silences these too. The answer options float gently',
+    'Oikeasta vastauksesta lentää pieni konfetti- ja lehtisuihku ja kuuluu lyhyt kilahdus, väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot leijuvat kevyesti',
+    'Ett rätt svar ger en liten skur av konfetti och löv och ett kort pling, och ett fel svar ett litet lågt ljud. Tonhöjden varierar lite varje gång, och en lång svit höjer plinget. Inställningen Ljud av tystar även dessa. Svarsalternativen svävar lätt',
+    'A correct answer now throws a small burst of confetti and leaves and plays a short chime, and a wrong answer a small low sound. The pitch varies a little every time, and a long streak lifts the chime. Sound off silences these too. The answer options float gently',
   ],
   [
     '1.14.0',
