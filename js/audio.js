@@ -129,22 +129,30 @@ function fxNote(ctx, freq, start, length, volume, type) {
 /* frequency of a note a given number of semitones above the base frequency */
 const semitones = (base, n) => base * Math.pow(2, n / 12);
 
-/* correct answer: a bright rising two-note chime. The base note is picked at random
-   from a pentatonic scale, and a longer streak lifts it a little. */
+/* one bell-like note, like a small glockenspiel: a clear tone that rings out,
+   with two quiet higher overtones that give a short bright strike */
+function fxBell(ctx, freq, start) {
+  fxNote(ctx, freq, start, 0.55, 0.1, 'sine');
+  fxNote(ctx, freq * 2.76, start, 0.14, 0.025, 'sine');
+  fxNote(ctx, freq * 5.4, start, 0.07, 0.01, 'sine');
+}
+
+/* correct answer: a quick, high "ding-ding" up a fifth. The first note is picked at random
+   between C6 and E6, and a streak lifts it a little (at most to G6), so it never sounds low.
+   From the fourth correct answer in a row on, a third note an octave above the first is added. */
 function playCorrectFx(streak) {
   if (!SFX)
     return;
   const ctx = fxContext();
   if (!ctx)
     return;
-  const scale = [0, 2, 4, 7, 9];
-  const step = scale[Math.floor(Math.random() * scale.length)];
-  const lift = Math.min(streak || 0, 5);
-  const base = semitones(660, step + lift);
-  const interval = Math.random() < 0.5 ? 5 : 7;
-  fxNote(ctx, base, 0, 0.18, 0.12, 'triangle');
-  fxNote(ctx, semitones(base, interval), 0.08, 0.32, 0.12, 'triangle');
-  fxNote(ctx, semitones(base, interval + 12), 0.08, 0.25, 0.03, 'sine');
+  const steps = [0, 2, 4];
+  const lift = Math.min(streak || 0, 3);
+  const base = semitones(1047, steps[Math.floor(Math.random() * steps.length)] + lift);
+  fxBell(ctx, base, 0);
+  fxBell(ctx, semitones(base, 7), 0.08);
+  if (streak >= 3)
+    fxBell(ctx, semitones(base, 12), 0.16);
 }
 
 /* wrong answer: a short, soft low "boop" that slides down a little */
