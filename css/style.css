@@ -714,11 +714,16 @@ header.top {
 }
 
 /* confetti after a correct answer (see confetti() in game.js): small coloured bits and
-   leaves fly up from the middle of the picture, spin and fall while fading out */
+   leaves fly up from the middle of the "Correct!" heading, spin and fall while fading out */
+.fb .okTxt {
+  position: relative;
+}
+
 .confetti {
   position: absolute;
+  z-index: 2;
   left: 50%;
-  top: 62%;
+  top: 50%;
   width: 0;
   height: 0;
   pointer-events: none;

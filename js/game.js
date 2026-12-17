@@ -365,8 +365,6 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  /* a small burst of confetti and leaves: more on the first try and on a streak */
-  confetti($('pic'), G.tries === 1 ? 14 + Math.min(G.streak, 5) * 2 : 8);
   /* a correct answer plays a short chime, then the species' own sound */
   playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
   if (SFX && hasSound(sp))
@@ -378,8 +376,10 @@ function answer(k) {
   $('kTxt').textContent = G.streak;
   const last = G.i >= G.q.length - 1;
   const head = G.tries === 1 ? (G.streak > 2 ? tr('okStreak')(G.streak) : tr('ok1')) : G.tries === 2 ? tr('ok2') : G.tries === 3 ? tr('ok3') : tr('ok4');
-  $('fb').innerHTML = `<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
+  $('fb').innerHTML = `<div class="txt"><h3 class="ok"><span class="okTxt">${head}</span></h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
   $('fb').hidden = false;
+  /* a small burst of confetti and leaves from the "Correct!" heading: more on the first try and on a streak */
+  confetti(document.querySelector('#fb .okTxt'), G.tries === 1 ? 14 + Math.min(G.streak, 5) * 2 : 8);
   $('nextBtn').focus({ preventScroll: true });
   if (matchMedia('(max-width:560px)').matches)
     setTimeout(() => $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
