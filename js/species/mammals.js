@@ -1910,6 +1910,11 @@ const MAMMALS = [
       credit: 'Carquinyol from Badalona, Catalunya, CC BY-SA 2.0',
       source: 'File:Beluga oceanografic.jpg',
     },
+    sound: {
+      file: 'sounds/beluga.mp3',
+      credit: 'Petruss, public domain',
+      source: 'File:Beluga vocalizations.ogg',
+    },
   },
   {
     id: 'narwhal',

@@ -2781,6 +2781,11 @@ const BIRDS = [
       credit: 'Dibyendu Ash, CC BY-SA 3.0',
       source: 'File:Common Rosefinch Baur reservoir Uttarakhand 03.12.2014.jpg',
     },
+    sound: {
+      file: 'sounds/common-rosefinch.mp3',
+      credit: 'Mike Prince, CC BY-SA 4.0',
+      source: 'File:Carpodacus erythrinus - Common Rosefinch XC446039.mp3',
+    },
   },
   {
     id: 'brambling',
@@ -2796,6 +2801,11 @@ const BIRDS = [
       file: 'images/brambling.webp',
       credit: 'Marek Szczepanek, CC BY-SA 3.0',
       source: 'File:Fringilla montifringilla 2 (Marek Szczepanek).jpg',
+    },
+    sound: {
+      file: 'sounds/brambling.mp3',
+      credit: 'Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0',
+      source: 'File:Fringilla montifringilla.ogg',
     },
   },
   {
@@ -2813,6 +2823,11 @@ const BIRDS = [
       credit: 'Pierre Dalous, CC BY-SA 3.0',
       source: 'File:Carduelis carduelis (2012).jpg',
     },
+    sound: {
+      file: 'sounds/european-goldfinch.mp3',
+      credit: 'Ndalyrose, CC BY-SA 4.0',
+      source: 'File:European Goldfinch (Carduelis carduelis) (W1CDR0001491 BD15).ogg',
+    },
   },
   {
     id: 'common-reed-bunting',
@@ -2828,6 +2843,11 @@ const BIRDS = [
       file: 'images/common-reed-bunting.webp',
       credit: 'Pierre Dalous, CC BY-SA 3.0',
       source: 'File:Bruant des roseaux.jpg',
+    },
+    sound: {
+      file: 'sounds/common-reed-bunting.mp3',
+      credit: 'Ndalyrose, CC BY-SA 4.0',
+      source: 'File:Reed Bunting (Emberiza schoeniclus) (W1CDR0001379 BD4).ogg',
     },
   },
   {
@@ -2905,6 +2925,11 @@ const BIRDS = [
       credit: 'Åsa Berndtsson, CC BY 2.0',
       source: 'File:Blåhake Bluethroat (20162398078).jpg',
     },
+    sound: {
+      file: 'sounds/bluethroat.mp3',
+      credit: 'Vladimir Yu. Arkhipov, Arkhivov, CC BY-SA 3.0',
+      source: 'File:Luscinia svecica.ogg',
+    },
   },
   {
     id: 'european-pied-flycatcher',
@@ -2919,6 +2944,11 @@ const BIRDS = [
       file: 'images/european-pied-flycatcher.webp',
       credit: 'u278, CC0',
       source: 'File:Trauerschnäpper (Ficedula hypoleuca), Weibchen.jpg',
+    },
+    sound: {
+      file: 'sounds/european-pied-flycatcher.mp3',
+      credit: 'Ndalyrose, CC BY-SA 4.0',
+      source: 'File:Pied Flycatcher (Ficedula hypoleuca) (W1CDR0001423 BD1).ogg',
     },
   },
   {
@@ -3242,6 +3272,11 @@ const BIRDS = [
       credit: 'Dr. Raju Kasambe, CC BY-SA 4.0',
       source: 'File:Eurasian Collared Dove Streptopelia decaocto by Dr. Raju Kasambe DSCN2357 (3).jpg',
     },
+    sound: {
+      file: 'sounds/eurasian-collared-dove.mp3',
+      credit: 'Warper up, CC BY-SA 3.0',
+      source: 'File:Кольчатая Горлица.ogg',
+    },
   },
   {
     id: 'rock-dove',
@@ -3369,6 +3404,11 @@ const BIRDS = [
       credit: 'Cephas, CC BY-SA 3.0',
       source: 'File:Falco columbarius PP.jpg',
     },
+    sound: {
+      file: 'sounds/merlin.mp3',
+      credit: 'Bubulcus, CC BY 3.0',
+      source: 'File:Falco columbarius.ogg',
+    },
   },
   {
     id: 'gyrfalcon',
@@ -3384,6 +3424,11 @@ const BIRDS = [
       file: 'images/gyrfalcon.webp',
       credit: 'Ólafur Larsen, derivative work: Bogbumper, CC BY-SA 2.0',
       source: 'File:Falco rusticolus white cropped.jpg',
+    },
+    sound: {
+      file: 'sounds/gyrfalcon.mp3',
+      credit: 'Bubulcus, CC BY 3.0',
+      source: 'File:Falco rusticolus.ogg',
     },
   },
   {
@@ -3497,6 +3542,11 @@ const BIRDS = [
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:Black-headed gull (05557).jpg',
     },
+    sound: {
+      file: 'sounds/black-headed-gull.mp3',
+      credit: 'Ndalyrose, CC BY-SA 4.0',
+      source: 'File:Black-headed Gulls (Larus ridibundus) (W1CDR0001402 BD19).ogg',
+    },
   },
   {
     id: 'european-herring-gull',
@@ -3512,6 +3562,11 @@ const BIRDS = [
       file: 'images/european-herring-gull.webp',
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:European herring gull vocalizing (00170).jpg',
+    },
+    sound: {
+      file: 'sounds/european-herring-gull.mp3',
+      credit: 'Ndalyrose, CC BY-SA 4.0',
+      source: 'File:Herring Gull (Larus argentatus) (W1CDR0001420 BD12).ogg',
     },
   },
   {
@@ -3989,6 +4044,11 @@ const BIRDS = [
       credit: 'Rhododendrites, CC BY-SA 4.0',
       source: 'File:White-breasted nuthatch (26471).jpg',
     },
+    sound: {
+      file: 'sounds/white-breasted-nuthatch.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 3.0',
+      source: 'File:Sitta carolinensis - White-breasted Nuthatch - XC86754.ogg',
+    },
   },
   {
     id: 'carolina-wren',
@@ -4250,6 +4310,11 @@ const BIRDS = [
       file: 'images/great-egret.webp',
       credit: 'Bernard DUPONT from FRANCE, CC BY-SA 2.0',
       source: 'File:Great Egret (Ardea alba) (25562005404).jpg',
+    },
+    sound: {
+      file: 'sounds/great-egret.mp3',
+      credit: 'Jonathon Jongsma, CC BY-SA 3.0',
+      source: 'File:Ardea alba - Great Egret XC131650.ogg',
     },
   },
   {
