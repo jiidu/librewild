@@ -222,6 +222,29 @@ header.top {
   min-height: 76px;
 }
 
+/* in the region view the heading and the region cards float gently (keyframes float, see .opt);
+   the cards are put out of step with each other by their position in the list */
+#countryView h2,
+.country {
+  animation: float 4.6s ease-in-out infinite;
+}
+
+#countryView h2 {
+  animation-duration: 5.2s;
+}
+
+.country:nth-child(3n+2) {
+  animation-delay: -1.5s;
+}
+
+.country:nth-child(3n) {
+  animation-delay: -3s;
+}
+
+.country:nth-child(2n) {
+  animation-duration: 5s;
+}
+
 .country:hover:not(:disabled) {
   border-color: var(--acc);
   background: var(--panel);
