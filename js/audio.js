@@ -1,4 +1,4 @@
-/* Sound: playback of the real recordings of the species. */
+/* Sound: playback of the real recordings of the species, and short signals for correct and wrong answers. */
 /* Uses: tr (i18n.js); $ (state.js) */
 
 /* a species has a sound only when it has a real recording */
@@ -90,4 +90,71 @@ let SFX = true;
 
 function setSFX(v) {
   SFX = v;
+}
+
+/* Short synthesised signals for a correct and a wrong answer, made with the Web Audio API
+   (no files, so they also work from file://). The pitch varies a little every time,
+   so that the signals do not get tiresome. */
+let FX_CTX = null;
+
+function fxContext() {
+  if (!FX_CTX) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx)
+      return null;
+    FX_CTX = new Ctx();
+  }
+  if (FX_CTX.state === 'suspended')
+    FX_CTX.resume();
+  return FX_CTX;
+}
+
+/* one soft note: frequency in Hz, start time and length in seconds from now */
+function fxNote(ctx, freq, start, length, volume, type) {
+  const t0 = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + length + 0.05);
+  return osc;
+}
+
+/* frequency of a note a given number of semitones above the base frequency */
+const semitones = (base, n) => base * Math.pow(2, n / 12);
+
+/* correct answer: a bright rising two-note chime. The base note is picked at random
+   from a pentatonic scale, and a longer streak lifts it a little. */
+function playCorrectFx(streak) {
+  if (!SFX)
+    return;
+  const ctx = fxContext();
+  if (!ctx)
+    return;
+  const scale = [0, 2, 4, 7, 9];
+  const step = scale[Math.floor(Math.random() * scale.length)];
+  const lift = Math.min(streak || 0, 5);
+  const base = semitones(660, step + lift);
+  const interval = Math.random() < 0.5 ? 5 : 7;
+  fxNote(ctx, base, 0, 0.18, 0.12, 'triangle');
+  fxNote(ctx, semitones(base, interval), 0.08, 0.32, 0.12, 'triangle');
+  fxNote(ctx, semitones(base, interval + 12), 0.08, 0.25, 0.03, 'sine');
+}
+
+/* wrong answer: a short, soft low "boop" that slides down a little */
+function playWrongFx() {
+  if (!SFX)
+    return;
+  const ctx = fxContext();
+  if (!ctx)
+    return;
+  const base = semitones(220, Math.random() * 4 - 2);
+  const osc = fxNote(ctx, base, 0, 0.2, 0.14, 'sine');
+  osc.frequency.exponentialRampToValueAtTime(base * 0.8, ctx.currentTime + 0.18);
 }

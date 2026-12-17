@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -305,6 +305,7 @@ function answer(k) {
   if (!ok) {
     btn.disabled = true;
     btn.classList.add('bad');
+    playWrongFx();
     if (G.tries === 1) {
       G.streak = 0;
       G.missed.push(sp);
@@ -336,12 +337,13 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  /* a correct answer plays the species' own sound, no separate signal */
+  /* a correct answer plays a short chime, then the species' own sound */
+  playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
   if (SFX && hasSound(sp))
     setTimeout(() => {
       if (G && G.q[G.i] === sp)
         playSpecies(sp, document.querySelector('#pic .snd'));
-    }, 150);
+    }, 500);
   $('sTxt').textContent = G.score;
   $('kTxt').textContent = G.streak;
   const last = G.i >= G.q.length - 1;
