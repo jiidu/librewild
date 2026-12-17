@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.14.0';
-const VDATE = '15.12.2026';
+const VERSION = '1.15.0';
+const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.15.0',
+    'Oikeasta vastauksesta lentää Oikein-otsikosta pieni konfetti- ja lehtisuihku ja kuuluu lyhyt kilahdus, väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot sekä Valitse alue -otsikko leijuvat kevyesti',
+    'Ett rätt svar ger en liten skur av konfetti och löv från rubriken Rätt och ett kort pling, och ett fel svar ett litet lågt ljud. Tonhöjden varierar lite varje gång, och en lång svit höjer plinget. Inställningen Ljud av tystar även dessa. Svarsalternativen samt rubriken Välj område svävar lätt',
+    'A correct answer now throws a small burst of confetti and leaves from the Correct heading and plays a short chime, and a wrong answer a small low sound. The pitch varies a little every time, and a long streak lifts the chime. Sound off silences these too. The answer options and the Choose a region heading float gently',
+  ],
   [
     '1.14.0',
     '100 uutta lajia: 30 lintua, 19 nisäkästä, 12 kalaa, 9 matelijaa ja sammakkoeläintä, 9 hyönteistä, 17 kasvia ja sientä ja 4 kotieläintä. Mukana ovat muun muassa tunturipöllö, muuttohaukka, jääkarhu, mursu, ryhävalas, merisaukko, tiikerihai, merikrotti, päiväkiitäjä, lehtotikankontti, mammuttipetäjä ja kultakala',

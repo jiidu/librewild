@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -294,6 +294,34 @@ function round() {
     }, 350);
 }
 
+/* Throws a small burst of confetti pieces and leaves inside the given element.
+   Each piece gets its own direction, height, spin and colour as CSS variables; the
+   animation itself is in style.css. Nothing is shown when the user prefers reduced motion. */
+const CONFETTI_COLOURS = ['#f4a63a', '#5fcf86', '#ffd95e', '#7cc4f0', '#f28bb0', '#a5e07a'];
+
+function confetti(host, amount) {
+  if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  box.setAttribute('aria-hidden', 'true');
+  const random = (min, max) => min + Math.random() * (max - min);
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement('span');
+    piece.className = Math.random() < 0.35 ? 'leaf' : 'bit';
+    const up = random(-170, -90);
+    piece.style.setProperty('--dx', `${random(-150, 150).toFixed(0)}px`);
+    piece.style.setProperty('--up', `${up.toFixed(0)}px`);
+    piece.style.setProperty('--fall', `${(up + random(70, 130)).toFixed(0)}px`);
+    piece.style.setProperty('--rot', `${random(-540, 540).toFixed(0)}deg`);
+    piece.style.setProperty('--c', CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]);
+    piece.style.animationDelay = `${random(0, 0.12).toFixed(2)}s`;
+    box.appendChild(piece);
+  }
+  host.appendChild(box);
+  setTimeout(() => box.remove(), 1800);
+}
+
 function answer(k) {
   if (!G || G.done)
     return;
@@ -305,6 +333,7 @@ function answer(k) {
   if (!ok) {
     btn.disabled = true;
     btn.classList.add('bad');
+    playWrongFx();
     if (G.tries === 1) {
       G.streak = 0;
       G.missed.push(sp);
@@ -336,18 +365,21 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  /* a correct answer plays the species' own sound, no separate signal */
+  /* a correct answer plays a short chime, then the species' own sound */
+  playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
   if (SFX && hasSound(sp))
     setTimeout(() => {
       if (G && G.q[G.i] === sp)
         playSpecies(sp, document.querySelector('#pic .snd'));
-    }, 150);
+    }, 500);
   $('sTxt').textContent = G.score;
   $('kTxt').textContent = G.streak;
   const last = G.i >= G.q.length - 1;
   const head = G.tries === 1 ? (G.streak > 2 ? tr('okStreak')(G.streak) : tr('ok1')) : G.tries === 2 ? tr('ok2') : G.tries === 3 ? tr('ok3') : tr('ok4');
-  $('fb').innerHTML = `<div class="txt"><h3 class="ok">${head}</h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
+  $('fb').innerHTML = `<div class="txt"><h3 class="ok"><span class="okTxt">${head}</span></h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
   $('fb').hidden = false;
+  /* a small burst of confetti and leaves from the "Correct!" heading: more on the first try and on a streak */
+  confetti(document.querySelector('#fb .okTxt'), G.tries === 1 ? 14 + Math.min(G.streak, 5) * 2 : 8);
   $('nextBtn').focus({ preventScroll: true });
   if (matchMedia('(max-width:560px)').matches)
     setTimeout(() => $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);

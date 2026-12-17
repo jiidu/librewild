@@ -1,4 +1,4 @@
-/* Sound: playback of the real recordings of the species. */
+/* Sound: playback of the real recordings of the species, and short signals for correct and wrong answers. */
 /* Uses: tr (i18n.js); $ (state.js) */
 
 /* a species has a sound only when it has a real recording */
@@ -90,4 +90,79 @@ let SFX = true;
 
 function setSFX(v) {
   SFX = v;
+}
+
+/* Short synthesised signals for a correct and a wrong answer, made with the Web Audio API
+   (no files, so they also work from file://). The pitch varies a little every time,
+   so that the signals do not get tiresome. */
+let FX_CTX = null;
+
+function fxContext() {
+  if (!FX_CTX) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx)
+      return null;
+    FX_CTX = new Ctx();
+  }
+  if (FX_CTX.state === 'suspended')
+    FX_CTX.resume();
+  return FX_CTX;
+}
+
+/* one soft note: frequency in Hz, start time and length in seconds from now */
+function fxNote(ctx, freq, start, length, volume, type) {
+  const t0 = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + length + 0.05);
+  return osc;
+}
+
+/* frequency of a note a given number of semitones above the base frequency */
+const semitones = (base, n) => base * Math.pow(2, n / 12);
+
+/* one bell-like note, like a small glockenspiel: a clear tone that rings out,
+   with two quiet higher overtones that give a short bright strike */
+function fxBell(ctx, freq, start) {
+  fxNote(ctx, freq, start, 0.55, 0.1, 'sine');
+  fxNote(ctx, freq * 2.76, start, 0.14, 0.025, 'sine');
+  fxNote(ctx, freq * 5.4, start, 0.07, 0.01, 'sine');
+}
+
+/* correct answer: a quick, high "ding-ding" up a fifth. The first note is picked at random
+   between C6 and E6, and a streak lifts it a little (at most to G6), so it never sounds low.
+   From the fourth correct answer in a row on, a third note an octave above the first is added. */
+function playCorrectFx(streak) {
+  if (!SFX)
+    return;
+  const ctx = fxContext();
+  if (!ctx)
+    return;
+  const steps = [0, 2, 4];
+  const lift = Math.min(streak || 0, 3);
+  const base = semitones(1047, steps[Math.floor(Math.random() * steps.length)] + lift);
+  fxBell(ctx, base, 0);
+  fxBell(ctx, semitones(base, 7), 0.08);
+  if (streak >= 3)
+    fxBell(ctx, semitones(base, 12), 0.16);
+}
+
+/* wrong answer: a short, soft low "boop" that slides down a little */
+function playWrongFx() {
+  if (!SFX)
+    return;
+  const ctx = fxContext();
+  if (!ctx)
+    return;
+  const base = semitones(220, Math.random() * 4 - 2);
+  const osc = fxNote(ctx, base, 0, 0.2, 0.14, 'sine');
+  osc.frequency.exponentialRampToValueAtTime(base * 0.8, ctx.currentTime + 0.18);
 }
