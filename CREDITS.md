@@ -68,6 +68,15 @@ Licence texts: [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/), [CC BY
 
 Species without a recording have no sound in the game.
 
+### Rainforest ambience
+
+`sounds/ambience-rainforest.mp3` plays quietly in the language and region views. It is a 30-second seamless loop mixed from two recordings: 32 seconds of an Amazon rainforest recording with toucans, with a 6.5-second mantled howler monkey call added at 11 seconds. The end is crossfaded into the start, and the mix is normalised to −26 LUFS and encoded as 96 kbps mono MP3.
+
+| Part | Author / source | Licence | Original |
+| --- | --- | --- | --- |
+| Rainforest with toucans (Amazon, Brazil), 130–162 s | Felix Blume | CC0 | [404114 felix-blume toucans-singing-in-the-amazonian-rainforest-brazil.ogg](https://commons.wikimedia.org/wiki/File:404114_felix-blume_toucans-singing-in-the-amazonian-rainforest-brazil.ogg) |
+| Mantled howler monkey (*Alouatta palliata*), 13–19.5 s | Richard Ranft, © The British Library Board | CC BY 4.0 | [Mantled Howler Monkey (Alouatta palliata) (W ALOUATTA PALLIATA R1 C2).ogg](https://commons.wikimedia.org/wiki/File:Mantled_Howler_Monkey_(Alouatta_palliata)_(W_ALOUATTA_PALLIATA_R1_C2).ogg) |
+
 ## Photos
 
 The photos in `images/` come from [Wikimedia Commons](https://commons.wikimedia.org/) and are distributed under their own licences, not under the GPL. They are scaled down to 800 px wide and converted to WebP. Some are cropped to the game's 4:3 frame, and some tall or very wide photos are set on a plain or blurred background of the same photo to fill the frame; they are otherwise unchanged. Where the file page names no author, the uploader is credited.

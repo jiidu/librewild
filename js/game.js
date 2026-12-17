@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, setAmbience, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -158,6 +158,8 @@ function view(v) {
   $('intro').hidden = v !== 'langView';
   window.scrollTo(0, 0);
   currentView = v;
+  /* the rainforest ambience plays in the language and region views only */
+  setAmbience(v === 'langView' || v === 'countryView');
   keepBackEntry();
 }
 

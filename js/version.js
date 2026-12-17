@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.15.0';
+const VERSION = '1.16.0';
 const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.16.0',
+    'Kielen ja alueen valinnassa soi hiljainen sademetsän taustaääni, jossa kuuluu tukaaneja ja ulvoja-apina. Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Leijunta on Firefoxissa nyt sulavaa, ja juovavesimittarilla on uusi kuva',
+    'I språk- och områdesvalet hörs ett tyst ljud från regnskogen med tukaner och en vrålapa. Plinget för rätt svar stiger ett tonsteg för varje rätt svar i rad. Svävandet är nu mjukt i Firefox, och allmän skräddare har en ny bild',
+    'A quiet rainforest ambience with toucans and a howler monkey plays while choosing the language and region. The correct-answer chime climbs a step with every correct answer in a row. The floating is now smooth in Firefox, and the common pond skater has a new photo',
+  ],
   [
     '1.15.0',
     'Oikeasta vastauksesta lentää Oikein-otsikosta pieni konfetti- ja lehtisuihku ja kuuluu lyhyt kilahdus, väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot sekä Valitse alue -otsikko leijuvat kevyesti',
