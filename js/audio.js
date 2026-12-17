@@ -169,35 +169,3 @@ function playWrongFx() {
   const osc = fxNote(ctx, base, 0, 0.2, 0.14, 'sine');
   osc.frequency.exponentialRampToValueAtTime(base * 0.8, ctx.currentTime + 0.18);
 }
-
-/* one hand-drum hit: a low tone that drops quickly in pitch, plus a short tap of noise */
-function fxDrum(ctx, freq, start, volume) {
-  const t0 = ctx.currentTime + start;
-  const osc = fxNote(ctx, freq, start, 0.35, volume, 'sine');
-  osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t0 + 0.25);
-  const noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.04), ctx.sampleRate);
-  const samples = noise.getChannelData(0);
-  for (let i = 0; i < samples.length; i++)
-    samples[i] = (Math.random() * 2 - 1) * (1 - i / samples.length);
-  const tap = ctx.createBufferSource();
-  const gain = ctx.createGain();
-  tap.buffer = noise;
-  gain.gain.value = volume * 0.5;
-  tap.connect(gain);
-  gain.connect(ctx.destination);
-  tap.start(t0);
-}
-
-/* welcome sound of the start views: a short jungle-drum "ba-da-bum", about a second long.
-   The pitch varies a little each time. */
-function playDrumFx() {
-  if (!SFX)
-    return;
-  const ctx = fxContext();
-  if (!ctx)
-    return;
-  const base = semitones(150, Math.random() * 3 - 1.5);
-  fxDrum(ctx, base * 1.5, 0, 0.35);
-  fxDrum(ctx, base * 1.5, 0.14, 0.25);
-  fxDrum(ctx, base, 0.3, 0.45);
-}

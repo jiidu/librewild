@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, playDrumFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -562,31 +562,6 @@ document.addEventListener('keydown', e => {
 
 setSFX(store.get('lv-sfx', true));
 applyTexts();
-
-/* a short drum welcomes the player on the first tap or key press in the start views.
-   Browsers allow sound only after the user has touched the page, so it cannot play on load.
-   The view is noted before the page's own handlers run (capture phase), because the tap may
-   switch to another view; the drum plays after them, so turning the sound off with the first
-   tap does not play it. */
-let firstTapInStartView = false;
-
-function noteFirstTap() {
-  window.removeEventListener('click', noteFirstTap, true);
-  window.removeEventListener('keydown', noteFirstTap, true);
-  firstTapInStartView = currentView === 'langView' || currentView === 'countryView';
-}
-
-function welcomeDrum() {
-  window.removeEventListener('click', welcomeDrum);
-  window.removeEventListener('keydown', welcomeDrum);
-  if (firstTapInStartView)
-    playDrumFx();
-}
-
-window.addEventListener('click', noteFirstTap, true);
-window.addEventListener('keydown', noteFirstTap, true);
-window.addEventListener('click', welcomeDrum);
-window.addEventListener('keydown', welcomeDrum);
 
 if (PRESET) {
   renderCountry();

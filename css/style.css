@@ -222,8 +222,10 @@ header.top {
   min-height: 76px;
 }
 
-/* in the region view the heading glows softly, like the answer options */
-#countryView h2 {
+/* all headings glow softly, like the answer options */
+h1,
+h2,
+h3 {
   animation: headingGlow 5.2s ease-in-out infinite;
 }
 
@@ -474,7 +476,7 @@ header.top {
   position: absolute;
   inset: -3px;
   border-radius: 16px;
-  box-shadow: 0 0 16px 2px rgba(255,255,255,.35);
+  box-shadow: 0 0 18px 3px rgba(255,255,255,.45);
   opacity: 0;
   pointer-events: none;
   animation: glow 4.2s ease-in-out infinite;
