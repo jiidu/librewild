@@ -225,6 +225,8 @@ header.top {
 /* in the region view the heading floats gently (keyframes float, see .opt) */
 #countryView h2 {
   animation: float 5.2s ease-in-out infinite;
+  will-change: translate;
+  rotate: .01deg;
 }
 
 .country:hover:not(:disabled) {
@@ -454,9 +456,14 @@ header.top {
 }
 
 /* the options float gently up and down, each a little out of step with the others.
-   It uses the translate property, so the hover lift (transform) still works on top of it. */
+   It uses the translate property, so the hover lift (transform) still works on top of it.
+   will-change puts the element on its own layer, so the browser moves it smoothly in
+   fractions of a pixel instead of jumping one whole pixel at a time. Firefox still snaps a
+   plain sideways or up-down move to whole pixels; the tiny, invisible rotation stops that. */
 .opt:not(:disabled) {
   animation: float 4.2s ease-in-out infinite;
+  will-change: translate;
+  rotate: .01deg;
 }
 
 .opt.o2:not(:disabled) {
