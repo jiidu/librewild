@@ -169,3 +169,51 @@ function playWrongFx() {
   const osc = fxNote(ctx, base, 0, 0.2, 0.14, 'sine');
   osc.frequency.exponentialRampToValueAtTime(base * 0.8, ctx.currentTime + 0.18);
 }
+
+/* one soft brass-like note for the fanfare: a sawtooth through a low-pass filter that opens
+   at the start of the note, which gives a short bright attack and a mellow tail */
+function fxBrass(ctx, freq, start, length, volume) {
+  const t0 = ctx.currentTime + start;
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(freq, t0);
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(freq * 1.5, t0);
+  filter.frequency.exponentialRampToValueAtTime(freq * 5, t0 + 0.05);
+  filter.frequency.exponentialRampToValueAtTime(freq * 2, t0 + length);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.03);
+  gain.gain.setValueAtTime(volume, t0 + length * 0.6);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + length);
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + length + 0.05);
+}
+
+/* the end of a game: a fanfare. A good result (big) gets a full fanfare: a quick
+   rising call G4-C5-E5, a repeated G5 and a long C major chord with a bell on top.
+   Otherwise a smaller, quieter one: three rising bell notes and a short soft chord. */
+function playFanfare(big) {
+  if (!SFX)
+    return;
+  const ctx = fxContext();
+  if (!ctx)
+    return;
+  const C5 = 523.25;
+  const n = k => semitones(C5, k);
+  if (big) {
+    [[-5, 0], [0, 0.13], [4, 0.26], [7, 0.39], [7, 0.52]].forEach(([k, t]) => fxBrass(ctx, n(k), t, 0.16, 0.06));
+    [0, 4, 7, 12].forEach(k => fxBrass(ctx, n(k), 0.7, 1.4, 0.045));
+    fxBell(ctx, n(24), 0.7);
+    fxBell(ctx, n(19), 0.95);
+    fxBell(ctx, n(24), 1.2);
+  }
+  else {
+    [0, 4, 7].forEach((k, i) => fxBell(ctx, n(k), i * 0.14));
+    [0, 4, 7].forEach(k => fxBrass(ctx, n(k), 0.45, 0.7, 0.03));
+  }
+}
