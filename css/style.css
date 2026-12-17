@@ -222,7 +222,7 @@ header.top {
   min-height: 76px;
 }
 
-/* EFFECT TEST (4): a light sweeps slowly across the logo and the main headings.
+/* a light sweeps slowly across the logo and the main headings.
    The text is painted with a moving gradient (background-clip: text); nothing moves, so it is
    smooth in every browser. --shine-base is the text colour, --shine-light the sweeping light. */
 .brand h1,
@@ -253,7 +253,7 @@ header.top {
   }
 }
 
-/* EFFECT TEST (5): the smaller headings (Correct!, sections of the species list) brighten
+/* the smaller headings (Correct!, sections of the species list) brighten
    slowly and back. filter changes no layout and is smooth in every browser. */
 h3 {
   animation: breathe 4.8s ease-in-out infinite;
@@ -492,7 +492,7 @@ h3 {
   transform: translateY(-2px);
 }
 
-/* EFFECT TEST (1, 2, 3) for the answer options. Nothing here moves by a few pixels for long,
+/* Effects of the answer options. Nothing here moves by a few pixels for long,
    so it is smooth in every browser (Firefox moves elements in whole-pixel steps, which made a
    slow 3 px float look jerky).
    (1) a new question's options slide in one after another;
@@ -1359,7 +1359,7 @@ h3 {
   }
 }
 
-/* EFFECT TEST (6): a few faint leaves drift slowly across the background (see addBackgroundLeaves() in
+/* a few faint leaves drift slowly across the background (see addBackgroundLeaves() in
    game.js). They travel across the whole screen, so the movement is large and smooth.
    z-index -1 keeps them behind the content. */
 #leaves {

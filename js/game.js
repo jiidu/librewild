@@ -563,7 +563,7 @@ document.addEventListener('keydown', e => {
 setSFX(store.get('lv-sfx', true));
 applyTexts();
 
-/* EFFECT TEST (6): a few faint leaves drifting down the background, each with its own place,
+/* a few faint leaves drifting down the background, each with its own place,
    size, speed and starting point. The animation is in style.css (#leaves). */
 function addBackgroundLeaves() {
   const box = document.createElement('div');
