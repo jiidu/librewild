@@ -222,27 +222,9 @@ header.top {
   min-height: 76px;
 }
 
-/* in the region view the heading and the region cards float gently (keyframes float, see .opt);
-   the cards are put out of step with each other by their position in the list */
-#countryView h2,
-.country {
-  animation: float 4.6s ease-in-out infinite;
-}
-
+/* in the region view the heading floats gently (keyframes float, see .opt) */
 #countryView h2 {
-  animation-duration: 5.2s;
-}
-
-.country:nth-child(3n+2) {
-  animation-delay: -1.5s;
-}
-
-.country:nth-child(3n) {
-  animation-delay: -3s;
-}
-
-.country:nth-child(2n) {
-  animation-duration: 5s;
+  animation: float 5.2s ease-in-out infinite;
 }
 
 .country:hover:not(:disabled) {

@@ -6,9 +6,9 @@ const VDATE = '17.12.2026';
 const CHANGES = [
   [
     '1.15.0',
-    'Oikeasta vastauksesta lentää Oikein-otsikosta pieni konfetti- ja lehtisuihku ja kuuluu lyhyt kilahdus, väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot sekä Valitse alue -näkymän otsikko ja kortit leijuvat kevyesti',
-    'Ett rätt svar ger en liten skur av konfetti och löv från rubriken Rätt och ett kort pling, och ett fel svar ett litet lågt ljud. Tonhöjden varierar lite varje gång, och en lång svit höjer plinget. Inställningen Ljud av tystar även dessa. Svarsalternativen samt rubriken och korten i vyn Välj område svävar lätt',
-    'A correct answer now throws a small burst of confetti and leaves from the Correct heading and plays a short chime, and a wrong answer a small low sound. The pitch varies a little every time, and a long streak lifts the chime. Sound off silences these too. The answer options and the heading and cards of the Choose a region view float gently',
+    'Oikeasta vastauksesta lentää Oikein-otsikosta pieni konfetti- ja lehtisuihku ja kuuluu lyhyt kilahdus, väärästä pieni matala ääni. Äänen korkeus vaihtelee hieman joka kerta, ja pitkä putki nostaa kilahdusta. Äänet pois -asetus hiljentää myös nämä. Vastausvaihtoehdot sekä Valitse alue -otsikko leijuvat kevyesti',
+    'Ett rätt svar ger en liten skur av konfetti och löv från rubriken Rätt och ett kort pling, och ett fel svar ett litet lågt ljud. Tonhöjden varierar lite varje gång, och en lång svit höjer plinget. Inställningen Ljud av tystar även dessa. Svarsalternativen samt rubriken Välj område svävar lätt',
+    'A correct answer now throws a small burst of confetti and leaves from the Correct heading and plays a short chime, and a wrong answer a small low sound. The pitch varies a little every time, and a long streak lifts the chime. Sound off silences these too. The answer options and the Choose a region heading float gently',
   ],
   [
     '1.14.0',
