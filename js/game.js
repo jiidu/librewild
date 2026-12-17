@@ -1,5 +1,5 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, playFanfare, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
 
 /* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
 /* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
@@ -173,6 +173,8 @@ function view(v) {
   $('intro').hidden = v !== 'langView';
   window.scrollTo(0, 0);
   currentView = v;
+  if (v !== 'endView')
+    stopRain();
   keepBackEntry();
 }
 
@@ -337,6 +339,43 @@ function confetti(host, amount) {
   setTimeout(() => box.remove(), 1800);
 }
 
+/* Confetti rain over the whole page at the end of a game: pieces and leaves fall from the
+   top of the screen, each with its own place, size, speed, sway and spin. A good result
+   gets a big rain, otherwise a smaller one. The animation is in style.css (#rain). */
+function confettiRain(big) {
+  stopRain();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+    return;
+  const box = document.createElement('div');
+  box.id = 'rain';
+  box.setAttribute('aria-hidden', 'true');
+  const random = (min, max) => min + Math.random() * (max - min);
+  const amount = big ? 140 : 40;
+  const spread = big ? 2.6 : 1.2;
+  for (let i = 0; i < amount; i++) {
+    const piece = document.createElement('span');
+    piece.className = Math.random() < 0.3 ? 'leaf' : 'bit';
+    piece.style.left = `${random(0, 100).toFixed(1)}%`;
+    piece.style.setProperty('--sway', `${random(-60, 60).toFixed(0)}px`);
+    piece.style.setProperty('--rot', `${random(-720, 720).toFixed(0)}deg`);
+    piece.style.setProperty('--size', random(0.7, 1.3).toFixed(2));
+    piece.style.setProperty('--c', CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]);
+    piece.style.animationDuration = `${random(2.4, 4).toFixed(2)}s`;
+    piece.style.animationDelay = `${random(0, spread).toFixed(2)}s`;
+    box.appendChild(piece);
+  }
+  document.body.appendChild(box);
+  box._t = setTimeout(stopRain, (spread + 4.2) * 1000);
+}
+
+function stopRain() {
+  const box = $('rain');
+  if (box) {
+    clearTimeout(box._t);
+    box.remove();
+  }
+}
+
 function answer(k) {
   if (!G || G.done)
     return;
@@ -380,13 +419,8 @@ function answer(k) {
   G.score += gain;
   if (gain)
     $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  /* a correct answer plays a short chime, then the species' own sound */
+  /* a correct answer plays a short chime; the species' own sound plays only from its button */
   playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
-  if (SFX && hasSound(sp))
-    setTimeout(() => {
-      if (G && G.q[G.i] === sp)
-        playSpecies(sp, document.querySelector('#pic .snd'));
-    }, 500);
   $('sTxt').textContent = G.score;
   $('kTxt').textContent = G.streak;
   const last = G.i >= G.q.length - 1;
@@ -425,6 +459,10 @@ function end() {
  <div class="btns"><button class="go" id="againBtn">${tr('again')}</button><button class="ghost" id="modeBtn">${tr('changeMode')}</button><button class="ghost" id="menuBtn">${tr('changeCountry')}</button></div>
  ${G.missed.length ? `<h3 style="margin-top:34px;font-size:24px">${tr('review')}</h3><div class="missed">${G.missed.map(s => card(s) + '</div></div>').join('')}</div>` : ''}</div>`;
   view('endView');
+  /* a big fanfare and confetti rain for a good result, a smaller one otherwise */
+  const good = pct >= .7;
+  playFanfare(good);
+  confettiRain(good);
 }
 
 /* events */

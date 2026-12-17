@@ -824,6 +824,49 @@ h3 {
   border-radius: 0 100%;
 }
 
+/* confetti rain at the end of a game (see confettiRain() in game.js): pieces and leaves
+   fall from above the top of the screen to below its bottom, swaying and spinning */
+#rain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#rain span {
+  position: absolute;
+  top: -20px;
+  background: var(--c);
+  animation-name: rain;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+#rain .bit {
+  width: calc(10px * var(--size));
+  height: calc(6px * var(--size));
+  border-radius: 1px;
+}
+
+#rain .leaf {
+  width: calc(13px * var(--size));
+  height: calc(13px * var(--size));
+  border-radius: 0 100%;
+}
+
+@keyframes rain {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(var(--sway), 55vh) rotate(calc(var(--rot) * .5));
+  }
+  100% {
+    transform: translate(0, calc(100vh + 40px)) rotate(var(--rot));
+  }
+}
+
 @keyframes confetti {
   0% {
     transform: translate(0, 0) rotate(0) scale(.6);

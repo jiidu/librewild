@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.16.1';
+const VERSION = '1.17.0';
 const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.17.0',
+    'Pelin lopussa soi fanfaari ja ruudulle sataa konfettia: hyvästä tuloksesta iso fanfaari ja runsas konfettisade, muuten pienempi. Lajin oma ääni ei enää soi itsestään oikean vastauksen jälkeen, vaan sen voi kuunnella ääninapista',
+    'I slutet av spelet spelas en fanfar och konfetti regnar över skärmen: ett bra resultat ger en stor fanfar och ett rikligt konfettiregn, annars ett mindre. Artens eget läte spelas inte längre av sig självt efter ett rätt svar, utan kan lyssnas på med ljudknappen',
+    'At the end of a game a fanfare plays and confetti rains down the screen: a good result gets a big fanfare and a heavy rain of confetti, otherwise a smaller one. The species\' own sound no longer plays by itself after a correct answer; it can be played from the sound button',
+  ],
   [
     '1.16.1',
     'Puhelimella ja tabletilla lipun napautus valitsee kielen, ja peli alkaa vasta Pelaa-napista, joten esittelyn ehtii lukea valitulla kielellä. Vastausvaihtoehtojen yli ei enää kulje valojuovaa',
