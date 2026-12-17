@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.17.0';
+const VERSION = '1.18.0';
 const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.18.0',
+    '276 uutta eläinlajia: 135 lintua, 35 nisäkästä, 28 matelijaa ja sammakkoeläintä, 41 kalaa ja 37 hyönteistä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa tikli, pyy, lapinpöllö, kuningaskalastaja, norppa, maitovalas, sarvivalas, liejupiru, harjus, holkeri, herhiläinen ja kiiltomato. Yhdeksällä uudella lajilla on oikea äänitys',
+    '276 nya djurarter: 135 fåglar, 35 däggdjur, 28 kräldjur och groddjur, 41 fiskar och 37 insekter från Finland, Sverige, Norge, USA och Australien. Bland dem finns steglits, järpe, lappuggla, kungsfiskare, vikare, vitval, narval, slamdjävul, harr, håkäring, bålgeting och lysmask. Nio av de nya arterna har en riktig inspelning',
+    '276 new animal species: 135 birds, 35 mammals, 28 reptiles and amphibians, 41 fish and 37 insects from Finland, Sweden, Norway, the United States and Australia. They include the European goldfinch, hazel grouse, great grey owl, common kingfisher, ringed seal, beluga, narwhal, hellbender, grayling, Greenland shark, European hornet and glow-worm. Nine of the new species have a real recording',
+  ],
   [
     '1.17.0',
     'Pelin lopussa soi fanfaari ja ruudulle sataa konfettia: hyvästä tuloksesta iso fanfaari ja runsas konfettisade, muuten pienempi. Lajin oma ääni ei enää soi itsestään oikean vastauksen jälkeen, vaan sen voi kuunnella ääninapista',
