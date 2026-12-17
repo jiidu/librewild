@@ -908,8 +908,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/common-pond-skater.webp',
-      credit: 'James K. Lindsey, CC BY-SA 3.0',
-      source: 'File:Gerris.lacustris.couple.jpg',
+      credit: 'Hans Hillewaert, CC BY-SA 4.0',
+      source: 'File:Gerris lacustris (landing).jpg',
     },
   },
   {
