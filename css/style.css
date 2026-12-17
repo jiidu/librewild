@@ -520,31 +520,6 @@ h3 {
   animation-delay: .24s, -3.2s;
 }
 
-.opt:not(:disabled)::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 35%;
-  background: linear-gradient(105deg, transparent, rgba(95,207,134,.22), transparent);
-  transform: translateX(-120%);
-  pointer-events: none;
-  animation: sheen 6s ease-in-out infinite;
-}
-
-.opt.o2:not(:disabled)::after {
-  animation-delay: 1.5s;
-}
-
-.opt.o3:not(:disabled)::after {
-  animation-delay: 3s;
-}
-
-.opt.o4:not(:disabled)::after {
-  animation-delay: 4.5s;
-}
-
 @keyframes optIn {
   from {
     opacity: 0;
@@ -558,15 +533,6 @@ h3 {
   }
   50% {
     border-color: rgba(95,207,134,.55);
-  }
-}
-
-@keyframes sheen {
-  0% {
-    transform: translateX(-120%);
-  }
-  20%, 100% {
-    transform: translateX(320%);
   }
 }
 
@@ -761,6 +727,19 @@ h3 {
 
 .intro p {
   margin: 0 0 10px;
+}
+
+/* the Play button under the intro: on touch screens a tap on a flag only picks the language,
+   so the intro can be read in it before playing. With a mouse a click on a flag starts at once. */
+#playBtn {
+  display: none;
+  margin: 14px auto 0;
+}
+
+@media(hover:none) {
+  #playBtn:not([hidden]) {
+    display: block;
+  }
 }
 
 .ver {

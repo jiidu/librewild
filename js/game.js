@@ -68,6 +68,8 @@ function sfxLabel() {
 function renderLang() {
   $('langs').innerHTML = LANGS.map(l => `<button class="lang" data-lang="${l.id}" aria-pressed="${l.id === st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
   /* the root page starts in English, like its static texts; a language page starts in its own language */
+  /* the root page shows Play only once a language is tapped, so it never goes on in a language not shown */
+  $('playBtn').hidden = !PRESET;
   if (PRESET)
     previewLang(st.lang);
   else
@@ -81,6 +83,7 @@ function previewLang(lang) {
   $('regSub').textContent = tr('langTagline');
   $('introText').innerHTML = document.querySelector(`#intro template[data-intro="${lang}"]`).innerHTML;
   document.querySelectorAll('.lang').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('playBtn').hidden = false;
 }
 
 for (const type of ['mouseover', 'focusin']) {
@@ -89,6 +92,18 @@ for (const type of ['mouseover', 'focusin']) {
     if (button)
       previewLang(button.dataset.lang);
   });
+}
+
+/* goes on from the language view in the chosen language: another language has its own page */
+function chooseLang(lang) {
+  st.lang = lang;
+  store.set('lv-prefs2', st);
+  if (lang !== PRESET) {
+    location.href = langUrl(lang);
+    return;
+  }
+  renderCountry();
+  view('countryView');
 }
 
 function credits() {
@@ -435,15 +450,14 @@ document.addEventListener('click', e => {
     startGame(st.region);
   }
   else if (t.dataset.lang) {
-    st.lang = t.dataset.lang;
-    store.set('lv-prefs2', st);
-    if (t.dataset.lang !== PRESET) {
-      location.href = langUrl(t.dataset.lang);
-      return;
-    }
-    renderCountry();
-    view('countryView');
+    /* on a touch screen a tap only picks the language; the Play button under the intro goes on */
+    if (matchMedia('(hover: none)').matches)
+      previewLang(t.dataset.lang);
+    else
+      chooseLang(t.dataset.lang);
   }
+  else if (t.id === 'playBtn')
+    chooseLang(st.lang);
   else if (t.dataset.r) {
     st.region = t.dataset.r;
     store.set('lv-prefs2', st);

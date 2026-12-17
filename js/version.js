@@ -1,9 +1,15 @@
 /* Version number and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.16.0';
+const VERSION = '1.16.1';
 const VDATE = '17.12.2026';
 
 const CHANGES = [
+  [
+    '1.16.1',
+    'Puhelimella ja tabletilla lipun napautus valitsee kielen, ja peli alkaa vasta Pelaa-napista, joten esittelyn ehtii lukea valitulla kielellä. Vastausvaihtoehtojen yli ei enää kulje valojuovaa',
+    'På mobil och surfplatta väljer ett tryck på flaggan språket, och spelet börjar först med knappen Spela, så att introduktionen hinner läsas på det valda språket. Inget ljusstreck sveper längre över svarsalternativen',
+    'On phones and tablets a tap on a flag picks the language, and the game starts only from the Play button, so the introduction can be read in the chosen language first. A band of light no longer sweeps across the answer options',
+  ],
   [
     '1.16.0',
     'Oikean vastauksen kilahdus nousee sävel säveleltä jokaisesta peräkkäisestä oikeasta vastauksesta. Leijunnan tilalla on uusia efektejä, jotka toimivat sulavasti kaikissa selaimissa: vastausvaihtoehdot liukuvat esiin vuorotellen, niiden yli kulkee valojuova ja reunat sykkivät vihreinä, otsikoissa kimaltaa valo ja taustalla leijuu lehtiä. Juovavesimittarilla on uusi kuva',

@@ -16,7 +16,7 @@ const I18N = {
     msgs: [
       'Täydellinen tulos! Olet todellinen luontotietäjä.', 'Hienoa! Tunnet luontoa hyvin.', 'Hyvä alku. Harjoittele vielä vähän.', 'Luonnossa riittää opittavaa. Kokeile uudelleen!'
     ],
-    review: 'Kertaa nämä lajit', again: 'Pelaa uudelleen', changeCountry: 'Vaihda maata', best: s => `Paras tulos: ${s} pistettä`,
+    review: 'Kertaa nämä lajit', play: 'Pelaa', again: 'Pelaa uudelleen', changeCountry: 'Vaihda maata', best: s => `Paras tulos: ${s} pistettä`,
     keys: 'Näppäimet: nuolinäppäimet liikkuvat vaihtoehdoissa, Enter valitsee, 1–4 valitsee vastauksen suoraan ja K soittaa äänen.', home: 'Alkuun'
   },
   sv: {
@@ -33,7 +33,7 @@ const I18N = {
     msgs: [
       'Perfekt resultat! Du är en riktig naturkännare.', 'Snyggt! Du känner naturen väl.', 'En bra början. Öva lite till.', 'Naturen har mycket att lära ut. Försök igen!'
     ],
-    review: 'Repetera de här arterna', again: 'Spela igen', changeCountry: 'Byt land', best: s => `Bästa resultat: ${s} poäng`,
+    review: 'Repetera de här arterna', play: 'Spela', again: 'Spela igen', changeCountry: 'Byt land', best: s => `Bästa resultat: ${s} poäng`,
     keys: 'Tangenter: piltangenterna flyttar mellan alternativen, Enter väljer, 1–4 väljer svar direkt och K spelar lätet.', home: 'Till början'
   },
   en: {
@@ -50,7 +50,7 @@ const I18N = {
     msgs: [
       'Perfect score! You are a true naturalist.', 'Great! You know your nature well.', 'A good start. Practise a little more.', 'Nature has plenty to teach. Try again!'
     ],
-    review: 'Review these species', again: 'Play again', changeCountry: 'Change country', best: s => `Best score: ${s} points`,
+    review: 'Review these species', play: 'Play', again: 'Play again', changeCountry: 'Change country', best: s => `Best score: ${s} points`,
     keys: 'Keys: the arrow keys move between the options, Enter selects, 1–4 choose an answer directly and K plays the sound.', home: 'To start'
   }
 };
