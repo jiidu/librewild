@@ -1,7 +1,7 @@
-/* Version number and the change log shown in the About section.
+/* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
 const VERSION = '1.18.0';
-const VDATE = '17.12.2026';
+const VERSION_DATE = '17.12.2026';
 
 const CHANGES = [
   [

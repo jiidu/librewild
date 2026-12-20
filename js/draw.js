@@ -80,8 +80,8 @@ function bird(p) {
     s += `<path d="M10,248 Q200,236 392,252" stroke="#6b4f36" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M300,246 Q330,226 356,222" stroke="#6b4f36" stroke-width="6" stroke-linecap="round" fill="none"/>`;
   else
     s += `<rect x="20" y="0" width="120" height="300" fill="#7b6650"/><path d="M40,0 V300 M75,0 C70,90 82,180 74,300 M112,0 V300" stroke="#5e4c3b" stroke-width="5" fill="none" opacity=".6"/><path d="M52,60 h18 M90,140 h22 M48,220 h20" stroke="#4d3e30" stroke-width="4"/>`;
-  const tr = o.pose === 'cling' ? `rotate(50 200 160) translate(10 -5)` : `translate(200 175) scale(${o.size}) translate(-200 -175)`;
-  s += `<defs><clipPath id="${cb}">${BODY}</clipPath><clipPath id="${ch}">${HEAD}</clipPath><clipPath id="${cw}">${WING}</clipPath><clipPath id="${cu}">${BODY}${HEAD}</clipPath></defs><g transform="${tr}">`;
+  const bodyTransform = o.pose === 'cling' ? `rotate(50 200 160) translate(10 -5)` : `translate(200 175) scale(${o.size}) translate(-200 -175)`;
+  s += `<defs><clipPath id="${cb}">${BODY}</clipPath><clipPath id="${ch}">${HEAD}</clipPath><clipPath id="${cw}">${WING}</clipPath><clipPath id="${cu}">${BODY}${HEAD}</clipPath></defs><g transform="${bodyTransform}">`;
   s += `<polygon points="246,176 ${246 + 92 * L},${232 + 50 * L} ${232 + 86 * L},${246 + 54 * L} 228,198" fill="${tail}"/>`;
   if (o.tailGloss)
     s += `<polygon points="250,182 ${246 + 80 * L},${236 + 44 * L} ${240 + 78 * L},${242 + 46 * L} 238,192" fill="${o.tailGloss}" opacity=".7"/>`;
@@ -252,15 +252,16 @@ function quad(p) {
     bg: 'forest',
     drop: 0,
   }, p);
-  const G = 262, cy = G - o.legLen - o.ry * .55, cx = 225, legC = o.legC || o.body, lw = Math.max(11, o.ry * .33), head = o.head || o.body;
+  /* groundY: the line the animal stands on */
+  const groundY = 262, cy = groundY - o.legLen - o.ry * .55, cx = 225, legC = o.legC || o.body, lw = Math.max(11, o.ry * .33), head = o.head || o.body;
   const cb = uid();
   let s = bg(o.bg);
-  s += `<g transform="translate(200 ${G}) scale(${o.scale}) translate(-200 -${G})">`;
-  s += `<ellipse cx="${cx - 10}" cy="${G + 2}" rx="${o.rx * 1.2}" ry="7" fill="rgba(0,0,0,.18)"/>`;
+  s += `<g transform="translate(200 ${groundY}) scale(${o.scale}) translate(-200 -${groundY})">`;
+  s += `<ellipse cx="${cx - 10}" cy="${groundY + 2}" rx="${o.rx * 1.2}" ry="7" fill="rgba(0,0,0,.18)"/>`;
   const xs = [cx - o.rx * .62, cx - o.rx * .36, cx + o.rx * .44, cx + o.rx * .68];
   const leg = (x, f) => {
-    const top = cy + o.ry * .2, mid = top + (G - top) * .45;
-    return `<g ${f ? 'opacity=".72"' : ''}><rect x="${x - lw / 2}" y="${top}" width="${lw}" height="${mid - top + 4}" rx="${lw / 2}" fill="${o.body}"/><rect x="${x - lw / 2 + 1}" y="${mid}" width="${lw - 2}" height="${G - mid}" rx="${lw / 3}" fill="${legC}"/></g>`;
+    const top = cy + o.ry * .2, mid = top + (groundY - top) * .45;
+    return `<g ${f ? 'opacity=".72"' : ''}><rect x="${x - lw / 2}" y="${top}" width="${lw}" height="${mid - top + 4}" rx="${lw / 2}" fill="${o.body}"/><rect x="${x - lw / 2 + 1}" y="${mid}" width="${lw - 2}" height="${groundY - mid}" rx="${lw / 3}" fill="${legC}"/></g>`;
   };
   s += leg(xs[1], 1) + leg(xs[3], 1);
   const tx = cx + o.rx * .9, ty = cy - o.ry * .25, tc = o.tailC || o.body;
