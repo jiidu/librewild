@@ -1,180 +1,286 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopAud, playSpecies, playCorrectFx, playWrongFx, playFanfare, SPK, sndBtn, SFX, setSFX (audio.js); svg (draw.js); tr, nm, sub1, factOf, I18N (i18n.js); flag, GLOBE, REGIONS, ALLSP, NATURE, LANGS (regions.js); $, esc, shuffle, store, st, PRESET, langUrl (state.js); VERSION, VDATE, CHANGES (version.js) */
+/* Uses: hasSound, stopRecording, playSpecies, playCorrectFx, playWrongFx, playFanfare, SPEAKER_ICON, soundButton, soundOn, setSoundOn (audio.js);
+   svg (draw.js); uiText, speciesName, secondaryName, speciesFact, I18N (i18n.js);
+   flag, GLOBE_ICON, REGIONS, ALL_SPECIES, WILD_SPECIES, LANGS (regions.js);
+   byId, escapeHtml, shuffle, store, settings, saveSettings, PAGE_LANG, languagePageUrl (state.js); VERSION, VERSION_DATE, CHANGES (version.js) */
 
-/* alt stays empty in the quiz so it does not give the answer away; the species browser passes the name */
-/* the names under the main name: always the Latin name first, then the secondary name (see sub1) */
-const subNames = (sp, sub, latin) => latin(sp.latin) + sub(sub1(sp));
+/* ---------- Species pictures and names ---------- */
 
-const picOf = (sp, alt = '') => sp.photo ? `<img src="${esc(sp.photo.file)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : sp.draw ? svg(sp.draw()) : '';
-/* photos start hidden and fade in when loaded (see .loaded in style.css). Load events do not bubble, so listen in the capture phase.
+/* The names under the main name: always the Latin name first, then the secondary name (see secondaryName).
+   The two functions wrap each name in its HTML. */
+const subNames = (sp, wrapSecondary, wrapLatin) => wrapLatin(sp.latin) + wrapSecondary(secondaryName(sp));
+
+/* The photo of a species, or its drawing if it has no photo.
+   alt stays empty in the quiz so it does not give the answer away; the species browser passes the name. */
+function pictureHtml(sp, alt = '') {
+  if (sp.photo)
+    return `<img src="${escapeHtml(sp.photo.file)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`;
+  if (sp.draw)
+    return svg(sp.draw());
+  return '';
+}
+
+/* Photos start hidden and fade in when loaded (see .loaded in style.css). Load events do not bubble, so listen in the capture phase.
    A photo that fails to load is shown anyway, so the browser's own broken-image sign stays visible. */
-const showPhoto = e => {
-  if (e.target.tagName === 'IMG')
-    e.target.classList.add('loaded');
-};
+function showPhoto(event) {
+  if (event.target.tagName === 'IMG')
+    event.target.classList.add('loaded');
+}
+
 document.addEventListener('load', showPhoto, true);
 document.addEventListener('error', showPhoto, true);
 
-const ROUNDS = 10;
 document.body.insertAdjacentHTML('beforeend', `<div class="ver">© 2026 JP Hakoluoto · v${VERSION}</div>`);
-const regName = id => id === 'all' ? tr('all') : (REGIONS.find(r => r.id === id) || REGIONS[0]).name[st.lang];
-let G = null;
 
-/* game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only;
+/* ---------- Regions and game modes ---------- */
+
+/* questions in one game */
+const ROUNDS = 10;
+
+/* a game needs the answer and three wrong options; a mode with fewer species in the region cannot be played */
+const MIN_POOL = 4;
+
+const findRegion = id => REGIONS.find(region => region.id === id) || REGIONS[0];
+const regionName = id => id === 'all' ? uiText('all') : findRegion(id).name[settings.lang];
+
+/* Game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only;
    dog breeds are all one species, so they have no Latin question. */
 const MODES = ['pic', 'latin', 'sound'];
 const isAnimal = sp => sp.group !== 'plant';
 
-const MODE_POOL = {
+/* which species each mode can ask */
+const MODE_FILTER = {
   pic: () => true,
   latin: sp => isAnimal(sp) && sp.group !== 'dog',
   sound: sp => isAnimal(sp) && hasSound(sp),
 };
 
-const modeOf = () => MODES.includes(st.mode) ? st.mode : 'pic';
-const regionOf = rid => REGIONS.find(r => r.id === rid) || REGIONS[0];
-const poolFor = (rid, mode = modeOf()) => (rid === 'all' ? NATURE : regionOf(rid).species).filter(MODE_POOL[mode]);
+const currentMode = () => MODES.includes(settings.mode) ? settings.mode : 'pic';
 
-/* a game needs the answer and three wrong options; a mode with fewer species in the region cannot be played */
-const MIN_POOL = 4;
+/* the species a game in the region and mode is played with */
+function speciesPool(regionId, mode = currentMode()) {
+  const species = regionId === 'all' ? WILD_SPECIES : findRegion(regionId).species;
+  return species.filter(MODE_FILTER[mode]);
+}
 
 /* the species count of a country, or the animal count for domestic animals (species and dog breeds together) */
-const countText = (rid, n) => rid !== 'all' && regionOf(rid).theme ? tr('nAnimals')(n) : tr('nSpecies')(n);
+function countText(regionId, count) {
+  const isTheme = regionId !== 'all' && findRegion(regionId).theme;
+  return isTheme ? uiText('nAnimals')(count) : uiText('nSpecies')(count);
+}
 
 const MODE_ICON = {
-  pic: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  pic: '<svg viewBox="0 0 24 24">'
+    + '<rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/>'
+    + '<circle cx="9" cy="10" r="1.8" fill="currentColor"/>'
+    + '<path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+    + '</svg>',
   latin: '<span class="laIc">Aa</span>',
-  sound: SPK,
+  sound: SPEAKER_ICON,
 };
 
+/* the speaker icon with a cross instead of the sound waves, for "sound off" */
+const SPEAKER_OFF_ICON = SPEAKER_ICON
+  .replace(/<path class="w"[^>]*>/g, '')
+  .replace('</svg>', '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
+
+/* an open book, on the species browser button */
+const BOOK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+  + '<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+  + '<path d="M12 6.5v13" stroke="currentColor" stroke-width="2"/>'
+  + '</svg>';
+
+/* ---------- Texts and the language view ---------- */
+
+/* puts the texts of the current language on the page */
 function applyTexts() {
-  document.documentElement.lang = st.lang;
-  document.querySelectorAll('[data-t]').forEach(e => {
-    e.textContent = tr(e.dataset.t);
+  document.documentElement.lang = settings.lang;
+  document.querySelectorAll('[data-t]').forEach(element => {
+    element.textContent = uiText(element.dataset.t);
   });
-  $('brandBtn').setAttribute('aria-label', tr('home'));
-  sfxLabel();
+  byId('brandBtn').setAttribute('aria-label', uiText('home'));
+  updateSoundButton();
 }
 
-function sfxLabel() {
-  const b = $('sfxBtn'), t = tr(SFX ? 'sfxOn' : 'sfxOff');
-  b.setAttribute('aria-pressed', SFX);
-  b.setAttribute('aria-label', t);
-  b.title = t;
-  const ic = SFX ? SPK : SPK.replace(/<path class="w"[^>]*>/g, '').replace('</svg>', '<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>');
-  b.innerHTML = ic + `<span class="lbl">${t}</span>`;
+/* the sound on/off button in the header */
+function updateSoundButton() {
+  const button = byId('sfxBtn');
+  const label = uiText(soundOn ? 'sfxOn' : 'sfxOff');
+  button.setAttribute('aria-pressed', soundOn);
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  const icon = soundOn ? SPEAKER_ICON : SPEAKER_OFF_ICON;
+  button.innerHTML = icon + `<span class="lbl">${label}</span>`;
 }
 
-function renderLang() {
-  $('langs').innerHTML = LANGS.map(l => `<button class="lang" data-lang="${l.id}" aria-pressed="${l.id === st.lang}">${flag(l.flag)}<span>${l.name}</span></button>`).join('');
-  /* the root page starts in English, like its static texts; a language page starts in its own language */
-  /* the root page shows Play only once a language is tapped, so it never goes on in a language not shown */
-  $('playBtn').hidden = !PRESET;
-  if (PRESET)
-    previewLang(st.lang);
+function renderLanguages() {
+  byId('langs').innerHTML = LANGS
+    .map(lang => `<button class="lang" data-lang="${lang.id}" aria-pressed="${lang.id === settings.lang}">${flag(lang.flag)}<span>${lang.name}</span></button>`)
+    .join('');
+  /* The root page starts in English, like its static texts; a language page starts in its own language.
+     The root page shows Play only once a language is tapped, so it never goes on in a language not shown. */
+  byId('playBtn').hidden = !PAGE_LANG;
+  if (PAGE_LANG)
+    previewLanguage(settings.lang);
   else
-    $('regSub').textContent = I18N.en.langTagline;
+    byId('regSub').textContent = I18N.en.langTagline;
 }
 
 /* shows the language view in the language whose button is pointed at or focused, before it is chosen */
-function previewLang(lang) {
-  st.lang = lang;
+function previewLanguage(lang) {
+  settings.lang = lang;
   applyTexts();
-  $('regSub').textContent = tr('langTagline');
-  $('introText').innerHTML = document.querySelector(`#intro template[data-intro="${lang}"]`).innerHTML;
-  document.querySelectorAll('.lang').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  $('playBtn').hidden = false;
+  byId('regSub').textContent = uiText('langTagline');
+  byId('introText').innerHTML = document.querySelector(`#intro template[data-intro="${lang}"]`).innerHTML;
+  document.querySelectorAll('.lang').forEach(button => button.setAttribute('aria-pressed', button.dataset.lang === lang));
+  byId('playBtn').hidden = false;
 }
 
 for (const type of ['mouseover', 'focusin']) {
-  $('langs').addEventListener(type, e => {
-    const button = e.target.closest('.lang');
+  byId('langs').addEventListener(type, event => {
+    const button = event.target.closest('.lang');
     if (button)
-      previewLang(button.dataset.lang);
+      previewLanguage(button.dataset.lang);
   });
 }
 
 /* goes on from the language view in the chosen language: another language has its own page */
-function chooseLang(lang) {
-  st.lang = lang;
-  store.set('lv-prefs2', st);
-  if (lang !== PRESET) {
-    location.href = langUrl(lang);
+function chooseLanguage(lang) {
+  settings.lang = lang;
+  saveSettings();
+  if (lang !== PAGE_LANG) {
+    location.href = languagePageUrl(lang);
     return;
   }
-  renderCountry();
-  view('countryView');
+  renderCountries();
+  showView('countryView');
+}
+
+/* ---------- The country view, the about section and the species browser ---------- */
+
+/* One list per kind of media (sound, photo): species name, author and licence, link to the Commons page. */
+function creditList(media, titleKey, noteKey) {
+  const species = ALL_SPECIES.filter(sp => sp[media]);
+  if (!species.length)
+    return '';
+  const items = species.map(sp => {
+    const commonsPage = 'https://commons.wikimedia.org/wiki/' + encodeURI(sp[media].source.replace(/ /g, '_'));
+    return `<li><b>${escapeHtml(speciesName(sp))}</b>: ${escapeHtml(sp[media].credit)} · `
+      + `<a href="${commonsPage}" target="_blank" rel="noopener">${uiText('source')}</a></li>`;
+  });
+  return `<details><summary>${uiText(titleKey)} (${species.length})</summary><p>${uiText(noteKey)}</p><ul>${items.join('')}</ul></details>`;
 }
 
 function credits() {
-  /* one list per kind of media (sound, photo): species name, author and licence, link to the Commons page */
-  const list = (kind, title, note) => {
-    const c = ALLSP.filter(x => x[kind]);
-    if (!c.length)
-      return '';
-    return `<details><summary>${tr(title)} (${c.length})</summary><p>${tr(note)}</p><ul>${c.map(x => `<li><b>${esc(nm(x))}</b>: ${esc(x[kind].credit)} · <a href="https://commons.wikimedia.org/wiki/${encodeURI(x[kind].source.replace(/ /g, '_'))}" target="_blank" rel="noopener">${tr('source')}</a></li>`).join('')}</ul></details>`;
-  };
-  return list('sound', 'credits', 'creditsNote') + list('photo', 'photoCredits', 'photoCreditsNote');
+  return creditList('sound', 'credits', 'creditsNote') + creditList('photo', 'photoCredits', 'photoCreditsNote');
 }
 
-/* an open book, on the species browser button */
-const BOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="2"/></svg>';
+/* The start of a species card: picture, sound button and names.
+   It leaves the text box and the card open, so the caller can add more and closes them with '</div></div>'. */
+function speciesCardStart(sp) {
+  const sound = hasSound(sp) ? soundButton(ALL_SPECIES.indexOf(sp), 1) : '';
+  const names = subNames(sp, name => `<small>${escapeHtml(name)}</small>`, latin => `<small><i>${escapeHtml(latin)}</i></small>`);
+  return `<div class="mcard"><div class="th">${pictureHtml(sp, `${speciesName(sp)} (${sp.latin})`)}${sound}</div>`
+    + `<div class="t"><b>${escapeHtml(speciesName(sp))}</b>${names}`;
+}
 
 /* the species browser: the wild species first, then the domestic animals and the dog breeds under their own headings */
-function renderBrowse() {
-  const cards = list => list.map(s => card(s) + `<small style="margin-top:6px">${esc(factOf(s))}</small></div></div>`).join('');
-  const section = (group, title) => `<h3 class="browseHead">${tr(title)}</h3>` + cards(ALLSP.filter(s => s.group === group));
-  $('browseGrid').innerHTML = cards(NATURE) + section('domestic', 'domesticAnimals') + section('dog', 'dogBreeds');
+function renderBrowser() {
+  const cards = list => list
+    .map(sp => speciesCardStart(sp) + `<small style="margin-top:6px">${escapeHtml(speciesFact(sp))}</small></div></div>`)
+    .join('');
+  const section = (group, titleKey) => `<h3 class="browseHead">${uiText(titleKey)}</h3>`
+    + cards(ALL_SPECIES.filter(sp => sp.group === group));
+  byId('browseGrid').innerHTML = cards(WILD_SPECIES) + section('domestic', 'domesticAnimals') + section('dog', 'dogBreeds');
 }
 
-function renderCountry() {
-  applyTexts();
-  $('regSub').textContent = tr('tagline');
-  const card = (id, ic, name, info, dis) => `<button class="country${id === 'all' ? ' all' : ''}" data-r="${id}" ${dis ? 'disabled' : ''}>${ic}<div><b>${esc(name)}</b><span>${esc(info)}</span></div></button>`;
-  $('countries').innerHTML = card('all', GLOBE, tr('all'), tr('nSpecies')(poolFor('all', 'pic').length)) + REGIONS.map(r => card(r.id, r.icon || flag(r.id), r.name[st.lang], r.soon ? tr('soon') : countText(r.id, poolFor(r.id, 'pic').length), r.soon)).join('');
-  const n = k => ALLSP.filter(s => s.group === k).length;
-  const a = {
-    tot: NATURE.length,
-    b: n('bird'),
-    m: n('mammal'),
-    h: n('herp'),
-    f: n('fish'),
-    p: n('plant'),
-    i: n('insect'),
-    k: n('domestic'),
-    d: n('dog'),
-    s: ALLSP.filter(hasSound).length,
-    r: ALLSP.filter(s => s.sound).length,
+/* a button of a region in the country view */
+function regionButton(id, icon, name, info, disabled) {
+  return `<button class="country${id === 'all' ? ' all' : ''}" data-r="${id}" ${disabled ? 'disabled' : ''}>`
+    + `${icon}<div><b>${escapeHtml(name)}</b><span>${escapeHtml(info)}</span></div></button>`;
+}
+
+/* the counts in the about section (see `stats` in i18n.js) */
+function speciesCounts() {
+  const inGroup = group => ALL_SPECIES.filter(sp => sp.group === group).length;
+  const withSound = ALL_SPECIES.filter(hasSound).length;
+  return {
+    total: WILD_SPECIES.length,
+    bird: inGroup('bird'),
+    mammal: inGroup('mammal'),
+    herp: inGroup('herp'),
+    fish: inGroup('fish'),
+    plant: inGroup('plant'),
+    insect: inGroup('insect'),
+    domestic: inGroup('domestic'),
+    dog: inGroup('dog'),
+    withSound,
+    /* every sound is a real recording */
+    recordings: withSound,
   };
-  const li = st.lang === 'sv' ? 2 : st.lang === 'en' ? 3 : 1;
-  $('foot').innerHTML = `<button class="linkish" id="browseBtn">${BOOK}${tr('browse')}</button>
-  <details class="about"><summary>${tr('about')} · ${tr('version')} ${VERSION}</summary>
-  <p>${tr('purpose')}</p>
-  <p>${tr('stats')(a)}</p>
-  <p class="small">© 2026 JP Hakoluoto · GPLv3 · ${tr('version')} ${VERSION} (${VDATE}) · <a href="https://github.com/jiidu/librewild" target="_blank" rel="noopener">${tr('sourceCode')}</a></p>
-  <details><summary>${tr('changes')}</summary><ul>${CHANGES.map(c => `<li><b>${c[0]}</b> ${esc(c[li])}</li>`).join('')}</ul></details>
+}
+
+/* the column of the current language in a CHANGES entry: [version, Finnish, Swedish, English] */
+const CHANGE_COLUMN = { fi: 1, sv: 2, en: 3 };
+
+function renderCountries() {
+  applyTexts();
+  byId('regSub').textContent = uiText('tagline');
+  const allCountries = regionButton('all', GLOBE_ICON, uiText('all'), uiText('nSpecies')(speciesPool('all', 'pic').length));
+  const regions = REGIONS.map(region => {
+    const info = region.soon ? uiText('soon') : countText(region.id, speciesPool(region.id, 'pic').length);
+    return regionButton(region.id, region.icon || flag(region.id), region.name[settings.lang], info, region.soon);
+  });
+  byId('countries').innerHTML = allCountries + regions.join('');
+
+  const column = CHANGE_COLUMN[settings.lang] || 1;
+  const changes = CHANGES.map(change => `<li><b>${change[0]}</b> ${escapeHtml(change[column])}</li>`).join('');
+  const sourceLink = `<a href="https://github.com/jiidu/librewild" target="_blank" rel="noopener">${uiText('sourceCode')}</a>`;
+  byId('foot').innerHTML = `<button class="linkish" id="browseBtn">${BOOK_ICON}${uiText('browse')}</button>
+  <details class="about"><summary>${uiText('about')} · ${uiText('version')} ${VERSION}</summary>
+  <p>${uiText('purpose')}</p>
+  <p>${uiText('stats')(speciesCounts())}</p>
+  <p class="small">© 2026 JP Hakoluoto · GPLv3 · ${uiText('version')} ${VERSION} (${VERSION_DATE}) · ${sourceLink}</p>
+  <details><summary>${uiText('changes')}</summary><ul>${changes}</ul></details>
   ${credits()}</details>`;
 }
 
-function renderMode() {
+/* ---------- The game mode view ---------- */
+
+function renderModes() {
   applyTexts();
-  $('regSub').textContent = tr('tagline');
-  $('modeSub').textContent = regName(st.region);
-  $('modes').innerHTML = MODES.map(m => `<button class="mode" data-mode="${m}" aria-pressed="${m === modeOf()}"${poolFor(st.region, m).length < MIN_POOL ? ' disabled' : ''}><i aria-hidden="true">${MODE_ICON[m]}</i><b>${tr('mode_' + m)}</b><span>${tr('mode_' + m + '_d')}</span><em>${countText(st.region, poolFor(st.region, m).length)}</em></button>`).join('');
+  byId('regSub').textContent = uiText('tagline');
+  byId('modeSub').textContent = regionName(settings.region);
+  byId('modes').innerHTML = MODES.map(mode => {
+    const count = speciesPool(settings.region, mode).length;
+    return `<button class="mode" data-mode="${mode}" aria-pressed="${mode === currentMode()}"${count < MIN_POOL ? ' disabled' : ''}>`
+      + `<i aria-hidden="true">${MODE_ICON[mode]}</i>`
+      + `<b>${uiText('mode_' + mode)}</b>`
+      + `<span>${uiText('mode_' + mode + '_d')}</span>`
+      + `<em>${countText(settings.region, count)}</em>`
+      + '</button>';
+  }).join('');
 }
+
+/* ---------- Views and going back ---------- */
+
+const VIEWS = ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'];
+
+/* the views that show the menu button in the header */
+const VIEWS_WITH_MENU = ['modeView', 'gameView', 'endView', 'browseView'];
 
 let currentView = null;
 
-
-function view(v) {
-  ['langView', 'countryView', 'modeView', 'gameView', 'endView', 'browseView'].forEach(x => $(x).hidden = x !== v);
-  $('homeBtn').hidden = !['modeView', 'gameView', 'endView', 'browseView'].includes(v);
+/* shows one view and hides the others */
+function showView(viewId) {
+  VIEWS.forEach(id => byId(id).hidden = id !== viewId);
+  byId('homeBtn').hidden = !VIEWS_WITH_MENU.includes(viewId);
   /* the static intro (written by tools/lang_pages.py) shows in the language view only */
-  $('intro').hidden = v !== 'langView';
+  byId('intro').hidden = viewId !== 'langView';
   window.scrollTo(0, 0);
-  currentView = v;
-  if (v !== 'endView')
-    stopRain();
+  currentView = viewId;
+  if (viewId !== 'endView')
+    stopConfettiRain();
   keepBackEntry();
 }
 
@@ -184,7 +290,7 @@ function view(v) {
    Going back pops that entry; the popstate handler then shows the previous view, which pushes the
    entry again if it can go back further. So the history does not grow however much one plays. */
 const PREVIOUS_VIEW = {
-  countryView: () => PRESET ? null : 'langView',
+  countryView: () => PAGE_LANG ? null : 'langView',
   modeView: () => 'countryView',
   gameView: () => 'modeView',
   endView: () => 'modeView',
@@ -196,9 +302,11 @@ function previousView() {
   return previous ? previous() : null;
 }
 
+/* the history entry is ours when its state has lvBack */
+const backEntryOnTop = () => !!(history.state && history.state.lvBack);
+
 function keepBackEntry() {
-  const onTop = history.state && history.state.lvBack;
-  if (previousView() && !onTop)
+  if (previousView() && !backEntryOnTop())
     history.pushState({ lvBack: true }, '');
 }
 
@@ -206,45 +314,45 @@ function showPreviousView() {
   const previous = previousView();
   if (!previous)
     return;
-  stopAud();
+  stopRecording();
   if (previous === 'langView')
-    renderLang();
+    renderLanguages();
   else if (previous === 'countryView')
-    renderCountry();
+    renderCountries();
   else if (previous === 'modeView')
-    renderMode();
-  view(previous);
+    renderModes();
+  showView(previous);
 }
 
 window.addEventListener('popstate', () => {
-  if (!(history.state && history.state.lvBack))
+  if (!backEntryOnTop())
     showPreviousView();
 });
 
 /* goes back through the history entry, so the browser and the game stay in step */
 function goBack() {
-  if (previousView() && history.state && history.state.lvBack)
+  if (previousView() && backEntryOnTop())
     history.back();
   else
     showPreviousView();
 }
 
-/* a quick horizontal swipe to the right goes back. Swipes that start at the very edge of the
+/* A quick horizontal swipe to the right goes back. Swipes that start at the very edge of the
    screen are left to the phone, whose own back gesture starts there and goes through popstate. */
 const SWIPE = { edge: 30, minDistance: 70, maxTime: 600 };
 let swipeStart = null;
 
-document.addEventListener('touchstart', e => {
-  const touch = e.touches[0];
-  swipeStart = e.touches.length === 1 && touch.clientX > SWIPE.edge
+document.addEventListener('touchstart', event => {
+  const touch = event.touches[0];
+  swipeStart = event.touches.length === 1 && touch.clientX > SWIPE.edge
     ? { x: touch.clientX, y: touch.clientY, time: Date.now() }
     : null;
 }, { passive: true });
 
-document.addEventListener('touchend', e => {
+document.addEventListener('touchend', event => {
   if (!swipeStart)
     return;
-  const touch = e.changedTouches[0];
+  const touch = event.changedTouches[0];
   const dx = touch.clientX - swipeStart.x;
   const dy = Math.abs(touch.clientY - swipeStart.y);
   const quick = Date.now() - swipeStart.time < SWIPE.maxTime;
@@ -253,86 +361,132 @@ document.addEventListener('touchend', e => {
     goBack();
 }, { passive: true });
 
-const bestKey = () => modeOf() === 'pic' ? `lv-best-${st.region}` : `lv-best-${modeOf()}-${st.region}`;
+/* ---------- Playing ---------- */
 
-function startGame(rid) {
-  st.region = rid;
-  store.set('lv-prefs2', st);
-  const pool = poolFor(rid), mode = modeOf();
-  const q = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
-  G = { all: pool, q, i: 0, score: 0, streak: 0, correct: 0, missed: [], done: false, mode };
-  $('regSub').textContent = `${regName(rid)} · ${tr('mode_' + mode)}`;
-  $('stage').classList.toggle('cards', mode !== 'pic');
-  view('gameView');
-  round();
+/* The game being played:
+   pool       the species of the region and mode, where the wrong options come from
+   questions  the species asked, in order
+   index      the number of the current question, from 0
+   score, streak, correct (answers right on the first try), missed (species not right on the first try)
+   answered   whether the current question has been answered right
+   tries      answers given to the current question
+   options    the four species to choose from */
+let game = null;
+
+const currentSpecies = () => game.questions[game.index];
+
+/* the storage key of the best score; the picture mode keeps the key of the time before the other modes */
+function bestScoreKey() {
+  const mode = currentMode();
+  return mode === 'pic' ? `lv-best-${settings.region}` : `lv-best-${mode}-${settings.region}`;
 }
 
-/* the wrong options look as much like the answer as possible: first species of the same kind
-   (trees, butterflies, tits …, see `kind` in js/species/), then of the same group, then any others */
-function options(sp) {
-  const others = G.all.filter(s => s !== sp);
-  const sameKind = shuffle(others.filter(s => sp.kind && s.kind === sp.kind));
-  const sameGroup = shuffle(others.filter(s => s.group === sp.group && !sameKind.includes(s)));
-  const rest = shuffle(others.filter(s => s.group !== sp.group));
+function startGame(regionId) {
+  settings.region = regionId;
+  saveSettings();
+  const pool = speciesPool(regionId);
+  const mode = currentMode();
+  const questions = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
+  game = { pool, questions, index: 0, score: 0, streak: 0, correct: 0, missed: [], answered: false, mode };
+  byId('regSub').textContent = `${regionName(regionId)} · ${uiText('mode_' + mode)}`;
+  byId('stage').classList.toggle('cards', mode !== 'pic');
+  showView('gameView');
+  showQuestion();
+}
+
+/* The wrong options look as much like the answer as possible: first species of the same kind
+   (trees, butterflies, tits …, see `kind` in js/species/), then of the same group, then any others. */
+function answerOptions(sp) {
+  const others = game.pool.filter(other => other !== sp);
+  const sameKind = shuffle(others.filter(other => sp.kind && other.kind === sp.kind));
+  const sameGroup = shuffle(others.filter(other => other.group === sp.group && !sameKind.includes(other)));
+  const rest = shuffle(others.filter(other => other.group !== sp.group));
   const wrong = sameKind.concat(sameGroup, rest).slice(0, 3);
   return shuffle([sp].concat(wrong));
 }
 
 /* the question above the picture; in the picture mode it depends on the group of the answer */
 const PICTURE_QUESTION = { dog: 'q_dog', domestic: 'q_domestic' };
-const questionKey = sp => G.mode === 'pic' ? PICTURE_QUESTION[sp.group] || 'q' : 'q_' + G.mode;
+const questionKey = sp => game.mode === 'pic' ? PICTURE_QUESTION[sp.group] || 'q' : 'q_' + game.mode;
 
-function round() {
-  stopAud();
-  const sp = G.q[G.i];
-  $('qTxt').textContent = tr(questionKey(sp));
-  G.done = false;
-  G.tries = 0;
-  G.opts = options(sp);
-  $('rTxt').textContent = `${G.i + 1}/${G.q.length}`;
-  $('sTxt').textContent = G.score;
-  $('kTxt').textContent = G.streak;
-  $('progI').style.width = (G.i / G.q.length * 100) + '%';
-  const clue = G.mode === 'latin' ? `<div class="pic clue" id="pic"><small>${tr('latinLabel')}</small><div class="laBig" lang="la">${esc(sp.latin)}</div></div>`
-    : G.mode === 'sound' ? `<div class="pic clue" id="pic">${sndBtn('q')}</div>`
-      : `<div class="pic" id="pic">${picOf(sp)}${hasSound(sp) ? sndBtn('q') : ''}</div>`;
-  /* in the Latin and sound modes the options are picture cards; in the Latin mode the options do not show the scientific name */
-  const opt = (o, k) => G.mode === 'pic'
-    ? `<button class="opt o${k + 1}" data-k="${k}"><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span>${subNames(o, t => `<span class="en">${esc(t)}</span>`, t => `<span class="la">${esc(t)}</span>`)}</button>`
-    : `<button class="opt card o${k + 1}" data-k="${k}"><span class="th">${picOf(o)}</span><span class="n">${k + 1}</span><span class="fi">${esc(nm(o))}</span><span class="en">${esc(G.mode === 'latin' ? sub1(o) : o.latin)}</span></button>`;
-  $('stage').classList.remove('answered');
-  $('stage').innerHTML = clue + G.opts.map(opt).join('');
-  $('fb').hidden = true;
-  $('hint').textContent = '';
-  if (G.mode === 'sound' && SFX)
+/* the clue of the question: the scientific name, a sound button or the picture */
+function clueHtml(sp) {
+  if (game.mode === 'latin')
+    return `<div class="pic clue" id="pic"><small>${uiText('latinLabel')}</small><div class="laBig" lang="la">${escapeHtml(sp.latin)}</div></div>`;
+  if (game.mode === 'sound')
+    return `<div class="pic clue" id="pic">${soundButton('q')}</div>`;
+  return `<div class="pic" id="pic">${pictureHtml(sp)}${hasSound(sp) ? soundButton('q') : ''}</div>`;
+}
+
+/* An answer option. In the picture mode it is a name; in the Latin and sound modes it is a picture card.
+   In the Latin mode the options do not show the scientific name. */
+function optionHtml(sp, i) {
+  const number = `<span class="n">${i + 1}</span>`;
+  const name = `<span class="fi">${escapeHtml(speciesName(sp))}</span>`;
+  if (game.mode === 'pic') {
+    const names = subNames(sp, secondary => `<span class="en">${escapeHtml(secondary)}</span>`, latin => `<span class="la">${escapeHtml(latin)}</span>`);
+    return `<button class="opt o${i + 1}" data-k="${i}">${number}${name}${names}</button>`;
+  }
+  const subName = game.mode === 'latin' ? secondaryName(sp) : sp.latin;
+  return `<button class="opt card o${i + 1}" data-k="${i}"><span class="th">${pictureHtml(sp)}</span>${number}${name}`
+    + `<span class="en">${escapeHtml(subName)}</span></button>`;
+}
+
+/* the scoreboard above the question */
+function updateScoreboard() {
+  byId('sTxt').textContent = game.score;
+  byId('kTxt').textContent = game.streak;
+}
+
+function showQuestion() {
+  stopRecording();
+  const sp = currentSpecies();
+  byId('qTxt').textContent = uiText(questionKey(sp));
+  game.answered = false;
+  game.tries = 0;
+  game.options = answerOptions(sp);
+  byId('rTxt').textContent = `${game.index + 1}/${game.questions.length}`;
+  updateScoreboard();
+  byId('progI').style.width = (game.index / game.questions.length * 100) + '%';
+  byId('stage').classList.remove('answered');
+  byId('stage').innerHTML = clueHtml(sp) + game.options.map(optionHtml).join('');
+  byId('fb').hidden = true;
+  byId('hint').textContent = '';
+  /* the sound mode plays the sound on its own, if the question is still open when the view has settled */
+  if (game.mode === 'sound' && soundOn) {
     setTimeout(() => {
-      if (G && G.q[G.i] === sp && !G.done)
+      if (game && currentSpecies() === sp && !game.answered)
         playSpecies(sp, document.querySelector('#pic .snd'));
     }, 350);
+  }
 }
+
+/* ---------- Confetti ---------- */
+
+const CONFETTI_COLOURS = ['#f4a63a', '#5fcf86', '#ffd95e', '#7cc4f0', '#f28bb0', '#a5e07a'];
+
+const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const randomBetween = (min, max) => min + Math.random() * (max - min);
 
 /* Throws a small burst of confetti pieces and leaves inside the given element.
    Each piece gets its own direction, height, spin and colour as CSS variables; the
    animation itself is in style.css. Nothing is shown when the user prefers reduced motion. */
-const CONFETTI_COLOURS = ['#f4a63a', '#5fcf86', '#ffd95e', '#7cc4f0', '#f28bb0', '#a5e07a'];
-
 function confetti(host, amount) {
-  if (!host || matchMedia('(prefers-reduced-motion: reduce)').matches)
+  if (!host || prefersReducedMotion())
     return;
   const box = document.createElement('div');
   box.className = 'confetti';
   box.setAttribute('aria-hidden', 'true');
-  const random = (min, max) => min + Math.random() * (max - min);
   for (let i = 0; i < amount; i++) {
     const piece = document.createElement('span');
     piece.className = Math.random() < 0.35 ? 'leaf' : 'bit';
-    const up = random(-170, -90);
-    piece.style.setProperty('--dx', `${random(-150, 150).toFixed(0)}px`);
+    const up = randomBetween(-170, -90);
+    piece.style.setProperty('--dx', `${randomBetween(-150, 150).toFixed(0)}px`);
     piece.style.setProperty('--up', `${up.toFixed(0)}px`);
-    piece.style.setProperty('--fall', `${(up + random(70, 130)).toFixed(0)}px`);
-    piece.style.setProperty('--rot', `${random(-540, 540).toFixed(0)}deg`);
+    piece.style.setProperty('--fall', `${(up + randomBetween(70, 130)).toFixed(0)}px`);
+    piece.style.setProperty('--rot', `${randomBetween(-540, 540).toFixed(0)}deg`);
     piece.style.setProperty('--c', CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]);
-    piece.style.animationDelay = `${random(0, 0.12).toFixed(2)}s`;
+    piece.style.animationDelay = `${randomBetween(0, 0.12).toFixed(2)}s`;
     box.appendChild(piece);
   }
   host.appendChild(box);
@@ -343,194 +497,285 @@ function confetti(host, amount) {
    top of the screen, each with its own place, size, speed, sway and spin. A good result
    gets a big rain, otherwise a smaller one. The animation is in style.css (#rain). */
 function confettiRain(big) {
-  stopRain();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches)
+  stopConfettiRain();
+  if (prefersReducedMotion())
     return;
   const box = document.createElement('div');
   box.id = 'rain';
   box.setAttribute('aria-hidden', 'true');
-  const random = (min, max) => min + Math.random() * (max - min);
   const amount = big ? 140 : 40;
+  /* the seconds over which the pieces start falling */
   const spread = big ? 2.6 : 1.2;
   for (let i = 0; i < amount; i++) {
     const piece = document.createElement('span');
     piece.className = Math.random() < 0.3 ? 'leaf' : 'bit';
-    piece.style.left = `${random(0, 100).toFixed(1)}%`;
-    piece.style.setProperty('--sway', `${random(-60, 60).toFixed(0)}px`);
-    piece.style.setProperty('--rot', `${random(-720, 720).toFixed(0)}deg`);
-    piece.style.setProperty('--size', random(0.7, 1.3).toFixed(2));
+    piece.style.left = `${randomBetween(0, 100).toFixed(1)}%`;
+    piece.style.setProperty('--sway', `${randomBetween(-60, 60).toFixed(0)}px`);
+    piece.style.setProperty('--rot', `${randomBetween(-720, 720).toFixed(0)}deg`);
+    piece.style.setProperty('--size', randomBetween(0.7, 1.3).toFixed(2));
     piece.style.setProperty('--c', CONFETTI_COLOURS[i % CONFETTI_COLOURS.length]);
-    piece.style.animationDuration = `${random(2.4, 4).toFixed(2)}s`;
-    piece.style.animationDelay = `${random(0, spread).toFixed(2)}s`;
+    piece.style.animationDuration = `${randomBetween(2.4, 4).toFixed(2)}s`;
+    piece.style.animationDelay = `${randomBetween(0, spread).toFixed(2)}s`;
     box.appendChild(piece);
   }
   document.body.appendChild(box);
-  box._t = setTimeout(stopRain, (spread + 4.2) * 1000);
+  box.removeTimer = setTimeout(stopConfettiRain, (spread + 4.2) * 1000);
 }
 
-function stopRain() {
-  const box = $('rain');
+function stopConfettiRain() {
+  const box = byId('rain');
   if (box) {
-    clearTimeout(box._t);
+    clearTimeout(box.removeTimer);
     box.remove();
   }
 }
 
-function answer(k) {
-  if (!G || G.done)
-    return;
-  const btn = document.querySelector(`.opt[data-k="${k}"]`);
-  if (!btn || btn.disabled)
-    return;
-  const sp = G.q[G.i], ok = G.opts[k] === sp;
-  G.tries++;
-  if (!ok) {
-    btn.disabled = true;
-    btn.classList.add('bad');
-    playWrongFx();
-    if (G.tries === 1) {
-      G.streak = 0;
-      G.missed.push(sp);
-    }
-    $('kTxt').textContent = G.streak;
-    $('hint').textContent = G.opts.length - G.tries > 1 ? tr('tryAgain') : tr('oneLeft');
-    return;
-  }
-  G.done = true;
-  $('hint').textContent = '';
-  document.querySelectorAll('.opt').forEach(b => {
-    b.disabled = true;
-  });
-  /* the options disappear: the picture stays alone, with the explanation under it */
-  $('stage').classList.add('answered');
-  let gain;
-  if (G.tries === 1) {
-    G.streak++;
-    G.correct++;
-    gain = 100 + Math.min(G.streak - 1, 5) * 20;
-  }
-  else
-    gain = [0, 0, 50, 25, 0][G.tries] || 0;
-  if (G.mode !== 'pic') {
-    const p = $('pic');
-    p.classList.remove('clue');
-    p.innerHTML = picOf(sp) + (hasSound(sp) ? sndBtn('q') : '');
-  }
-  G.score += gain;
-  if (gain)
-    $('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${gain}</div>`);
-  /* a correct answer plays a short chime; the species' own sound plays only from its button */
-  playCorrectFx(G.tries === 1 ? G.streak - 1 : 0);
-  $('sTxt').textContent = G.score;
-  $('kTxt').textContent = G.streak;
-  const last = G.i >= G.q.length - 1;
-  const head = G.tries === 1 ? (G.streak > 2 ? tr('okStreak')(G.streak) : tr('ok1')) : G.tries === 2 ? tr('ok2') : G.tries === 3 ? tr('ok3') : tr('ok4');
-  $('fb').innerHTML = `<div class="txt"><h3 class="ok"><span class="okTxt">${head}</span></h3><p class="names"><b>${esc(nm(sp))}</b>${subNames(sp, t => ` · ${esc(t)}`, t => ` · <i>${esc(t)}</i>`)}</p><p>${esc(factOf(sp))}</p>${sp.photo ? `<p class="cr">${tr('photoBy')}: ${esc(sp.photo.credit)}</p>` : ''}${sp.sound ? `<p class="cr">${tr('soundBy')}: ${esc(sp.sound.credit)}</p>` : ''}</div><button class="next" id="nextBtn">${last ? tr('results') : tr('next')}</button>`;
-  $('fb').hidden = false;
-  /* a small burst of confetti and leaves from the "Correct!" heading: more on the first try and on a streak */
-  confetti(document.querySelector('#fb .okTxt'), G.tries === 1 ? 14 + Math.min(G.streak, 5) * 2 : 8);
-  $('nextBtn').focus({ preventScroll: true });
-  if (matchMedia('(max-width:560px)').matches)
-    setTimeout(() => $('fb').scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
-  $('fb').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+/* ---------- Answering ---------- */
+
+/* points for a right answer on the second, third and fourth try */
+const LATE_POINTS = [0, 0, 50, 25, 0];
+
+/* the heading of the feedback after a right answer */
+function feedbackHeading() {
+  if (game.tries === 1)
+    return game.streak > 2 ? uiText('okStreak')(game.streak) : uiText('ok1');
+  if (game.tries === 2)
+    return uiText('ok2');
+  if (game.tries === 3)
+    return uiText('ok3');
+  return uiText('ok4');
 }
 
-function next() {
-  if (!G || !G.done)
+/* the feedback under the picture: heading, names, field marks, credits and the next button */
+function feedbackHtml(sp) {
+  const isLast = game.index >= game.questions.length - 1;
+  const names = subNames(sp, secondary => ` · ${escapeHtml(secondary)}`, latin => ` · <i>${escapeHtml(latin)}</i>`);
+  const photoCredit = sp.photo ? `<p class="cr">${uiText('photoBy')}: ${escapeHtml(sp.photo.credit)}</p>` : '';
+  const soundCredit = sp.sound ? `<p class="cr">${uiText('soundBy')}: ${escapeHtml(sp.sound.credit)}</p>` : '';
+  return '<div class="txt">'
+    + `<h3 class="ok"><span class="okTxt">${feedbackHeading()}</span></h3>`
+    + `<p class="names"><b>${escapeHtml(speciesName(sp))}</b>${names}</p>`
+    + `<p>${escapeHtml(speciesFact(sp))}</p>`
+    + photoCredit + soundCredit
+    + '</div>'
+    + `<button class="next" id="nextBtn">${isLast ? uiText('results') : uiText('next')}</button>`;
+}
+
+function wrongAnswer(button, sp) {
+  button.disabled = true;
+  button.classList.add('bad');
+  playWrongFx();
+  if (game.tries === 1) {
+    game.streak = 0;
+    game.missed.push(sp);
+  }
+  byId('kTxt').textContent = game.streak;
+  const optionsLeft = game.options.length - game.tries;
+  byId('hint').textContent = optionsLeft > 1 ? uiText('tryAgain') : uiText('oneLeft');
+}
+
+function rightAnswer(sp) {
+  game.answered = true;
+  byId('hint').textContent = '';
+  document.querySelectorAll('.opt').forEach(button => {
+    button.disabled = true;
+  });
+  /* the options disappear: the picture stays alone, with the explanation under it */
+  byId('stage').classList.add('answered');
+
+  let points;
+  if (game.tries === 1) {
+    game.streak++;
+    game.correct++;
+    /* 100 points, and 20 more for each answer of a streak, up to 200 */
+    points = 100 + Math.min(game.streak - 1, 5) * 20;
+  }
+  else
+    points = LATE_POINTS[game.tries] || 0;
+
+  /* in the Latin and sound modes the clue turns into the picture of the species */
+  if (game.mode !== 'pic') {
+    const picture = byId('pic');
+    picture.classList.remove('clue');
+    picture.innerHTML = pictureHtml(sp) + (hasSound(sp) ? soundButton('q') : '');
+  }
+  game.score += points;
+  if (points)
+    byId('pic').insertAdjacentHTML('beforeend', `<div class="pop">+${points}</div>`);
+  /* a correct answer plays a short chime; the species' own sound plays only from its button */
+  playCorrectFx(game.tries === 1 ? game.streak - 1 : 0);
+  updateScoreboard();
+
+  const feedback = byId('fb');
+  feedback.innerHTML = feedbackHtml(sp);
+  feedback.hidden = false;
+  /* a small burst of confetti and leaves from the "Correct!" heading: more on the first try and on a streak */
+  confetti(document.querySelector('#fb .okTxt'), game.tries === 1 ? 14 + Math.min(game.streak, 5) * 2 : 8);
+  byId('nextBtn').focus({ preventScroll: true });
+  if (matchMedia('(max-width:560px)').matches)
+    setTimeout(() => feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  feedback.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+/* answers the current question with option number `i` (from 0) */
+function answer(i) {
+  if (!game || game.answered)
     return;
-  G.i++;
-  if (G.i >= G.q.length)
-    end();
+  const button = document.querySelector(`.opt[data-k="${i}"]`);
+  if (!button || button.disabled)
+    return;
+  const sp = currentSpecies();
+  game.tries++;
+  if (game.options[i] === sp)
+    rightAnswer(sp);
+  else
+    wrongAnswer(button, sp);
+}
+
+function nextQuestion() {
+  if (!game || !game.answered)
+    return;
+  game.index++;
+  if (game.index >= game.questions.length)
+    showResults();
   else {
-    round();
+    showQuestion();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }
 
-const card = s => `<div class="mcard"><div class="th">${picOf(s, `${nm(s)} (${s.latin})`)}${hasSound(s) ? sndBtn(ALLSP.indexOf(s), 1) : ''}</div><div class="t"><b>${esc(nm(s))}</b>${subNames(s, t => `<small>${esc(t)}</small>`, t => `<small><i>${esc(t)}</i></small>`)}`;
+/* ---------- Results ---------- */
 
-function end() {
-  stopAud();
-  const tot = G.q.length, b = store.get(bestKey(), null), isBest = !b || G.score > b.score;
+/* the message under the score, by the share of answers right on the first try */
+function resultMessage(share) {
+  const messages = uiText('msgs');
+  if (share === 1)
+    return messages[0];
+  if (share >= 0.7)
+    return messages[1];
+  if (share >= 0.4)
+    return messages[2];
+  return messages[3];
+}
+
+function showResults() {
+  stopRecording();
+  const total = game.questions.length;
+  const best = store.get(bestScoreKey(), null);
+  const isBest = !best || game.score > best.score;
   if (isBest)
-    store.set(bestKey(), { score: G.score, correct: G.correct, total: tot });
-  const pct = G.correct / tot, m = tr('msgs'), msg = pct === 1 ? m[0] : pct >= .7 ? m[1] : pct >= .4 ? m[2] : m[3];
-  $('endView').innerHTML = `<div class="end"><h2>${tr('gameOver')}</h2><div class="big">${G.score}</div><p>${tr('firstTry')(G.correct, tot)}${isBest ? ` · <b style="color:var(--acc)">${tr('newBest')}</b>` : (b ? ` · ${tr('best')(b.score)}` : '')}</p><p>${msg}</p>
- <div class="btns"><button class="go" id="againBtn">${tr('again')}</button><button class="ghost" id="modeBtn">${tr('changeMode')}</button><button class="ghost" id="menuBtn">${tr('changeCountry')}</button></div>
- ${G.missed.length ? `<h3 style="margin-top:34px;font-size:24px">${tr('review')}</h3><div class="missed">${G.missed.map(s => card(s) + '</div></div>').join('')}</div>` : ''}</div>`;
-  view('endView');
+    store.set(bestScoreKey(), { score: game.score, correct: game.correct, total });
+  const share = game.correct / total;
+
+  let bestText = '';
+  if (isBest)
+    bestText = ` · <b style="color:var(--acc)">${uiText('newBest')}</b>`;
+  else if (best)
+    bestText = ` · ${uiText('best')(best.score)}`;
+  const review = game.missed.length
+    ? `<h3 style="margin-top:34px;font-size:24px">${uiText('review')}</h3>`
+      + `<div class="missed">${game.missed.map(sp => speciesCardStart(sp) + '</div></div>').join('')}</div>`
+    : '';
+
+  byId('endView').innerHTML = `<div class="end"><h2>${uiText('gameOver')}</h2><div class="big">${game.score}</div>`
+    + `<p>${uiText('firstTry')(game.correct, total)}${bestText}</p><p>${resultMessage(share)}</p>
+ <div class="btns">`
+    + `<button class="go" id="againBtn">${uiText('again')}</button>`
+    + `<button class="ghost" id="modeBtn">${uiText('changeMode')}</button>`
+    + `<button class="ghost" id="menuBtn">${uiText('changeCountry')}</button>`
+    + `</div>
+ ${review}</div>`;
+  showView('endView');
   /* a big fanfare and confetti rain for a good result, a smaller one otherwise */
-  const good = pct >= .7;
+  const good = share >= 0.7;
   playFanfare(good);
   confettiRain(good);
 }
 
-/* events */
-document.addEventListener('click', e => {
-  const t = e.target.closest('button');
-  if (!t)
+/* ---------- Clicks ---------- */
+
+function toggleSound() {
+  setSoundOn(!soundOn);
+  store.set('lv-sfx', soundOn);
+  updateSoundButton();
+  if (!soundOn)
+    stopRecording();
+}
+
+/* opens the game mode view, the country view or the language view */
+function openModes() {
+  stopRecording();
+  renderModes();
+  showView('modeView');
+}
+
+function openCountries() {
+  stopRecording();
+  renderCountries();
+  showView('countryView');
+}
+
+function openLanguages() {
+  stopRecording();
+  renderLanguages();
+  showView('langView');
+}
+
+/* the buttons that are known by their id */
+const BUTTON_ACTIONS = {
+  sfxBtn: toggleSound,
+  playBtn: () => chooseLanguage(settings.lang),
+  modeBtn: openModes,
+  brandBtn: openLanguages,
+  againBtn: () => startGame(settings.region),
+  nextBtn: nextQuestion,
+  browseBtn: () => {
+    renderBrowser();
+    showView('browseView');
+  },
+  homeBtn: openCountries,
+  menuBtn: openCountries,
+};
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button)
     return;
-  if (t.dataset.s != null) {
-    const s = t.dataset.s === 'q' ? G.q[G.i] : ALLSP[+t.dataset.s];
-    if (s)
-      playSpecies(s, t);
+  const data = button.dataset;
+  if (data.s != null) {
+    /* a sound button: 'q' is the species of the question, a number its index in ALL_SPECIES */
+    const sp = data.s === 'q' ? currentSpecies() : ALL_SPECIES[+data.s];
+    if (sp)
+      playSpecies(sp, button);
   }
-  else if (t.id === 'sfxBtn') {
-    setSFX(!SFX);
-    store.set('lv-sfx', SFX);
-    sfxLabel();
-    if (!SFX)
-      stopAud();
+  else if (data.mode) {
+    settings.mode = data.mode;
+    saveSettings();
+    startGame(settings.region);
   }
-  else if (t.dataset.mode) {
-    st.mode = t.dataset.mode;
-    store.set('lv-prefs2', st);
-    startGame(st.region);
-  }
-  else if (t.dataset.lang) {
+  else if (data.lang) {
     /* on a touch screen a tap only picks the language; the Play button under the intro goes on */
     if (matchMedia('(hover: none)').matches)
-      previewLang(t.dataset.lang);
+      previewLanguage(data.lang);
     else
-      chooseLang(t.dataset.lang);
+      chooseLanguage(data.lang);
   }
-  else if (t.id === 'playBtn')
-    chooseLang(st.lang);
-  else if (t.dataset.r) {
-    st.region = t.dataset.r;
-    store.set('lv-prefs2', st);
-    renderMode();
-    view('modeView');
+  else if (data.r) {
+    settings.region = data.r;
+    saveSettings();
+    renderModes();
+    showView('modeView');
   }
-  else if (t.id === 'modeBtn') {
-    stopAud();
-    renderMode();
-    view('modeView');
-  }
-  else if (t.id === 'brandBtn') {
-    stopAud();
-    renderLang();
-    view('langView');
-  }
-  else if (t.dataset.k != null)
-    answer(+t.dataset.k);
-  else if (t.id === 'againBtn')
-    startGame(st.region);
-  else if (t.id === 'nextBtn')
-    next();
-  else if (t.id === 'browseBtn') {
-    renderBrowse();
-    view('browseView');
-  }
-  else if (t.id === 'homeBtn' || t.id === 'menuBtn') {
-    stopAud();
-    renderCountry();
-    view('countryView');
-  }
+  else if (data.k != null)
+    answer(+data.k);
+  else if (BUTTON_ACTIONS[button.id])
+    BUTTON_ACTIONS[button.id]();
 });
 
-/* arrow keys move between the buttons of the current view (languages, regions, game modes, answers, end buttons);
-   Enter then presses the focused button like a click */
+/* ---------- Keyboard ---------- */
+
+/* Arrow keys move between the buttons of the current view (languages, regions, game modes, answers, end buttons);
+   Enter then presses the focused button like a click. */
 const NAV_ITEMS = {
   langView: '.lang',
   countryView: '.country, #browseBtn',
@@ -539,6 +784,7 @@ const NAV_ITEMS = {
   endView: '.btns button',
 };
 
+/* the direction of each arrow key: [x, y] */
 const ARROWS = {
   ArrowLeft: [-1, 0],
   ArrowRight: [1, 0],
@@ -546,76 +792,79 @@ const ARROWS = {
   ArrowDown: [0, 1],
 };
 
-const centre = el => {
-  const r = el.getBoundingClientRect();
-  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-};
+function centreOf(element) {
+  const rect = element.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
 
 /* the nearest button in the arrow's direction; movement off the main axis counts double */
 function nearestInDirection(from, items, [dx, dy]) {
-  const a = centre(from);
+  const start = centreOf(from);
   let best = null;
   let bestScore = Infinity;
-  for (const el of items) {
-    if (el === from)
+  for (const element of items) {
+    if (element === from)
       continue;
-    const b = centre(el);
-    const along = (b.x - a.x) * dx + (b.y - a.y) * dy;
-    const across = Math.abs((b.x - a.x) * dy + (b.y - a.y) * dx);
+    const end = centreOf(element);
+    const along = (end.x - start.x) * dx + (end.y - start.y) * dy;
+    const across = Math.abs((end.x - start.x) * dy + (end.y - start.y) * dx);
     if (along <= 1)
       continue;
     const score = along + across * 2;
     if (score < bestScore) {
       bestScore = score;
-      best = el;
+      best = element;
     }
   }
   return best;
 }
 
-function arrowNav(e) {
-  const dir = ARROWS[e.key];
-  if (!dir || e.altKey || e.ctrlKey || e.metaKey)
+/* moves the focus with an arrow key; returns whether the key was used */
+function arrowNavigation(event) {
+  const direction = ARROWS[event.key];
+  if (!direction || event.altKey || event.ctrlKey || event.metaKey)
     return false;
-  const current = Object.keys(NAV_ITEMS).find(id => !$(id).hidden);
-  if (!current)
+  const viewId = Object.keys(NAV_ITEMS).find(id => !byId(id).hidden);
+  if (!viewId)
     return false;
-  const items = [...$(current).querySelectorAll(NAV_ITEMS[current])].filter(el => !el.disabled && el.offsetParent !== null);
+  const items = [...byId(viewId).querySelectorAll(NAV_ITEMS[viewId])]
+    .filter(element => !element.disabled && element.offsetParent !== null);
   if (!items.length)
     return false;
   const focused = items.includes(document.activeElement) ? document.activeElement : null;
   /* nothing focused yet: start from the selected button, or the first one */
-  const target = focused ? nearestInDirection(focused, items, dir) : (items.find(el => el.getAttribute('aria-pressed') === 'true') || items[0]);
-  e.preventDefault();
+  const selected = items.find(element => element.getAttribute('aria-pressed') === 'true') || items[0];
+  const target = focused ? nearestInDirection(focused, items, direction) : selected;
+  event.preventDefault();
   if (target)
     target.focus();
   return true;
 }
 
-document.addEventListener('keydown', e => {
-  if (arrowNav(e))
+document.addEventListener('keydown', event => {
+  if (arrowNavigation(event))
     return;
-  if (e.key === 'Escape' && previousView()) {
-    e.preventDefault();
+  if (event.key === 'Escape' && previousView()) {
+    event.preventDefault();
     goBack();
     return;
   }
-  if ($('gameView').hidden)
+  if (byId('gameView').hidden)
     return;
-  if (/^[1-4]$/.test(e.key))
-    answer(+e.key - 1);
-  else if ((e.key === 'k' || e.key === 'K') && G && hasSound(G.q[G.i]))
-    playSpecies(G.q[G.i], document.querySelector('#pic .snd'));
-  else if (e.key === 'Enter' && G && G.done && document.activeElement.id !== 'nextBtn') {
-    e.preventDefault();
-    next();
+  /* 1–4 answer, K plays the sound, Enter goes to the next question */
+  if (/^[1-4]$/.test(event.key))
+    answer(+event.key - 1);
+  else if ((event.key === 'k' || event.key === 'K') && game && hasSound(currentSpecies()))
+    playSpecies(currentSpecies(), document.querySelector('#pic .snd'));
+  else if (event.key === 'Enter' && game && game.answered && document.activeElement.id !== 'nextBtn') {
+    event.preventDefault();
+    nextQuestion();
   }
 });
 
-setSFX(store.get('lv-sfx', true));
-applyTexts();
+/* ---------- Start ---------- */
 
-/* a few faint leaves drifting down the background, each with its own place,
+/* A few faint leaves drifting down the background, each with its own place,
    size, speed and starting point. The animation is in style.css (#leaves). */
 function addBackgroundLeaves() {
   const box = document.createElement('div');
@@ -633,13 +882,16 @@ function addBackgroundLeaves() {
   }
   document.body.appendChild(box);
 }
+
+setSoundOn(store.get('lv-sfx', true));
+applyTexts();
 addBackgroundLeaves();
 
-if (PRESET) {
-  renderCountry();
-  view('countryView');
+if (PAGE_LANG) {
+  renderCountries();
+  showView('countryView');
 }
 else {
-  renderLang();
-  view('langView');
+  renderLanguages();
+  showView('langView');
 }

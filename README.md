@@ -117,7 +117,7 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
   ```
 - A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`, `domestic`, `dog`). A species can be listed in many countries, and its data is written once.
 - `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/regions.js` turns those ids into species records. The domestic animals (`js/species/domestic-animals.js` and `js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the game with an error that names the id.
-- Every UI text goes through `tr(key)` in `js/i18n.js`. `nm(sp)` gives a species name and `factOf(sp)` gives its description in the current language.
+- Every UI text goes through `uiText(key)` in `js/i18n.js`. `speciesName(sp)` gives a species name and `speciesFact(sp)` gives its description in the current language.
 
 ### Adding a species
 
