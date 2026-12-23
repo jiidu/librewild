@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.20.0';
+const VERSION = '1.20.1';
 const VERSION_DATE = '23.12.2026';
 
 const CHANGES = [
+  [
+    '1.20.1',
+    'Kuvissa ei ole enää kuolleita eläimiä: 79 eläimen kuva on vaihdettu, ja 13 kalalla on piirros, koska elävästä kalasta ei löytynyt vapaata valokuvaa',
+    'Bilderna visar inte längre döda djur: 79 djur har fått en ny bild, och 13 fiskar har en teckning eftersom inget fritt foto av en levande fisk hittades',
+    'The pictures no longer show dead animals: 79 animals have a new picture, and 13 fish have an illustration because no free photo of a living one was found',
+  ],
   [
     '1.20.0',
     '500 uutta lajia, nyt 2183 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 2259): 173 lintua, 20 nisäkästä, 13 matelijaa ja sammakkoeläintä, 31 kalaa, 69 hyönteistä ja 194 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa sininärhi, mustahaikara, trumpettijoutsen, havaijinhanhi, hanhennokkavalas, kellosammakko, burmanpython, sillihai, purjeperhonen, metsänemä, rakkohauru ja punaherukka',

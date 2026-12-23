@@ -118,8 +118,8 @@ const FISH = [
     },
     photo: {
       file: 'images/vendace.webp',
-      credit: 'Markus Kauppinen, CC BY-SA 4.0',
-      source: 'File:Coregonus albula.jpg',
+      credit: 'Walter, Emil, public domain',
+      source: 'File:Unsere Süßwasserfische (Tafel 20) (6103145172).jpg',
     },
   },
   {
@@ -163,8 +163,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-flounder.webp',
-      credit: 'Peter van der Sluijs, CC BY-SA 4.0',
-      source: 'File:Flounder have sometimes different colors in his back.jpg',
+      credit: 'Jonathan Couch, public domain',
+      source: 'File:FMIB 46284 Flounder.jpeg',
     },
   },
   {
@@ -178,8 +178,8 @@ const FISH = [
     },
     photo: {
       file: 'images/ide.webp',
-      credit: 'Viridiflavus, CC BY-SA 3.0',
-      source: 'File:LeuciscusIdusWindeIde56cm 21-4-2009 16-46-58.JPG',
+      credit: 'Горбунова М.С., CC BY-SA 4.0',
+      source: 'File:Ide in the Leningrad zoo.jpg',
     },
   },
   {
@@ -223,8 +223,8 @@ const FISH = [
     },
     photo: {
       file: 'images/atlantic-mackerel.webp',
-      credit: 'Mikael Nyman, CC BY 4.0',
-      source: 'File:Scomber scombrus 217326414.jpg',
+      credit: 'Bloch, Marcus Elieser, public domain',
+      source: 'File:Ichthyologie; ou, Histoire naturelle des poissons (Plate 54) (7064420167).jpg',
     },
   },
   {
@@ -546,8 +546,8 @@ const FISH = [
     },
     photo: {
       file: 'images/lumpfish.webp',
-      credit: 'Clumpus, CC BY 4.0',
-      source: 'File:Cyclopterus lumpus female.jpg',
+      credit: 'Jiel, CC BY-SA 3.0',
+      source: 'File:Jielbeaumadier poisson gris 2 paris 2014.jpeg',
     },
   },
   {
@@ -699,8 +699,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-carp.webp',
-      credit: 'George Chernilevsky, CC BY-SA 3.0',
-      source: 'File:Cyprinus carpio 2008 G1 (cropped).jpg',
+      credit: 'Reaperman, CC BY-SA 3.0',
+      source: 'File:Carp (Cyprinus carpio) in aquarium.JPG',
     },
   },
   {
@@ -820,8 +820,8 @@ const FISH = [
     },
     photo: {
       file: 'images/grayling.webp',
-      credit: 'Original uploader was Orjatar at fi.wikipedia, CC BY-SA 3.0',
-      source: 'File:Harjus.JPG',
+      credit: 'Ivan Ranđelović, CC BY-SA 4.0',
+      source: 'File:Lipljen.jpg',
     },
   },
   {
@@ -835,8 +835,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-smelt.webp',
-      credit: 'WHell at German Wikipedia, public domain',
-      source: 'File:Stint Portrait-kl.jpg',
+      credit: 'Walter, Emil, public domain',
+      source: 'File:Unsere Süßwasserfische (Tafel 26) (6102601327).jpg',
     },
   },
   {
@@ -850,8 +850,8 @@ const FISH = [
     },
     photo: {
       file: 'images/atlantic-herring.webp',
-      credit: 'zakqaryroy, CC BY 4.0',
-      source: 'File:Clupea harengus New Jersey.jpg',
+      credit: 'Johan Wilhelm Palmstruch, public domain',
+      source: 'File:Svensk zoologi vol I 1806 215.jpg',
     },
   },
   {
@@ -925,8 +925,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-plaice.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Pleuronectes platessa.jpg',
+      credit: '4028mdk09, CC BY-SA 3.0',
+      source: 'File:Pleuronectes platessa 2009.JPG',
     },
   },
   {
@@ -986,8 +986,8 @@ const FISH = [
     },
     photo: {
       file: 'images/spiny-dogfish.webp',
-      credit: 'Haplochromis, public domain',
-      source: 'File:Squalus acanthias2.jpg',
+      credit: 'NOAA\'s National Ocean Service, CC BY 2.0',
+      source: 'File:Olympic Coast National Marine Sanctuary 2011 Dogfish.jpg',
     },
   },
   {
@@ -1017,8 +1017,8 @@ const FISH = [
     },
     photo: {
       file: 'images/thornback-ray.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Raja clavata (juv).jpg',
+      credit: 'Bj.schoenmakers, CC0',
+      source: 'File:Raja clavata (Thornback ray or thornback skate), Ecomare, Texel, the Netherlands.JPG',
     },
   },
   {
@@ -1152,8 +1152,8 @@ const FISH = [
     },
     photo: {
       file: 'images/cutthroat-trout.webp',
-      credit: 'Kriscotta, public domain',
-      source: 'File:Greenbackcutthroat.jpg',
+      credit: 'USFWS - Pacific Region, public domain',
+      source: 'File:Cutthroat trout, western Washington (53815470250).jpg',
     },
   },
   {
@@ -1244,8 +1244,8 @@ const FISH = [
     },
     photo: {
       file: 'images/mahi-mahi.webp',
-      credit: 'Nick Tobler (Cowturtle), CC BY 4.0',
-      source: 'File:Common Dolphinfish, Bali Sea, Bali, ID imported from iNaturalist photo 540579538 (cropped).jpg',
+      credit: 'gendereuphorbia, CC0',
+      source: 'File:Common Dolphinfish Monterey Bay.jpg',
     },
   },
   {
@@ -1304,8 +1304,8 @@ const FISH = [
     },
     photo: {
       file: 'images/golden-perch.webp',
-      credit: 'Codman, CC BY-SA 3.0',
-      source: 'File:Golden perch.JPG',
+      credit: 'Lindsay G. Thompson, public domain',
+      source: 'File:FMIB 36642 Golden Perch Ctenodates ambiguus.jpeg',
     },
   },
   {
@@ -1440,8 +1440,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-whitefish.webp',
-      credit: 'see Iduns kokbok, public domain',
-      source: 'File:Sik, Iduns kokbok.jpg',
+      credit: 'Apple2000, CC BY 3.0',
+      source: 'File:Coregonus lavaretus maraena 1.jpg',
     },
   },
   {
@@ -1455,8 +1455,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-sprat.webp',
-      credit: 'andyjordan, CC BY 4.0',
-      source: 'File:Sprattus sprattus England.jpg',
+      credit: 'Johan Wilhelm Palmstruch, public domain',
+      source: 'File:Svensk zoologi vol I 1806 267.jpg',
     },
   },
   {
@@ -1470,8 +1470,8 @@ const FISH = [
     },
     photo: {
       file: 'images/silver-bream.webp',
-      credit: 'Viridiflavus, CC BY-SA 3.0',
-      source: 'File:SilverBreamBliccaBjoerknaCropped.JPG',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Hal - Blicca bjoerkna - 2 (cropped).jpg',
     },
   },
   {
@@ -1485,8 +1485,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-dace.webp',
-      credit: 'Alexander Suvorov, public domain',
-      source: 'File:Leuciscus leuciscus.jpg',
+      credit: 'Lennart Hudel, CC BY 4.0',
+      source: 'File:Leuciscus leuciscus 234393643.jpg',
     },
   },
   {
@@ -1500,8 +1500,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-rudd.webp',
-      credit: 'George Chernilevsky, public domain',
-      source: 'File:Scardinius erythropthalmus 2009 G1.jpg',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Hal - Scardinius erythrophthalmus - 2.jpg',
     },
   },
   {
@@ -1515,8 +1515,8 @@ const FISH = [
     },
     photo: {
       file: 'images/vimba-bream.webp',
-      credit: 'Tokic, CC BY-SA 2.5',
-      source: 'File:Vimba vimba.jpg',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Cypriniformes - Vimba vimba - 3.jpg',
     },
   },
   {
@@ -1575,8 +1575,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-ling.webp',
-      credit: 'Krüger, public domain',
-      source: 'File:Molva molva.png',
+      credit: 'Vsevolod, CC BY 4.0',
+      source: 'File:Molva molva 243643744.jpg',
     },
   },
   {
@@ -1681,8 +1681,8 @@ const FISH = [
     },
     photo: {
       file: 'images/australian-bass.webp',
-      credit: 'Codman at en.wikipedia, CC BY-SA 3.0',
-      source: 'File:Australian bass 2.jpg',
+      credit: 'Steindachner, F, public domain',
+      source: 'File:Steindachner (1866) Australian Bass.png',
     },
   },
   {
@@ -1801,8 +1801,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-sole.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Solea solea 1.jpg',
+      credit: 'Olivier Dugornay (Ifremer), CC BY 4.0',
+      source: 'File:Sole commune (Solea solea) en rade de Brest (Ifremer 00558-67035 - 20671).jpg',
     },
   },
   {
@@ -1982,8 +1982,8 @@ const FISH = [
     },
     photo: {
       file: 'images/pink-salmon.webp',
-      credit: 'Bering Land Bridge National Preserve, CC BY 2.0',
-      source: 'File:Pink Salmon (3)editresize (16273595915).jpg',
+      credit: 'Totti, CC BY-SA 4.0',
+      source: 'File:Oncorhynchus gorbuscha karafutomasu.jpg',
     },
   },
   {
@@ -2119,8 +2119,8 @@ const FISH = [
     },
     photo: {
       file: 'images/lemon-sole.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Microstomus kitt 1.jpg',
+      credit: 'Viktor V. Grøtan, CC BY 4.0',
+      source: 'File:Microstomus kitt 10218871.jpg',
     },
   },
   {
@@ -2149,8 +2149,8 @@ const FISH = [
     },
     photo: {
       file: 'images/lesser-sandeel.webp',
-      credit: 'TomiUSM, public domain',
-      source: 'File:Tobiasz.JPG',
+      credit: 'Johan Wilhelm Palmstruch, public domain',
+      source: 'File:Svensk zoologi vol II 1806 247.jpg',
     },
   },
   {
@@ -2164,8 +2164,8 @@ const FISH = [
     },
     photo: {
       file: 'images/greater-pipefish.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Syngnathus acus.jpg',
+      credit: 'Emőke Dénes, CC BY-SA 4.0',
+      source: 'File:Hal - Syngnathus acus - 2.jpg',
     },
   },
   {
@@ -2239,8 +2239,8 @@ const FISH = [
     },
     photo: {
       file: 'images/common-dragonet.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Callionymus lyra.jpg',
+      credit: 'Suzelfe, CC BY-SA 4.0',
+      source: 'File:Callionymus lyra (2).jpg',
     },
   },
   {
@@ -2269,8 +2269,8 @@ const FISH = [
     },
     photo: {
       file: 'images/european-anchovy.webp',
-      credit: 'duarte, CC BY 4.0',
-      source: 'File:Engraulis encrasicolus Portugal.jpg',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Boquerones (Engraulis encrasicolus), Setúbal, Portugal, 2020-08-01, DD 16.jpg',
     },
   },
   {
@@ -2329,8 +2329,8 @@ const FISH = [
     },
     photo: {
       file: 'images/striped-red-mullet.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Mullus surmuletus.jpg',
+      credit: 'Tylwyth Eldar, CC BY-SA 4.0',
+      source: 'File:Oniria - Poisson 10.jpg',
     },
   },
   {
@@ -2359,8 +2359,8 @@ const FISH = [
     },
     photo: {
       file: 'images/prussian-carp.webp',
-      credit: 'George Chernilevsky, CC BY-SA 3.0',
-      source: 'File:Carassius gibelio 2008 G1.jpg',
+      credit: 'H. Zell, CC BY-SA 3.0',
+      source: 'File:Carassius gibelio - Wilhelma 01.jpg',
     },
   },
   {
@@ -2389,8 +2389,8 @@ const FISH = [
     },
     photo: {
       file: 'images/twaite-shad.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Alosa fallax.jpg',
+      credit: 'Rijksmuseum, CC0',
+      source: 'File:Fint, RP-T-1895-A-3104.jpg',
     },
   },
   {
@@ -2449,8 +2449,8 @@ const FISH = [
     },
     photo: {
       file: 'images/american-eel.webp',
-      credit: 'Clinton & Charles Robertson, CC BY 2.0',
-      source: 'File:American eel (Anguilla rostrata) (4015394951).jpg',
+      credit: 'U. S. Fish and Wildlife Service - Northeast Region, public domain',
+      source: 'File:Juvenile American eel (21861122566).jpg',
     },
   },
   {
@@ -2724,8 +2724,8 @@ const FISH = [
     },
     photo: {
       file: 'images/red-gurnard.webp',
-      credit: 'raffaele48, CC0',
-      source: 'File:Chelidonichthys cuculus Tuscany.jpg',
+      credit: 'Barney Livingston, CC BY-SA 2.0',
+      source: 'File:Chelidonichthys cuculus - Crazy Kew Fish.jpg',
     },
   },
   {
@@ -2801,8 +2801,8 @@ const FISH = [
     },
     photo: {
       file: 'images/white-bass.webp',
-      credit: 'Nick Loveland, CC0',
-      source: 'File:Morone chrysops 181905998.jpg',
+      credit: 'USFWS Mountain Prairie, public domain',
+      source: 'File:White Bass (orone chrysops) (51779701326).jpg',
     },
   },
   {
@@ -3065,8 +3065,8 @@ const FISH = [
     },
     photo: {
       file: 'images/starry-smooth-hound.webp',
-      credit: 'Hans Hillewaert, CC BY-SA 4.0',
-      source: 'File:Mustelus asterias.jpg',
+      credit: 'Bene Riobó, CC BY-SA 4.0',
+      source: 'File:Cazón branco.jpg',
     },
   },
   {
@@ -3096,8 +3096,8 @@ const FISH = [
     },
     photo: {
       file: 'images/chain-pickerel.webp',
-      credit: 'Hellion102792, CC BY-SA 4.0',
-      source: 'File:Chain pickerel - Cranston RI.jpg',
+      credit: 'USDAgov, public domain',
+      source: 'File:94cs3899 (49700501981).jpg',
     },
   },
   {
@@ -3248,8 +3248,8 @@ const FISH = [
     },
     photo: {
       file: 'images/greater-argentine.webp',
-      credit: 'HulloThere, CC BY 4.0',
-      source: 'File:Argentina silus eyes.jpg',
+      credit: 'Bloch, Marcus Elieser; Hennig, J. F.; Schneider, Johann Gottlob, public domain',
+      source: 'File:M.E. Blochii ... Systema ichthyologiae iconibus CX illustratum (Plate 81) (7038528919).jpg',
     },
   },
   {
@@ -3308,8 +3308,8 @@ const FISH = [
     },
     photo: {
       file: 'images/tusk.webp',
-      credit: 'Tregde Ferie, CC BY-SA 2.0',
-      source: 'File:Brosme brosme fished.jpg',
+      credit: 'HeikeM, public domain',
+      source: 'File:Lophelia pertusa 1.jpg',
     },
   },
   {
@@ -3338,8 +3338,8 @@ const FISH = [
     },
     photo: {
       file: 'images/sunbleak.webp',
-      credit: 'Christian Fischer, CC BY-SA 3.0',
-      source: 'File:LeucaspiusDelineatus3.jpg',
+      credit: 'NasserHalaweh, CC BY-SA 4.0',
+      source: 'File:Cyprinidae Leucaspius delineatus 2 (cropped).jpg',
     },
   },
   {
@@ -3353,8 +3353,8 @@ const FISH = [
     },
     photo: {
       file: 'images/atlantic-hagfish.webp',
-      credit: 'Arnstein Rønning, CC BY-SA 3.0',
-      source: 'File:Myxine glutinosa no.JPG',
+      credit: 'Jonathan Couch, public domain',
+      source: 'File:FMIB 46372 Borer.jpeg',
     },
   },
   {
@@ -3369,8 +3369,8 @@ const FISH = [
     },
     photo: {
       file: 'images/tope-shark.webp',
-      credit: 'Dr Mary Gillham Archive Project, CC BY 2.0',
-      source: 'File:Head of Tope Eugaleus galeus shark. Landed at Barmouth. July.jpg',
+      credit: 'AshlieJMcivor, CC BY-SA 4.0',
+      source: 'File:Curious female School Shark investigates research equipment.jpg',
     },
   },
   {
@@ -3401,8 +3401,8 @@ const FISH = [
     },
     photo: {
       file: 'images/porbeagle.webp',
-      credit: 'NOAA, public domain',
-      source: 'File:Lamna nasus noaa.jpg',
+      credit: 'Citron, CC BY-SA 3.0',
+      source: 'File:Lamna nasus2.jpg',
     },
   },
 ];

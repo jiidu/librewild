@@ -84,8 +84,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/brown-bear.webp',
-      credit: 'Robert F. Tobler, CC BY-SA 4.0',
-      source: 'File:Kamchatka Brown Bear near Dvuhyurtochnoe on 2015-07-23.jpg',
+      credit: 'Susanne Nilsson, CC BY-SA 2.0',
+      source: 'File:Bear (28392685756).jpg',
     },
     sound: {
       file: 'sounds/brown-bear.mp3',
@@ -682,8 +682,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/norway-lemming.webp',
-      credit: 'Argus fin, public domain',
-      source: 'File:Tunturisopuli Lemmus Lemmus.jpg',
+      credit: 'johsgrd, CC BY-SA 2.0',
+      source: 'File:Lemmuslemmus.jpg',
     },
   },
   {
@@ -1348,8 +1348,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/common-shrew.webp',
-      credit: 'Manuel R., CC BY 3.0',
-      source: 'File:Sorex araneus2.JPG',
+      credit: 'Soricida, CC BY-SA 3.0',
+      source: 'File:Sorex-araneus.jpg',
     },
   },
   {
@@ -1430,7 +1430,7 @@ const MAMMALS = [
     photo: {
       file: 'images/rakali.webp',
       credit: 'patrickkavanagh, CC BY 2.0',
-      source: 'File:Rakali (Hydromys chrysogaster) Koondrook, Vic.jpg',
+      source: 'File:Rakali (Hydromys chrysogaster) - Flickr - patrickkavanagh (1).jpg',
     },
   },
   {
@@ -1796,8 +1796,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/european-water-vole.webp',
-      credit: 'Adrian Pingstone, public domain',
-      source: 'File:Water.vole.arp.jpg',
+      credit: 'Peter Trimming, CC BY-SA 2.0',
+      source: 'File:Water Vole at the British Wildlife Centre, Newchapel, Surrey - geograph.org.uk - 2306375.jpg',
     },
   },
   {
@@ -2369,8 +2369,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/eurasian-water-shrew.webp',
-      credit: 'Accipiter (R. Altenkamp, Berlin), CC BY-SA 3.0',
-      source: 'File:Neomys fodiens TF 090829.jpg',
+      credit: 'Jostein Austevik, CC BY-SA 4.0',
+      source: 'File:Neomys fodiens (Arendal, Norway).jpg',
     },
   },
   {
@@ -2652,8 +2652,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/eurasian-pygmy-shrew.webp',
-      credit: 'Importé sur Commons par Salix. Sur Flikr par Polandeze, CC BY 2.0',
-      source: 'File:Sorex minutus.jpg',
+      credit: 'Gustavo Ciacco, CC0',
+      source: 'File:Sorex minutus - Gustavo Ciacco - 145137614.jpg',
     },
   },
   {
@@ -2732,8 +2732,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/black-footed-ferret.webp',
-      credit: 'Thomas Quine, CC BY 2.0',
-      source: 'File:Black-footed Ferret (22488347423).jpg',
+      credit: 'USFWS Mountain-Prairie, public domain',
+      source: 'File:Interns visit the NBFFCC (7699937486).jpg',
     },
   },
   {
@@ -2812,8 +2812,8 @@ const MAMMALS = [
     },
     photo: {
       file: 'images/star-nosed-mole.webp',
-      credit: 'Dan MacNeal, CC BY 4.0',
-      source: 'File:Condylura cristata (Ontario, Canada) 3.jpg',
+      credit: 'Marilyne Busque-Dubois, CC BY 4.0',
+      source: 'File:Condylura cristata 135791796.jpg',
     },
   },
   {

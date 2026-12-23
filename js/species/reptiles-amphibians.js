@@ -1848,8 +1848,8 @@ const REPTILES_AMPHIBIANS = [
     },
     photo: {
       file: 'images/olive-ridley-sea-turtle.webp',
-      credit: 'Bernard Gagnon, CC BY-SA 3.0',
-      source: 'File:Lepidochelys olivacea.jpg',
+      credit: 'Titiréunion, CC BY-SA 4.0',
+      source: 'File:LO Mathieu.jpg',
     },
   },
   {

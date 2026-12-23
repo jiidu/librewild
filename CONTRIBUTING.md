@@ -32,7 +32,7 @@ You can write in English, Finnish or Swedish.
 - **Licences:** photos and recordings must be under a free licence: CC BY, CC BY-SA, CC0 or public domain. Not "non-commercial" (NC) or "no derivatives" (ND).
 - **Credits:** every photo and recording needs a `photo` or `sound` entry in the species record in `js/species/`, and a line in `CREDITS.md` with the author, licence and source page.
 - **Recordings:** prepare them with `tools/prepare_audio.py`, so every sound is about 12 seconds long and plays at the same volume.
-- **Photos:** WebP, about 800 px wide. Choose a clear photo of a live animal or plant in its natural setting, not a museum specimen or a drawing.
+- **Photos:** WebP, about 800 px wide. Choose a clear photo of a live animal or plant in its natural setting. Never show a dead animal: no caught or landed fish, pinned insects, stuffed animals, museum specimens or dead prey. An old illustration is acceptable only when there is no free photo of the living animal.
 - **Texts:** every species and UI text is needed in Finnish, Swedish and English.
 - **Code:** readable, formatted JavaScript with comments in English. See "How the code fits together" in the [README](README.md#how-the-code-fits-together).
 
