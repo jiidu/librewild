@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.19.0';
+const VERSION = '1.20.0';
 const VERSION_DATE = '23.12.2026';
 
 const CHANGES = [
+  [
+    '1.20.0',
+    '500 uutta lajia, nyt 2183 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 2259): 173 lintua, 20 nisäkästä, 13 matelijaa ja sammakkoeläintä, 31 kalaa, 69 hyönteistä ja 194 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa sininärhi, mustahaikara, trumpettijoutsen, havaijinhanhi, hanhennokkavalas, kellosammakko, burmanpython, sillihai, purjeperhonen, metsänemä, rakkohauru ja punaherukka',
+    '500 nya arter, nu 2183 vilda arter (2259 med husdjur och hundraser): 173 fåglar, 20 däggdjur, 13 kräldjur och groddjur, 31 fiskar, 69 insekter och 194 växter och svampar från Finland, Sverige, Norge, USA och Australien. Bland dem finns blåkråka, svart stork, trumpetarsvan, hawaiigås, småhuvudval, klockgroda, burmesisk pyton, håbrand, segelfjäril, skogsfru, blåstång och röda vinbär',
+    '500 new species, now 2183 wild species (2259 with domestic animals and dog breeds): 173 birds, 20 mammals, 13 reptiles and amphibians, 31 fish, 69 insects and 194 plants and fungi from Finland, Sweden, Norway, the United States and Australia. They include the European roller, black stork, trumpeter swan, nene, Cuvier\'s beaked whale, European fire-bellied toad, Burmese python, porbeagle, scarce swallowtail, ghost orchid, bladderwrack and redcurrant',
+  ],
   [
     '1.19.0',
     '700 uutta lajia, nyt 1683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 1759): 186 lintua, 51 nisäkästä, 40 matelijaa ja sammakkoeläintä, 80 kalaa, 134 hyönteistä ja 209 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kuhankeittäjä, harjalintu, jääkuikka, sinivalas, jaguaari, tähtikuonokontiainen, sarvikalkkarokäärme, makrillihai, valkosampi, pikkuapollo, muurahaissinisiipi, rukoilijasirkka, sinirikko, mesimarja ja lehtolohisieni',

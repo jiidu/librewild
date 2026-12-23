@@ -2932,4 +2932,477 @@ const FISH = [
       source: 'File:Toxotes jaculatrix.jpg',
     },
   },
+  {
+    id: 'polar-cod',
+    latin: 'Boreogadus saida',
+    name: { fi: 'Jäämerenseiti', sv: 'Polartorsk', en: 'Polar cod' },
+    fact: {
+      fi: 'Pieni jäämeren turska, jonka veressä on jäätymistä estävää ainetta. Hylkeiden ja valaiden tärkeä ravinto.',
+      sv: 'En liten torsk i Norra ishavet med frostskydd i blodet. Viktig föda för sälar och valar.',
+      en: 'A small cod of the Arctic Ocean with antifreeze in its blood. It is key food for seals and whales.',
+    },
+    photo: {
+      file: 'images/polar-cod.webp',
+      credit: 'Totti, CC BY-SA 4.0',
+      source: 'File:Boreogadus saida Kaiyukan.jpg',
+    },
+  },
+  {
+    id: 'snake-pipefish',
+    latin: 'Entelurus aequoreus',
+    name: { fi: 'Merineula', sv: 'Större havsnål', en: 'Snake pipefish' },
+    fact: {
+      fi: 'Käärmemäinen kala, jonka vaaleankeltaista vartaloa koristavat siniset poikkijuovat.',
+      sv: 'En ormlik fisk med blå tvärstreck på den gulaktiga kroppen.',
+      en: 'A snake-like fish with blue bars across its yellowish body.',
+    },
+    photo: {
+      file: 'images/snake-pipefish.webp',
+      credit: 'Bernard Picton, CC BY 4.0',
+      source: 'File:Entelurus aequoreus 13273857.jpg',
+    },
+  },
+  {
+    id: 'common-seasnail',
+    latin: 'Liparis liparis',
+    name: { fi: 'Imukala', sv: 'Ringbuk', en: 'Common seasnail' },
+    fact: {
+      fi: 'Hyytelömäinen pikkukala, joka kiinnittyy kiviin vatsansa imukupilla.',
+      sv: 'En geléaktig liten fisk som suger sig fast vid stenar med en sugskiva på buken.',
+      en: 'A jelly-like little fish that clings to stones with a sucker on its belly.',
+    },
+    photo: {
+      file: 'images/common-seasnail.webp',
+      credit: 'Ecomare/Sytske Dijksen, CC BY-SA 4.0',
+      source: 'File:Ecomare - slakdolf (slakdolf-ecomare 03-sd).jpg',
+    },
+  },
+  {
+    id: 'tub-gurnard',
+    latin: 'Chelidonichthys lucerna',
+    name: { fi: 'Isokurnusimppu', sv: 'Fenknot', en: 'Tub gurnard' },
+    fact: {
+      fi: 'Punertava kala, jolla on siniset siipimäiset rintaevät. Kävelee pohjalla evien ruodoilla.',
+      sv: 'En rödaktig fisk med blå, vinglika bröstfenor. Går på botten med fria fenstrålar.',
+      en: 'A reddish fish with blue, wing-like fins. It walks along the bottom on free fin rays.',
+    },
+    photo: {
+      file: 'images/tub-gurnard.webp',
+      credit: 'Luc Viatour, CC BY-SA 3.0',
+      source: 'File:Chelidonichthys lucernus 1 Luc viatour.jpg',
+    },
+  },
+  {
+    id: 'boarfish',
+    latin: 'Capros aper',
+    name: { fi: 'Karjukala', sv: 'Trynfisk', en: 'Boarfish' },
+    fact: {
+      fi: 'Oranssinpunainen pieni kala, jolla on putkimaisesti työntyvä suu kuin karjulla kärsä.',
+      sv: 'En orangeröd liten fisk med utskjutbar mun som ett vildsvinstryne.',
+      en: 'An orange-red little fish with a mouth that pushes out like a boar\'s snout.',
+    },
+    photo: {
+      file: 'images/boarfish.webp',
+      credit: 'H. Zell, CC BY-SA 3.0',
+      source: 'File:Capros aper - Wilhelma 01.jpg',
+    },
+  },
+  {
+    id: 'spotted-ray',
+    latin: 'Raja montagui',
+    name: { fi: 'Pisterausku', sv: 'Fläckrocka', en: 'Spotted ray' },
+    fact: {
+      fi: 'Vaaleanruskea rausku, jonka selässä on tiheästi pieniä mustia täpliä.',
+      sv: 'En ljusbrun rocka med tätt sittande små svarta fläckar på ryggen.',
+      en: 'A light brown ray with many small black spots on its back.',
+    },
+    photo: {
+      file: 'images/spotted-ray.webp',
+      credit: 'user:Elch33, CC BY-SA 3.0',
+      source: 'File:Raja montagui.jpg',
+    },
+  },
+  {
+    id: 'common-stingray',
+    latin: 'Dasyatis pastinaca',
+    name: { fi: 'Keihäsrausku', sv: 'Spjutrocka', en: 'Common stingray' },
+    fact: {
+      fi: 'Rausku, jonka hännässä on myrkyllinen piikki. Kaivautuu hiekkaan vain silmät näkyvissä.',
+      sv: 'En rocka med giftig tagg på svansen. Gräver ner sig i sanden med bara ögonen synliga.',
+      en: 'A ray with a venomous spine on its tail. It buries itself in sand with only its eyes showing.',
+    },
+    photo: {
+      file: 'images/common-stingray.webp',
+      credit: 'Chris Taklis, CC BY 4.0',
+      source: 'File:Dasyatis pastinaca 24933880.jpg',
+    },
+  },
+  {
+    id: 'nursehound',
+    latin: 'Scyliorhinus stellaris',
+    kind: 'shark',
+    name: { fi: 'Täpläpunahai', sv: 'Storfläckig rödhaj', en: 'Nursehound' },
+    fact: {
+      fi: 'Täplikäs pohjahai, joka kiinnittää suuret munakotelonsa merilevään.',
+      sv: 'En fläckig bottenhaj som fäster sina stora äggkapslar i tång.',
+      en: 'A spotted bottom shark that fastens its large egg cases to seaweed.',
+    },
+    photo: {
+      file: 'images/nursehound.webp',
+      credit: 'Mario Antonio Pena Zapatería from Irun, Spain, CC BY-SA 2.0',
+      source: 'File:Scyliorhinus stellaris aquarium.jpg',
+    },
+  },
+  {
+    id: 'starry-smooth-hound',
+    latin: 'Mustelus asterias',
+    kind: 'shark',
+    name: { fi: 'Tähtikoirahai', sv: 'Nordlig hundhaj', en: 'Starry smooth-hound' },
+    fact: {
+      fi: 'Hoikka harmaa hai, jonka selässä on valkoisia pisteitä. Murskaa rapuja litteillä hampaillaan.',
+      sv: 'En slank grå haj med vita prickar på ryggen. Krossar krabbor med platta tänder.',
+      en: 'A slender grey shark with white dots on its back. It crushes crabs with its flat teeth.',
+    },
+    photo: {
+      file: 'images/starry-smooth-hound.webp',
+      credit: 'Hans Hillewaert, CC BY-SA 4.0',
+      source: 'File:Mustelus asterias.jpg',
+    },
+  },
+  {
+    id: 'rainbow-darter',
+    latin: 'Etheostoma caeruleum',
+    name: { fi: 'Sateenkaarivilistäjä', sv: 'Regnbågsdarter', en: 'Rainbow darter' },
+    unverified: ['sv'],
+    fact: {
+      fi: 'Purojen sormenpituinen kala, jonka koiras loistaa keväällä sinisenä ja oranssina.',
+      sv: 'En fingerlång fisk i bäckar där hanen lyser blå och orange på våren.',
+      en: 'A finger-long stream fish; the male glows blue and orange in spring.',
+    },
+    photo: {
+      file: 'images/rainbow-darter.webp',
+      credit: 'Dick Biggins, USFWS, public domain',
+      source: 'File:Etheostoma caeruleum.jpg',
+    },
+  },
+  {
+    id: 'chain-pickerel',
+    latin: 'Esox niger',
+    name: { fi: 'Mustahauki', sv: 'Kedjepickerell', en: 'Chain pickerel' },
+    fact: {
+      fi: 'Hauen sukulainen, jonka vihreissä kyljissä on ketjumainen kuvio.',
+      sv: 'En släkting till gäddan med kedjelikt mönster på gröna sidor.',
+      en: 'A relative of the pike with a chain-like pattern on its green sides.',
+    },
+    photo: {
+      file: 'images/chain-pickerel.webp',
+      credit: 'Hellion102792, CC BY-SA 4.0',
+      source: 'File:Chain pickerel - Cranston RI.jpg',
+    },
+  },
+  {
+    id: 'atlantic-goliath-grouper',
+    latin: 'Epinephelus itajara',
+    name: { fi: 'Itajara', sv: 'Goliatgrouper', en: 'Atlantic goliath grouper' },
+    fact: {
+      fi: 'Jopa yli 300-kiloinen ahvenkala, joka jyrisee uimarakollaan tunkeilijoille.',
+      sv: 'En fisk som kan väga över 300 kilo och mullrar åt inkräktare med simblåsan.',
+      en: 'A fish that can weigh over 300 kilos and booms at intruders with its swim bladder.',
+    },
+    photo: {
+      file: 'images/atlantic-goliath-grouper.webp',
+      credit: 'Clinton & Charles Robertson from Del Rio, Texas & College Station, TX, USA, CC BY 2.0',
+      source: 'File:Gordon - Goliath grouper.jpg',
+    },
+  },
+  {
+    id: 'nassau-grouper',
+    latin: 'Epinephelus striatus',
+    name: { fi: 'Nassaunmeriahven', sv: 'Nassaugrouper', en: 'Nassau grouper' },
+    fact: {
+      fi: 'Raidallinen riuttakala, joka kokoontuu kutemaan talvisin täydenkuun aikaan.',
+      sv: 'En randig revfisk som samlas för att leka vid fullmåne på vintern.',
+      en: 'A striped reef fish that gathers to spawn at the full moon in winter.',
+    },
+    photo: {
+      file: 'images/nassau-grouper.webp',
+      credit: 'q phia, CC BY 2.0',
+      source: 'File:2017, cuba, jardines aggressor, los indios, nassau grouper maw (36883128693).jpg',
+    },
+  },
+  {
+    id: 'cobia',
+    latin: 'Rachycentron canadum',
+    name: { fi: 'Oka-ahven', sv: 'Cobia', en: 'Cobia' },
+    fact: {
+      fi: 'Suuri tummanruskea avomeren kala, joka seuraa haita ja rauskuja ruoantähteiden toivossa.',
+      sv: 'En stor mörkbrun havsfisk som följer hajar och rockor i hopp om matrester.',
+      en: 'A large dark brown ocean fish that follows sharks and rays hoping for scraps.',
+    },
+    photo: {
+      file: 'images/cobia.webp',
+      credit: 'タウナギ, CC0',
+      source: 'File:Rachycentron canadum Kaikyokan.jpg',
+    },
+  },
+  {
+    id: 'spot-fin-porcupinefish',
+    latin: 'Diodon hystrix',
+    name: { fi: 'Isosiilikala', sv: 'Igelkottfisk', en: 'Spot-fin porcupinefish' },
+    fact: {
+      fi: 'Kala, joka pullistaa itsensä vedellä piikikkääksi palloksi uhattuna.',
+      sv: 'En fisk som blåser upp sig med vatten till en taggig boll när den hotas.',
+      en: 'A fish that swells into a spiny ball with water when threatened.',
+    },
+    photo: {
+      file: 'images/spot-fin-porcupinefish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez erizo moteado (Diodon hystrix), islas Ad Dimaniyat, Omán, 2024-08-13, DD 104.jpg',
+    },
+  },
+  {
+    id: 'wolf-eel',
+    latin: 'Anarrhichthys ocellatus',
+    name: { fi: 'Rengasmerikissa', sv: 'Vargål', en: 'Wolf eel' },
+    unverified: ['sv'],
+    fact: {
+      fi: 'Ei ankerias vaan merikissa. Pariskunta asuu samassa luolassa ja murskaa merisiilejä.',
+      sv: 'Ingen ål utan en havskatt. Ett par delar samma håla och krossar sjöborrar.',
+      en: 'Not an eel but a wolffish. A pair shares the same den and crushes sea urchins.',
+    },
+    photo: {
+      file: 'images/wolf-eel.webp',
+      credit: 'Abujoy, CC BY-SA 3.0',
+      source: 'File:Poisson loup à ocelles.jpg',
+    },
+  },
+  {
+    id: 'cownose-ray',
+    latin: 'Rhinoptera bonasus',
+    name: { fi: 'Lehmänkuonorausku', sv: 'Komulerocka', en: 'Cownose ray' },
+    unverified: ['fi'],
+    fact: {
+      fi: 'Rausku, jonka otsa muistuttaa lehmän turpaa. Vaeltaa tuhansien yksilöiden parvina.',
+      sv: 'En rocka vars panna liknar en komule. Vandrar i stim på tusentals.',
+      en: 'A ray whose forehead looks like a cow\'s nose. It migrates in schools of thousands.',
+    },
+    photo: {
+      file: 'images/cownose-ray.webp',
+      credit: 'Todd Poling from Orient, usa, CC BY 2.0',
+      source: 'File:Rhinoptera bonasus columbus.jpg',
+    },
+  },
+  {
+    id: 'humbug-damselfish',
+    latin: 'Dascyllus aruanus',
+    name: { fi: 'Seeprapreussinahven', sv: 'Trerandig frökenfisk', en: 'Humbug damselfish' },
+    fact: {
+      fi: 'Mustavalkoraitainen pikkukala, joka vartioi omaa korallipensastaan.',
+      sv: 'En svartvitrandig liten fisk som vaktar sin egen korallbuske.',
+      en: 'A little black-and-white striped fish that guards its own coral head.',
+    },
+    photo: {
+      file: 'images/humbug-damselfish.webp',
+      credit: 'Leonard Low from Australia, CC BY 2.0',
+      source: 'File:Dascyllus aruanus.jpg',
+    },
+  },
+  {
+    id: 'regal-angelfish',
+    latin: 'Pygoplites diacanthus',
+    name: { fi: 'Kirjokeisarikala', sv: 'Påfågelkejsarfisk', en: 'Regal angelfish' },
+    fact: {
+      fi: 'Oranssi keisarikala, jonka kyljissä on valkosinisiä, mustareunaisia raitoja.',
+      sv: 'En orange kejsarfisk med vitblå, svartkantade band på sidorna.',
+      en: 'An orange angelfish with white-blue, black-edged bands on its sides.',
+    },
+    photo: {
+      file: 'images/regal-angelfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez ángel real (Pygoplites diacanthus), parque nacional Ras Muhammad, Egipto, 2022-03-26, DD 155.jpg',
+    },
+  },
+  {
+    id: 'flame-hawkfish',
+    latin: 'Neocirrhites armatus',
+    name: { fi: 'Tulihaukkakala', sv: 'Röd hökfisk', en: 'Flame hawkfish' },
+    fact: {
+      fi: 'Tulipunainen pikkukala, joka istuu korallin päällä vaanimassa saalista.',
+      sv: 'En eldröd liten fisk som sitter på korallen och spanar efter byte.',
+      en: 'A fiery red little fish that perches on coral watching for prey.',
+    },
+    photo: {
+      file: 'images/flame-hawkfish.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Flame Hawkfish Neocirrhites armatus.jpg',
+    },
+  },
+  {
+    id: 'greater-argentine',
+    latin: 'Argentina silus',
+    name: { fi: 'Kultakuore', sv: 'Guldlax', en: 'Greater argentine' },
+    fact: {
+      fi: 'Syvän veden hopeinen parvikala, jolla on suuret silmät ja kullanhohtoiset kyljet.',
+      sv: 'En silvrig stimfisk på djupt vatten med stora ögon och guldskimrande sidor.',
+      en: 'A silvery deep-water schooling fish with big eyes and golden-tinged sides.',
+    },
+    photo: {
+      file: 'images/greater-argentine.webp',
+      credit: 'HulloThere, CC BY 4.0',
+      source: 'File:Argentina silus eyes.jpg',
+    },
+  },
+  {
+    id: 'silver-carp',
+    latin: 'Hypophthalmichthys molitrix',
+    name: { fi: 'Hopeakarppi', sv: 'Silverkarp', en: 'Silver carp' },
+    fact: {
+      fi: 'Hopeinen karppi, joka hyppää korkealle ilmaan moottoriveneen melusta.',
+      sv: 'En silvrig karp som hoppar högt i luften av motorbåtsbuller.',
+      en: 'A silvery carp that leaps high into the air at the noise of motorboats.',
+    },
+    photo: {
+      file: 'images/silver-carp.webp',
+      credit: 'E rulez, CC BY-SA 3.0',
+      source: 'File:Hypophthalmichthys molitrix.jpg',
+    },
+  },
+  {
+    id: 'lingcod',
+    latin: 'Ophiodon elongatus',
+    name: { fi: 'Kameleonttisimppu', sv: 'Grönfisk', en: 'Lingcod' },
+    fact: {
+      fi: 'Rannikon petokala, jonka liha voi olla kirkkaan sinivihreää. Koiras vartioi mätiä.',
+      sv: 'En rovfisk vid kusten vars kött kan vara klart blågrönt. Hanen vaktar rommen.',
+      en: 'A coastal hunter whose flesh can be bright blue-green. The male guards the eggs.',
+    },
+    photo: {
+      file: 'images/lingcod.webp',
+      credit: 'Chris Spain, CC0',
+      source: 'File:Ophiodon elongatus 458366655.jpg',
+    },
+  },
+  {
+    id: 'yellow-longnose-butterflyfish',
+    latin: 'Forcipiger flavissimus',
+    name: { fi: 'Keltapinsettikala', sv: 'Amerikansk näbbfisk', en: 'Yellow longnose butterflyfish' },
+    fact: {
+      fi: 'Keltainen riuttakala, joka poimii ruokaa korallien raoista pitkällä kuonollaan.',
+      sv: 'En gul revfisk som plockar föda ur korallspringor med sin långa nos.',
+      en: 'A yellow reef fish that picks food out of coral cracks with its long snout.',
+    },
+    photo: {
+      file: 'images/yellow-longnose-butterflyfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez mariposa hocicona (Forcipiger flavissimus), Anilao, Filipinas, 2023-08-25, DD 194.jpg',
+    },
+  },
+  {
+    id: 'tusk',
+    latin: 'Brosme brosme',
+    name: { fi: 'Keila', sv: 'Lubb', en: 'Tusk' },
+    fact: {
+      fi: 'Tukeva pohjakala, jolla on vain yksi pitkä, valkoreunainen selkäevä ja viiksisäie leuassa.',
+      sv: 'En kraftig bottenfisk med en enda lång, vitkantad ryggfena och en skäggtöm på hakan.',
+      en: 'A stout bottom fish with a single long, white-edged dorsal fin and a barbel on its chin.',
+    },
+    photo: {
+      file: 'images/tusk.webp',
+      credit: 'Tregde Ferie, CC BY-SA 2.0',
+      source: 'File:Brosme brosme fished.jpg',
+    },
+  },
+  {
+    id: 'spotted-wolffish',
+    latin: 'Anarhichas minor',
+    name: { fi: 'Täplämerikissa', sv: 'Fläckig havskatt', en: 'Spotted wolffish' },
+    fact: {
+      fi: 'Kylmien merien iso, kellanruskea ja mustatäpläinen kala, jolla on vahvat hampaat simpukoiden murskaamiseen.',
+      sv: 'En stor gulbrun, svartfläckig fisk i kalla hav med kraftiga tänder som krossar skaldjur.',
+      en: 'A large yellowish-brown, black-spotted fish of cold seas with strong teeth for crushing shellfish.',
+    },
+    photo: {
+      file: 'images/spotted-wolffish.webp',
+      credit: 'NasserHalaweh, CC BY-SA 4.0',
+      source: 'File:Anarhichadidae Anarhichas minor 4.jpg',
+    },
+  },
+  {
+    id: 'sunbleak',
+    latin: 'Leucaspius delineatus',
+    name: { fi: 'Allikkosalakka', sv: 'Groplöja', en: 'Sunbleak' },
+    fact: {
+      fi: 'Pieni hopeinen parvikala, jonka kylkiviiva näkyy vain muutaman suomun matkalla.',
+      sv: 'En liten silvrig stimfisk vars sidolinje bara syns på några få fjäll.',
+      en: 'A small silvery shoaling fish whose lateral line covers only a few scales.',
+    },
+    photo: {
+      file: 'images/sunbleak.webp',
+      credit: 'Christian Fischer, CC BY-SA 3.0',
+      source: 'File:LeucaspiusDelineatus3.jpg',
+    },
+  },
+  {
+    id: 'atlantic-hagfish',
+    latin: 'Myxine glutinosa',
+    name: { fi: 'Limaaja', sv: 'Pirål', en: 'Atlantic hagfish' },
+    fact: {
+      fi: 'Ankeriasmainen, leuaton syvänteiden eläin, joka erittää uhattuna valtavasti limaa.',
+      sv: 'Ett ålliknande, käklöst djur på djupt vatten som avger stora mängder slem när det hotas.',
+      en: 'An eel-like, jawless animal of deep water that gives off huge amounts of slime when threatened.',
+    },
+    photo: {
+      file: 'images/atlantic-hagfish.webp',
+      credit: 'Arnstein Rønning, CC BY-SA 3.0',
+      source: 'File:Myxine glutinosa no.JPG',
+    },
+  },
+  {
+    id: 'tope-shark',
+    latin: 'Galeorhinus galeus',
+    kind: 'shark',
+    name: { fi: 'Harmaakoirahai', sv: 'Gråhaj', en: 'Tope shark' },
+    fact: {
+      fi: 'Hoikka harmaa hai, jolla on pitkä kuono. Pyrstöevän yläliuskassa on suuri lovi.',
+      sv: 'En slank grå haj med lång nos. Stjärtfenans övre flik har en stor inskärning.',
+      en: 'A slender grey shark with a long snout. The upper lobe of its tail has a large notch.',
+    },
+    photo: {
+      file: 'images/tope-shark.webp',
+      credit: 'Dr Mary Gillham Archive Project, CC BY 2.0',
+      source: 'File:Head of Tope Eugaleus galeus shark. Landed at Barmouth. July.jpg',
+    },
+  },
+  {
+    id: 'whitetip-reef-shark',
+    latin: 'Triaenodon obesus',
+    kind: 'shark',
+    name: { fi: 'Valkoevähai', sv: 'Korallhaj', en: 'Whitetip reef shark' },
+    fact: {
+      fi: 'Hoikka riuttahai, jonka selkä- ja pyrstöevän kärjet ovat valkoiset. Lepää päivisin luolissa.',
+      sv: 'En slank revhaj med vita spetsar på rygg- och stjärtfena. Vilar i grottor på dagen.',
+      en: 'A slender reef shark with white tips on its dorsal and tail fins. It rests in caves by day.',
+    },
+    photo: {
+      file: 'images/whitetip-reef-shark.webp',
+      credit: 'Jan Derk, public domain',
+      source: 'File:Whitetip-reef-shark.jpg',
+    },
+  },
+  {
+    id: 'porbeagle',
+    latin: 'Lamna nasus',
+    kind: 'shark',
+    name: { fi: 'Sillihai', sv: 'Håbrand', en: 'Porbeagle' },
+    fact: {
+      fi: 'Tanakka, nopea hai, jolla on suippo kuono. Selkäevän takakulmassa on vaalea laikku.',
+      sv: 'En kraftig, snabb haj med spetsig nos. Ryggfenans bakre hörn har en ljus fläck.',
+      en: 'A stout, fast shark with a pointed snout. The rear corner of its dorsal fin has a pale patch.',
+    },
+    photo: {
+      file: 'images/porbeagle.webp',
+      credit: 'NOAA, public domain',
+      source: 'File:Lamna nasus noaa.jpg',
+    },
+  },
 ];
