@@ -1334,8 +1334,7 @@ const PLANTS_FUNGI = [
     id: 'kangaroo-paw',
     latin: 'Anigozanthos manglesii',
     kind: 'flower',
-    name: { fi: 'Kengurunkäpälä', sv: 'Känguruhtass', en: 'Kangaroo paw' },
-    unverified: ['fi', 'sv'],
+    name: { fi: 'Punakenguruntassu', sv: 'Rödgrön kängurutass', en: 'Kangaroo paw' },
     fact: {
       fi: 'Kasvi, jonka karvaiset kukat ovat vihreät ja punaiset ja muistuttavat kengurun tassua.',
       sv: 'En växt vars håriga blommor är gröna och röda och liknar en kängurus tass.',
@@ -1400,8 +1399,8 @@ const PLANTS_FUNGI = [
     id: 'sturts-desert-pea',
     latin: 'Swainsona formosa',
     kind: 'flower',
-    name: { fi: 'Aavikkoherne', sv: 'Ökenärt', en: 'Sturt\'s desert pea' },
-    unverified: ['fi', 'sv'],
+    name: { fi: 'Aavikkoherne', sv: 'Flamingonäbb', en: 'Sturt\'s desert pea' },
+    unverified: ['fi'],
     fact: {
       fi: 'Aavikon kasvi, jonka punaisissa kukissa on kiiltävä musta keskus. Etelä-Australian osavaltion kukka.',
       sv: 'En ökenväxt med röda blommor som har en blank svart mitt. Delstatsblomma i South Australia.',
@@ -1531,8 +1530,7 @@ const PLANTS_FUNGI = [
     id: 'crimson-bottlebrush',
     latin: 'Melaleuca citrina',
     kind: 'flower',
-    name: { fi: 'Punalamppuharja', sv: 'Lampborste', en: 'Crimson bottlebrush' },
-    unverified: ['fi'],
+    name: { fi: 'Tulilamppuharja', sv: 'Lampborste', en: 'Crimson bottlebrush' },
     fact: {
       fi: 'Pensas, jonka punaiset kukinnot näyttävät pulloharjalta. Lehdet tuoksuvat sitruunalta, ja linnut käyvät juomassa mettä.',
       sv: 'En buske vars röda blomställningar ser ut som en flaskborste. Bladen doftar citron, och fåglar dricker nektarn.',
@@ -1548,8 +1546,7 @@ const PLANTS_FUNGI = [
     id: 'flannel-flower',
     latin: 'Actinotus helianthi',
     kind: 'flower',
-    name: { fi: 'Flanellikukka', sv: 'Flanellblomma', en: 'Flannel flower' },
-    unverified: ['fi', 'sv'],
+    name: { fi: 'Sydneynflanellikukka', sv: 'Flanellflocka', en: 'Flannel flower' },
     fact: {
       fi: 'Sydneyn seudun hiekkakivimaiden kukka. Valkoiset, vihreäkärkiset suojuslehdet tuntuvat pehmeältä flanellilta.',
       sv: 'En blomma på sandstensmarkerna kring Sydney. De vita högbladen med gröna spetsar känns som mjuk flanell.',
@@ -2283,7 +2280,7 @@ const PLANTS_FUNGI = [
     id: 'wild-columbine',
     latin: 'Aquilegia canadensis',
     kind: 'flower',
-    name: { fi: 'Kanadanakileija (tarkistettavana)', sv: 'Scharlakansakleja', en: 'Wild columbine' },
+    name: { fi: 'Kanadanakileija', sv: 'Scharlakansakleja', en: 'Wild columbine' },
     fact: {
       fi: 'Punainen ja keltainen roikkuva kukka, jonka pitkät kannukset ovat täynnä mettä kolibreille.',
       sv: 'En röd och gul hängande blomma vars långa sporrar är fulla av nektar åt kolibrier.',
@@ -2299,7 +2296,7 @@ const PLANTS_FUNGI = [
     id: 'purple-pitcher-plant',
     latin: 'Sarracenia purpurea',
     kind: 'flower',
-    name: { fi: 'Purppurakannukasvi (tarkistettavana)', sv: 'Flugtrumpet', en: 'Purple pitcher plant' },
+    name: { fi: 'Purppuratötterö', sv: 'Flugtrumpet', en: 'Purple pitcher plant' },
     fact: {
       fi: 'Lihansyöjäkasvi, jonka lehdet muodostavat vedellä täyttyviä kannuja. Hyönteiset hukkuvat niihin.',
       sv: 'En köttätande växt vars blad bildar kannor fyllda med vatten. Insekter drunknar i dem.',
@@ -2331,7 +2328,7 @@ const PLANTS_FUNGI = [
     id: 'great-basin-bristlecone-pine',
     latin: 'Pinus longaeva',
     kind: 'tree',
-    name: { fi: 'Okakäpymänty', sv: 'Borstkottetall (under granskning)', en: 'Great Basin bristlecone pine' },
+    name: { fi: 'Okakäpymänty', sv: 'Methusalemtall', en: 'Great Basin bristlecone pine' },
     fact: {
       fi: 'Kiemurainen mänty, joka voi elää lähes 5 000 vuotta. Yksi maailman vanhimmista elävistä olennoista.',
       sv: 'En knotig tall som kan bli nästan 5 000 år. En av världens äldsta levande organismer.',
@@ -2347,7 +2344,7 @@ const PLANTS_FUNGI = [
     id: 'sweetgum',
     latin: 'Liquidambar styraciflua',
     kind: 'tree',
-    name: { fi: 'Lännenambrapuu', sv: 'Ambraträd (under granskning)', en: 'Sweetgum' },
+    name: { fi: 'Lännenambrapuu', sv: 'Ambraträd', en: 'Sweetgum' },
     fact: {
       fi: 'Puu, jolla on tähdenmuotoiset lehdet ja piikkiset pallohedelmät. Lehdet loistavat syksyllä punaisina.',
       sv: 'Ett träd med stjärnformade blad och taggiga klotfrukter. Bladen lyser röda på hösten.',
@@ -2378,7 +2375,8 @@ const PLANTS_FUNGI = [
   {
     id: 'burrawang',
     latin: 'Macrozamia communis',
-    name: { fi: 'Burrawang-kävypalmu (tarkistettavana)', sv: 'Burrawangkottepalm (under granskning)', en: 'Burrawang' },
+    name: { fi: 'Burrawang-kävypalmu', sv: 'Burrawangkottepalm', en: 'Burrawang' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Palmun näköinen ikivanha kävykasvi. Siemenet ovat myrkyllisiä, ellei niitä liota ja käsitellä.',
       sv: 'En palmlik urgammal kottepalm. Fröna är giftiga om de inte blötläggs och behandlas.',
@@ -2393,7 +2391,8 @@ const PLANTS_FUNGI = [
   {
     id: 'rough-tree-fern',
     latin: 'Cyathea cooperi',
-    name: { fi: 'Australianpuusaniainen (tarkistettavana)', sv: 'Australisk trädormbunke (under granskning)', en: 'Rough tree fern' },
+    name: { fi: 'Australianpuusaniainen', sv: 'Australisk trädormbunke', en: 'Rough tree fern' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Puumainen saniainen, joka voi kasvaa yli kymmenen metrin korkuiseksi. Kasvaa Australian sademetsissä.',
       sv: 'En trädlik ormbunke som kan bli över tio meter hög. Växer i Australiens regnskogar.',
@@ -2409,7 +2408,8 @@ const PLANTS_FUNGI = [
     id: 'pink-mulla-mulla',
     latin: 'Ptilotus exaltatus',
     kind: 'flower',
-    name: { fi: 'Mulla-mulla (tarkistettavana)', sv: 'Mulla-mulla (under granskning)', en: 'Pink mulla-mulla' },
+    name: { fi: 'Mulla-mulla', sv: 'Mulla-mulla', en: 'Pink mulla-mulla' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Aavikkokasvi, jonka vaaleanpunaiset kukinnot ovat pörröisiä kuin pullonharjat.',
       sv: 'En ökenväxt med rosa blomställningar som är ludna som flaskborstar.',
@@ -2425,7 +2425,7 @@ const PLANTS_FUNGI = [
     id: 'manuka',
     latin: 'Leptospermum scoparium',
     kind: 'tree',
-    name: { fi: 'Ruusumyrtti', sv: 'Manuka (under granskning)', en: 'Manuka' },
+    name: { fi: 'Ruusumyrtti', sv: 'Rosenmyrten', en: 'Manuka' },
     fact: {
       fi: 'Pensas tai pieni puu, jolla on pienet valkoiset kukat. Mehiläiset tekevät sen medestä manukahunajaa.',
       sv: 'En buske eller ett litet träd med små vita blommor. Bin gör manukahonung av dess nektar.',
@@ -2969,7 +2969,8 @@ const PLANTS_FUNGI = [
     id: 'ghost-fungus',
     latin: 'Omphalotus nidiformis',
     kind: 'fungus',
-    name: { fi: 'Haamusieni (tarkistettavana)', sv: 'Spöksvamp (under granskning)', en: 'Ghost fungus' },
+    name: { fi: 'Haamusieni', sv: 'Spöksvamp', en: 'Ghost fungus' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Valkoinen sieni, joka hehkuu pimeässä vihertävää valoa. Kasvaa eukalyptusten tyvillä.',
       sv: 'En vit svamp som lyser grönaktigt i mörker. Växer vid eukalyptusträdens fot.',
@@ -2985,7 +2986,8 @@ const PLANTS_FUNGI = [
     id: 'devils-fingers',
     latin: 'Clathrus archeri',
     kind: 'fungus',
-    name: { fi: 'Mustekalasieni (tarkistettavana)', sv: 'Bläckfisksvamp', en: 'Devil\'s fingers' },
+    name: { fi: 'Mustekalasieni', sv: 'Bläckfisksvamp', en: 'Devil\'s fingers' },
+    unverified: ['fi'],
     fact: {
       fi: 'Punainen sieni, joka kuoriutuu munasta mustekalan lonkeroiden näköisenä. Haisee mädäntyneeltä lihalta.',
       sv: 'En röd svamp som kläcks ur ett ägg och liknar bläckfiskarmar. Luktar ruttet kött.',
@@ -3001,7 +3003,8 @@ const PLANTS_FUNGI = [
     id: 'lions-mane',
     latin: 'Hericium erinaceus',
     kind: 'fungus',
-    name: { fi: 'Leijonanharjasieni (tarkistettavana)', sv: 'Igelkottaggsvamp', en: 'Lion\'s mane' },
+    name: { fi: 'Leijonanharjasieni', sv: 'Igelkottaggsvamp', en: 'Lion\'s mane' },
+    unverified: ['fi'],
     fact: {
       fi: 'Valkoinen sieni, josta roikkuu pitkiä piikkejä kuin leijonan harja. Kasvaa lehtipuiden rungoilla.',
       sv: 'En vit svamp med långa hängande taggar som en lejonman. Växer på lövträdsstammar.',
@@ -3017,7 +3020,8 @@ const PLANTS_FUNGI = [
     id: 'cinnabar-chanterelle',
     latin: 'Cantharellus cinnabarinus',
     kind: 'fungus',
-    name: { fi: 'Punakantarelli (tarkistettavana)', sv: 'Cinnoberkantarell (under granskning)', en: 'Cinnabar chanterelle' },
+    name: { fi: 'Punakantarelli', sv: 'Cinnoberkantarell', en: 'Cinnabar chanterelle' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Pieni punaoranssi kantarelli Pohjois-Amerikan itäosista. Hyvä ruokasieni.',
       sv: 'En liten rödorange kantarell från östra Nordamerika. En god matsvamp.',
@@ -3448,8 +3452,7 @@ const PLANTS_FUNGI = [
     id: 'moreton-bay-fig',
     latin: 'Ficus macrophylla',
     kind: 'tree',
-    name: { fi: 'Moretoninlahdenviikuna', sv: 'Magnoliafikus', en: 'Moreton Bay fig' },
-    unverified: ['fi'],
+    name: { fi: 'Tyyliviikuna', sv: 'Magnoliafikus', en: 'Moreton Bay fig' },
     fact: {
       fi: 'Valtava viikunapuu, jolla on seinämäiset tukijuuret. Alkaa usein kasvaa toisen puun latvassa.',
       sv: 'Ett väldigt fikonträd med vägglika stödrötter. Börjar ofta växa uppe i ett annat träd.',
@@ -5448,7 +5451,6 @@ const PLANTS_FUNGI = [
     latin: 'Aconitum lycoctonum',
     kind: 'flower',
     name: { fi: 'Lehtoukonhattu', sv: 'Nordisk stormhatt', en: 'Northern wolfsbane' },
-    unverified: ['sv'],
     fact: {
       fi: 'Lehtojen korkea kasvi, jonka violettien tai kellertävien kukkien yläosa on kuin hattu. Erittäin myrkyllinen.',
       sv: 'En hög växt i lundar vars violetta eller gulaktiga blommor har en hattlik topp. Mycket giftig.',
@@ -6033,7 +6035,6 @@ const PLANTS_FUNGI = [
     latin: 'Fagus grandifolia',
     kind: 'tree',
     name: { fi: 'Amerikanpyökki', sv: 'Amerikansk bok', en: 'American beech' },
-    unverified: ['sv'],
     fact: {
       fi: 'Sileä- ja harmaarunkoinen lehtipuu. Pähkinät ovat karhujen ja oravien herkkua.',
       sv: 'Ett lövträd med slät, grå stam. Nötterna är en läckerhet för björnar och ekorrar.',
@@ -6065,8 +6066,7 @@ const PLANTS_FUNGI = [
     id: 'macadamia',
     latin: 'Macadamia integrifolia',
     kind: 'tree',
-    name: { fi: 'Australianpähkinä', sv: 'Makadamia', en: 'Macadamia' },
-    unverified: ['sv'],
+    name: { fi: 'Australianpähkinä', sv: 'Trubbmacadamia', en: 'Macadamia' },
     fact: {
       fi: 'Sademetsien puu, jonka kovakuoriset pähkinät ovat maailman suosituimpia. Valkoiset kukinnot riippuvat.',
       sv: 'Ett regnskogsträd vars hårdskaliga nötter är populära i hela världen. De vita blomklasarna hänger.',
@@ -8585,8 +8585,7 @@ const PLANTS_FUNGI = [
     id: 'dutchmans-breeches',
     latin: 'Dicentra cucullaria',
     kind: 'flower',
-    name: { fi: 'Valkosydän', sv: 'Sjömanshjärta', en: 'Dutchman\'s breeches' },
-    unverified: ['fi'],
+    name: { fi: 'Keijunpikkusydän', sv: 'Sjömanshjärta', en: 'Dutchman\'s breeches' },
     fact: {
       fi: 'Valkoiset kukat roikkuvat varressa kuin housut pyykkinarulla.',
       sv: 'De vita blommorna hänger på stjälken som byxor på en tvättlina.',
@@ -8651,7 +8650,6 @@ const PLANTS_FUNGI = [
     latin: 'Podophyllum peltatum',
     kind: 'flower',
     name: { fi: 'Amerikanjalkalehti', sv: 'Amerikanskt fotblad', en: 'Mayapple' },
-    unverified: ['sv'],
     fact: {
       fi: 'Metsänpohjan kasvi, jolla on kaksi sateenvarjomaista lehteä ja niiden haarassa yksi valkoinen kukka.',
       sv: 'En skogsväxt med två paraplylika blad och en enda vit blomma i vecket.',
@@ -8844,7 +8842,6 @@ const PLANTS_FUNGI = [
     latin: 'Fouquieria splendens',
     kind: 'flower',
     name: { fi: 'Hehkuokotillo', sv: 'Ocotillo', en: 'Ocotillo' },
-    unverified: ['sv'],
     fact: {
       fi: 'Aavikon piikikäs pensas, joka näyttää kuolleelta, kunnes sade tuo lehdet muutamassa päivässä.',
       sv: 'En taggig ökenbuske som ser död ut tills regn ger den blad på några dagar.',
@@ -8973,7 +8970,6 @@ const PLANTS_FUNGI = [
     latin: 'Acer rubrum',
     kind: 'tree',
     name: { fi: 'Punavaahtera', sv: 'Rödlönn', en: 'Red maple' },
-    unverified: ['sv'],
     fact: {
       fi: 'Itärannikon vaahtera, jonka kukat, lehtiruodit ja syyslehdet ovat punaisia.',
       sv: 'En lönn på östkusten vars blommor, bladskaft och höstlöv är röda.',

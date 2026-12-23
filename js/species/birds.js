@@ -4708,7 +4708,8 @@ const BIRDS = [
     id: 'australasian-swamphen',
     latin: 'Porphyrio melanotus',
     kind: 'waterbird',
-    name: { fi: 'Australianpurppurakana (tarkistettavana)', sv: 'Australisk purpurhöna', en: 'Australasian swamphen' },
+    name: { fi: 'Australianpurppurakana', sv: 'Australisk purpurhöna', en: 'Australasian swamphen' },
+    unverified: ['fi'],
     fact: {
       fi: 'Sinivioletti kana, jolla on punainen nokka ja otsakilpi sekä pitkät varpaat. Elää kosteikkojen reunoilla.',
       sv: 'En blålila höna med röd näbb och pannsköld och långa tår. Lever i kanten av våtmarker.',
@@ -5597,7 +5598,7 @@ const BIRDS = [
     id: 'australasian-darter',
     latin: 'Anhinga novaehollandiae',
     kind: 'waterbird',
-    name: { fi: 'Australiankäärmekaula (tarkistettavana)', sv: 'Australisk ormhalsfågel', en: 'Australasian darter' },
+    name: { fi: 'Australiankäärmekaula', sv: 'Australisk ormhalsfågel', en: 'Australasian darter' },
     fact: {
       fi: 'Tumma vesilintu, jolla on pitkä S-kirjaimen muotoinen kaula. Kuivattaa siipiään levitettyinä uinnin jälkeen.',
       sv: 'En mörk vattenfågel med lång S-formad hals. Torkar vingarna utbredda efter simturen.',
