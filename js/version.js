@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.20.1';
+const VERSION = '1.20.2';
 const VERSION_DATE = '23.12.2026';
 
 const CHANGES = [
+  [
+    '1.20.2',
+    'Tarkistettavana olleita suomen- ja ruotsinkielisiä nimiä on käyty läpi: 39 nimeä on vahvistettu ja 69 vaihdettu lähteissä käytettyyn nimeen, esimerkiksi kettuorava on nyt iso-orava',
+    'Finska och svenska namn som kontrollerades har gåtts igenom: 39 namn är bekräftade och 69 har bytts till namnet som används i källorna, till exempel heter Pseudonaja textilis nu brunorm',
+    'Finnish and Swedish names that were being checked have been reviewed: 39 names are confirmed and 69 replaced with the name used in the sources',
+  ],
   [
     '1.20.1',
     'Kuvissa ei ole enää kuolleita eläimiä: 79 eläimen kuva on vaihdettu, ja 13 kalalla on piirros, koska elävästä kalasta ei löytynyt vapaata valokuvaa',

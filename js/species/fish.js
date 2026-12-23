@@ -275,8 +275,7 @@ const FISH = [
   {
     id: 'channel-catfish',
     latin: 'Ictalurus punctatus',
-    name: { fi: 'Täplämonni', sv: 'Prickig dvärgmal', en: 'Channel catfish' },
-    unverified: ['fi'],
+    name: { fi: 'Pilkkupiikkimonni', sv: 'Prickig dvärgmal', en: 'Channel catfish' },
     fact: {
       fi: 'Harmaa monni, jolla on pitkät viikset ja haarautunut pyrstö. Nuorilla on tummia täpliä.',
       sv: 'En grå mal med långa skäggtömmar och kluven stjärtfena. Unga fiskar har mörka prickar.',
@@ -322,7 +321,6 @@ const FISH = [
     id: 'orange-clownfish',
     latin: 'Amphiprion percula',
     name: { fi: 'Kiilavuokkokala', sv: 'Clownfisk', en: 'Orange clownfish' },
-    unverified: ['sv'],
     fact: {
       fi: 'Pieni oranssi kala, jossa on kolme mustareunaista valkoista vyötä. Asuu merivuokon pistävien lonkeroiden suojassa.',
       sv: 'En liten orange fisk med tre vita band med svarta kanter. Bor skyddad bland havsanemonens brännande tentakler.',
@@ -446,7 +444,6 @@ const FISH = [
     latin: 'Orectolobus maculatus',
     kind: 'shark',
     name: { fi: 'Täpläpartahai', sv: 'Fläckig wobbegong', en: 'Spotted wobbegong' },
-    unverified: ['sv'],
     fact: {
       fi: 'Litteä hai, jonka kuviot ja suuta reunustavat ihopoimut naamioivat sen merenpohjaan. Väijyy saalista paikallaan.',
       sv: 'En platt haj vars mönster och hudflikar runt munnen döljer den på botten. Ligger stilla och lurar på byten.',
@@ -1159,7 +1156,7 @@ const FISH = [
   {
     id: 'alligator-gar',
     latin: 'Atractosteus spatula',
-    name: { fi: 'Alligaattorikaimaani (tarkistettavana)', sv: 'Alligatorbengädda', en: 'Alligator gar' },
+    name: { fi: 'Keihäsluuhauki', sv: 'Alligatorbengädda', en: 'Alligator gar' },
     fact: {
       fi: 'Ikivanha kala, jolla on leveä alligaattorimainen kuono ja panssarimaiset suomut. Voi kasvaa kolmen metrin pituiseksi.',
       sv: 'En urgammal fisk med bred, alligatorlik nos och pansarliknande fjäll. Kan bli tre meter lång.',
@@ -1189,7 +1186,7 @@ const FISH = [
   {
     id: 'great-barracuda',
     latin: 'Sphyraena barracuda',
-    name: { fi: 'Barrakuda', sv: 'Stor barracuda (under granskning)', en: 'Great barracuda' },
+    name: { fi: 'Barrakuda', sv: 'Barracuda', en: 'Great barracuda' },
     fact: {
       fi: 'Pitkä, hopeinen petokala, jolla on näkyvät terävät hampaat. Ui hetkessä huippuvauhtiin.',
       sv: 'En lång silvrig rovfisk med synliga vassa tänder. Når toppfart på ett ögonblick.',
@@ -1251,7 +1248,8 @@ const FISH = [
   {
     id: 'queen-angelfish',
     latin: 'Holacanthus ciliaris',
-    name: { fi: 'Kuningatarenkelikala (tarkistettavana)', sv: 'Drottningkejsarfisk (under granskning)', en: 'Queen angelfish' },
+    name: { fi: 'Enkelikala', sv: 'Drottningkejsarfisk', en: 'Queen angelfish' },
+    unverified: ['sv'],
     fact: {
       fi: 'Kirkkaan sininen ja keltainen koralliriuttojen kala. Otsassa on sinireunainen tumma täplä kuin kruunu.',
       sv: 'En klart blå och gul fisk på korallreven. Pannan har en blåkantad mörk fläck som en krona.',
@@ -1281,7 +1279,7 @@ const FISH = [
   {
     id: 'spotted-eagle-ray',
     latin: 'Aetobatus narinari',
-    name: { fi: 'Tähtikotkarausku', sv: 'Prickig örnrocka (under granskning)', en: 'Spotted eagle ray' },
+    name: { fi: 'Tähtikotkarausku', sv: 'Leopardrocka', en: 'Spotted eagle ray' },
     fact: {
       fi: 'Tumma rausku, jonka selässä on valkoisia täpliä. Liitää vedessä kuin lintu ja hyppää joskus pinnan yläpuolelle.',
       sv: 'En mörk rocka med vita prickar på ryggen. Glider genom vattnet som en fågel och hoppar ibland ur vattnet.',
@@ -1311,7 +1309,7 @@ const FISH = [
   {
     id: 'leopard-coral-grouper',
     latin: 'Plectropomus leopardus',
-    name: { fi: 'Leopardimeriahven (tarkistettavana)', sv: 'Leopardgrouper', en: 'Leopard coral grouper' },
+    name: { fi: 'Safiirimeriahven', sv: 'Leopardgrouper', en: 'Leopard coral grouper' },
     fact: {
       fi: 'Punainen riuttakala, jonka pinnassa on pieniä sinisiä täpliä. Vaihtaa sukupuoltaan naaraasta koiraaksi.',
       sv: 'En röd revfisk täckt av små blå prickar. Byter kön från hona till hane.',
@@ -1341,7 +1339,7 @@ const FISH = [
   {
     id: 'moorish-idol',
     latin: 'Zanclus cornutus',
-    name: { fi: 'Sarvikala', sv: 'Morisk idol (under granskning)', en: 'Moorish idol' },
+    name: { fi: 'Sarvikala', sv: 'Hornfisk', en: 'Moorish idol' },
     fact: {
       fi: 'Mustan, valkoisen ja keltaisen raidallinen kala, jolla on pitkä sirppimäinen selkäevä.',
       sv: 'En svart, vit och gul randig fisk med lång skärformad ryggfena.',
@@ -1356,7 +1354,7 @@ const FISH = [
   {
     id: 'yellow-boxfish',
     latin: 'Ostracion cubicum',
-    name: { fi: 'Keltalaatikkokala (tarkistettavana)', sv: 'Gul koffertfisk (under granskning)', en: 'Yellow boxfish' },
+    name: { fi: 'Täplälosserokala', sv: 'Gul koffertfisk', en: 'Yellow boxfish' },
     fact: {
       fi: 'Nuori kala on kirkkaankeltainen ja mustatäpläinen kuutio. Iho erittää myrkkyä, kun kalaa uhataan.',
       sv: 'Ungfisken är en klargul kub med svarta prickar. Huden avger gift när fisken hotas.',
@@ -1371,7 +1369,7 @@ const FISH = [
   {
     id: 'reef-stonefish',
     latin: 'Synanceia verrucosa',
-    name: { fi: 'Velhokala', sv: 'Stenfisk (under granskning)', en: 'Reef stonefish' },
+    name: { fi: 'Velhokala', sv: 'Stenfisk', en: 'Reef stonefish' },
     fact: {
       fi: 'Maailman myrkyllisin kala. Näyttää levän peittämältä kiveltä, ja selkäevän piikit pistävät myrkkyä.',
       sv: 'Världens giftigaste fisk. Ser ut som en algklädd sten, och ryggfenans taggar sprutar in gift.',
@@ -1417,7 +1415,8 @@ const FISH = [
   {
     id: 'harlequin-tuskfish',
     latin: 'Choerodon fasciatus',
-    name: { fi: 'Harlekiinihuulikala', sv: 'Harlekinläppfisk (under granskning)', en: 'Harlequin tuskfish' },
+    name: { fi: 'Harlekiinihuulikala', sv: 'Harlekinläppfisk', en: 'Harlequin tuskfish' },
+    unverified: ['sv'],
     fact: {
       fi: 'Oranssin ja sinisen raidallinen huulikala, jolla on kirkkaansiniset hampaat. Käyttää kiveä apuna avatakseen simpukoita.',
       sv: 'En orange- och blårandig läppfisk med klarblå tänder. Använder en sten för att knäcka musslor.',
@@ -1673,7 +1672,8 @@ const FISH = [
   {
     id: 'australian-bass',
     latin: 'Percalates novemaculeata',
-    name: { fi: 'Australianbassi (tarkistettavana)', sv: 'Australisk bass (under granskning)', en: 'Australian bass' },
+    name: { fi: 'Australianbassi', sv: 'Australisk bass', en: 'Australian bass' },
+    unverified: ['fi', 'sv'],
     fact: {
       fi: 'Pronssinruskea ahvenkala Itä-Australian joista. Vaeltaa talvella jokisuistoihin kutemaan.',
       sv: 'En bronsbrun abborrfisk från floder i östra Australien. Vandrar till flodmynningarna för att leka på vintern.',
@@ -1703,7 +1703,8 @@ const FISH = [
   {
     id: 'giant-trevally',
     latin: 'Caranx ignobilis',
-    name: { fi: 'Jättipiikkimakrilli', sv: 'Jättetaggmakrill (under granskning)', en: 'Giant trevally' },
+    name: { fi: 'Jättipiikkimakrilli', sv: 'Jättetaggmakrill', en: 'Giant trevally' },
+    unverified: ['sv'],
     fact: {
       fi: 'Iso, hopeinen petokala, joka voi hypätä vedestä napatakseen lintuja.',
       sv: 'En stor silvrig rovfisk som kan hoppa ur vattnet för att fånga fåglar.',
@@ -2716,7 +2717,6 @@ const FISH = [
     id: 'red-gurnard',
     latin: 'Chelidonichthys cuculus',
     name: { fi: 'Punakurnusimppu', sv: 'Rödknot', en: 'Red gurnard' },
-    unverified: ['fi'],
     fact: {
       fi: 'Punainen kala, jonka pää on panssaroitu. "Kävelee" pohjalla rintaevien irrallisilla ruodoilla ja osaa murista.',
       sv: 'En röd fisk med bepansrat huvud. "Går" på botten med fria strålar i bröstfenorna och kan knorra.',
@@ -2762,7 +2762,6 @@ const FISH = [
     id: 'sergeant-major',
     latin: 'Abudefduf saxatilis',
     name: { fi: 'Ylikersanttikala', sv: 'Sergeantfisk', en: 'Sergeant major' },
-    unverified: ['sv'],
     fact: {
       fi: 'Pieni riuttakala, jolla on viisi mustaa pystyraitaa kuin kersantin arvomerkit.',
       sv: 'En liten revfisk med fem svarta tvärband som en sergeants gradbeteckning.',
@@ -2808,8 +2807,7 @@ const FISH = [
   {
     id: 'french-angelfish',
     latin: 'Pomacanthus paru',
-    name: { fi: 'Ranskankeisarikala', sv: 'Fransk ängelfisk', en: 'French angelfish' },
-    unverified: ['fi'],
+    name: { fi: 'Kultakeisarikala', sv: 'Fransk ängelfisk', en: 'French angelfish' },
     fact: {
       fi: 'Musta riuttakala, jonka suomujen reunat ovat kullankeltaiset. Uiskentelee yleensä pareittain.',
       sv: 'En svart revfisk med guldgula fjällkanter. Simmar oftast parvis.',
@@ -2841,7 +2839,6 @@ const FISH = [
     id: 'lined-seahorse',
     latin: 'Hippocampus erectus',
     name: { fi: 'Juovamerihevonen', sv: 'Amerikansk jättesjöhäst', en: 'Lined seahorse' },
-    unverified: ['fi'],
     fact: {
       fi: 'Itärannikon merihevonen, joka tarrautuu hännällään meriheinään. Koiras kantaa poikaset pussissaan.',
       sv: 'Östkustens sjöhäst som griper tag i sjögräs med svansen. Hanen bär ungarna i sin pung.',
@@ -2856,8 +2853,7 @@ const FISH = [
   {
     id: 'coral-hind',
     latin: 'Cephalopholis miniata',
-    name: { fi: 'Jalokivimeriahven', sv: 'Juvelabborre', en: 'Coral hind' },
-    unverified: ['fi'],
+    name: { fi: 'Korallimeriahven', sv: 'Juvelabborre', en: 'Coral hind' },
     fact: {
       fi: 'Kirkkaanpunainen riuttojen petokala, jolla on sinisiä pilkkuja.',
       sv: 'En klarröd rovfisk på rev med blå prickar.',
@@ -2872,8 +2868,7 @@ const FISH = [
   {
     id: 'threadfin-butterflyfish',
     latin: 'Chaetodon auriga',
-    name: { fi: 'Lankaperhokala', sv: 'Flaggfisk', en: 'Threadfin butterflyfish' },
-    unverified: ['fi'],
+    name: { fi: 'Viiriperhokala', sv: 'Flaggfisk', en: 'Threadfin butterflyfish' },
     fact: {
       fi: 'Valkoinen ja keltainen riuttakala, jolla on vinoja juovia ja selkäevässä pitkä lanka.',
       sv: 'En vit och gul revfisk med sneda streck och en lång tråd på ryggfenan.',
@@ -3163,8 +3158,7 @@ const FISH = [
   {
     id: 'wolf-eel',
     latin: 'Anarrhichthys ocellatus',
-    name: { fi: 'Rengasmerikissa', sv: 'Vargål', en: 'Wolf eel' },
-    unverified: ['sv'],
+    name: { fi: 'Rengasmerikissa', sv: 'Långstjärtad havskatt', en: 'Wolf eel' },
     fact: {
       fi: 'Ei ankerias vaan merikissa. Pariskunta asuu samassa luolassa ja murskaa merisiilejä.',
       sv: 'Ingen ål utan en havskatt. Ett par delar samma håla och krossar sjöborrar.',
@@ -3179,8 +3173,7 @@ const FISH = [
   {
     id: 'cownose-ray',
     latin: 'Rhinoptera bonasus',
-    name: { fi: 'Lehmänkuonorausku', sv: 'Komulerocka', en: 'Cownose ray' },
-    unverified: ['fi'],
+    name: { fi: 'Lehmärausku', sv: 'Komulerocka', en: 'Cownose ray' },
     fact: {
       fi: 'Rausku, jonka otsa muistuttaa lehmän turpaa. Vaeltaa tuhansien yksilöiden parvina.',
       sv: 'En rocka vars panna liknar en komule. Vandrar i stim på tusentals.',
