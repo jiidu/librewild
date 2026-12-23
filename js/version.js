@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.18.0';
-const VERSION_DATE = '17.12.2026';
+const VERSION = '1.19.0';
+const VERSION_DATE = '23.12.2026';
 
 const CHANGES = [
+  [
+    '1.19.0',
+    '700 uutta lajia, nyt 1683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 1759): 186 lintua, 51 nisäkästä, 40 matelijaa ja sammakkoeläintä, 80 kalaa, 134 hyönteistä ja 209 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kuhankeittäjä, harjalintu, jääkuikka, sinivalas, jaguaari, tähtikuonokontiainen, sarvikalkkarokäärme, makrillihai, valkosampi, pikkuapollo, muurahaissinisiipi, rukoilijasirkka, sinirikko, mesimarja ja lehtolohisieni',
+    '700 nya arter, nu 1683 vilda arter (1759 med husdjur och hundraser): 186 fåglar, 51 däggdjur, 40 kräldjur och groddjur, 80 fiskar, 134 insekter och 209 växter och svampar från Finland, Sverige, Norge, USA och Australien. Bland dem finns sommargylling, härfågel, vitnäbbad islom, blåval, jaguar, stjärnmullvad, sidvindare, makohaj, vit stör, mnemosynefjäril, svartfläckig blåvinge, europeisk bönsyrsa, purpurbräcka, åkerbär och ametistskivling',
+    '700 new species, now 1683 wild species (1759 with domestic animals and dog breeds): 186 birds, 51 mammals, 40 reptiles and amphibians, 80 fish, 134 insects and 209 plants and fungi from Finland, Sweden, Norway, the United States and Australia. They include the Eurasian golden oriole, Eurasian hoopoe, yellow-billed loon, blue whale, jaguar, star-nosed mole, sidewinder, shortfin mako, white sturgeon, clouded apollo, large blue, European mantis, purple saxifrage, Arctic bramble and amethyst deceiver',
+  ],
   [
     '1.18.0',
     '479 uutta lajia, nyt 983 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 1059): 201 lintua, 50 nisäkästä, 30 matelijaa ja sammakkoeläintä, 60 kalaa, 64 hyönteistä ja 74 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa tikli, pyy, lapinpöllö, kuningaskalastaja, norppa, maitovalas, sarvivalas, harjus, holkeri, herhiläinen, kiiltomato, kullero, kavalakärpässieni, pakurikääpä ja rikkikääpä. 23 lajia sai oikean äänityksen. Nimet, joille ei löytynyt vakiintunutta lähdettä, on merkitty tarkistettaviksi',
