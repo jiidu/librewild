@@ -3629,8 +3629,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/razorbill.webp',
-      credit: 'neekoh.fi, CC BY 2.0',
-      source: 'File:Razorbill with a nice catch.jpg',
+      credit: 'PaulT (Gunther Tschuch), CC BY-SA 4.0',
+      source: 'File:Lunga Treshnish Isles Alca torda 8.jpg',
     },
   },
   {
@@ -8369,8 +8369,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/swamp-harrier.webp',
-      credit: 'Jude from New Zealand, CC BY-SA 2.0',
-      source: 'File:Circus approximans -New Zealand -with dead hare-8 (2).jpg',
+      credit: 'JJ Harrison, CC BY-SA 3.0',
+      source: 'File:Swamp Harrier - Ash Island.jpg',
     },
   },
   {
@@ -8791,8 +8791,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/brown-falcon.webp',
-      credit: 'Andreas Trepte, CC BY-SA 4.0',
-      source: 'File:Brown falcon.jpg',
+      credit: 'Paul Sunman, CC BY-SA 4.0',
+      source: 'File:Brown Falcon on thistles.jpg',
     },
   },
   {
@@ -10454,8 +10454,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/paradise-riflebird.webp',
-      credit: 'Hectonichus, CC BY-SA 3.0',
-      source: 'File:Paradisaeidae - Ptiloris paradiseus.JPG',
+      credit: 'Mike\'s Birds from Riverside, CA, US, CC BY-SA 2.0',
+      source: 'File:Paradise Riflebird (32253202071).jpg',
     },
   },
   {
@@ -11014,8 +11014,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/least-tern.webp',
-      credit: 'Bear Golden Retriever from auburn,ny, usa, CC BY 2.0',
-      source: 'File:Sternula antillarum -Atlantic coast, New Jersey, USA-8 (1).jpg',
+      credit: 'Paul Danese, CC BY-SA 4.0',
+      source: 'File:20260604 least tern sandy point bs PD05532.jpg',
     },
   },
   {
@@ -11030,8 +11030,8 @@ const BIRDS = [
     },
     photo: {
       file: 'images/white-tailed-kite.webp',
-      credit: 'Greg Schechter, CC BY 2.0',
-      source: 'File:Elanus leucurus 3.jpg',
+      credit: 'Channel City Camera Club from Santa Barbara, US, CC BY 2.0',
+      source: 'File:White-tailed Kite (53112808635).jpg',
     },
   },
   {

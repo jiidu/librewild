@@ -1402,8 +1402,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/green-shield-bug.webp',
-      credit: 'Didier Descouens, CC BY-SA 4.0',
-      source: 'File:Palomena prasina MHNT Léguevin Blanc.jpg',
+      credit: 'Charles J. Sharp, CC BY-SA 4.0',
+      source: 'File:Green shield bug (Palomena prasina) 2.jpg',
     },
   },
   {
@@ -1417,8 +1417,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/antlion.webp',
-      credit: 'Gower, CC BY-SA 4.0',
-      source: 'File:Myrmeleon formicarius Bytom.jpg',
+      credit: 'Gilles San Martin from Namur, Belgium, CC BY-SA 2.0',
+      source: 'File:Myrmeleon formicarius (9564014813).jpg',
     },
   },
   {
@@ -1795,8 +1795,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/common-sexton-beetle.webp',
-      credit: 'Tlusťa, public domain',
-      source: 'File:Nicrophorus vespillo 2.jpg',
+      credit: 'Stephan Sprinz, CC BY 4.0',
+      source: 'File:Gemeine Totengräber (Nicrophorus vespillo) in Bensersiel.jpg',
     },
   },
   {
@@ -2349,8 +2349,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/eyed-hawk-moth.webp',
-      credit: 'Vitaman, CC BY-SA 3.0',
-      source: 'File:Smerinthus ocellata.JPG',
+      credit: 'EliCarrera, CC BY-SA 4.0',
+      source: 'File:Kveldpåfugløye.jpg',
     },
   },
   {
@@ -2493,8 +2493,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/great-diving-beetle.webp',
-      credit: 'David Perez; derivative work: B kimmel, CC BY 3.0',
-      source: 'File:Dytiscus marginalis 01 by-dpckk.jpg',
+      credit: 'Bernard DUPONT from FRANCE, CC BY-SA 2.0',
+      source: 'File:Great Diving Beetle (Dytiscus marginalis) (8332211239).jpg',
     },
   },
   {
@@ -2509,8 +2509,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/timberman-beetle.webp',
-      credit: 'Udo Schmidt from Deutschland, CC BY-SA 2.0',
-      source: 'File:Acanthocinus aedilis (Linné, 1758) male (4403822079).jpg',
+      credit: 'Kjetil Fjellheim from Bergen, Norway, CC BY 2.0',
+      source: 'File:Tømmermann (Acanthocinus aedilis) (4682772126).jpg',
     },
   },
   {
@@ -2572,8 +2572,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/house-cricket.webp',
-      credit: 'Geyersberg, Professor emeritus Hans Schneider, CC BY-SA 3.0',
-      source: 'File:Acheta domesticus, adultes Weibchen.jpg',
+      credit: 'Aiwok, CC BY-SA 3.0',
+      source: 'File:Acheta domesticus 1.JPG',
     },
   },
   {
@@ -2715,8 +2715,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/house-longhorn-beetle.webp',
-      credit: 'Siga, public domain',
-      source: 'File:Hylotrupes bajulus01.jpg',
+      credit: 'division, CSIRO, CC BY 3.0',
+      source: 'File:CSIRO ScienceImage 1133 A Hylotrupes Beetle.jpg',
     },
   },
   {
@@ -3515,8 +3515,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/hermit-beetle.webp',
-      credit: 'Siga, public domain',
-      source: 'File:Osmoderma eremita female.jpg',
+      credit: 'Stanislav Snäll, CC BY 3.0',
+      source: 'File:Osmoderma eremita1.jpg',
     },
   },
   {
@@ -3803,8 +3803,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/great-yellow-bumblebee.webp',
-      credit: 'Arnstein Staverløkk/Norsk institutt for naturforskning, CC BY 3.0',
-      source: 'File:Bombus distinguendus1.jpg',
+      credit: 'Frode Ødegaard/NINA, CC BY 3.0',
+      source: 'File:Bombus distinguendus dronning.jpg',
     },
   },
   {
@@ -3834,8 +3834,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/housefly.webp',
-      credit: 'USDAgov, CC BY 2.0',
-      source: 'File:Common house fly, Musca domestica.jpg',
+      credit: 'Kolforn, CC BY-SA 4.0',
+      source: 'File:-2018-10-04 Common House Fly (Musca domestica), Trimingham (2).JPG',
     },
   },
   {
@@ -4133,8 +4133,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/tau-emperor.webp',
-      credit: 'Didier Descouens, CC BY-SA 4.0',
-      source: 'File:Aglia tau both sex.jpg',
+      credit: 'Harald Süpfle, CC BY-SA 3.0',
+      source: 'File:Aglia tau - male 2 (HS).jpg',
     },
   },
   {
@@ -4215,8 +4215,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/burying-beetle-black.webp',
-      credit: 'Kulac, CC BY-SA 3.0',
-      source: 'File:Nicrophorus humator01.jpg',
+      credit: 'Donald Hobern from Copenhagen, Denmark, CC BY 2.0',
+      source: 'File:Nicrophorus humator (26915163890).jpg',
     },
   },
   {
@@ -4520,8 +4520,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/drinker.webp',
-      credit: 'Dynastes86, CC BY-SA 3.0',
-      source: 'File:Euthrix potatoria female.jpg',
+      credit: 'Matletrucdanslarbre, CC BY-SA 4.0',
+      source: 'File:Euthrix potatoria.jpg',
     },
   },
   {
@@ -4760,8 +4760,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/marbled-rose-chafer.webp',
-      credit: 'Szaboimi, CC BY-SA 3.0',
-      source: 'File:Protaetia (Liocola) marmorata dorsal&ventral.jpg',
+      credit: 'Siga, CC BY-SA 3.0',
+      source: 'File:Protaetia lugubris side.JPG',
     },
   },
   {
@@ -4825,8 +4825,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/brown-spruce-longhorn-beetle.webp',
-      credit: 'Laisverobotams, public domain',
-      source: 'File:Tetropium castaneum2.jpg',
+      credit: 'IvanHabiprot, CC BY-SA 4.0',
+      source: 'File:Tetropium castaneum 2.jpg',
     },
   },
   {
@@ -4889,8 +4889,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/black-spotted-longhorn-beetle.webp',
-      credit: 'Udo Schmidt from Deutschland, CC BY-SA 2.0',
-      source: 'File:Rhagium mordax Geer, 1775 (3431254773).jpg',
+      credit: 'Frank Vassen from Brussels, Belgium, CC BY 2.0',
+      source: 'File:Rhagie mordante (Rhagium mordax), Parc de Woluwé, Bruxelles (51168677451).jpg',
     },
   },
   {
@@ -4905,8 +4905,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/black-striped-longhorn-beetle.webp',
-      credit: 'Udo Schmidt from Deutschland, CC BY-SA 2.0',
-      source: 'File:Stenurella melanura (Linné, 1758) male (3910126572).jpg',
+      credit: 'Gilles San Martin from Namur, Belgium, CC BY-SA 2.0',
+      source: 'File:Stenurella melanura (49239771523).jpg',
     },
   },
   {
@@ -5030,8 +5030,8 @@ const INSECTS = [
     },
     photo: {
       file: 'images/blue-shieldbug.webp',
-      credit: 'Göran Liljeberg, CC BY 3.0',
-      source: 'File:Zicrona caerulea1.jpg',
+      credit: 'Ben Sale from Stevenage, UK, CC BY 2.0',
+      source: 'File:Blue Shieldbug (Zicrona caerulea) (47843429161).jpg',
     },
   },
   {

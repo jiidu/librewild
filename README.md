@@ -32,7 +32,7 @@ You can also run it on your own server if you like. It is a single static page, 
   - Birds, mammals, reptiles and amphibians, fish, insects, plants and fungi.
 - **Domestic animals:** a region of its own with many farm animals and pets, such as the cow, sheep, horse, cat, chicken and guinea pig, and many dog breeds, from the Finnish Spitz and Icelandic Sheepdog to the Labrador and Chihuahua. It plays by picture and in Latin. The dog breeds are left out of the Latin mode, because every breed is *Canis familiaris*. The region is not part of "All countries". The species browser lists the domestic animals and the dog breeds under their own headings.
 - **Look-alike options:** the wrong answers are picked from species of the same kind when possible (trees, butterflies, tits, fungi …), so the questions get harder as the species are alike.
-- **Photos:** every species has a real photo from Wikimedia Commons under a free licence. Many species also have a hand-coded SVG drawing.
+- **Photos:** every species has a picture from Wikimedia Commons under a free licence. The animals in the photos are alive. A few fish have an old illustration, because no free photo of a living one was found. Many species also have a hand-coded SVG drawing.
 - **Sounds:**
   - Many species have a real recording from Wikimedia Commons under a free licence.
   - Only real recordings are used. More will be added over time.
