@@ -3398,4 +3398,1044 @@ const FISH = [
       source: 'File:Lamna nasus2.jpg',
     },
   },
+  {
+    id: 'common-smooth-hound',
+    latin: 'Mustelus mustelus',
+    kind: 'shark',
+    name: { fi: 'Silokoirahai', sv: 'Sydlig hundhaj', en: 'Common smooth-hound' },
+    fact: {
+      fi: 'Solakka harmaa hai, joka murskaa rapuja litteillä hampaillaan. Synnyttää eläviä poikasia.',
+      sv: 'En slank grå haj som krossar krabbor med sina platta tänder. Föder levande ungar.',
+      en: 'A slender grey shark that crushes crabs with its flat teeth. It gives birth to live young.',
+    },
+    photo: {
+      file: 'images/common-smooth-hound.webp',
+      credit: 'Fernando Losada Rodríguez, CC BY-SA 4.0',
+      source: 'File:Mustelus mustelus.001 - Aquarium Finisterrae.jpg',
+    },
+  },
+  {
+    id: 'thorny-skate',
+    latin: 'Amblyraja radiata',
+    kind: 'shark',
+    name: { fi: 'Kynsirausku', sv: 'Klorocka', en: 'Thorny skate' },
+    fact: {
+      fi: 'Rausku, jonka selässä ja pyrstössä on rivi suuria piikkejä. Elää kylmien merien pohjalla.',
+      sv: 'En rocka med en rad stora taggar längs rygg och stjärt. Lever på botten i kalla hav.',
+      en: 'A skate with a row of large thorns along its back and tail. It lives on the bottom of cold seas.',
+    },
+    photo: {
+      file: 'images/thorny-skate.webp',
+      credit: 'Itti, CC BY-SA 3.0',
+      source: 'File:Rochen.jpg',
+    },
+  },
+  {
+    id: 'common-thresher',
+    latin: 'Alopias vulpinus',
+    kind: 'shark',
+    name: { fi: 'Kettuhai', sv: 'Rävhaj', en: 'Common thresher' },
+    fact: {
+      fi: 'Hai, jonka pyrstöevän ylälohko on lähes ruumiin mittainen. Lyö sillä kalaparvia tainnoksiin.',
+      sv: 'En haj vars övre stjärtlob är nästan lika lång som kroppen. Den slår fiskstim medvetslösa med den.',
+      en: 'A shark whose upper tail lobe is almost as long as its body. It uses it to stun schools of fish.',
+    },
+    photo: {
+      file: 'images/common-thresher.webp',
+      credit: 'Petter Lindgren, CC BY-SA 3.0',
+      source: 'File:Threshershark.jpg',
+    },
+  },
+  {
+    id: 'pouting',
+    latin: 'Trisopterus luscus',
+    name: { fi: 'Partaturska', sv: 'Skäggtorsk', en: 'Pouting' },
+    fact: {
+      fi: 'Korkearuumiinen, kuparinruskea turskakala, jolla on poikkiraitoja ja viiksisäie leuassa.',
+      sv: 'En hög, kopparbrun torskfisk med tvärband och skäggtöm på hakan.',
+      en: 'A deep-bodied, coppery fish of the cod family with crossbars and a chin barbel.',
+    },
+    photo: {
+      file: 'images/pouting.webp',
+      credit: 'Georges Jansoone JoJan, CC BY-SA 3.0',
+      source: 'File:Trisopterus luscus01.jpg',
+    },
+  },
+  {
+    id: 'five-bearded-rockling',
+    latin: 'Ciliata mustela',
+    name: { fi: 'Viisiviiksimade', sv: 'Femtömmad skärlånga', en: 'Five-bearded rockling' },
+    fact: {
+      fi: 'Rantavesien tummanruskea kala, jolla on viisi viiksisäiettä. Piileksii kivien alla.',
+      sv: 'En mörkbrun fisk nära stranden med fem skäggtömmar. Gömmer sig under stenar.',
+      en: 'A dark brown inshore fish with five barbels. It hides under stones.',
+    },
+    photo: {
+      file: 'images/five-bearded-rockling.webp',
+      credit: 'Lamiot, CC BY-SA 4.0',
+      source: 'File:Ciliata mustela motelle à cinq barbillons juvéniles Wimereux 7 juillet 2016 F Lamiot 02.jpg',
+    },
+  },
+  {
+    id: 'common-goby',
+    latin: 'Pomatoschistus microps',
+    name: { fi: 'Liejutokko', sv: 'Lerstubb', en: 'Common goby' },
+    fact: {
+      fi: 'Pieni harmaanruskea kala matalissa, mutaisissa ja vähäsuolaisissa lahdissa.',
+      sv: 'En liten gråbrun fisk i grunda, dyiga vikar med låg salthalt.',
+      en: 'A small grey-brown fish of shallow, muddy bays with low salinity.',
+    },
+    photo: {
+      file: 'images/common-goby.webp',
+      credit: 'Ove Glenjen, CC BY-SA 3.0',
+      source: 'File:046-011 Pomatoschistus microps.JPG',
+    },
+  },
+  {
+    id: 'two-spotted-goby',
+    latin: 'Gobiusculus flavescens',
+    name: { fi: 'Seitsenruototokko', sv: 'Sjustrålig smörbult', en: 'Two-spotted goby' },
+    fact: {
+      fi: 'Punaruskea tokko, joka ui parvessa levien keskellä. Pyrstön tyvessä on tumma täplä.',
+      sv: 'En rödbrun smörbult som simmar i stim bland tång. Har en mörk fläck vid stjärtbasen.',
+      en: 'A reddish-brown goby that swims in shoals among seaweed. It has a dark spot at the base of its tail.',
+    },
+    photo: {
+      file: 'images/two-spotted-goby.webp',
+      credit: 'NTNU, Faculty of Natural Sciences, CC BY 2.0',
+      source: 'File:The two-spotted goby (Gobiusculus flavescens) tangkutling.jpg',
+    },
+  },
+  {
+    id: 'long-spined-sea-scorpion',
+    latin: 'Taurulus bubalis',
+    name: { fi: 'Piikkisimppu', sv: 'Oxsimpa', en: 'Long-spined sea scorpion' },
+    fact: {
+      fi: 'Pieni simppu, jolla on pitkä piikki kidusluussa. Väri vaihtelee ympäristön mukaan.',
+      sv: 'En liten simpa med en lång tagg på gällocket. Färgen varierar efter omgivningen.',
+      en: 'A small sculpin with a long spine on its gill cover. Its colour varies with its surroundings.',
+    },
+    photo: {
+      file: 'images/long-spined-sea-scorpion.webp',
+      credit: 'Yashca, CC BY-SA 3.0',
+      source: 'File:Long Spined Scorpion Fish.jpg',
+    },
+  },
+  {
+    id: 'shanny',
+    latin: 'Lipophrys pholis',
+    name: { fi: 'Luikero', sv: 'Skyggfisk', en: 'Shanny' },
+    fact: {
+      fi: 'Limainen vuorovesilammikoiden kala, joka voi olla laskuveden aikana kivien alla kuivilla.',
+      sv: 'En slemmig fisk i tidvattenpölar som kan ligga torrt under stenar vid ebb.',
+      en: 'A slimy rock-pool fish that can survive under stones out of water at low tide.',
+    },
+    photo: {
+      file: 'images/shanny.webp',
+      credit: 'Gilles San Martin, CC BY-SA 3.0',
+      source: 'File:Lipophrys pholis 1.jpg',
+    },
+  },
+  {
+    id: 'yarrells-blenny',
+    latin: 'Chirolophis ascanii',
+    name: { fi: 'Sarvielaska', sv: 'Tångsnärta', en: 'Yarrell\'s blenny' },
+    fact: {
+      fi: 'Pitkulainen kala, jolla on silmien yllä haaraiset, sarvimaiset tuntolonkerot.',
+      sv: 'En långsträckt fisk med greniga, hornlika utskott ovanför ögonen.',
+      en: 'An elongated fish with branched, horn-like tentacles above its eyes.',
+    },
+    photo: {
+      file: 'images/yarrells-blenny.webp',
+      credit: 'Miljøstyrelsen / The Danish Environmental Protection Agency (Klaus Kevin Kristensen), CC BY 4.0',
+      source: 'File:Chirolophis ascanii (Walbaum, 1792) 3319488392.jpg',
+    },
+  },
+  {
+    id: 'topknot',
+    latin: 'Zeugopterus punctatus',
+    name: { fi: 'Kalliokampela', sv: 'Bergvar', en: 'Topknot' },
+    fact: {
+      fi: 'Lähes pyöreä kampela, joka tarttuu kallioseinämään. Silmän läpi kulkee tumma juova.',
+      sv: 'En nästan rund plattfisk som håller sig fast på klippväggar. Ett mörkt band går genom ögat.',
+      en: 'An almost round flatfish that clings to rock faces. A dark band runs through its eyes.',
+    },
+    photo: {
+      file: 'images/topknot.webp',
+      credit: 'Drägüs, public domain',
+      source: 'File:Zeugopterus punctatus - total.jpg',
+    },
+  },
+  {
+    id: 'ninespine-stickleback',
+    latin: 'Pungitius pungitius',
+    name: { fi: 'Kymmenpiikki', sv: 'Småspigg', en: 'Ninespine stickleback' },
+    fact: {
+      fi: 'Pieni kala, jonka selässä on yhdeksästä kymmeneen lyhyttä piikkiä. Koiras rakentaa pesän vesikasveista.',
+      sv: 'En liten fisk med nio till tio korta taggar på ryggen. Hanen bygger ett bo av vattenväxter.',
+      en: 'A small fish with nine or ten short spines on its back. The male builds a nest of water plants.',
+    },
+    photo: {
+      file: 'images/ninespine-stickleback.webp',
+      credit: 'Piet Spaans, public domain',
+      source: 'File:Pungitius pungitius.jpg',
+    },
+  },
+  {
+    id: 'alpine-bullhead',
+    latin: 'Cottus poecilopus',
+    name: { fi: 'Kirjoeväsimppu', sv: 'Bergsimpa', en: 'Alpine bullhead' },
+    fact: {
+      fi: 'Virtaavien vesien pieni pohjakala, jolla on leveä pää ja raidalliset vatsaevät.',
+      sv: 'En liten bottenfisk i strömmande vatten med brett huvud och randiga bukfenor.',
+      en: 'A small bottom fish of running water with a broad head and striped pelvic fins.',
+    },
+    photo: {
+      file: 'images/alpine-bullhead.webp',
+      credit: 'Jwojna1, CC BY-SA 4.0',
+      source: 'File:20070609 Poland Hancza Glowacz pregopletwy (Cottus poecilopus)001.JPG',
+    },
+  },
+  {
+    id: 'straightnose-pipefish',
+    latin: 'Nerophis ophidion',
+    name: { fi: 'Siloneula', sv: 'Mindre havsnål', en: 'Straightnose pipefish' },
+    fact: {
+      fi: 'Lankamaisen ohut merineula ilman pyrstöevää. Koiras kantaa mätimunia vatsassaan.',
+      sv: 'En trådsmal kantnål utan stjärtfena. Hanen bär äggen på buken.',
+      en: 'A thread-thin pipefish without a tail fin. The male carries the eggs on his belly.',
+    },
+    photo: {
+      file: 'images/straightnose-pipefish.webp',
+      credit: 'Yuriy Kvach, CC BY-SA 3.0',
+      source: 'File:BlackSeaNerophis-head.jpg',
+    },
+  },
+  {
+    id: 'worm-pipefish',
+    latin: 'Nerophis lumbriciformis',
+    name: { fi: 'Käyränokkaneula', sv: 'Krumnosig havsnål', en: 'Worm pipefish' },
+    fact: {
+      fi: 'Lyhyt tumma merineula, jolla on hieman ylöspäin kaartuva kuono. Elää rantakivien alla.',
+      sv: 'En kort mörk kantnål med lätt uppåtböjd nos. Lever under stenar vid stranden.',
+      en: 'A short dark pipefish with a slightly upturned snout. It lives under stones on the shore.',
+    },
+    photo: {
+      file: 'images/worm-pipefish.webp',
+      credit: 'Olivier Dugornay, CC BY 4.0',
+      source: 'File:Nérophis lombric (Nerophis lumbriciformis) en rade de Brest (Ifremer 00570-68203 - 25671).jpg',
+    },
+  },
+  {
+    id: 'grey-triggerfish',
+    latin: 'Balistes capriscus',
+    name: { fi: 'Porsassäppikala', sv: 'Gråtryckarfisk', en: 'Grey triggerfish' },
+    fact: {
+      fi: 'Harmaa, korkearuumiinen kala, jonka selkäevän piikki lukittuu pystyyn. Vahvat hampaat murskaavat simpukoita.',
+      sv: 'En grå, hög fisk vars ryggfenstagg kan låsas upprätt. De starka tänderna krossar musslor.',
+      en: 'A grey deep-bodied fish whose dorsal spine locks upright. Its strong teeth crush shellfish.',
+    },
+    photo: {
+      file: 'images/grey-triggerfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez ballesta (Balistes capriscus), Parque natural de la Arrábida, Portugal, 2021-09-10, DD 11.jpg',
+    },
+  },
+  {
+    id: 'rock-cook',
+    latin: 'Centrolabrus exoletus',
+    name: { fi: 'Levähuulikala', sv: 'Grässnultra', en: 'Rock cook' },
+    fact: {
+      fi: 'Pieni huulikala, jolla on hyvin pieni suu. Voi puhdistaa muita kaloja loisista.',
+      sv: 'En liten läppfisk med mycket liten mun. Kan putsa andra fiskar från parasiter.',
+      en: 'A small wrasse with a very small mouth. It may clean parasites off other fish.',
+    },
+    photo: {
+      file: 'images/rock-cook.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Centrolabro (Centrolabrus exoletus), Sesimbra, Portugal, 2025-08-01, DD 23.jpg',
+    },
+  },
+  {
+    id: 'yelloweye-rockfish',
+    latin: 'Sebastes ruberrimus',
+    name: { fi: 'Karmiinikorusimppu', sv: 'Gulögd kungsfisk', en: 'Yelloweye rockfish' },
+    fact: {
+      fi: 'Oranssinpunainen kala, jolla on kirkkaankeltaiset silmät. Voi elää yli satavuotiaaksi.',
+      sv: 'En orangeröd fisk med klargula ögon. Kan bli över hundra år gammal.',
+      en: 'An orange-red fish with bright yellow eyes. It can live for more than a hundred years.',
+    },
+    photo: {
+      file: 'images/yelloweye-rockfish.webp',
+      credit: 'V. O\'Connell, Alaska Department of Fish and Game, public domain',
+      source: 'File:Sebastes ruberrimus 1.jpg',
+    },
+  },
+  {
+    id: 'lemon-shark',
+    latin: 'Negaprion brevirostris',
+    kind: 'shark',
+    name: { fi: 'Sitruunahai', sv: 'Citronhaj', en: 'Lemon shark' },
+    fact: {
+      fi: 'Kellertävä hai, jolla on kaksi lähes samankokoista selkäevää. Viihtyy matalissa lämpimissä vesissä.',
+      sv: 'En gulaktig haj med två nästan lika stora ryggfenor. Trivs i grunda varma vatten.',
+      en: 'A yellowish shark with two dorsal fins of nearly equal size. It favours shallow warm water.',
+    },
+    photo: {
+      file: 'images/lemon-shark.webp',
+      credit: 'Albert kok, CC BY-SA 3.0',
+      source: 'File:Lemon shark2.jpg',
+    },
+  },
+  {
+    id: 'blacktip-shark',
+    latin: 'Carcharhinus limbatus',
+    kind: 'shark',
+    name: { fi: 'Mustapilkkahai', sv: 'Större svartfenad revhaj', en: 'Blacktip shark' },
+    fact: {
+      fi: 'Harmaa hai, jolla on mustat evänkärjet. Hyppää pyörien ilmaan jahdatessaan kalaparvia.',
+      sv: 'En grå haj med svarta fenspetsar. Hoppar snurrande upp ur vattnet när den jagar fiskstim.',
+      en: 'A grey shark with black fin tips. It leaps spinning out of the water when hunting shoals.',
+    },
+    photo: {
+      file: 'images/blacktip-shark.webp',
+      credit: 'Albert Kok, public domain',
+      source: 'File:Carcharhinus limbatus - Caraibische zwartpunthaai.jpg',
+    },
+  },
+  {
+    id: 'gray-angelfish',
+    latin: 'Pomacanthus arcuatus',
+    name: { fi: 'Harmaakeisarikala', sv: 'Svart kejsarfisk', en: 'Gray angelfish' },
+    fact: {
+      fi: 'Harmaa, litteä riuttakala, jolla on valkoinen suu. Liikkuu usein pareittain ja syö sieniä.',
+      sv: 'En grå, platt revfisk med vit mun. Simmar ofta i par och äter svampdjur.',
+      en: 'A grey flat reef fish with a white mouth. It often swims in pairs and eats sponges.',
+    },
+    photo: {
+      file: 'images/gray-angelfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Gallineta café (Pomacanthus arcuatus), Cozumel, México, 2025-12-20, DD 95.jpg',
+    },
+  },
+  {
+    id: 'ribbon-eel',
+    latin: 'Rhinomuraena quaesita',
+    name: { fi: 'Mustanauhamureena', sv: 'Bandmuräna', en: 'Ribbon eel' },
+    fact: {
+      fi: 'Nauhamainen mureena. Nuori on musta, koiras sininen ja vanha naaras keltainen.',
+      sv: 'En bandlik muräna. Ungen är svart, hanen blå och den äldre honan gul.',
+      en: 'A ribbon-like moray. The young are black, males blue and older females yellow.',
+    },
+    photo: {
+      file: 'images/ribbon-eel.webp',
+      credit: 'Bernard DUPONT from FRANCE, CC BY-SA 2.0',
+      source: 'File:Ribbon Moray (Rhinomuraena quaesita) (6052858389) (cropped).jpg',
+    },
+  },
+  {
+    id: 'ocellaris-clownfish',
+    latin: 'Amphiprion ocellaris',
+    name: { fi: 'Vuokkokala', sv: 'Vanlig clownfisk', en: 'Ocellaris clownfish' },
+    fact: {
+      fi: 'Oranssi kala, jolla on kolme valkoista poikkiraitaa. Elää merivuokon lonkeroiden suojassa.',
+      sv: 'En orange fisk med tre vita tvärband. Lever skyddad bland havsanemonens tentakler.',
+      en: 'An orange fish with three white bars. It lives sheltered among the tentacles of a sea anemone.',
+    },
+    photo: {
+      file: 'images/ocellaris-clownfish.webp',
+      credit: 'Ritiks, CC BY-SA 3.0',
+      source: 'File:Clown fish in the Andaman Coral Reef.jpg',
+    },
+  },
+  {
+    id: 'pennant-coralfish',
+    latin: 'Heniochus acuminatus',
+    name: { fi: 'Viirikala', sv: 'Långfenad vimpelfisk', en: 'Pennant coralfish' },
+    fact: {
+      fi: 'Mustavalkoinen riuttakala, jonka selkäevästä jatkuu pitkä valkoinen viiri.',
+      sv: 'En svartvit revfisk vars ryggfena fortsätter i en lång vit vimpel.',
+      en: 'A black-and-white reef fish whose dorsal fin trails a long white pennant.',
+    },
+    photo: {
+      file: 'images/pennant-coralfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez coral (Heniochus acuminatus), Nosy Kalakajoro, Madagascar, 2025-09-14, DD 55.jpg',
+    },
+  },
+  {
+    id: 'lined-surgeonfish',
+    latin: 'Acanthurus lineatus',
+    name: { fi: 'Juovavälskäri', sv: 'Clown kirurg', en: 'Lined surgeonfish' },
+    fact: {
+      fi: 'Kyljissä on sinisiä, mustareunaisia pitkittäisjuovia keltaisella pohjalla. Pyrstön tyvessä on myrkyllinen piikki.',
+      sv: 'Sidorna har blå, svartkantade längsränder på gul botten. Vid stjärten sitter en giftig tagg.',
+      en: 'Its sides have blue, black-edged stripes on yellow. There is a venomous spine at the base of its tail.',
+    },
+    photo: {
+      file: 'images/lined-surgeonfish.webp',
+      credit: 'Rickard Zerpe, CC BY 2.0',
+      source: 'File:Striped surgeonfish (Acanthurus lineatus) (46864395325).jpg',
+    },
+  },
+  {
+    id: 'bluespine-unicornfish',
+    latin: 'Naso unicornis',
+    name: { fi: 'Sinisarvikala', sv: 'Noshörningsfisk', en: 'Bluespine unicornfish' },
+    fact: {
+      fi: 'Harmaa riuttakala, jolla on sarvi otsassa ja siniset piikit pyrstön tyvessä.',
+      sv: 'En grå revfisk med ett horn i pannan och blå taggar vid stjärten.',
+      en: 'A grey reef fish with a horn on its forehead and blue spines at the base of its tail.',
+    },
+    photo: {
+      file: 'images/bluespine-unicornfish.webp',
+      credit: 'Karelj, CC BY-SA 3.0',
+      source: 'File:Naso unicornis 1.jpg',
+    },
+  },
+  {
+    id: 'moon-wrasse',
+    latin: 'Thalassoma lunare',
+    name: { fi: 'Sirppihuulikala', sv: 'Mångylta', en: 'Moon wrasse' },
+    fact: {
+      fi: 'Vihreä huulikala, jonka pyrstössä on keltainen kuunsirppi. Vaeltaa vilkkaasti riutalla päivisin.',
+      sv: 'En grön läppfisk med en gul månskära på stjärten. Simmar livligt över revet på dagen.',
+      en: 'A green wrasse with a yellow crescent on its tail. It roams the reef actively by day.',
+    },
+    photo: {
+      file: 'images/moon-wrasse.webp',
+      credit: 'Leonard Low from Australia, CC BY 2.0',
+      source: 'File:Thalassoma lunare.jpg',
+    },
+  },
+  {
+    id: 'redtoothed-triggerfish',
+    latin: 'Odonus niger',
+    name: { fi: 'Sinisäppikala', sv: 'Blå tryckare', en: 'Redtoothed triggerfish' },
+    fact: {
+      fi: 'Tummansininen kala, jolla on kuunsirpin muotoinen pyrstö ja punaiset hampaat.',
+      sv: 'En mörkblå fisk med skärformad stjärt och röda tänder.',
+      en: 'A dark blue fish with a crescent-shaped tail and red teeth.',
+    },
+    photo: {
+      file: 'images/redtoothed-triggerfish.webp',
+      credit: 'Rickard Zerpe, CC BY 2.0',
+      source: 'File:Redtooth triggerfish (Odonus niger) (27583707738).jpg',
+    },
+  },
+  {
+    id: 'bonefish',
+    latin: 'Albula vulpes',
+    name: { fi: 'Naiskala', sv: 'Bening', en: 'Bonefish' },
+    fact: {
+      fi: 'Hopeinen matalikkojen kala, joka kaivaa kuonollaan rapuja ja simpukoita hiekasta. Hyvin nopea.',
+      sv: 'En silverglänsande fisk på grunt vatten som bökar fram krabbor och musslor ur sanden. Mycket snabb.',
+      en: 'A silvery fish of shallow flats that digs crabs and clams from the sand. It is very fast.',
+    },
+    photo: {
+      file: 'images/bonefish.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Bonefish Albula vulpes.jpg',
+    },
+  },
+  {
+    id: 'black-bullhead',
+    latin: 'Ameiurus melas',
+    name: { fi: 'Mustapiikkimonni', sv: 'Svart dvärgmal', en: 'Black bullhead' },
+    fact: {
+      fi: 'Pieni tumma monni, jolla on kahdeksan viiksisäiettä. Viihtyy sameissa lammissa.',
+      sv: 'En liten mörk mal med åtta skäggtömmar. Trivs i grumliga dammar.',
+      en: 'A small dark catfish with eight whiskers. It does well in muddy ponds.',
+    },
+    photo: {
+      file: 'images/black-bullhead.webp',
+      credit: 'George Chernilevsky, CC BY-SA 4.0',
+      source: 'File:Ameiurus melas 2021 G1.jpg',
+    },
+  },
+  {
+    id: 'porkfish',
+    latin: 'Anisotremus virginicus',
+    name: { fi: 'Röhkijäkala', sv: 'Svinfisk', en: 'Porkfish' },
+    fact: {
+      fi: 'Keltaraitainen riuttakala, jonka päässä on kaksi mustaa vinoa juovaa. Röhkii hampaitaan narskuttamalla.',
+      sv: 'En gulrandig revfisk med två sneda svarta band på huvudet. Grymtar genom att gnissla tänder.',
+      en: 'A yellow-striped reef fish with two slanting black bars on its head. It grunts by grinding its teeth.',
+    },
+    photo: {
+      file: 'images/porkfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Hemúlido (Anisotremus virginicus), San Pedro, Belice, 2025-12-17, DD 93.jpg',
+    },
+  },
+  {
+    id: 'everglades-pygmy-sunfish',
+    latin: 'Elassoma evergladei',
+    name: { fi: 'Hohtominiahven', sv: 'Dvärgabborre', en: 'Everglades pygmy sunfish' },
+    fact: {
+      fi: 'Vain parin senttimetrin kala tiheässä vesikasvustossa. Kutuaikana koiras on musta ja hohtaa sinisenä.',
+      sv: 'En fisk på bara ett par centimeter i täta vattenväxter. Lekande hanar är svarta med blått skimmer.',
+      en: 'A fish only a few centimetres long in dense water plants. Breeding males turn black with blue glitter.',
+    },
+    photo: {
+      file: 'images/everglades-pygmy-sunfish.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Pygmy Sunfish, Elassoma evergladei.jpg',
+    },
+  },
+  {
+    id: 'red-hind',
+    latin: 'Epinephelus guttatus',
+    name: { fi: 'Tummaevämeriahven', sv: 'Röd prickig grouper', en: 'Red hind' },
+    fact: {
+      fi: 'Riuttojen ahvenkala, jonka vaalea ruumis on täynnä punaisia pilkkuja. Evien reunat ovat tummat.',
+      sv: 'En revfisk vars ljusa kropp är full av röda prickar. Fenorna har mörka kanter.',
+      en: 'A reef fish whose pale body is covered in red spots. Its fins have dark edges.',
+    },
+    photo: {
+      file: 'images/red-hind.webp',
+      credit: 'Albert kok, CC BY-SA 3.0',
+      source: 'File:Epinephelus guttatus.JPG',
+    },
+  },
+  {
+    id: 'jack-knifefish',
+    latin: 'Equetus lanceolatus',
+    name: { fi: 'Ritarikala', sv: 'Riddarfisk', en: 'Jack-knifefish' },
+    fact: {
+      fi: 'Mustavalkoinen riuttakala, jonka selkäevä sojottaa pystyssä kuin viiri.',
+      sv: 'En svartvit revfisk vars ryggfena står rakt upp som en vimpel.',
+      en: 'A black-and-white reef fish whose back fin stands up like a pennant.',
+    },
+    photo: {
+      file: 'images/jack-knifefish.webp',
+      credit: 'NURC/UNCW and NOAA/FGBNMS, public domain',
+      source: 'File:Equetus lanceolatus.jpg',
+    },
+  },
+  {
+    id: 'opaleye',
+    latin: 'Girella nigricans',
+    name: { fi: 'Opaalisilmä', sv: 'Opalögonfisk', en: 'Opaleye' },
+    fact: {
+      fi: 'Kalifornian levämetsien vihreä kala, jolla on kirkkaan sinivihreät silmät.',
+      sv: 'En grön fisk i Kaliforniens tångskogar med klart blågröna ögon.',
+      en: 'A green fish of California\'s kelp forests with bright blue-green eyes.',
+    },
+    photo: {
+      file: 'images/opaleye.webp',
+      credit: 'Stickpen, public domain',
+      source: 'File:Girellanigricans.jpg',
+    },
+  },
+  {
+    id: 'royal-gramma',
+    latin: 'Gramma loreto',
+    name: { fi: 'Keijukala', sv: 'Feabborre', en: 'Royal gramma' },
+    fact: {
+      fi: 'Pieni riuttakala, joka on edestä violetti ja takaa keltainen. Ui usein vatsa kattoa kohti.',
+      sv: 'En liten revfisk som är violett fram och gul bak. Simmar ofta med buken mot taket.',
+      en: 'A small reef fish, violet in front and yellow behind. It often swims belly-up under ledges.',
+    },
+    photo: {
+      file: 'images/royal-gramma.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez abuela real (Gramma loreto), San Pedro, Belice, 2025-12-18, DD 31.jpg',
+    },
+  },
+  {
+    id: 'american-anglerfish',
+    latin: 'Lophius americanus',
+    name: { fi: 'Amerikankrotti', sv: 'Amerikansk marulk', en: 'American anglerfish' },
+    fact: {
+      fi: 'Littana pohjakala, joka houkuttelee saaliin suunsa eteen päässä olevalla syötillä.',
+      sv: 'En platt bottenfisk som lockar bytet till munnen med ett bete på huvudet.',
+      en: 'A flat bottom fish that lures prey to its huge mouth with a bait on its head.',
+    },
+    photo: {
+      file: 'images/american-anglerfish.webp',
+      credit: 'Kelson, public domain',
+      source: 'File:Lophius americanus.jpg',
+    },
+  },
+  {
+    id: 'common-remora',
+    latin: 'Remora remora',
+    name: { fi: 'Remora', sv: 'Sugfisk', en: 'Common remora' },
+    fact: {
+      fi: 'Kiinnittyy päänsä imulevyllä haihin ja kilpikonniin ja matkustaa niiden mukana.',
+      sv: 'Suger sig fast vid hajar och sköldpaddor med en sugskiva på huvudet och reser med dem.',
+      en: 'It clings to sharks and turtles with a sucker on its head and travels with them.',
+    },
+    photo: {
+      file: 'images/common-remora.webp',
+      credit: 'NOAA CCMA Biogeography Team, public domain',
+      source: 'File:Remora remora.jpg',
+    },
+  },
+  {
+    id: 'pallid-sturgeon',
+    latin: 'Scaphirhynchus albus',
+    name: { fi: 'Valkolapiosampi', sv: 'Pallidstör', en: 'Pallid sturgeon' },
+    fact: {
+      fi: 'Missourijoen uhanalainen vaalea sampi, jolla on lapiomainen kuono. Voi elää yli 50 vuotta.',
+      sv: 'En hotad ljus stör i Missourifloden med spadformad nos. Kan bli över 50 år.',
+      en: 'A threatened pale sturgeon of the Missouri River with a shovel-shaped snout. It can live over 50 years.',
+    },
+    photo: {
+      file: 'images/pallid-sturgeon.webp',
+      credit: 'USFWS Mountain Prairie, public domain',
+      source: 'File:Pallid Sturgeon (Scaphirhynchus albus) (53030150178).jpg',
+    },
+  },
+  {
+    id: 'arctic-grayling',
+    latin: 'Thymallus arcticus',
+    name: { fi: 'Pohjanharjus', sv: 'Arktisk harr', en: 'Arctic grayling' },
+    fact: {
+      fi: 'Kylmien virtojen kala, jolla on valtava purjemainen selkäevä. Elää Alaskassa.',
+      sv: 'En fisk i kalla strömmar med en stor segelformad ryggfena. Lever i Alaska.',
+      en: 'A fish of cold streams with a huge sail-like back fin. It lives in Alaska.',
+    },
+    photo: {
+      file: 'images/arctic-grayling.webp',
+      credit: 'AKSMITH, CC BY-SA 2.5',
+      source: 'File:Underwater Arctic Grayling.jpg',
+    },
+  },
+  {
+    id: 'least-killifish',
+    latin: 'Heterandria formosa',
+    name: { fi: 'Kääpiöhammaskarppi', sv: 'Dvärgtandkarp', en: 'Least killifish' },
+    fact: {
+      fi: 'Yksi maailman pienimmistä kaloista, alle neljä senttiä. Synnyttää eläviä poikasia.',
+      sv: 'En av världens minsta fiskar, under fyra centimeter. Föder levande ungar.',
+      en: 'One of the smallest fishes in the world, under four centimetres. It gives birth to live young.',
+    },
+    photo: {
+      file: 'images/least-killifish.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Least killifish female Heterandria formosa.jpg',
+    },
+  },
+  {
+    id: 'mozambique-tilapia',
+    latin: 'Oreochromis mossambicus',
+    name: { fi: 'Valkoleukatilapia', sv: 'Moçambique-tilapia', en: 'Mozambique tilapia' },
+    fact: {
+      fi: 'Naaras suojaa munat ja poikaset suussaan. Afrikkalainen kala, joka on levinnyt Australiaan ja Yhdysvaltoihin.',
+      sv: 'Honan skyddar ägg och yngel i munnen. En afrikansk fisk som spridits till Australien och USA.',
+      en: 'The female shelters eggs and young in her mouth. An African fish that has spread to Australia and the US.',
+    },
+    photo: {
+      file: 'images/mozambique-tilapia.webp',
+      credit: 'Greg Hume, CC BY-SA 3.0',
+      source: 'File:Oreochromis mossambicus.JPG',
+    },
+  },
+  {
+    id: 'powder-blue-tang',
+    latin: 'Acanthurus leucosternon',
+    name: { fi: 'Kaulusvälskäri', sv: 'Vitbröstad kirurgfisk', en: 'Powder blue tang' },
+    fact: {
+      fi: 'Taivaansininen riuttakala, jolla on keltainen selkäevä ja terävä piikki pyrstön tyvessä.',
+      sv: 'En himmelsblå revfisk med gul ryggfena och en vass tagg vid stjärtroten.',
+      en: 'A sky-blue reef fish with a yellow back fin and a sharp spine at the base of its tail.',
+    },
+    photo: {
+      file: 'images/powder-blue-tang.webp',
+      credit: 'Ltz Raptor, CC BY-SA 3.0',
+      source: 'File:Neon Fish.JPG',
+    },
+  },
+  {
+    id: 'orange-lined-triggerfish',
+    latin: 'Balistapus undulatus',
+    name: { fi: 'Aaltosäppikala', sv: 'Orangerandig tryckarfisk', en: 'Orange-lined triggerfish' },
+    fact: {
+      fi: 'Vihertävä riuttakala, jonka kyljissä kulkee oransseja aaltoviivoja. Murskaa merisiilejä.',
+      sv: 'En grönaktig revfisk med orange vågiga linjer på sidorna. Krossar sjöborrar.',
+      en: 'A greenish reef fish with wavy orange lines along its sides. It crushes sea urchins.',
+    },
+    photo: {
+      file: 'images/orange-lined-triggerfish.webp',
+      credit: 'Hans Hillewaert, CC BY-SA 4.0',
+      source: 'File:Balistapus undulatus (Nausicaä).jpg',
+    },
+  },
+  {
+    id: 'bicolor-angelfish',
+    latin: 'Centropyge bicolor',
+    name: { fi: 'Naamioherttuakala', sv: 'Tvåfärgad dvärgkejsare', en: 'Bicolor angelfish' },
+    fact: {
+      fi: 'Keltainen etuosa ja pyrstö, syvänsininen keskiruumis. Elää koralliriutoilla pareittain tai ryhmissä.',
+      sv: 'Gul fram och på stjärten, djupblå däremellan. Lever på korallrev i par eller grupper.',
+      en: 'Yellow in front and on the tail, deep blue in between. It lives on coral reefs in pairs or groups.',
+    },
+    photo: {
+      file: 'images/bicolor-angelfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez ángel enano bicolor (Centropyge bicolor), Anilao, Filipinas, 2023-08-25, DD 37.jpg',
+    },
+  },
+  {
+    id: 'flame-angelfish',
+    latin: 'Centropyge loriculus',
+    name: { fi: 'Tuliherttuakala', sv: 'Elddvärgkejsare', en: 'Flame angelfish' },
+    fact: {
+      fi: 'Tulipunainen pikkukala, jonka kyljissä on mustia pystyraitoja. Elää muun muassa Havaijilla.',
+      sv: 'En eldröd liten fisk med svarta lodräta ränder. Lever bland annat vid Hawaii.',
+      en: 'A fiery red little fish with black vertical bars. It lives around Hawaii, among other places.',
+    },
+    photo: {
+      file: 'images/flame-angelfish.webp',
+      credit: 'KoS, CC BY-SA 3.0',
+      source: 'File:Centropyge loricula aquarium.JPG',
+    },
+  },
+  {
+    id: 'humpback-grouper',
+    latin: 'Chromileptes altivelis',
+    name: { fi: 'Pantterimeriahven', sv: 'Leopardabborre', en: 'Humpback grouper' },
+    fact: {
+      fi: 'Vaalea riuttakala, jossa on mustia pilkkuja. Pää on pieni ja selkä kyttyrällä.',
+      sv: 'En ljus revfisk med svarta prickar. Huvudet är litet och ryggen pucklig.',
+      en: 'A pale reef fish with black spots, a small head and a humped back.',
+    },
+    photo: {
+      file: 'images/humpback-grouper.webp',
+      credit: 'Arpingstone, public domain',
+      source: 'File:Panther.grouper.arp.jpg',
+    },
+  },
+  {
+    id: 'sapphire-devil',
+    latin: 'Chrysiptera cyanea',
+    name: { fi: 'Safiirikala', sv: 'Blå djävul', en: 'Sapphire devil' },
+    fact: {
+      fi: 'Kirkkaansininen pieni kala matalien laguunien korallien seassa. Vartioi reviiriään rohkeasti.',
+      sv: 'En lysande blå liten fisk bland koraller i grunda laguner. Vaktar sitt revir modigt.',
+      en: 'A brilliant blue little fish among corals in shallow lagoons. It boldly guards its territory.',
+    },
+    photo: {
+      file: 'images/sapphire-devil.webp',
+      credit: 'PilarMeca, CC BY-SA 3.0',
+      source: 'File:Chrysiptera cyanea macho.JPG',
+    },
+  },
+  {
+    id: 'reticulated-damselfish',
+    latin: 'Dascyllus reticulatus',
+    name: { fi: 'Verkkopreussinahven', sv: 'Brun frökenfisk', en: 'Reticulated damselfish' },
+    fact: {
+      fi: 'Pieni riuttakala, jonka suomut muodostavat verkkokuvion. Piiloutuu haarakorallien sekaan.',
+      sv: 'En liten revfisk vars fjäll bildar ett nätmönster. Gömmer sig bland grenkoraller.',
+      en: 'A small reef fish whose scales form a net pattern. It hides among branching corals.',
+    },
+    photo: {
+      file: 'images/reticulated-damselfish.webp',
+      credit: 'Rickard Zerpe, CC BY 2.0',
+      source: 'File:Reticulated dascyllus (Dascyllus reticulatus) (46091586044).jpg',
+    },
+  },
+  {
+    id: 'blacktip-grouper',
+    latin: 'Epinephelus fasciatus',
+    name: { fi: 'Raitameriahven', sv: 'Guldgrouper', en: 'Blacktip grouper' },
+    fact: {
+      fi: 'Punertavaraitainen ahvenkala, jonka selkäevän piikkien kärjet ovat mustat.',
+      sv: 'En rödaktigt bandad revfisk med svarta spetsar på ryggfenans taggar.',
+      en: 'A reef fish with reddish bars and black tips on the spines of its back fin.',
+    },
+    photo: {
+      file: 'images/blacktip-grouper.webp',
+      credit: 'Totti, CC BY-SA 4.0',
+      source: 'File:Epinephelus fasciatus Umitamago.jpg',
+    },
+  },
+  {
+    id: 'malabar-grouper',
+    latin: 'Epinephelus malabaricus',
+    name: { fi: 'Usvameriahven', sv: 'Malabargrouper', en: 'Malabar grouper' },
+    fact: {
+      fi: 'Suuri harmaanruskea ahvenkala, jossa on pieniä tummia täpliä. Voi kasvaa yli metrin mittaiseksi.',
+      sv: 'En stor gråbrun fisk med små mörka prickar. Kan bli över en meter lång.',
+      en: 'A large grey-brown fish with small dark spots. It can grow over a metre long.',
+    },
+    photo: {
+      file: 'images/malabar-grouper.webp',
+      credit: 'Amada44, CC BY 3.0',
+      source: 'File:Epinephelus malabaricus in UShaka Sea World 1098.jpg',
+    },
+  },
+  {
+    id: 'longhorn-cowfish',
+    latin: 'Lactoria cornuta',
+    name: { fi: 'Sarvilosserokala', sv: 'Långhornad kofisk', en: 'Longhorn cowfish' },
+    fact: {
+      fi: 'Laatikkomainen keltainen kala, jolla on kaksi pitkää sarvea otsassa. Voi erittää myrkkyä.',
+      sv: 'En lådformad gul fisk med två långa horn i pannan. Kan utsöndra gift.',
+      en: 'A box-shaped yellow fish with two long horns on its forehead. It can release poison.',
+    },
+    photo: {
+      file: 'images/longhorn-cowfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez cofre cornudo (Lactoria cornuta), Mauricio, 2025-09-23, DD 117.jpg',
+    },
+  },
+  {
+    id: 'japanese-pinecone-fish',
+    latin: 'Monocentris japonica',
+    name: { fi: 'Ananaskala', sv: 'Tallkottfisk', en: 'Japanese pinecone-fish' },
+    fact: {
+      fi: 'Käpymäinen, kovasuomuinen kala, jonka alaleuassa on valaisevia bakteereja.',
+      sv: 'En kottliknande fisk med hårda fjäll och lysande bakterier i underkäken.',
+      en: 'A fish armoured like a pine cone, with glowing bacteria in its lower jaw.',
+    },
+    photo: {
+      file: 'images/japanese-pinecone-fish.webp',
+      credit: 'Amada44, CC BY 3.0',
+      source: 'File:Monocentris japonica 001.jpg',
+    },
+  },
+  {
+    id: 'orbicular-batfish',
+    latin: 'Platax orbicularis',
+    name: { fi: 'Lepakkokala', sv: 'Läderlappsfisk', en: 'Orbicular batfish' },
+    fact: {
+      fi: 'Pyöreä litteä kala. Nuorena se kelluu kyljellään ja muistuttaa kuollutta lehteä.',
+      sv: 'En rund och platt fisk. Som ung flyter den på sidan och liknar ett dött löv.',
+      en: 'A round flat fish. When young it drifts on its side and looks like a dead leaf.',
+    },
+    photo: {
+      file: 'images/orbicular-batfish.webp',
+      credit: 'Alexander Vasenin, CC BY-SA 3.0',
+      source: 'File:Platax Orbicularis in the Egyptian Red Sea.jpg',
+    },
+  },
+  {
+    id: 'blueface-angelfish',
+    latin: 'Pomacanthus xanthometopon',
+    name: { fi: 'Loistokeisarikala', sv: 'Blåhuvudkejsare', en: 'Blueface angelfish' },
+    fact: {
+      fi: 'Riuttakala, jonka sinisessä naamassa on keltainen naamio silmien kohdalla.',
+      sv: 'En revfisk med blått ansikte och en gul mask över ögonen.',
+      en: 'A reef fish with a blue face and a yellow mask across its eyes.',
+    },
+    photo: {
+      file: 'images/blueface-angelfish.webp',
+      credit: 'Leonard Low from Australia, CC BY 2.0',
+      source: 'File:Pomacanthus xanthometopon 2.jpg',
+    },
+  },
+  {
+    id: 'maroon-clownfish',
+    latin: 'Premnas biaculeatus',
+    name: { fi: 'Samettivuokkokala', sv: 'Sammetsclownfisk', en: 'Maroon clownfish' },
+    fact: {
+      fi: 'Tummanpunainen vuokkokala, jolla on kolme vaaleaa raitaa ja piikki poskessa.',
+      sv: 'En mörkröd clownfisk med tre ljusa band och en tagg på kinden.',
+      en: 'A dark red anemonefish with three pale bands and a spine on its cheek.',
+    },
+    photo: {
+      file: 'images/maroon-clownfish.webp',
+      credit: 'Nick Hobgood, CC BY-SA 3.0',
+      source: 'File:Spinecheek.jpg',
+    },
+  },
+  {
+    id: 'pajama-cardinalfish',
+    latin: 'Sphaeramia nematoptera',
+    name: { fi: 'Pyjamakala', sv: 'Pyjamaskardinalfisk', en: 'Pajama cardinalfish' },
+    fact: {
+      fi: 'Punasilmäinen pikkukala, jonka takaruumis on pilkullinen kuin pyjama. Koiras hautoo munia suussaan.',
+      sv: 'En liten rödögd fisk vars bakkropp är prickig som en pyjamas. Hanen ruvar äggen i munnen.',
+      en: 'A small red-eyed fish spotted behind like pyjamas. The male broods the eggs in his mouth.',
+    },
+    photo: {
+      file: 'images/pajama-cardinalfish.webp',
+      credit: 'NasserHalaweh, CC BY-SA 4.0',
+      source: 'File:Apogonidae Sphaeramia nematoptera 3.jpg',
+    },
+  },
+  {
+    id: 'clearfin-lionfish',
+    latin: 'Pterois radiata',
+    name: { fi: 'Sädesiipisimppu', sv: 'Stråldrakfisk', en: 'Clearfin lionfish' },
+    fact: {
+      fi: 'Myrkyllinen siipisimppu, jonka pitkät valkoiset eväruodot ovat ilman kalvoa.',
+      sv: 'En giftig drakfisk vars långa vita fenstrålar saknar hud emellan.',
+      en: 'A venomous lionfish whose long white fin rays have no skin between them.',
+    },
+    photo: {
+      file: 'images/clearfin-lionfish.webp',
+      credit: 'The High Fin Sperm Whale, CC BY-SA 3.0',
+      source: 'File:Clearfin lionfish (Pterois radiata).JPG',
+    },
+  },
+  {
+    id: 'european-sea-sturgeon',
+    latin: 'Acipenser sturio',
+    name: { fi: 'Euroopansampi', sv: 'Europeisk stör', en: 'European sea sturgeon' },
+    fact: {
+      fi: 'Äärimmäisen uhanalainen jättiläiskala, joka nousee merestä jokiin kutemaan. Selässä on luukilpiä.',
+      sv: 'En akut hotad jättefisk som vandrar från havet upp i floder för att leka. Ryggen har benplåtar.',
+      en: 'A critically endangered giant that swims from the sea up rivers to spawn. It has bony plates on its back.',
+    },
+    photo: {
+      file: 'images/european-sea-sturgeon.webp',
+      credit: 'Aah-Yeah, CC BY 2.0',
+      source: 'File:Stör - Sturgeon.jpg',
+    },
+  },
+  {
+    id: 'siberian-sturgeon',
+    latin: 'Acipenser baerii',
+    name: { fi: 'Siperiansampi', sv: 'Sibirisk stör', en: 'Siberian sturgeon' },
+    fact: {
+      fi: 'Siperian jokien sampi, jota kasvatetaan Pohjolassa. Karkulaisia tavataan joskus luonnonvesistä.',
+      sv: 'En stör från Sibiriens floder som odlas i Norden. Rymlingar påträffas ibland i naturen.',
+      en: 'A sturgeon of Siberian rivers that is farmed in the Nordic countries. Escaped fish are sometimes found in the wild.',
+    },
+    photo: {
+      file: 'images/siberian-sturgeon.webp',
+      credit: 'Haplochromis, CC BY-SA 3.0',
+      source: 'File:Acipenser baerii Kiemen.JPG',
+    },
+  },
+  {
+    id: 'bird-wrasse',
+    latin: 'Gomphosus varius',
+    name: { fi: 'Lintukala', sv: 'Fågelsnultra', en: 'Bird wrasse' },
+    fact: {
+      fi: 'Pitkäkuonoinen riuttakala, joka poimii ruokaa korallien raoista. Koiras on vihreä.',
+      sv: 'En revfisk med lång nos som plockar föda ur korallspringor. Hanen är grön.',
+      en: 'A long-snouted reef fish that picks food from cracks in coral. The male is green.',
+    },
+    photo: {
+      file: 'images/bird-wrasse.webp',
+      credit: 'Brian Gratwicke, CC BY 2.0',
+      source: 'File:Gomphosus varius Gratwicke.jpg',
+    },
+  },
+  {
+    id: 'white-perch',
+    latin: 'Morone americana',
+    name: { fi: 'Amerikanbassi', sv: 'Vitabborre', en: 'White perch' },
+    fact: {
+      fi: 'Hopeinen itärannikon kala, joka elää murtovedessä ja nousee jokiin kutemaan.',
+      sv: 'En silverfärgad fisk på östkusten som lever i brackvatten och leker i floder.',
+      en: 'A silvery east coast fish that lives in brackish water and swims up rivers to spawn.',
+    },
+    photo: {
+      file: 'images/white-perch.webp',
+      credit: 'Cephas, CC BY-SA 3.0',
+      source: 'File:Morone americana PAQ.jpg',
+    },
+  },
+  {
+    id: 'yellowmouth-grouper',
+    latin: 'Mycteroperca interstitialis',
+    name: { fi: 'Keltasuumeriahven', sv: 'Gulmun', en: 'Yellowmouth grouper' },
+    fact: {
+      fi: 'Riuttojen suuri ahvenkala, jonka suupieli on sisältä keltainen.',
+      sv: 'En stor revfisk med gul insida i mungipan.',
+      en: 'A large reef fish that is yellow inside the corners of its mouth.',
+    },
+    photo: {
+      file: 'images/yellowmouth-grouper.webp',
+      credit: 'Emma Hickerson, NOAA FGBNMS, public domain',
+      source: 'File:Sanc0487 - Flickr - NOAA Photo Library.jpg',
+    },
+  },
+  {
+    id: 'undulated-moray',
+    latin: 'Gymnothorax undulatus',
+    name: { fi: 'Aaltomureena', sv: 'Leopardmuräna', en: 'Undulated moray' },
+    fact: {
+      fi: 'Riutan koloissa väijyvä mureena, jonka vihertävää ruumista peittää vaalea verkkokuvio.',
+      sv: 'En muräna som lurar i revets hålor med ljust nätmönster på den grönaktiga kroppen.',
+      en: 'A moray that lurks in reef holes, with a pale net pattern on its greenish body.',
+    },
+    photo: {
+      file: 'images/undulated-moray.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Morena ondulada (Gymnothorax undulatus), islas Ad Dimaniyat, Omán, 2024-08-16, DD 08.jpg',
+    },
+  },
+  {
+    id: 'threespot-dascyllus',
+    latin: 'Dascyllus trimaculatus',
+    name: { fi: 'Täpläpreussinahven', sv: 'Treprickig frökenfisk', en: 'Threespot dascyllus' },
+    fact: {
+      fi: 'Tumma riuttakala. Nuorena sillä on kolme valkoista täplää ja se piileksii merivuokoissa.',
+      sv: 'En mörk revfisk. Som ung har den tre vita fläckar och gömmer sig i havsanemoner.',
+      en: 'A dark reef fish. When young it has three white spots and hides in sea anemones.',
+    },
+    photo: {
+      file: 'images/threespot-dascyllus.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Damisela dominó (Dascyllus trimaculatus), Anilao, Filipinas, 2023-08-24, DD 72.jpg',
+    },
+  },
+  {
+    id: 'zebra-turkeyfish',
+    latin: 'Dendrochirus zebra',
+    name: { fi: 'Seeprasiipisimppu', sv: 'Zebradrakfisk', en: 'Zebra turkeyfish' },
+    fact: {
+      fi: 'Pieni siipisimppu, jonka selän piikit ovat myrkylliset. Rintaevät leviävät kuin viuhkat.',
+      sv: 'En liten drakfisk med giftiga ryggtaggar. Bröstfenorna breder ut sig som solfjädrar.',
+      en: 'A small lionfish with venomous back spines. Its side fins open like fans.',
+    },
+    photo: {
+      file: 'images/zebra-turkeyfish.webp',
+      credit: 'Ian Shaw, CC BY 4.0',
+      source: 'File:Perutýn zebrovatý, z anglické wiki.jpg',
+    },
+  },
+  {
+    id: 'greasy-grouper',
+    latin: 'Epinephelus tauvina',
+    name: { fi: 'Rasvameriahven', sv: 'Tahiti-grouper', en: 'Greasy grouper' },
+    fact: {
+      fi: 'Vaalea, tummatäpläinen ahvenkala, joka väijyy saalista riutan pohjalla.',
+      sv: 'En ljus fisk med mörka prickar som lurar på byten vid revets botten.',
+      en: 'A pale fish with dark spots that waits for prey at the bottom of the reef.',
+    },
+    photo: {
+      file: 'images/greasy-grouper.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Mero crestado gris (Epinephelus tauvina), mar Rojo, Egipto, 2023-04-18, DD 68.jpg',
+    },
+  },
+  {
+    id: 'yellow-spotted-triggerfish',
+    latin: 'Pseudobalistes fuscus',
+    name: { fi: 'Sokkelosäppikala', sv: 'Blåstrimmig tryckarfisk', en: 'Yellow-spotted triggerfish' },
+    fact: {
+      fi: 'Suuri sininen säppikala, joka puhaltaa hiekkaa pois löytääkseen merisiilejä.',
+      sv: 'En stor blå tryckarfisk som blåser bort sand för att hitta sjöborrar.',
+      en: 'A large blue triggerfish that blows sand away to find sea urchins.',
+    },
+    photo: {
+      file: 'images/yellow-spotted-triggerfish.webp',
+      credit: 'Diego Delso, CC BY-SA 4.0',
+      source: 'File:Pez ballesta veteado (Pseudobalistes fuscus), Nosy Antanimora, Madagascar, 2025-09-15, DD 77.jpg',
+    },
+  },
+  {
+    id: 'sterlet',
+    latin: 'Acipenser ruthenus',
+    name: { fi: 'Sterletti', sv: 'Sterlett', en: 'Sterlet' },
+    fact: {
+      fi: 'Pieni sampi Itä-Euroopan joista. Kuono on pitkä ja viiksisäikeet ripsuiset.',
+      sv: 'En liten stör från Östeuropas floder. Nosen är lång och skäggtömmarna fransiga.',
+      en: 'A small sturgeon of Eastern European rivers with a long snout and fringed barbels.',
+    },
+    photo: {
+      file: 'images/sterlet.webp',
+      credit: 'Karelj, public domain',
+      source: 'File:Acipenser ruthenus Prague Vltava 1.jpg',
+    },
+  },
 ];

@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.20.2';
-const VERSION_DATE = '23.12.2026';
+const VERSION = '1.21.0';
+const VERSION_DATE = '26.12.2026';
 
 const CHANGES = [
+  [
+    '1.21.0',
+    '1500 uutta lajia, nyt 3683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 3759): 416 lintua, 26 nisäkästä, 12 matelijaa ja sammakkoeläintä, 69 kalaa, 234 hyönteistä ja 743 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kuningaspingviini, flamingo, sinijalkasuula, merileopardi, reesusmakaki, tokeegekko, euroopansampi, noppaperhonen, tunturipunatäplä, kielikämmekkä, aarnisammal ja lehtomyrkkyseitikki',
+    '1500 nya arter, nu 3683 vilda arter (3759 med husdjur och hundraser): 416 fåglar, 26 däggdjur, 12 kräldjur och groddjur, 69 fiskar, 234 insekter och 743 växter och svampar från Finland, Sverige, Norge, USA och Australien. Bland dem finns kungspingvin, större flamingo, blåfotad sula, sjöleopard, rhesusapa, tokaygecko, europeisk stör, gullvivefjäril, fjällbastardsvärmare, skogsnycklar, lysmossa och orangebrun giftspindling',
+    '1500 new species, now 3683 wild species (3759 with domestic animals and dog breeds): 416 birds, 26 mammals, 12 reptiles and amphibians, 69 fish, 234 insects and 743 plants and fungi from Finland, Sweden, Norway, the United States and Australia. They include the king penguin, greater flamingo, blue-footed booby, leopard seal, rhesus macaque, tokay gecko, European sea sturgeon, Duke of Burgundy, mountain burnet, common spotted orchid, luminous moss and fool\'s webcap',
+  ],
   [
     '1.20.2',
     'Tarkistettavana olleita suomen- ja ruotsinkielisiä nimiä on käyty läpi: 39 nimeä on vahvistettu ja 69 vaihdettu lähteissä käytettyyn nimeen, esimerkiksi kettuorava on nyt iso-orava',
