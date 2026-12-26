@@ -1,6 +1,6 @@
 # LibreWild
 
-LibreWild is a free browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
+LibreWild is a free, open source browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
 
 **LibreWild is free, and it always will be.** There are no ads, no purchases and no accounts. The only goal is to spread the joy of nature to as many people as possible.
 
