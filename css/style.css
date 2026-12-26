@@ -729,6 +729,10 @@ h3 {
   margin: 0 0 10px;
 }
 
+.intro a {
+  color: inherit;
+}
+
 /* the Play button under the intro: on touch screens a tap on a flag only picks the language,
    so the intro can be read in it before playing. With a mouse a click on a flag starts at once. */
 #playBtn {

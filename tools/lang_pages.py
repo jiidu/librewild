@@ -22,22 +22,22 @@ META = {
     "x": {
         "lang": "en",
         "title": "LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds",
-        "desc": "Free nature quiz: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
+        "desc": "Free nature quiz by JP Hakoluoto: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
     },
     "fi": {
         "lang": "fi",
         "title": "LibreWild – ilmainen luontopeli: linnut, kalat, perhoset ja koirarodut",
-        "desc": "Ilmainen luontovisa: tunnista paljon lintuja, nisäkkäitä, kaloja, perhosia, kasveja ja koirarotuja kuvasta ja äänestä. Ei mainoksia, ei rekisteröitymistä.",
+        "desc": "JP Hakoluodon ilmainen luontovisa: tunnista lintuja, nisäkkäitä, kaloja, perhosia, kasveja ja koirarotuja kuvasta ja äänestä. Ei mainoksia.",
     },
     "sv": {
         "lang": "sv",
         "title": "LibreWild – gratis naturspel: fåglar, fiskar, fjärilar och hundraser",
-        "desc": "Gratis naturquiz: känn igen många fåglar, däggdjur, fiskar, fjärilar, växter och hundraser på bild och läte. Inga annonser, ingen registrering.",
+        "desc": "Gratis naturquiz av JP Hakoluoto: känn igen fåglar, däggdjur, fiskar, fjärilar, växter och hundraser på bild och läte. Inga annonser.",
     },
     "en": {
         "lang": "en",
         "title": "LibreWild – Free Nature Quiz: Birds, Fish, Butterflies and Dog Breeds",
-        "desc": "Free nature quiz: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
+        "desc": "Free nature quiz by JP Hakoluoto: identify lots of birds, mammals, fish, butterflies, plants and dog breeds by photo and sound. No ads, no sign-up.",
     },
 }
 
@@ -71,6 +71,14 @@ INTRO = {
     ],
 }
 INTRO["x"] = INTRO["en"]
+# The last line of the intro: a link to the author's other games.
+MORE_GAMES_URL = "https://jiidu.github.io/games/"
+MORE_GAMES = {
+    "fi": "Lisää pelejäni",
+    "sv": "Fler spel av mig",
+    "en": "More games by me",
+}
+MORE_GAMES["x"] = MORE_GAMES["en"]
 KEYWORDS = {
     "fi": "luontopeli, luontovisa, lajintunnistus, lintupeli, linnut, eläimet, kalat, perhoset, kasvit, kotieläimet, koirarodut, koirarotuvisa, ilmainen peli, opetuspeli",
     "sv": "naturspel, naturquiz, artkännedom, fågelspel, fåglar, djur, fiskar, fjärilar, växter, husdjur, hundraser, hundrasquiz, gratis spel, lärospel",
@@ -80,7 +88,14 @@ KEYWORDS["x"] = KEYWORDS["en"]
 OG_LOCALE = {"fi": "fi_FI", "sv": "sv_SE", "en": "en_GB"}
 START, END = "<!--SEO-->", "<!--/SEO-->"
 ISTART, IEND = "<!--INTRO-->", "<!--/INTRO-->"
-AUTHOR = {"@type": "Person", "name": "JP Hakoluoto"}
+# The same @id as on the author's own page, so search engines know it is the same person.
+AUTHOR = {
+    "@type": "Person",
+    "@id": MORE_GAMES_URL + "#author",
+    "name": "JP Hakoluoto",
+    "url": MORE_GAMES_URL,
+    "sameAs": ["https://github.com/jiidu"],
+}
 
 
 def url_of(key):
@@ -145,7 +160,8 @@ def seo_block(key):
 
 
 def intro_block(key):
-    paragraphs = lambda k: "".join(f" <p>{html.escape(p)}</p>\n" for p in INTRO[k])
+    more_games = lambda k: f' <p><a href="{MORE_GAMES_URL}" target="_blank" rel="noopener">{html.escape(MORE_GAMES[k])}</a></p>\n'
+    paragraphs = lambda k: "".join(f" <p>{html.escape(p)}</p>\n" for p in INTRO[k]) + more_games(k)
     # the page's own language is visible; game.js swaps in a template when a language button is pointed at
     templates = "".join(f' <template data-intro="{l}">\n{paragraphs(l)} </template>\n' for l in LANGS)
     return f'{ISTART}\n <div id="introText">\n{paragraphs(key)} </div>\n{templates} {IEND}'
