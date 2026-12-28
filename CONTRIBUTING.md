@@ -2,6 +2,8 @@
 
 Thank you for helping! LibreWild is free and always will be. Its goal is to teach people about nature and its diversity, and to help them recognise species when they are out in nature.
 
+I make my projects in the hope that others will enjoy them and find them useful too, so contributions of all kinds are welcome and encouraged: ideas, code, translations, photos and recordings. Small contributions matter too, and you don't need to be an expert. If you're unsure about something, just ask.
+
 ## Suggestions
 
 Open an [issue](../../issues/new/choose) to:

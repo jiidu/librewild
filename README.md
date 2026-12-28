@@ -53,7 +53,7 @@ Suggestions are welcome through [GitHub issues](https://github.com/jiidu/librewi
 - suggest animals, plants or other species to add,
 - suggest improvements to the game.
 
-Want to help with code, translations, photos or recordings? See [CONTRIBUTING.md](CONTRIBUTING.md).
+Code, translations, photos and recordings are all welcome too! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ## Running it
 
