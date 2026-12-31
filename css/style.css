@@ -992,6 +992,10 @@ h3 {
   color: var(--cink);
   border-radius: 14px;
   overflow: hidden;
+  /* the species browser has thousands of cards: only those near the screen are laid out and drawn.
+     The height is an estimate for the others, so the scroll bar stays about right. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 330px;
 }
 
 .mcard .th {

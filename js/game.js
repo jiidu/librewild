@@ -370,10 +370,12 @@ document.addEventListener('touchend', event => {
    score, streak, correct (answers right on the first try), missed (species not right on the first try)
    answered   whether the current question has been answered right
    tries      answers given to the current question
-   options    the four species to choose from */
+   options    the four species to choose from in each question, in the order of the questions
+   preloaded  the pictures loaded ahead, by file; kept here so the browser does not drop them */
 let game = null;
 
 const currentSpecies = () => game.questions[game.index];
+const currentOptions = () => game.options[game.index];
 
 /* the storage key of the best score; the picture mode keeps the key of the time before the other modes */
 function bestScoreKey() {
@@ -387,7 +389,8 @@ function startGame(regionId) {
   const pool = speciesPool(regionId);
   const mode = currentMode();
   const questions = shuffle(pool).slice(0, Math.min(ROUNDS, pool.length));
-  game = { pool, questions, index: 0, score: 0, streak: 0, correct: 0, missed: [], answered: false, mode };
+  game = { pool, questions, index: 0, score: 0, streak: 0, correct: 0, missed: [], answered: false, mode, preloaded: new Map() };
+  game.options = questions.map(answerOptions);
   byId('regSub').textContent = `${regionName(regionId)} · ${uiText('mode_' + mode)}`;
   byId('stage').classList.toggle('cards', mode !== 'pic');
   showView('gameView');
@@ -438,20 +441,39 @@ function updateScoreboard() {
   byId('kTxt').textContent = game.streak;
 }
 
+/* How many questions ahead the pictures are loaded: enough for a fast player, without using mobile data
+   for a whole game that may be left unfinished (the Latin and sound modes show four pictures a question). */
+const PRELOAD_QUESTIONS = 3;
+
+/* loads the pictures of the next questions in the background, after those of the current one */
+function preloadPictures() {
+  const next = game.index + 1;
+  const end = next + PRELOAD_QUESTIONS;
+  const species = game.mode === 'pic' ? game.questions.slice(next, end) : game.options.slice(next, end).flat();
+  species
+    .filter(sp => sp.photo && !game.preloaded.has(sp.photo.file))
+    .forEach(sp => {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = sp.photo.file;
+      game.preloaded.set(sp.photo.file, image);
+    });
+}
+
 function showQuestion() {
   stopRecording();
   const sp = currentSpecies();
   byId('qTxt').textContent = uiText(questionKey(sp));
   game.answered = false;
   game.tries = 0;
-  game.options = answerOptions(sp);
   byId('rTxt').textContent = `${game.index + 1}/${game.questions.length}`;
   updateScoreboard();
   byId('progI').style.width = (game.index / game.questions.length * 100) + '%';
   byId('stage').classList.remove('answered');
-  byId('stage').innerHTML = clueHtml(sp) + game.options.map(optionHtml).join('');
+  byId('stage').innerHTML = clueHtml(sp) + currentOptions().map(optionHtml).join('');
   byId('fb').hidden = true;
   byId('hint').textContent = '';
+  preloadPictures();
   /* the sound mode plays the sound on its own, if the question is still open when the view has settled */
   if (game.mode === 'sound' && soundOn) {
     setTimeout(() => {
@@ -570,7 +592,7 @@ function wrongAnswer(button, sp) {
     game.missed.push(sp);
   }
   byId('kTxt').textContent = game.streak;
-  const optionsLeft = game.options.length - game.tries;
+  const optionsLeft = currentOptions().length - game.tries;
   byId('hint').textContent = optionsLeft > 1 ? uiText('tryAgain') : uiText('oneLeft');
 }
 
@@ -626,7 +648,7 @@ function answer(i) {
     return;
   const sp = currentSpecies();
   game.tries++;
-  if (game.options[i] === sp)
+  if (currentOptions()[i] === sp)
     rightAnswer(sp);
   else
     wrongAnswer(button, sp);
