@@ -10518,6 +10518,7 @@ const INSECTS = [
     latin: 'Amphipyra pyramidea',
     kind: 'butterfly',
     name: { fi: 'Hohtopensasyökkönen', sv: 'Pyramidbuskfly', en: 'Copper underwing' },
+    unverified: ['sv'],
     fact: {
       fi: 'Iso ruskea yökkönen, jonka takasiivet ovat kuparinpunaiset.',
       sv: 'Ett stort brunt nattfly med kopparröda bakvingar.',
@@ -12559,6 +12560,7 @@ const INSECTS = [
     id: 'black-and-red-bug',
     latin: 'Lygaeus equestris',
     name: { fi: 'Ritarilude', sv: 'Riddarskinnbagge', en: 'Black-and-red bug' },
+    unverified: ['en'],
     fact: {
       fi: 'Punamusta lude, jonka siipien mustassa kalvossa on valkoinen täplä. Elää käärmeenpistoyrtillä.',
       sv: 'En röd och svart skinnbagge med vit fläck på vingens svarta hinna. Lever på tulkört.',
