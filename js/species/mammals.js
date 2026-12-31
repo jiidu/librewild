@@ -4080,4 +4080,207 @@ const MAMMALS = [
       source: 'File:Fur seals at south georgia.jpg',
     },
   },
+  {
+    id: 'soprano-pipistrelle',
+    latin: 'Pipistrellus pygmaeus',
+    name: { fi: 'Kääpiölepakko', sv: 'Dvärgfladdermus', en: 'Soprano pipistrelle' },
+    fact: {
+      fi: 'Yksi Euroopan pienimmistä lepakoista. Kaikuluotaa korkeammalla äänellä kuin vaivaislepakko.',
+      sv: 'En av Europas minsta fladdermöss. Ekolodar med högre ljud än sin nära släkting pipistrellen.',
+      en: 'One of Europe\'s smallest bats. It echolocates at a higher pitch than the common pipistrelle.',
+    },
+    photo: {
+      file: 'images/soprano-pipistrelle.webp',
+      credit: 'Magne Flåten, CC BY-SA 3.0',
+      source: 'File:Pipistrellus pygmaeus.jpg',
+    },
+  },
+  {
+    id: 'yellow-bellied-marmot',
+    latin: 'Marmota flaviventris',
+    kind: 'rodent',
+    name: { fi: 'Keltavatsamurmeli', sv: 'Gulbukigt murmeldjur', en: 'Yellow-bellied marmot' },
+    fact: {
+      fi: 'Tukeva vuoristojyrsijä, jolla on kellertävä vatsa ja vaalea laikku silmien välissä. Viheltää vaaran uhatessa.',
+      sv: 'En kraftig bergsgnagare med gulaktig buk och ljus fläck mellan ögonen. Visslar vid fara.',
+      en: 'A stout mountain rodent with a yellowish belly and a pale patch between its eyes. It whistles when alarmed.',
+    },
+    photo: {
+      file: 'images/yellow-bellied-marmot.webp',
+      credit: 'Diliff, CC BY-SA 3.0',
+      source: 'File:Marmota flaviventris (Yellow Bellied Marmot), Yosemite NP - Diliff.jpg',
+    },
+  },
+  {
+    id: 'southern-right-whale',
+    latin: 'Eubalaena australis',
+    kind: 'sea-mammal',
+    name: { fi: 'Etelänmustavalas', sv: 'Sydkapare', en: 'Southern right whale' },
+    fact: {
+      fi: 'Iso musta valas, jolla ei ole selkäevää. Päässä on vaaleita känsämäisiä kasvamia.',
+      sv: 'En stor svart val utan ryggfena. På huvudet finns ljusa, förhårdnade hudvalkar.',
+      en: 'A large black whale with no dorsal fin. It has pale, rough patches of skin on its head.',
+    },
+    photo: {
+      file: 'images/southern-right-whale.webp',
+      credit: 'Michaël CATANZARITI, public domain',
+      source: 'File:Southern right whale6.jpg',
+    },
+  },
+  {
+    id: 'brush-rabbit',
+    latin: 'Sylvilagus bachmani',
+    name: { fi: 'Pensaskaniini', sv: 'Buskkanin', en: 'Brush rabbit' },
+    fact: {
+      fi: 'Pieni ruskea kaniini, jolla on lyhyet jalat ja pieni häntä. Pysyttelee tiheiden pensaiden lähellä.',
+      sv: 'En liten brun kanin med korta ben och liten svans. Håller sig nära täta buskar.',
+      en: 'A small brown rabbit with short legs and a small tail. It stays close to dense brush.',
+    },
+    photo: {
+      file: 'images/brush-rabbit.webp',
+      credit: 'Cricket Raspet, CC BY 4.0',
+      source: 'File:Sylvilagus bachmani 446422261.jpg',
+    },
+  },
+  {
+    id: 'northern-red-backed-vole',
+    latin: 'Myodes rutilus',
+    kind: 'rodent',
+    name: { fi: 'Punamyyrä', sv: 'Rödsork', en: 'Northern red-backed vole' },
+    fact: {
+      fi: 'Kirkkaan punaruskea pohjoinen myyrä, jolla on lyhyt, tiheäkarvainen häntä.',
+      sv: 'En klart rödbrun nordlig sork med kort, tätt behårad svans.',
+      en: 'A bright reddish northern vole with a short, thickly furred tail.',
+    },
+    photo: {
+      file: 'images/northern-red-backed-vole.webp',
+      credit: 'Julien Renoult, CC BY 4.0',
+      source: 'File:Myodes rutilus 129175593.jpg',
+    },
+  },
+  {
+    id: 'pond-bat',
+    latin: 'Myotis dasycneme',
+    name: { fi: 'Lampisiippa', sv: 'Dammfladdermus', en: 'Pond bat' },
+    fact: {
+      fi: 'Vesien yllä saalistava lepakko, jolla on suuret jalat. Sieppaa hyönteisiä veden pinnalta.',
+      sv: 'En fladdermus med stora fötter som jagar över vatten och fångar insekter vid ytan.',
+      en: 'A bat with large feet that hunts over water and snatches insects from the surface.',
+    },
+    photo: {
+      file: 'images/pond-bat.webp',
+      credit: 'Gilles San Martin from Namur, Belgium, CC BY-SA 2.0',
+      source: 'File:Myotis dasycneme.jpg',
+    },
+  },
+  {
+    id: 'short-finned-pilot-whale',
+    latin: 'Globicephala macrorhynchus',
+    kind: 'sea-mammal',
+    name: { fi: 'Lyhyteväpallopää', sv: 'Kortfenad grindval', en: 'Short-finned pilot whale' },
+    fact: {
+      fi: 'Tumma pyöreäpäinen valas, jolla on matala, leveätyvinen selkäevä. Elää lauhkeissa ja lämpimissä merissä.',
+      sv: 'En mörk, rundhuvad val med låg ryggfena med bred bas. Lever i tempererade och varma hav.',
+      en: 'A dark, round-headed whale with a low, broad-based dorsal fin. It lives in temperate and warm seas.',
+    },
+    photo: {
+      file: 'images/short-finned-pilot-whale.webp',
+      credit: 'Curimedia / P H O T O G R A P H Y, CC BY 2.0',
+      source: 'File:Short-finned Pilot Whale (8793172995).jpg',
+    },
+  },
+  {
+    id: 'banteng',
+    latin: 'Bos javanicus',
+    kind: 'hoofed',
+    name: { fi: 'Bantengi', sv: 'Banteng', en: 'Banteng' },
+    fact: {
+      fi: 'Villinauta, jolla on valkoiset "sukat" ja valkoinen takapuoli. Villiintynyt Pohjois-Australiassa.',
+      sv: 'Ett vildnöt med vita "strumpor" och vit bakdel. Förvildat i norra Australien.',
+      en: 'A wild ox with white "stockings" and a white rump. It lives wild in northern Australia.',
+    },
+    photo: {
+      file: 'images/banteng.webp',
+      credit: 'Buyung Sukananda, CC BY-SA 4.0',
+      source: 'File:Alas Purwo banteng close up.jpg',
+    },
+  },
+  {
+    id: 'kowari',
+    latin: 'Dasyuroides byrnei',
+    kind: 'marsupial',
+    name: { fi: 'Byrnesinpussihiiri', sv: 'Byrnes pungmus', en: 'Kowari' },
+    fact: {
+      fi: 'Pieni aavikon petopussieläin, jonka hännän päässä on musta harjamainen tupsu.',
+      sv: 'Ett litet rovlevande pungdjur i öknen med svart, borstlik svanstofs.',
+      en: 'A small desert marsupial predator with a black, brush-like tip on its tail.',
+    },
+    photo: {
+      file: 'images/kowari.webp',
+      credit: 'Elias Neideck, CC BY-SA 3.0',
+      source: 'File:Dasycercus byrnei.JPG',
+    },
+  },
+  {
+    id: 'beech-marten',
+    latin: 'Martes foina',
+    kind: 'mustelid',
+    name: { fi: 'Kivinäätä', sv: 'Stenmård', en: 'Beech marten' },
+    fact: {
+      fi: 'Näädän sukulainen, jonka valkoinen kurkkulaikku haarautuu etujaloille. Viihtyy rakennuksissa.',
+      sv: 'En släkting till skogsmården vars vita strupfläck delar sig ner mot frambenen. Trivs i byggnader.',
+      en: 'A relative of the pine marten whose white throat patch forks onto its front legs. It often lives in buildings.',
+    },
+    photo: {
+      file: 'images/beech-marten.webp',
+      credit: 'Лариса Артемьева, CC0',
+      source: 'File:Martes foina 398534794.jpg',
+    },
+  },
+  {
+    id: 'greater-mouse-eared-bat',
+    latin: 'Myotis myotis',
+    name: { fi: 'Jättiläissiippa', sv: 'Större musöra', en: 'Greater mouse-eared bat' },
+    fact: {
+      fi: 'Euroopan suurimpia lepakoita. Isokorvainen laji, joka poimii kovakuoriaisia maasta.',
+      sv: 'En av Europas största fladdermöss. Den har stora öron och plockar skalbaggar från marken.',
+      en: 'One of Europe\'s largest bats. It has large ears and picks beetles off the ground.',
+    },
+    photo: {
+      file: 'images/greater-mouse-eared-bat.webp',
+      credit: 'Ryzhkov Sergey, CC BY-SA 4.0',
+      source: 'File:Нічниця велика у Мартинівській печері.jpg',
+    },
+  },
+  {
+    id: 'collared-pika',
+    latin: 'Ochotona collaris',
+    name: { fi: 'Alaskanpiiskujänis', sv: 'Alaskapiphare', en: 'Collared pika' },
+    fact: {
+      fi: 'Alaskan kivikoiden pyöreäkorvainen jäniseläin, jolla on harmaa laikku niskassa ja hartioilla.',
+      sv: 'Ett rundörat hardjur i Alaskas stenrösen med grå fläck på nacke och skuldror.',
+      en: 'A round-eared relative of rabbits from Alaska\'s rock slopes, with a grey patch on its nape and shoulders.',
+    },
+    photo: {
+      file: 'images/collared-pika.webp',
+      credit: 'P Holroyd, CC BY 4.0',
+      source: 'File:Ochotona collaris 48501653.jpg',
+    },
+  },
+  {
+    id: 'sowerbys-beaked-whale',
+    latin: 'Mesoplodon bidens',
+    kind: 'sea-mammal',
+    name: { fi: 'Kaksihammasvalas', sv: 'Sowerbys näbbval', en: 'Sowerby\'s beaked whale' },
+    fact: {
+      fi: 'Hoikka nokkavalas, jolla on pitkä kapea kuono. Koiraalla on hammas kummallakin puolella alaleukaa.',
+      sv: 'En slank näbbval med lång smal nos. Hanen har en tand på var sida av underkäken.',
+      en: 'A slender beaked whale with a long narrow snout. The male has one tooth on each side of its lower jaw.',
+    },
+    photo: {
+      file: 'images/sowerbys-beaked-whale.webp',
+      credit: 'Pj.vanderlinde, CC BY-SA 3.0',
+      source: 'File:Sowerby\'s beaked whale.jpg',
+    },
+  },
 ];

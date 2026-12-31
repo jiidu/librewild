@@ -4438,4 +4438,186 @@ const FISH = [
       source: 'File:Acipenser ruthenus Prague Vltava 1.jpg',
     },
   },
+  {
+    id: 'norway-redfish',
+    latin: 'Sebastes viviparus',
+    name: { fi: 'Pikkupunasimppu', sv: 'Mindre kungsfisk', en: 'Norway redfish' },
+    fact: {
+      fi: 'Punasimpuista pienimpiä. Punertava piikkieväinen kala, joka elää kallioisilla pohjilla.',
+      sv: 'En av de mindre kungsfiskarna. En rödaktig fisk med taggiga fenor som lever på klippiga bottnar.',
+      en: 'One of the smaller redfish. A reddish fish with spiny fins that lives on rocky bottoms.',
+    },
+    photo: {
+      file: 'images/norway-redfish.webp',
+      credit: 'bernardpicton, CC BY 4.0',
+      source: 'File:Sebastes viviparus Norway.jpg',
+    },
+  },
+  {
+    id: 'horn-shark',
+    latin: 'Heterodontus francisci',
+    kind: 'shark',
+    name: { fi: 'Sarvihai', sv: 'Hornhaj', en: 'Horn shark' },
+    fact: {
+      fi: 'Pieni ruskeatäpläinen hai, jolla on harjanteet silmien yllä ja piikki kummankin selkäevän edessä.',
+      sv: 'En liten haj med mörka fläckar, åsar ovanför ögonen och en tagg framför varje ryggfena.',
+      en: 'A small dark-spotted shark with ridges above its eyes and a spine in front of each dorsal fin.',
+    },
+    photo: {
+      file: 'images/horn-shark.webp',
+      credit: 'Cliff from Arlington, Virginia, USA, CC BY 2.0',
+      source: 'File:Horn Shark (Heterodontus francisci) (3148926237).jpg',
+    },
+  },
+  {
+    id: 'brown-bullhead',
+    latin: 'Ameiurus nebulosus',
+    name: { fi: 'Piikkimonni', sv: 'Dvärgmal', en: 'Brown bullhead' },
+    fact: {
+      fi: 'Suomuton ruskea monni, jolla on kahdeksan viiksisäiettä. Tuotu Eurooppaan Pohjois-Amerikasta.',
+      sv: 'En brun mal utan fjäll och med åtta skäggtömmar. Införd till Europa från Nordamerika.',
+      en: 'A scaleless brown catfish with eight whisker-like barbels. Introduced to Europe from North America.',
+    },
+    photo: {
+      file: 'images/brown-bullhead.webp',
+      credit: 'Dan MacNeal, CC BY 4.0',
+      source: 'File:Ameiurus nebulosus 409761603.jpg',
+    },
+  },
+  {
+    id: 'sand-goby',
+    latin: 'Pomatoschistus minutus',
+    name: { fi: 'Hietatokko', sv: 'Sandstubb', en: 'Sand goby' },
+    fact: {
+      fi: 'Pieni hiekanvärinen kala, joka lepää pohjalla. Koiras vartioi mätiä simpukankuoren alla.',
+      sv: 'En liten sandfärgad fisk som vilar på botten. Hanen vaktar rommen under ett musselskal.',
+      en: 'A small sand-coloured fish that rests on the bottom. The male guards the eggs under a mussel shell.',
+    },
+    photo: {
+      file: 'images/sand-goby.webp',
+      credit: 'Klaus Kevin Kristensen, CC BY 4.0',
+      source: 'File:Pomatoschistus minutus 102668861.jpg',
+    },
+  },
+  {
+    id: 'blackmouth-catshark',
+    latin: 'Galeus melastomus',
+    kind: 'shark',
+    name: { fi: 'Rengashai', sv: 'Hågäl', en: 'Blackmouth catshark' },
+    fact: {
+      fi: 'Hoikka hai, jonka suu on sisältä musta ja kyljissä on tummia, vaaleareunaisia laikkuja.',
+      sv: 'En slank haj som är svart inuti munnen och har mörka fläckar med ljus kant på sidorna.',
+      en: 'A slender shark with a black mouth lining and dark, pale-edged blotches along its sides.',
+    },
+    photo: {
+      file: 'images/blackmouth-catshark.webp',
+      credit: 'Viktor V. Grøtan, CC BY 4.0',
+      source: 'File:Galeus melastomus 100578518.jpg',
+    },
+  },
+  {
+    id: 'sargassumfish',
+    latin: 'Histrio histrio',
+    name: { fi: 'Sargassonkrotti', sv: 'Sargassotångulk', en: 'Sargassumfish' },
+    fact: {
+      fi: 'Liuskainen krottikala, joka on naamioitunut kelluvan sargassolevän näköiseksi.',
+      sv: 'En flikig marulksläkting som är kamouflerad som flytande sargassotång.',
+      en: 'A frogfish covered in flaps of skin, disguised as floating sargassum seaweed.',
+    },
+    photo: {
+      file: 'images/sargassumfish.webp',
+      credit: 'Totti, CC BY-SA 4.0',
+      source: 'File:Histrio histrio Shimoda.jpg',
+    },
+  },
+  {
+    id: 'blackbelly-rosefish',
+    latin: 'Helicolenus dactylopterus',
+    name: { fi: 'Sinisuusimppu', sv: 'Blåkäft', en: 'Blackbelly rosefish' },
+    fact: {
+      fi: 'Punertava piikikäs syvänveden kala, jonka suu on sisältä sinimusta.',
+      sv: 'En rödaktig, taggig djupvattensfisk som är blåsvart inuti munnen.',
+      en: 'A reddish, spiny deep-water fish with a blue-black mouth lining.',
+    },
+    photo: {
+      file: 'images/blackbelly-rosefish.webp',
+      credit: 'NasserHalaweh, CC BY-SA 4.0',
+      source: 'File:Sebastidae Helicolenus dactylopterus 1.jpg',
+    },
+  },
+  {
+    id: 'brill',
+    latin: 'Scophthalmus rhombus',
+    name: { fi: 'Silokampela', sv: 'Slätvar', en: 'Brill' },
+    fact: {
+      fi: 'Sileänahkainen soikea kampela, jonka silmät ovat vasemmalla puolella. Piikkikampelan sukulainen.',
+      sv: 'En slät, oval plattfisk med ögonen på vänster sida. Släkt med piggvaren.',
+      en: 'A smooth, oval flatfish with its eyes on the left side. A relative of the turbot.',
+    },
+    photo: {
+      file: 'images/brill.webp',
+      credit: 'Holger Krisp, CC BY 4.0',
+      source: 'File:Glattbutt Scophthalmus rhombus 1.jpg',
+    },
+  },
+  {
+    id: 'crystal-goby',
+    latin: 'Crystallogobius linearis',
+    name: { fi: 'Lasitokko', sv: 'Glasbult', en: 'Crystal goby' },
+    fact: {
+      fi: 'Pieni, lähes täysin läpinäkyvä tokko, joka elää parvissa syvähkössä vedessä.',
+      sv: 'En liten, nästan helt genomskinlig smörbult som lever i stim på ganska djupt vatten.',
+      en: 'A small, almost completely transparent goby that lives in shoals in fairly deep water.',
+    },
+    photo: {
+      file: 'images/crystal-goby.webp',
+      credit: 'Julien Renoult, CC BY 4.0',
+      source: 'File:Crystallogobius linearis - Julien Renoult - 598844418.jpeg',
+    },
+  },
+  {
+    id: 'three-bearded-rockling',
+    latin: 'Gaidropsarus vulgaris',
+    name: { fi: 'Kolmiviiksimade', sv: 'Tretömmad skärlånga', en: 'Three-bearded rockling' },
+    fact: {
+      fi: 'Pitkänomainen kala, jolla on kolme viiksisäiettä ja punaruskeassa ruumiissa tummia laikkuja.',
+      sv: 'En långsträckt fisk med tre skäggtömmar och mörka fläckar på rödbrun kropp.',
+      en: 'A long fish with three barbels and dark blotches on its reddish-brown body.',
+    },
+    photo: {
+      file: 'images/three-bearded-rockling.webp',
+      credit: 'jujurenoult, CC BY 4.0',
+      source: 'File:Gaidropsarus vulgaris photo.jpg',
+    },
+  },
+  {
+    id: 'leopard-spotted-goby',
+    latin: 'Thorogobius ephippiatus',
+    name: { fi: 'Pantteritokko', sv: 'Leopardfläckig smörbult', en: 'Leopard-spotted goby' },
+    fact: {
+      fi: 'Kallionkoloissa elävä tokko, jonka vaaleassa ruumiissa on tummia leopardintäpliä.',
+      sv: 'En smörbult i klippskrevor med mörka leopardfläckar på ljus kropp.',
+      en: 'A goby of rock crevices with dark leopard spots on its pale body.',
+    },
+    photo: {
+      file: 'images/leopard-spotted-goby.webp',
+      credit: 'Julien Renoult, CC BY 4.0',
+      source: 'File:Thorogobius ephippiatus Canary.jpg',
+    },
+  },
+  {
+    id: 'skipjack-tuna',
+    latin: 'Katsuwonus pelamis',
+    name: { fi: 'Boniitti', sv: 'Bonit', en: 'Skipjack tuna' },
+    fact: {
+      fi: 'Nopea parvikala, jonka hopeisessa vatsassa on tummia pitkittäisraitoja.',
+      sv: 'En snabb stimfisk med mörka längsgående ränder på den silvriga buken.',
+      en: 'A fast shoaling fish with dark stripes running along its silvery belly.',
+    },
+    photo: {
+      file: 'images/skipjack-tuna.webp',
+      credit: 'タウナギ, CC0',
+      source: 'File:Katsuwonus pelamis Kagoshima.jpg',
+    },
+  },
 ];

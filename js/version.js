@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.21.0';
-const VERSION_DATE = '26.12.2026';
+const VERSION = '1.22.0';
+const VERSION_DATE = '31.12.2026';
 
 const CHANGES = [
+  [
+    '1.22.0',
+    '1000 uutta lajia, nyt 4683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 4759): 279 lintua, 13 nisäkästä, 12 kalaa, 224 hyönteistä ja 472 kasvia, sientä ja jäkälää Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kapustahaikara, keisarikotka, kivinäätä, etelänmustavalas, sarvihai, muurainhopeatäplä, keltaritariyökkönen, pikkuturkkilo, toukokämmekkä, ruskolilja, käpyorakas ja koreatorvijäkälä. Seuraavien kierrosten kuvat ladataan etukäteen, ja lajiselain avautuu nopeammin',
+    '1000 nya arter, nu 4683 vilda arter (4759 med husdjur och hundraser): 279 fåglar, 13 däggdjur, 12 fiskar, 224 insekter och 472 växter, svampar och lavar från Finland, Sverige, Norge, USA och Australien. Bland dem finns skedstork, kejsarörn, stenmård, sydkapare, hornhaj, Frejas pärlemorfjäril, gulbandat ordensfly, svartklubbad dödgrävare, majnycklar, brandlilja, örtaggsvamp och blombägarlav. Bilderna till de följande rundorna laddas i förväg, och artlistan öppnas snabbare',
+    '1000 new species, now 4683 wild species (4759 with domestic animals and dog breeds): 279 birds, 13 mammals, 12 fish, 224 insects and 472 plants, fungi and lichens from Finland, Sweden, Norway, the United States and Australia. They include the Eurasian spoonbill, eastern imperial eagle, beech marten, southern right whale, horn shark, Freija fritillary, yellow-banded underwing, lesser vespillo burying beetle, broad-leaved marsh orchid, orange lily, earpick fungus and toy soldiers lichen. The pictures of the next rounds are loaded in advance, and the species browser opens faster',
+  ],
   [
     '1.21.0',
     '1500 uutta lajia, nyt 3683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 3759): 416 lintua, 26 nisäkästä, 12 matelijaa ja sammakkoeläintä, 69 kalaa, 234 hyönteistä ja 743 kasvia ja sientä Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kuningaspingviini, flamingo, sinijalkasuula, merileopardi, reesusmakaki, tokeegekko, euroopansampi, noppaperhonen, tunturipunatäplä, kielikämmekkä, aarnisammal ja lehtomyrkkyseitikki',
