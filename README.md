@@ -1,6 +1,6 @@
 # LibreWild
 
-LibreWild is a free, open source browser game for learning nature, made by JP Hakoluoto. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
+LibreWild is a free, open source browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
 
 ![A question in the picture mode: a photo of a plant and four species to choose from](docs/screenshot.webp)
 
@@ -151,7 +151,7 @@ Respect, protect and help nature in every way you can.
 
 ## Licence
 
-Copyright (C) 2026 JP Hakoluoto
+Copyright (C) 2026 [JP Hakoluoto](https://github.com/jiidu)
 
 This program is free software. You can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or (at your option) any later version. See [LICENSE](LICENSE).
 
