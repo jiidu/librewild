@@ -27,11 +27,17 @@ You can write in English, Finnish or Swedish.
    ```sh
    python tools/lang_pages.py
    ```
-4. Run the tests (Node.js 24 or newer, nothing to install). They find a missing translation, photo or credit, and play the quiz through in every region:
+4. If you changed the species or the countries, run `node tools/build_data.js`.
+5. Run the tests (Node.js 24 or newer, nothing to install). They find a missing translation, photo or credit, and play the quiz through in every region:
    ```sh
    npm test
    ```
-5. Open a pull request into `dev`. Changes reach `main` only through a pull request from `dev`.
+6. Check the code for mistakes, such as misspelt names and unused code (`npm ci` installs ESLint the first time):
+   ```sh
+   npm ci
+   npm run lint
+   ```
+7. Open a pull request into `dev`. Changes reach `main` only through a pull request from `dev`.
 
 ## Rules
 

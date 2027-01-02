@@ -4,6 +4,12 @@
   "description": "LibreWild - open source nature quiz for the browser",
   "license": "GPL-3.0-or-later",
   "scripts": {
+    "lint": "eslint .",
     "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }

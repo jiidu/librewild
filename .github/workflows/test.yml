@@ -18,6 +18,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
       - run: npm test
       # the files that the game loads are generated from the species and committed
       - run: node tools/build_data.js --check
