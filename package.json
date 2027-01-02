@@ -1,0 +1,9 @@
+{
+  "name": "librewild",
+  "private": true,
+  "description": "LibreWild - open source nature quiz for the browser",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}
