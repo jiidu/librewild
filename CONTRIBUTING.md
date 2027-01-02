@@ -27,7 +27,11 @@ You can write in English, Finnish or Swedish.
    ```sh
    python tools/lang_pages.py
    ```
-4. Open a pull request into `dev`. Changes reach `main` only through a pull request from `dev`.
+4. Run the tests (Node.js 24 or newer, nothing to install). They find a missing translation, photo or credit, and play the quiz through in every region:
+   ```sh
+   npm test
+   ```
+5. Open a pull request into `dev`. Changes reach `main` only through a pull request from `dev`.
 
 ## Rules
 
