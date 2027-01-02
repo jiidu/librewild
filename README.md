@@ -1,5 +1,10 @@
 # LibreWild
 
+[![Tests](https://github.com/jiidu/librewild/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jiidu/librewild/actions/workflows/test.yml)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-2f8f5b.svg)](LICENSE)
+[![Free: no ads, no accounts](https://img.shields.io/badge/free-no%20ads%2C%20no%20accounts-2f8f5b.svg)](https://librewild.org)
+[![Languages: Finnish, Swedish, English](https://img.shields.io/badge/languages-fi%20%7C%20sv%20%7C%20en-2f8f5b.svg)](https://librewild.org)
+
 LibreWild is a free, open source browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
 
 ![A question in the picture mode: a photo of a plant and four species to choose from](docs/screenshot.webp)
