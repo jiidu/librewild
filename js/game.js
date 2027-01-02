@@ -1,7 +1,8 @@
 /* Views, game logic and events. Loaded last by index.html, after everything it uses. */
-/* Uses: hasSound, stopRecording, playSpecies, playCorrectFx, playWrongFx, playFanfare, SPEAKER_ICON, soundButton, soundOn, setSoundOn (audio.js);
+/* Uses: showNotice, stopRecording, playSpecies, playCorrectFx, playWrongFx, playFanfare, SPEAKER_ICON, soundButton, soundOn, setSoundOn (audio.js);
    svg (draw.js); uiText, speciesName, secondaryName, speciesFact, I18N (i18n.js);
-   flag, GLOBE_ICON, REGIONS, ALL_SPECIES, WILD_SPECIES, LANGS (regions.js);
+   MODES, MODE_FILTER, hasSound (modes.js); flag, GLOBE_ICON, REGIONS, LANGS (regions.js);
+   SPECIES_INDEX (data/index.js); loadedSpecies, loadSpecies, regionSpecies (species-store.js);
    byId, escapeHtml, shuffle, store, settings, saveSettings, PAGE_LANG, languagePageUrl (state.js); VERSION, VERSION_DATE, CHANGES (version.js) */
 
 /* ---------- Species pictures and names ---------- */
@@ -43,24 +44,30 @@ const MIN_POOL = 4;
 const findRegion = id => REGIONS.find(region => region.id === id) || REGIONS[0];
 const regionName = id => id === 'all' ? uiText('all') : findRegion(id).name[settings.lang];
 
-/* Game modes: pic = by picture, latin = by scientific name, sound = by sound. The Latin and sound modes use animals only;
-   dog breeds are all one species, so they have no Latin question. */
-const MODES = ['pic', 'latin', 'sound'];
-const isAnimal = sp => sp.group !== 'plant';
-
-/* which species each mode can ask */
-const MODE_FILTER = {
-  pic: () => true,
-  latin: sp => isAnimal(sp) && sp.group !== 'dog',
-  sound: sp => isAnimal(sp) && hasSound(sp),
-};
-
 const currentMode = () => MODES.includes(settings.mode) ? settings.mode : 'pic';
 
-/* the species a game in the region and mode is played with */
-function speciesPool(regionId, mode = currentMode()) {
-  const species = regionId === 'all' ? WILD_SPECIES : findRegion(regionId).species;
-  return species.filter(MODE_FILTER[mode]);
+/* the species a game in the region and mode is played with; the region's species must be loaded */
+const speciesPool = (regionId, mode = currentMode()) => regionSpecies(regionId).filter(MODE_FILTER[mode]);
+
+/* how many species the region has in the mode, also before they are loaded */
+const speciesCount = (regionId, mode) => SPECIES_INDEX.regions[regionId].counts[mode];
+
+/* Loads the species of the regions after a button is pressed, and returns whether it succeeded.
+   The button shows that it is working, and a notice tells if the species did not load. */
+async function loadAfterPress(button, ...regionIds) {
+  button.setAttribute('aria-busy', 'true');
+  try {
+    await loadSpecies(...regionIds);
+    return true;
+  }
+  catch (error) {
+    console.error(error);
+    showNotice('loadFailed');
+    return false;
+  }
+  finally {
+    button.removeAttribute('aria-busy');
+  }
 }
 
 /* the species count of a country, or the animal count for domestic animals (species and dog breeds together) */
@@ -158,27 +165,49 @@ function chooseLanguage(lang) {
 
 /* ---------- The country view, the about section and the species browser ---------- */
 
-/* One list per kind of media (sound, photo): species name, author and licence, link to the Commons page. */
+/* everything in the game, for the species browser and the credits */
+const ALL_REGIONS = ['all', 'domestic'];
+const allSpecies = () => ALL_REGIONS.flatMap(regionSpecies);
+
+/* One closed list per kind of media (sound, photo). It is filled when it is opened (fillCredits). */
 function creditList(media, titleKey, noteKey) {
-  const species = ALL_SPECIES.filter(sp => sp[media]);
-  if (!species.length)
-    return '';
-  const items = species.map(sp => {
-    const commonsPage = 'https://commons.wikimedia.org/wiki/' + encodeURI(sp[media].source.replace(/ /g, '_'));
-    return `<li><b>${escapeHtml(speciesName(sp))}</b>: ${escapeHtml(sp[media].credit)} · `
-      + `<a href="${commonsPage}" target="_blank" rel="noopener">${uiText('source')}</a></li>`;
-  });
-  return `<details><summary>${uiText(titleKey)} (${species.length})</summary><p>${uiText(noteKey)}</p><ul>${items.join('')}</ul></details>`;
+  return `<details data-credits="${media}"><summary>${uiText(titleKey)} (${SPECIES_INDEX.media[media]})</summary>`
+    + `<p>${uiText(noteKey)}</p><ul></ul></details>`;
 }
 
 function credits() {
   return creditList('sound', 'credits', 'creditsNote') + creditList('photo', 'photoCredits', 'photoCreditsNote');
 }
 
+/* species name, author and licence, link to the Commons page */
+function creditItem(sp, { source, credit }) {
+  const commonsPage = 'https://commons.wikimedia.org/wiki/' + encodeURI(source.replace(/ /g, '_'));
+  return `<li><b>${escapeHtml(speciesName(sp))}</b>: ${escapeHtml(credit)} · `
+    + `<a href="${commonsPage}" target="_blank" rel="noopener">${uiText('source')}</a></li>`;
+}
+
+async function fillCredits(details) {
+  const list = details.querySelector('ul');
+  if (list.children.length)
+    return;
+  if (!await loadAfterPress(details, ...ALL_REGIONS)) {
+    details.open = false;
+    return;
+  }
+  const { credits: media } = details.dataset;
+  list.innerHTML = allSpecies().filter(sp => sp[media]).map(sp => creditItem(sp, sp[media])).join('');
+}
+
+/* toggle events do not bubble, so listen in the capture phase */
+document.addEventListener('toggle', event => {
+  if (event.target.open && event.target.dataset.credits)
+    fillCredits(event.target);
+}, true);
+
 /* The start of a species card: picture, sound button and names.
    It leaves the text box and the card open, so the caller can add more and closes them with '</div></div>'. */
 function speciesCardStart(sp) {
-  const sound = hasSound(sp) ? soundButton(ALL_SPECIES.indexOf(sp), 1) : '';
+  const sound = hasSound(sp) ? soundButton(sp.id, 1) : '';
   const names = subNames(sp, name => `<small>${escapeHtml(name)}</small>`, latin => `<small><i>${escapeHtml(latin)}</i></small>`);
   return `<div class="mcard"><div class="th">${pictureHtml(sp, `${speciesName(sp)} (${sp.latin})`)}${sound}</div>`
     + `<div class="t"><b>${escapeHtml(speciesName(sp))}</b>${names}`;
@@ -190,8 +219,8 @@ function renderBrowser() {
     .map(sp => speciesCardStart(sp) + `<small style="margin-top:6px">${escapeHtml(speciesFact(sp))}</small></div></div>`)
     .join('');
   const section = (group, titleKey) => `<h3 class="browseHead">${uiText(titleKey)}</h3>`
-    + cards(ALL_SPECIES.filter(sp => sp.group === group));
-  byId('browseGrid').innerHTML = cards(WILD_SPECIES) + section('domestic', 'domesticAnimals') + section('dog', 'dogBreeds');
+    + cards(regionSpecies('domestic').filter(sp => sp.group === group));
+  byId('browseGrid').innerHTML = cards(regionSpecies('all')) + section('domestic', 'domesticAnimals') + section('dog', 'dogBreeds');
 }
 
 /* a button of a region in the country view */
@@ -202,22 +231,9 @@ function regionButton(id, icon, name, info, disabled) {
 
 /* the counts in the about section (see `stats` in i18n.js) */
 function speciesCounts() {
-  const inGroup = group => ALL_SPECIES.filter(sp => sp.group === group).length;
-  const withSound = ALL_SPECIES.filter(hasSound).length;
-  return {
-    total: WILD_SPECIES.length,
-    bird: inGroup('bird'),
-    mammal: inGroup('mammal'),
-    herp: inGroup('herp'),
-    fish: inGroup('fish'),
-    plant: inGroup('plant'),
-    insect: inGroup('insect'),
-    domestic: inGroup('domestic'),
-    dog: inGroup('dog'),
-    withSound,
-    /* every sound is a real recording */
-    recordings: withSound,
-  };
+  const { groups, media } = SPECIES_INDEX;
+  /* every sound is a real recording */
+  return { total: speciesCount('all', 'pic'), ...groups, withSound: media.sound, recordings: media.sound };
 }
 
 /* the column of the current language in a CHANGES entry: [version, Finnish, Swedish, English] */
@@ -226,9 +242,9 @@ const CHANGE_COLUMN = { fi: 1, sv: 2, en: 3 };
 function renderCountries() {
   applyTexts();
   byId('regSub').textContent = uiText('tagline');
-  const allCountries = regionButton('all', GLOBE_ICON, uiText('all'), uiText('nSpecies')(speciesPool('all', 'pic').length));
+  const allCountries = regionButton('all', GLOBE_ICON, uiText('all'), uiText('nSpecies')(speciesCount('all', 'pic')));
   const regions = REGIONS.map(region => {
-    const info = region.soon ? uiText('soon') : countText(region.id, speciesPool(region.id, 'pic').length);
+    const info = region.soon ? uiText('soon') : countText(region.id, speciesCount(region.id, 'pic'));
     return regionButton(region.id, region.icon || flag(region.id), region.name[settings.lang], info, region.soon);
   });
   byId('countries').innerHTML = allCountries + regions.join('');
@@ -252,7 +268,7 @@ function renderModes() {
   byId('regSub').textContent = uiText('tagline');
   byId('modeSub').textContent = regionName(settings.region);
   byId('modes').innerHTML = MODES.map(mode => {
-    const count = speciesPool(settings.region, mode).length;
+    const count = speciesCount(settings.region, mode);
     return `<button class="mode" data-mode="${mode}" aria-pressed="${mode === currentMode()}"${count < MIN_POOL ? ' disabled' : ''}>`
       + `<i aria-hidden="true">${MODE_ICON[mode]}</i>`
       + `<b>${uiText('mode_' + mode)}</b>`
@@ -383,6 +399,7 @@ function bestScoreKey() {
   return mode === 'pic' ? `lv-best-${settings.region}` : `lv-best-${mode}-${settings.region}`;
 }
 
+/* the species of the region must be loaded (see chooseMode) */
 function startGame(regionId) {
   settings.region = regionId;
   saveSettings();
@@ -716,6 +733,32 @@ function showResults() {
 
 /* ---------- Clicks ---------- */
 
+/* The species start loading here, while the player chooses a mode. If that fails, chooseMode tries again and tells. */
+function chooseRegion(regionId) {
+  settings.region = regionId;
+  saveSettings();
+  loadSpecies(regionId).catch(error => console.warn(error));
+  renderModes();
+  showView('modeView');
+}
+
+async function chooseMode(mode, button) {
+  const { region } = settings;
+  settings.mode = mode;
+  saveSettings();
+  const loaded = await loadAfterPress(button, region);
+  /* the player may have gone back or chosen another mode while the species were loading */
+  if (loaded && currentView === 'modeView' && settings.region === region && settings.mode === mode)
+    startGame(region);
+}
+
+async function openBrowser(button) {
+  if (await loadAfterPress(button, ...ALL_REGIONS) && currentView === 'countryView') {
+    renderBrowser();
+    showView('browseView');
+  }
+}
+
 function toggleSound() {
   setSoundOn(!soundOn);
   store.set('lv-sfx', soundOn);
@@ -751,10 +794,7 @@ const BUTTON_ACTIONS = {
   brandBtn: openLanguages,
   againBtn: () => startGame(settings.region),
   nextBtn: nextQuestion,
-  browseBtn: () => {
-    renderBrowser();
-    showView('browseView');
-  },
+  browseBtn: openBrowser,
   homeBtn: openCountries,
   menuBtn: openCountries,
 };
@@ -765,16 +805,13 @@ document.addEventListener('click', event => {
     return;
   const data = button.dataset;
   if (data.s != null) {
-    /* a sound button: 'q' is the species of the question, a number its index in ALL_SPECIES */
-    const sp = data.s === 'q' ? currentSpecies() : ALL_SPECIES[+data.s];
+    /* a sound button: 'q' is the species of the question, otherwise it has the id of a species */
+    const sp = data.s === 'q' ? currentSpecies() : loadedSpecies.get(data.s);
     if (sp)
       playSpecies(sp, button);
   }
-  else if (data.mode) {
-    settings.mode = data.mode;
-    saveSettings();
-    startGame(settings.region);
-  }
+  else if (data.mode)
+    chooseMode(data.mode, button);
   else if (data.lang) {
     /* on a touch screen a tap only picks the language; the Play button under the intro goes on */
     if (matchMedia('(hover: none)').matches)
@@ -782,16 +819,12 @@ document.addEventListener('click', event => {
     else
       chooseLanguage(data.lang);
   }
-  else if (data.r) {
-    settings.region = data.r;
-    saveSettings();
-    renderModes();
-    showView('modeView');
-  }
+  else if (data.r)
+    chooseRegion(data.r);
   else if (data.k != null)
     answer(+data.k);
   else if (BUTTON_ACTIONS[button.id])
-    BUTTON_ACTIONS[button.id]();
+    BUTTON_ACTIONS[button.id](button);
 });
 
 /* ---------- Keyboard ---------- */

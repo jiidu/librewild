@@ -10,7 +10,7 @@ const OPTIONS = 4;
 const PERFECT_SCORE = 1700;
 
 const run = loadGame();
-const regions = [...run('LIVE_REGIONS.map(region => region.id)'), 'all'];
+const regions = [...run('Object.keys(SPECIES_INDEX.regions)')];
 const modes = [...run('MODES')];
 
 /* presses the option with the right answer (or a wrong one) of the current question */
@@ -29,10 +29,12 @@ function checkQuestion(where) {
   assert.equal(new Set(names).size, OPTIONS, `${where}: two options have the same name: ${names.join(', ')}`);
 }
 
+test.before(() => run('loadSpecies(...ALL_REGIONS)'));
+
 for (const lang of run('LANGS.map(lang => lang.id)'))
   for (const region of regions)
     for (const mode of modes) {
-      if (run(`speciesPool('${region}', '${mode}').length < MIN_POOL`))
+      if (run(`speciesCount('${region}', '${mode}') < MIN_POOL`))
         continue;
       test(`${lang}, ${region}, ${mode}: the quiz can be played to the end`, () => {
         run(`settings.lang = '${lang}'`);

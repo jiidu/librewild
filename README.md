@@ -1,5 +1,10 @@
 # LibreWild
 
+[![Tests](https://github.com/jiidu/librewild/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jiidu/librewild/actions/workflows/test.yml)
+[![License: GPLv3](https://img.shields.io/badge/license-GPLv3-2f8f5b.svg)](LICENSE)
+[![Free: no ads, no accounts](https://img.shields.io/badge/free-no%20ads%2C%20no%20accounts-2f8f5b.svg)](https://librewild.org)
+[![Languages: Finnish, Swedish, English](https://img.shields.io/badge/languages-fi%20%7C%20sv%20%7C%20en-2f8f5b.svg)](https://librewild.org)
+
 LibreWild is a free, open source browser game for learning nature. It helps you recognise the species you meet when you are out in nature: birds, mammals, fish, insects, reptiles, amphibians, plants and fungi from around the world. It also has a quiz of domestic animals. LibreWild is updated continuously, and new species are added all the time.
 
 ![A question in the picture mode: a photo of a plant and four species to choose from](docs/screenshot.webp)
@@ -120,7 +125,8 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
   }
   ```
 - A species belongs to the group of its file (`bird`, `mammal`, `herp`, `fish`, `plant`, `insect`, `domestic`, `dog`). A species can be listed in many countries, and its data is written once.
-- `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/regions.js` turns those ids into species records. The domestic animals (`js/species/domestic-animals.js` and `js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the game with an error that names the id.
+- `js/countries/` has one file per country (`finland.js`, `sweden.js`, `norway.js`, `united-states.js`, `australia.js`) that lists the ids of the country's species. `js/countries/index.js` turns those ids into species records. The domestic animals (`js/species/domestic-animals.js` and `js/species/dogs.js`) are a theme region (`theme: 1`): they have their own icon and are left out of "All countries". An unknown id stops the tool below with an error that names the id.
+- The game does not load `js/species/` and `js/countries/` but `js/data/`, which `node tools/build_data.js` generates from them. Species that live in the same regions are in the same file (`fi-se.js` has those of Finland and Sweden only), so the game loads just the species of the chosen country, and nothing twice. `js/species-store.js` loads them, and `js/data/index.js` has the counts shown before that. The generated files are committed, because the site has no build step; the tests fail if they are out of date.
 - Every UI text goes through `uiText(key)` in `js/i18n.js`. `speciesName(sp)` gives a species name and `speciesFact(sp)` gives its description in the current language.
 
 ### Adding a species
@@ -136,12 +142,14 @@ The language pages `fi/`, `sv/` and `en/` are generated from `index.html` and co
    - Prepare it with `python tools/prepare_audio.py SOURCE sounds/<id>.mp3 [START_SECONDS]`. The script cuts about 12 seconds, evens out the loudness and adds fades.
    - Fill in `sound` with the file, credit and Commons file.
    - List the recording in `CREDITS.md`.
+5. Run `node tools/build_data.js`. Do this after every change to the species.
 
 ### Adding a country
 
 1. Create `js/countries/<country>.js` with a constant that lists the ids of the country's species (like `FINLAND` in `finland.js`). Add records to `js/species/` for any species that are new.
-2. Load the new file in `index.html` before `js/regions.js`, then regenerate the language pages with `python tools/lang_pages.py`.
-3. In `js/regions.js`, add the country to `REGIONS` with `species: speciesList(…)` and a flag in `FLAGS`. A country listed with `soon: 1` shows as "coming soon".
+2. Add it to `REGION_SPECIES` in `js/countries/index.js`.
+3. In `js/regions.js`, add the country to `REGIONS` with the same id, and a flag in `FLAGS`. A country listed with `soon: 1` shows as "coming soon".
+4. Run `node tools/build_data.js`.
 
 ## Disclaimer
 

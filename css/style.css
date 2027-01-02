@@ -690,6 +690,12 @@ h3 {
   min-height: 48px;
 }
 
+/* a button whose species are loading */
+[aria-busy="true"] {
+  opacity: .6;
+  cursor: progress;
+}
+
 .sndNote {
   position: fixed;
   top: 78px;

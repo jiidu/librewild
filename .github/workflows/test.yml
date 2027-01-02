@@ -19,5 +19,7 @@ jobs:
         with:
           node-version: 24
       - run: npm test
+      # the files that the game loads are generated from the species and committed
+      - run: node tools/build_data.js --check
       # the language pages are generated from index.html and committed
       - run: python3 tools/lang_pages.py --check
