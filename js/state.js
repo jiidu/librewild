@@ -32,7 +32,7 @@ const store = {
       const value = localStorage.getItem(key);
       return value == null ? fallback : JSON.parse(value);
     }
-    catch (error) {
+    catch {
       return fallback;
     }
   },
@@ -41,7 +41,7 @@ const store = {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     }
-    catch (error) {
+    catch {
       /* the game works without saving */
     }
   },
