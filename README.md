@@ -14,7 +14,7 @@ LibreWild wants to teach people about the diversity of nature, and to help them 
 
 Play LibreWild online at **[librewild.org](https://librewild.org)** or **[librewild.com](https://librewild.com)**.
 
-More games by me: [jiidusoft](https://jiidu.github.io/games/).
+More games by me: [Jiidu's Workshop](https://jiidu.github.io/workshop/#games).
 
 You can also run it on your own server if you like. It is a single static page, so any web server will do (see [Running it](#running-it)).
 

@@ -72,7 +72,7 @@ INTRO = {
 }
 INTRO["x"] = INTRO["en"]
 # The last line of the intro: a link to the author's other games.
-MORE_GAMES_URL = "https://jiidu.github.io/games/"
+MORE_GAMES_URL = "https://jiidu.github.io/workshop/#games"
 MORE_GAMES = {
     "fi": "Lisää pelejäni",
     "sv": "Fler spel av mig",
@@ -91,9 +91,9 @@ ISTART, IEND = "<!--INTRO-->", "<!--/INTRO-->"
 # The same @id as on the author's own page, so search engines know it is the same person.
 AUTHOR = {
     "@type": "Person",
-    "@id": MORE_GAMES_URL + "#author",
+    "@id": "https://jiidu.github.io/games/#author",
     "name": "JP Hakoluoto",
-    "url": MORE_GAMES_URL,
+    "url": "https://jiidu.github.io/workshop/",
     "sameAs": ["https://github.com/jiidu"],
 }
 
