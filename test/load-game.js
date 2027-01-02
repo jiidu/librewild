@@ -4,8 +4,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { ROOT } = require('../tools/species-source.js');
 
-const ROOT = path.join(__dirname, '..');
 const readFile = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
 
 /* stands for anything in the page: every property is another stand-in, and calls do nothing */
@@ -46,8 +46,16 @@ function loadGame() {
       elements.set(id, createStandIn());
     return elements.get(id);
   };
+  const runFile = name => vm.runInContext(readFile(name), page, { filename: name });
+  /* a script added to the page runs at once, like one that loads without delay */
+  const append = script => {
+    runFile(script.src);
+    script.onload();
+  };
   const page = vm.createContext({
     document: createStandIn({
+      head: createStandIn({ append }),
+      createElement: () => createStandIn(),
       documentElement: createStandIn({ dataset: { preset: 'en' } }),
       getElementById: elementById,
       /* a button that can be pressed */
@@ -72,7 +80,7 @@ function loadGame() {
   });
   page.window = page;
   for (const [, name] of readFile('index.html').matchAll(/<script defer src="([^"]+)"/g))
-    vm.runInContext(readFile(name), page, { filename: name });
+    runFile(name);
   return code => vm.runInContext(code, page);
 }
 

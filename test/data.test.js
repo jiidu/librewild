@@ -4,10 +4,13 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, readFile, loadGame } = require('./load-game.js');
+const { ROOT, loadSpeciesSource } = require('../tools/species-source.js');
+const { readFile, loadGame } = require('./load-game.js');
 
 const run = loadGame();
-const SPECIES = run('SPECIES');
+const source = loadSpeciesSource();
+const SPECIES = source('SPECIES');
+const REGION_SPECIES = source('REGION_SPECIES');
 const REGIONS = run('REGIONS');
 const LANGUAGES = [...run('LANGS.map(lang => lang.id)')];
 const MEDIA = { photo: 'images', sound: 'sounds' };
@@ -65,11 +68,11 @@ test('every photo and recording is credited, with a free licence', () => {
 test('every species lives somewhere, and no region lists one twice', () => {
   const problems = [];
   const listed = new Set();
-  for (const region of REGIONS) {
+  for (const [region, species] of Object.entries(REGION_SPECIES)) {
     const inRegion = new Set();
-    for (const sp of region.species) {
+    for (const sp of species) {
       if (inRegion.has(sp))
-        problems.push(`${region.id}: ${sp.id} twice`);
+        problems.push(`${region}: ${sp.id} twice`);
       inRegion.add(sp);
       listed.add(sp);
     }
@@ -78,6 +81,30 @@ test('every species lives somewhere, and no region lists one twice', () => {
     if (!listed.has(sp))
       problems.push(`${sp.id}: in no region`);
   noProblems(problems);
+});
+
+test('every region that can be played has species', () => {
+  const live = REGIONS.filter(region => !region.soon).map(region => region.id);
+  assert.deepEqual([...live], Object.keys(REGION_SPECIES));
+  assert.deepEqual([...REGIONS.filter(region => region.theme).map(region => region.id)], [...source('THEME_REGIONS')]);
+});
+
+test('each region loads exactly its own species, and the counts shown before that are right', async () => {
+  const { regions, media } = run('SPECIES_INDEX');
+  for (const [region, { counts }] of Object.entries(regions)) {
+    const page = loadGame();
+    await page(`loadSpecies('${region}')`);
+    const expected = region === 'all'
+      ? SPECIES.filter(sp => !source('THEME_REGIONS').some(theme => REGION_SPECIES[theme].includes(sp)))
+      : [...REGION_SPECIES[region]];
+    const ids = list => [...list].map(sp => sp.id).sort();
+    assert.deepEqual(ids(page(`regionSpecies('${region}')`)), ids(expected), region);
+    assert.equal(page('loadedSpecies.size'), expected.length, `${region}: nothing else is loaded`);
+    for (const mode of run('MODES'))
+      assert.equal(page(`speciesPool('${region}', '${mode}').length`), counts[mode], `${region}, ${mode}`);
+  }
+  for (const kind of Object.keys(MEDIA))
+    assert.equal(media[kind], SPECIES.filter(sp => sp[kind]).length);
 });
 
 test('every region has a name in every language, and a flag or an icon', () => {

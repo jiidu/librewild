@@ -1,11 +1,8 @@
 /* Sound: playback of the real recordings of the species, and short signals for correct and wrong answers. */
 /* Uses: uiText (i18n.js); byId (state.js) */
 
-/* a species has a sound only when it has a real recording */
-const hasSound = sp => !!sp.sound;
-
 /* shows a short notice for a few seconds, e.g. when a recording cannot be played */
-function showSoundNotice(key) {
+function showNotice(key) {
   let notice = byId('sndNote');
   if (!notice) {
     notice = document.createElement('div');
@@ -64,7 +61,7 @@ function playSpecies(sp, button) {
     if (currentRecording !== audio || started)
       return;
     stopRecording();
-    showSoundNotice('sndFailed');
+    showNotice('sndFailed');
   };
   audio.addEventListener('loadedmetadata', () => lightButton(audio.duration), { once: true });
   audio.addEventListener('playing', () => {
@@ -95,7 +92,7 @@ const SPEAKER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true">'
   + '</svg>';
 
 /* A button that plays a species' sound. `target` is 'q' for the species of the current question,
-   or the species' index in ALL_SPECIES. A small button has the icon only. */
+   or the id of the species. A small button has the icon only. */
 function soundButton(target, small) {
   const label = small ? '' : uiText('listen');
   return `<button class="snd" data-s="${target}" aria-label="${uiText('sndLabel')}">${SPEAKER_ICON}${label}</button>`;

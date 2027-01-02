@@ -1,9 +1,15 @@
 /* Version number, its release date and the change log shown in the About section.
    Each change: [version, Finnish, Swedish, English]. Newest first. */
-const VERSION = '1.22.0';
-const VERSION_DATE = '31.12.2026';
+const VERSION = '1.22.1';
+const VERSION_DATE = '2.1.2027';
 
 const CHANGES = [
+  [
+    '1.22.1',
+    'Peli avautuu nopeammin hitaalla yhteydellä: se lataa vain valitun maan lajit',
+    'Spelet öppnas snabbare på en långsam anslutning: bara arterna i det valda landet laddas',
+    'The game opens faster on a slow connection: it loads only the species of the chosen country',
+  ],
   [
     '1.22.0',
     '1000 uutta lajia, nyt 4683 luonnonvaraista lajia (kotieläinten ja koirarotujen kanssa 4759): 279 lintua, 13 nisäkästä, 12 kalaa, 224 hyönteistä ja 472 kasvia, sientä ja jäkälää Suomesta, Ruotsista, Norjasta, Yhdysvalloista ja Australiasta. Mukana ovat muun muassa kapustahaikara, keisarikotka, kivinäätä, etelänmustavalas, sarvihai, muurainhopeatäplä, keltaritariyökkönen, pikkuturkkilo, toukokämmekkä, ruskolilja, käpyorakas ja koreatorvijäkälä. Seuraavien kierrosten kuvat ladataan etukäteen, ja lajiselain avautuu nopeammin',

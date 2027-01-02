@@ -11,4 +11,7 @@ CONTRIBUTING.md
 CLAUDE.md
 .claude
 test
+# the game loads js/data/, which is generated from these
+js/species
+js/countries
 package.json
