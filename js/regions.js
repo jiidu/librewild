@@ -1,6 +1,4 @@
-/* Countries, other regions (domestic animals) and languages. Add new countries here. */
-/* Uses: speciesList (species/index.js); FINLAND (countries/finland.js); SWEDEN (countries/sweden.js); NORWAY (countries/norway.js);
-   UNITED_STATES (countries/united-states.js); AUSTRALIA (countries/australia.js); DOMESTIC_ANIMALS (species/domestic-animals.js); DOGS (species/dogs.js) */
+/* Countries, other regions (domestic animals) and languages. The species of a country are listed in js/countries/. */
 
 /* the stripes and stars of the US flag */
 const US_STRIPES = [0, 2, 4, 6, 8, 10, 12]
@@ -75,28 +73,19 @@ const GLOBE_ICON = '<svg viewBox="0 0 30 20" aria-hidden="true">'
 /* Every region of the game. The id of a country is its flag's code (FLAGS).
    A region with `soon: 1` shows as "coming soon" and cannot be played. */
 const REGIONS = [
-  { id: 'fi', name: { fi: 'Suomi', sv: 'Finland', en: 'Finland' }, species: speciesList(FINLAND) },
-  { id: 'se', name: { fi: 'Ruotsi', sv: 'Sverige', en: 'Sweden' }, species: speciesList(SWEDEN) },
-  { id: 'no', name: { fi: 'Norja', sv: 'Norge', en: 'Norway' }, species: speciesList(NORWAY) },
-  { id: 'us', name: { fi: 'Yhdysvallat', sv: 'USA', en: 'United States' }, species: speciesList(UNITED_STATES) },
-  { id: 'au', name: { fi: 'Australia', sv: 'Australien', en: 'Australia' }, species: speciesList(AUSTRALIA) },
+  { id: 'fi', name: { fi: 'Suomi', sv: 'Finland', en: 'Finland' } },
+  { id: 'se', name: { fi: 'Ruotsi', sv: 'Sverige', en: 'Sweden' } },
+  { id: 'no', name: { fi: 'Norja', sv: 'Norge', en: 'Norway' } },
+  { id: 'us', name: { fi: 'Yhdysvallat', sv: 'USA', en: 'United States' } },
+  { id: 'au', name: { fi: 'Australia', sv: 'Australien', en: 'Australia' } },
   /* a theme region, not a country: it has its own icon and stays out of "All countries" */
   {
     id: 'domestic',
     theme: 1,
     icon: PAW_ICON,
     name: { fi: 'Kotieläimet', sv: 'Husdjur', en: 'Domestic animals' },
-    species: DOMESTIC_ANIMALS.concat(DOGS),
   },
 ];
-
-const LIVE_REGIONS = REGIONS.filter(region => !region.soon);
-
-/* everything in the game, for the species browser and the credits */
-const ALL_SPECIES = [...new Set(LIVE_REGIONS.flatMap(region => region.species))];
-
-/* the wild species of every country, for "All countries" */
-const WILD_SPECIES = [...new Set(LIVE_REGIONS.filter(region => !region.theme).flatMap(region => region.species))];
 
 /* the languages of the game; `flag` is the code of the flag shown on the language button */
 const LANGS = [
